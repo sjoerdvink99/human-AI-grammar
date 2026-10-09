@@ -1,0 +1,9 @@
+# Bright, buzzy square lead with vibrato, cutting and retro
+patch "Square Lead"
+osc1 wave=square octave=0 level=0.7
+osc2 wave=square octave=1 detune=6 level=0.25
+filter type=lowpass cutoff=5000 resonance=0.2 envamount=0.2 keytrack=0.6
+amp attack=0.01 decay=0.2 sustain=0.85 release=0.25
+lfo target=pitch wave=sine rate=5.5 depth=0.06
+fx delay=0.2 delaytime=0.3 reverb=0.15
+note pitch=72 length=1.2

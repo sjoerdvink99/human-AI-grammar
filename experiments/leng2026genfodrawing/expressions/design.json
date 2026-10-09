@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(photo_1: artifact visual)\n-> [human select]\n-> (photo_1: artifact visual) + (click_1: selection spatial)\n-> [model_1 extract]\n-> (found_object_1: artifact visual) + (object_mask_1: selection spatial)\n-> [human specify]\n-> (found_object_1: artifact visual) + (object_mask_1: selection spatial) + (association_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (association_candidates_1: artifact record)*\n-> [model_2 select]\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (associations_1: artifact record)*\n-> [human select]\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (association_1: artifact record)\n-> [human specify]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_candidates_1: artifact language)*\n-> [model_3 translate]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_candidates_1: artifact language)* + (description_embeddings_1: artifact numeric)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)*\n-> [model_2 extract]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)* + (elements_1: artifact language)*\n-> [model_2 expand]~\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)* + (elements_1: artifact language)* + (suggested_elements_1: artifact language)*\n-> [human select]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_1: artifact language) + (chosen_elements_1: artifact language)*\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_1: artifact spatial)\n-> [human modify]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial)\n-> [human generate]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial) + (sketch_1: artifact visual)\n-> [human specify]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (style_1: instruction record)\n-> [model_2 compose]~\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language)\n-> [model_4 generate]~\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (image_candidates_1: artifact visual)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*\n-> [human select]\n-> (found_object_1: artifact visual) + (reference_image_1: artifact visual)\n-> [model_5 translate]\n-> (found_object_1: artifact visual) + (pencil_sketch_1: artifact visual)\n-> [tool_2 compose]\n-> (drawing_reference_1: artifact visual)\n-> [human generate]\n-> (drawing_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(found_object_1: artifact visual) + (association_1: artifact record) + (association_settings_1: instruction record)\n-> [human specify]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (association_settings_1: instruction record) + (association_variant_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_variant_settings_1: instruction record) + (association_variants_1: artifact record)*\n-> [model_2 select]\n-> (found_object_1: artifact visual) + (association_variants_2: artifact record)*\n-> [human select]\n-> (association_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(description_1: artifact language) + (chosen_elements_1: artifact language)* + (visual_settings_1: instruction record)\n-> [human modify]\n-> (description_1: artifact language) + (chosen_elements_2: artifact language)* + (visual_settings_2: instruction record)\n-> [model_2 modify]~\n-> (description_1: artifact language) + (chosen_elements_1: artifact language)* + (visual_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*\n-> [human modify]\n-> (found_object_1: artifact visual) + (layout_3: artifact spatial) + (sketch_2: artifact visual) + (image_prompt_2: instruction language) + (reference_images_1: artifact visual)*\n-> [model_4 generate]~\n-> (found_object_1: artifact visual) + (layout_3: artifact spatial) + (sketch_2: artifact visual) + (image_prompt_2: instruction language) + (image_candidates_2: artifact visual)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(found_object_1: artifact visual) + (object_mask_1: selection spatial)\n-> [tool_2 extract]\n-> (object_contour_1: artifact spatial)\n-> [human select]\n-> (object_contour_1: artifact spatial) + (contour_region_1: selection spatial)\n-> [tool_2 translate]\n-> (contour_sketch_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

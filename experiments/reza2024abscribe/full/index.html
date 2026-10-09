@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — writing with variations</title>
+  </head>
+  <body>
+    <header>
+      <h1>System X</h1>
+      <span class="sub">Type <code>@ai your instruction</code> + Enter to draft · select text to create variations</span>
+    </header>
+    <main>
+      <div class="page-wrap">
+        <article class="page">
+          <div id="editor" aria-label="Document" role="textbox" aria-multiline="true"></div>
+        </article>
+      </div>
+      <aside id="sidebar" aria-label="Variations sidebar"></aside>
+    </main>
+    <button id="create-variations" class="floating primary" hidden>⧉ Create variations</button>
+    <div id="toolbar" class="floating" hidden></div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

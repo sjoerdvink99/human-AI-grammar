@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — active attention guidance</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>System X</h1>
+      <span class="sub">active attention guidance for image classifiers</span>
+    </div>
+    <ol id="steps" class="steps"></ol>
+  </header>
+
+  <main>
+    <aside>
+      <section class="card" id="classifier-card">
+        <h2>Classifier <span id="clf-version" class="pill"></span></h2>
+        <div id="metrics"></div>
+        <h3>Rounds</h3>
+        <table class="history"><thead><tr><th>ver</th><th>val acc</th><th>counterf. acc</th><th>attn on tag</th><th>new ann.</th></tr></thead><tbody id="history"></tbody></table>
+      </section>
+
+      <section class="card" id="dataset-card">
+        <h2>Dataset</h2>
+        <div class="row">
+          <select id="ds-split">
+            <option value="pool">pool (annotatable)</option>
+            <option value="val">validation</option>
+            <option value="test">counterfactual test</option>
+            <option value="pretrain">pretraining</option>
+          </select>
+          <span id="ds-count" class="muted"></span>
+          <span class="grow"></span>
+          <button id="ds-prev" class="ghost">‹</button><button id="ds-next" class="ghost">›</button>
+        </div>
+        <div class="table-wrap"><table class="dataset"><thead id="ds-head"></thead><tbody id="ds-body"></tbody></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Activity</h2>
+        <pre id="log"></pre>
+      </section>
+    </aside>
+
+    <div class="content">
+      <section class="card" id="settings-card">
+        <h2>1 · Annotation &amp; fine-tuning settings</h2>
+        <form id="settings-form" class="settings"></form>
+        <div class="row">
+          <button id="start-round" class="primary">Select informative images</button>
+          <span class="muted">Computes attention maps → fits the mixture → scores images → selects candidates.</span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="round-card">
+        <h2>2 · Attention modes &amp; informativeness <span id="round-version" class="pill"></span></h2>
+        <div class="round-grid">
+          <div>
+            <h3>Mixture over attention distributions</h3>
+            <div id="mixture" class="mixture"></div>
+          </div>
+          <div>
+            <h3>Informativeness score per pool image <span class="muted">(● selected)</span></h3>
+            <svg id="scores" class="scores"></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="card hidden" id="annotate-card">
+        <div class="row">
+          <h2 class="grow">3 · Show the classifier where to look</h2>
+          <div class="toggle" id="mode">
+            <button data-mode="pos" class="on">＋ focus here</button>
+            <button data-mode="neg">－ not here</button>
+          </div>
+          <label class="slider">attention <input type="range" id="opacity" min="0" max="100" value="60" /></label>
+        </div>
+        <p class="muted hint">Click a point on an image to add a click in the current mode. Shift-click or right-click adds a “not here” click. Click an existing point to remove it. Images are pool images, ranked by informativeness. The heat map shows the classifier’s attention for the true class.</p>
+        <div id="candidates" class="candidates"></div>
+        <div class="row actions">
+          <span id="click-count" class="muted"></span>
+          <span class="grow"></span>
+          <button id="compute-guidance" class="primary">Compute guidance loss</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="confirm-card">
+        <h2>4 · Review guidance &amp; fine-tune</h2>
+        <div class="loss-summary">
+          <div><div class="big" id="loss-total"></div><div class="muted">mean attention-guidance loss (lower is better)</div></div>
+          <div class="muted" id="loss-explain"></div>
+        </div>
+        <div class="row actions">
+          <button id="back-annotate" class="ghost">← Back to annotation</button>
+          <span class="grow"></span>
+          <button id="finetune" class="primary">Fine-tune classifier</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="busy" class="busy hidden"><div class="spinner"></div><div id="busy-msg"></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "name": "System X",
+  "goal": "Interactive tool_3 simulation setup, execution, run management, and single-run and ensemble exploration; not the meteorologists' external forecasting decisions.",
+  "description": "A web-based visual analytics system for configuring, executing, monitoring, and comparing numerical weather model (tool_3) simulations. It lets meteorologists assemble simulation ensembles and inspect spatiotemporal fields and scenario probabilities while runs are in progress. Actors: tool_1 = web-based visual analytics and simulation management system; tool_2 = workflow management system; tool_3 = numerical weather model.",
+  "processes": [
+    {
+      "name": "Configure and launch a simulation",
+      "description": "At the start of a project, the meteorologist sets the forecast period, ICBC source, grid resolution, physical parameterizations, and nested domains in the Setup view. tool_1 prepares an appropriate workflow, the workflow manager orchestrates the tool_3 tasks, and the simulation starts producing output while its run appears in the overview graph.",
+      "rawExpression": "(domain_map_1: artifact visual)\n-> [human specify]\n-> (domain_map_1: artifact visual) + (run_settings_1: instruction record)\n-> [human select]\n-> (run_settings_1: instruction record) + (domain_regions_1: selection spatial)*\n-> [tool_1 compose]\n-> (simulation_config_1: instruction record)\n-> [tool_1 translate]\n-> (simulation_config_1: instruction record) + (workflow_1: artifact graph)\n-> [tool_2 delegate]\n-> (simulation_config_1: instruction record) + (wrf_tasks_1: instruction record)*\n-> [tool_1 compose]\n-> (simulation_config_1: instruction record) + (wrf_tasks_1: instruction record)* + (runs_graph_1: artifact graph)\n-> [tool_3 execute]\n-> (simulation_config_1: instruction record) + (runs_graph_1: artifact graph) + (simulation_outputs_1: artifact numeric)*"
+    },
+    {
+      "name": "Explore an individual simulation at runtime",
+      "description": "As a tool_3 run writes output files, tool_1 extracts atmospheric fields and computes summaries without interrupting execution. The meteorologist chooses variables and aggregations, brushes time intervals in charts to update maps, and selects map locations to update the temporal views.",
+      "rawExpression": "(simulation_outputs_1: artifact numeric)*\n-> [tool_1 extract]\n-> (field_data_1: artifact tabular)\n-> [tool_1 execute]\n-> (field_statistics_1: artifact tabular)\n-> [human specify]\n-> (field_statistics_1: artifact tabular) + (display_settings_1: instruction record)\n-> [tool_1 translate]\n-> (run_charts_1: artifact visual)*\n-> [human select]\n-> (run_charts_1: artifact visual)* + (time_window_1: selection numeric)\n-> [tool_1 translate]\n-> (run_charts_2: artifact visual)*\n-> [human select]\n-> (run_charts_2: artifact visual)* + (grid_point_1: selection spatial)\n-> [tool_1 translate]\n-> (run_charts_3: artifact visual)*"
+    },
+    {
+      "name": "Control an active or failed run",
+      "description": "From the runs overview, the meteorologist selects a simulation and chooses to abort an unpromising run or restart a run that failed. tool_1 passes the requested control action to the workflow manager, which changes the run status.",
+      "rawExpression": "(runs_graph_1: artifact graph) + (run_charts_1: artifact visual)*\n-> [human select]\n-> (runs_graph_1: artifact graph) + (selected_run_1: selection graph)\n-> [human specify]\n-> (selected_run_1: selection graph) + (run_action_1: instruction categorical)\n-> [tool_2 execute]\n-> (run_status_1: artifact categorical)"
+    },
+    {
+      "name": "Derive a child simulation",
+      "description": "The meteorologist selects a previous run in the overview graph and changes some of its settings to create a child simulation. tool_1 chooses a tool_3 workflow that reuses compatible preprocessing results, and the workflow manager starts the new simulation while the graph records its relationship to the parent.",
+      "rawExpression": "(runs_graph_1: artifact graph) + (simulation_config_1: instruction record)\n-> [human select]\n-> (runs_graph_1: artifact graph) + (simulation_config_1: instruction record) + (parent_run_1: selection graph)\n-> [human modify]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record)\n-> [tool_1 translate]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (workflow_2: artifact graph)\n-> [tool_2 delegate]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (wrf_tasks_2: instruction record)*\n-> [tool_3 execute]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 modify]\n-> (runs_graph_2: artifact graph) + (simulation_config_2: instruction record) + (simulation_outputs_2: artifact numeric)*"
+    },
+    {
+      "name": "Compare simulation runs",
+      "description": "When multiple runs exist, tool_1 extracts nine precipitation statistics per run, applies PCA, and plots simulations by their predicted rainfall similarity. The meteorologist colors the scatter plot by properties such as ICBC source, parameterizations, or run status to investigate patterns.",
+      "rawExpression": "(runs_graph_2: artifact graph) + (simulation_outputs_1: artifact numeric)* + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 extract]\n-> (runs_graph_2: artifact graph) + (precip_features_1: artifact numeric)*\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_coordinates_1: artifact numeric)*\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_scatter_1: artifact visual)\n-> [human specify]\n-> (runs_graph_2: artifact graph) + (run_scatter_1: artifact visual) + (color_setting_1: instruction categorical)\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_scatter_2: artifact visual)"
+    },
+    {
+      "name": "Assemble an ensemble",
+      "description": "From the runs overview, the meteorologist adds or removes simulation runs to form an ensemble of chosen members. tool_1 stores the membership so that the selected runs can be explored together in the Ensemble view.",
+      "rawExpression": "(runs_graph_2: artifact graph)\n-> [human select]\n-> (runs_graph_2: artifact graph) + (ensemble_members_1: selection graph)*\n-> [tool_1 compose]\n-> (ensemble_1: artifact record)"
+    },
+    {
+      "name": "Explore ensemble statistics",
+      "description": "After an ensemble is formed, tool_1 retrieves its atmospheric fields and computes the meteorologist's selected statistical aggregation over member runs. It displays heat matrices and spatial maps, and brushing a time interval updates the maps to the selected period.",
+      "rawExpression": "(ensemble_1: artifact record) + (simulation_outputs_1: artifact numeric)* + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 extract]\n-> (ensemble_fields_1: artifact tabular)\n-> [human specify]\n-> (ensemble_fields_1: artifact tabular) + (statistic_settings_1: instruction record)\n-> [tool_1 execute]\n-> (ensemble_statistics_1: artifact tabular)\n-> [tool_1 translate]\n-> (ensemble_views_1: artifact visual)*\n-> [human select]\n-> (ensemble_views_1: artifact visual)* + (ensemble_time_1: selection numeric)\n-> [tool_1 translate]\n-> (ensemble_views_2: artifact visual)*"
+    },
+    {
+      "name": "Explore weather scenario probabilities",
+      "description": "In the Ensemble view, the meteorologist sets thresholds for weather variables and a time window of interest, such as a minimum rainfall amount in one hour. tool_1 computes the occurrence probability across runs and displays linked heat matrices and maps, which the meteorologist can inspect at selected times.",
+      "rawExpression": "(ensemble_fields_1: artifact tabular)\n-> [human specify]\n-> (ensemble_fields_1: artifact tabular) + (scenario_1: instruction record)\n-> [tool_1 execute]\n-> (scenario_probabilities_1: artifact tabular)\n-> [tool_1 translate]\n-> (scenario_views_1: artifact visual)*\n-> [human select]\n-> (scenario_views_1: artifact visual)* + (scenario_time_1: selection numeric)\n-> [tool_1 translate]\n-> (scenario_views_2: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "domain_map": "a map for drawing the simulation's geographic domains",
+    "run_settings": "forecast period, boundary-condition source, resolution and physics options",
+    "domain_regions": "the nested geographic domains drawn on the map",
+    "simulation_config": "the complete configuration for one simulation run",
+    "workflow": "a task graph of preprocessing and simulation steps",
+    "wrf_tasks": "the individual weather-model tasks scheduled by the workflow",
+    "runs_graph": "a graph of all runs showing parent-child derivations",
+    "simulation_outputs": "output files the weather model writes during a run",
+    "field_data": "atmospheric variables extracted from the output files",
+    "field_statistics": "spatial and temporal summaries of the atmospheric fields",
+    "display_settings": "the chosen variable and aggregation for display",
+    "run_charts": "linked time charts and maps for a single run",
+    "time_window": "a time interval brushed in a chart",
+    "grid_point": "a map location the meteorologist selects",
+    "selected_run": "the run picked in the runs graph",
+    "run_action": "a command to abort or restart a run",
+    "run_status": "the current status of a run, e.g. running or failed",
+    "parent_run": "a previous run used as the basis for a child run",
+    "precip_features": "precipitation statistics computed per run",
+    "run_coordinates": "2D projected positions of runs from their statistics",
+    "run_scatter": "a scatter plot of runs by rainfall similarity",
+    "color_setting": "the run property chosen to color the scatter plot",
+    "ensemble_members": "the runs chosen to form an ensemble",
+    "ensemble": "the stored set of ensemble member runs",
+    "ensemble_fields": "atmospheric fields of all ensemble members",
+    "statistic_settings": "the chosen statistic to aggregate over members",
+    "ensemble_statistics": "aggregated values across ensemble members",
+    "ensemble_views": "heat matrices and maps of ensemble statistics",
+    "ensemble_time": "a time interval brushed in the ensemble views",
+    "scenario": "thresholds on weather variables and a time window of interest",
+    "scenario_probabilities": "the fraction of runs meeting the scenario at each place and time",
+    "scenario_views": "heat matrices and maps of scenario probabilities",
+    "scenario_time": "a time selected in the scenario views"
+  },
+  "references": [],
+  "images": []
+}

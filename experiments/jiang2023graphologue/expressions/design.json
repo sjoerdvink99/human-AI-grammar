@@ -1,0 +1,105 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(question_1: instruction language) + (annotation_rules_1: instruction language)\n-> [tool compose]\n-> (initial_prompt_1: instruction language)\n-> [model generate]~\n-> (annotated_paragraphs_1: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (diagrams_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)*\n-> [tool evaluate]\n-> (annotated_paragraphs_1: artifact language)* + (annotation_errors_1: evaluation record)*\n-> [tool compose]\n-> (annotated_paragraphs_1: artifact language)* + (correction_prompts_1: instruction language)*\n-> [model modify]~\n-> (annotated_paragraphs_1: artifact language)* + (corrected_sentences_1: artifact language)*\n-> [tool modify]\n-> (annotated_paragraphs_2: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_2: artifact language)* + (paragraphs_2: artifact language)* + (entities_2: artifact record)* + (relationships_2: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_2: artifact language)* + (paragraphs_2: artifact language)* + (entities_2: artifact record)* + (relationships_2: artifact record)* + (diagrams_2: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)*\n-> [tool compose]\n-> (summary_prompts_1: instruction language)*\n-> [model generate]~\n-> (annotated_summaries_1: artifact language)*\n-> [tool extract]\n-> (annotated_summaries_1: artifact language)* + (summaries_1: artifact language)* + (summary_entities_1: artifact record)* + (summary_relationships_1: artifact record)*\n-> [tool translate]\n-> (summaries_1: artifact language)* + (summary_diagrams_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paragraphs_1: artifact language)*\n-> [tool compose]\n-> (outline_prompts_1: instruction language)*\n-> [model translate]~\n-> (markdown_outlines_1: artifact formal)*\n-> [tool translate]\n-> (outlines_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (diagrams_1: artifact graph)*\n-> [human select]\n-> (annotated_paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (selected_node_1: selection categorical)\n-> [human specify]\n-> (annotated_paragraphs_1: artifact language)* + (selected_node_1: selection categorical) + (node_request_1: instruction categorical)\n-> [tool compose]\n-> (annotated_paragraphs_1: artifact language)* + (node_prompt_1: instruction language)\n-> [model generate]~\n-> (annotated_paragraphs_1: artifact language)* + (node_expansion_1: artifact language)\n-> [tool compose]\n-> (annotated_paragraphs_2: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_2: artifact language)* + (paragraphs_2: artifact language)* + (entities_2: artifact record)* + (relationships_2: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (diagrams_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)*\n-> [human select]\n-> (annotated_paragraphs_1: artifact language)* + (selected_paragraph_1: selection categorical)\n-> [tool compose]\n-> (annotated_paragraphs_1: artifact language)* + (paragraph_expansion_prompt_1: instruction language)\n-> [model expand]~\n-> (annotated_paragraphs_1: artifact language)* + (additional_sentences_1: artifact language)\n-> [tool compose]\n-> (annotated_paragraphs_3: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_3: artifact language)* + (paragraphs_3: artifact language)* + (entities_3: artifact record)* + (relationships_3: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_3: artifact language)* + (paragraphs_3: artifact language)* + (entities_3: artifact record)* + (relationships_3: artifact record)* + (diagrams_3: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(question_1: instruction language) + (annotated_paragraphs_1: artifact language)*\n-> [human specify]\n-> (question_1: instruction language) + (annotated_paragraphs_1: artifact language)* + (add_paragraph_request_1: instruction categorical)\n-> [tool compose]\n-> (annotated_paragraphs_1: artifact language)* + (additional_paragraph_prompt_1: instruction language)\n-> [model generate]~\n-> (annotated_paragraphs_1: artifact language)* + (additional_paragraph_1: artifact language)\n-> [tool compose]\n-> (annotated_paragraphs_4: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_4: artifact language)* + (paragraphs_4: artifact language)* + (entities_4: artifact record)* + (relationships_4: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_4: artifact language)* + (paragraphs_4: artifact language)* + (entities_4: artifact record)* + (relationships_4: artifact record)* + (diagrams_4: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)*\n-> [human select]\n-> (diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (graph_element_selection_1: selection categorical)\n-> [tool match]\n-> (diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (matching_text_spans_1: selection spatial) + (matching_graph_elements_1: selection categorical)\n-> [tool modify]\n-> (graph_highlighted_diagrams_1: artifact graph)* + (graph_highlighted_paragraphs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (entities_1: artifact record)* + (relationships_1: artifact record)*\n-> [human select]\n-> (paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (text_span_selection_1: selection spatial)\n-> [tool match]\n-> (paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (text_matching_graph_elements_1: selection categorical) + (text_matching_spans_1: selection spatial)\n-> [tool modify]\n-> (text_highlighted_diagrams_1: artifact graph)* + (text_highlighted_paragraphs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(entities_1: artifact record)* + (relationships_1: artifact record)* + (diagrams_1: artifact graph)*\n-> [human specify]\n-> (entities_1: artifact record)* + (relationships_1: artifact record)* + (diagrams_1: artifact graph)* + (saliency_filter_1: selection categorical)\n-> [tool select]\n-> (entities_1: artifact record)* + (filtered_relationships_1: selection record)*\n-> [tool translate]\n-> (saliency_filtered_diagrams_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (summaries_1: artifact language)* + (summary_diagrams_1: artifact graph)* + (outlines_1: artifact language)*\n-> [human select]\n-> (paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (summaries_1: artifact language)* + (summary_diagrams_1: artifact graph)* + (outlines_1: artifact language)* + (detail_view_1: selection categorical)\n-> [tool select]\n-> (displayed_text_1: artifact language) + (displayed_diagram_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)*\n-> [human specify]\n-> (annotated_paragraphs_1: artifact language)* + (paragraphs_1: artifact language)* + (annotation_visibility_1: instruction categorical)\n-> [tool select]\n-> (annotation_display_paragraphs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)*\n-> [human select]\n-> (diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (entities_1: artifact record)* + (relationships_1: artifact record)* + (collapse_node_1: selection categorical)\n-> [tool extract]\n-> (diagrams_1: artifact graph)* + (paragraphs_1: artifact language)* + (collapsed_leaf_nodes_1: selection categorical) + (collapsed_text_spans_1: selection spatial)\n-> [tool modify]\n-> (collapsed_diagrams_1: artifact graph)* + (deemphasized_paragraphs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (diagrams_1: artifact graph)*\n-> [human select]\n-> (annotated_paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (trim_node_1: selection categorical)\n-> [tool modify]\n-> (annotated_paragraphs_5: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_5: artifact language)* + (paragraphs_5: artifact language)* + (entities_5: artifact record)* + (relationships_5: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_5: artifact language)* + (paragraphs_5: artifact language)* + (entities_5: artifact record)* + (relationships_5: artifact record)* + (diagrams_5: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_paragraphs_1: artifact language)* + (diagrams_1: artifact graph)*\n-> [human select]\n-> (annotated_paragraphs_1: artifact language)* + (diagrams_1: artifact graph)* + (merge_source_node_1: selection categorical) + (merge_target_node_1: selection categorical)\n-> [tool modify]\n-> (annotated_paragraphs_6: artifact language)*\n-> [tool extract]\n-> (annotated_paragraphs_6: artifact language)* + (paragraphs_6: artifact language)* + (entities_6: artifact record)* + (relationships_6: artifact record)*\n-> [tool translate]\n-> (annotated_paragraphs_6: artifact language)* + (paragraphs_6: artifact language)* + (entities_6: artifact record)* + (relationships_6: artifact record)* + (diagrams_6: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(diagrams_1: artifact graph)*\n-> [human specify]\n-> (diagrams_1: artifact graph)* + (merge_view_request_1: instruction categorical)\n-> [tool compose]\n-> (merged_diagram_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(merged_diagram_1: artifact graph) + (diagrams_1: artifact graph)*\n-> [human specify]\n-> (merged_diagram_1: artifact graph) + (diagrams_1: artifact graph)* + (split_view_request_1: instruction categorical)\n-> [tool select]\n-> (restored_diagrams_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(merged_diagram_1: artifact graph) + (paragraphs_1: artifact language)* + (diagrams_1: artifact graph)*\n-> [human select]\n-> (merged_diagram_1: artifact graph) + (diagrams_1: artifact graph)* + (hidden_paragraphs_1: selection categorical)*\n-> [tool select]\n-> (remaining_diagrams_1: artifact graph)*\n-> [tool compose]\n-> (merged_diagram_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(merged_diagram_1: artifact graph) + (paragraphs_1: artifact language)* + (entities_1: artifact record)*\n-> [human select]\n-> (merged_diagram_1: artifact graph) + (entities_1: artifact record)* + (highlighted_paragraph_1: selection categorical)\n-> [tool match]\n-> (merged_diagram_1: artifact graph) + (paragraph_nodes_1: selection categorical)*\n-> [tool modify]\n-> (highlighted_merged_diagram_1: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

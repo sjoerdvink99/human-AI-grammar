@@ -1,0 +1,15 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(room_1: artifact record)\n-> [human select]\n-> (room_1: artifact record) + (images_1: artifact visual)*\n-> [model compose]~\n-> (room_1: artifact record) + (composite_image_1: artifact visual)\n-> [human generate]\n-> (room_1: artifact record) + (composite_image_1: artifact visual) + (stories_1: artifact audio)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

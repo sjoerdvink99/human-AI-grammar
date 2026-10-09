@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" font-family="sans-serif" font-size="10">
+  <rect class="background" width="520" height="300" fill="#ffffff"/>
+  <g transform="translate(50,20)">
+    <g class="axis axis--x" transform="translate(0,240)">
+      <path class="domain" d="M0,0H450" stroke="#000"/>
+      <g class="tick" transform="translate(0,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Jan</text></g>
+      <g class="tick" transform="translate(80.6,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Mar</text></g>
+      <g class="tick" transform="translate(162.54,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">May</text></g>
+      <g class="tick" transform="translate(244.48,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Jul</text></g>
+      <g class="tick" transform="translate(327.76,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Sep</text></g>
+      <g class="tick" transform="translate(409.7,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Nov</text></g>
+    </g>
+    <g class="axis axis--y">
+      <path class="domain" d="M0,0V240" stroke="#000"/>
+      <g class="tick" transform="translate(0,240)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">0</text></g>
+      <g class="tick" transform="translate(0,180)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">5</text></g>
+      <g class="tick" transform="translate(0,120)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">10</text></g>
+      <g class="tick" transform="translate(0,60)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">15</text></g>
+      <g class="tick" transform="translate(0,0)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">20</text></g>
+    </g>
+    <path class="line" d="M0,202.8L41.64,194.4L80.6,156L122.24,115.2L162.54,69.6L204.18,36L244.48,8.4L286.12,12L327.76,50.4L368.06,100.8L409.7,154.8L450,189.6" fill="none" stroke="#e15759" stroke-width="2"/>
+  </g>
+</svg>

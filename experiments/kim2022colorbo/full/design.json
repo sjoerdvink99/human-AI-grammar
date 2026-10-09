@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "Offline training of the color embedding model, iterative paper-based coloring, and keypad-controlled previews in full and layer modes.",
+  "description": "An interactive paper-based mandala coloring system that creates color-completed alternatives from a user's partly colored work and projects them onto the paper to help the user envision further coloring. Actors: model = color embedding model; tool_1 = image capture device; tool_2 = image processing and colorization software; tool_3 = projection device.",
+  "processes": [
+    {
+      "name": "Train color embeddings",
+      "description": "Before interaction, a color embedding model is trained on a large collection of color palettes from an online palette site to capture combinations of harmonious colors.",
+      "rawExpression": "(training_palettes_1: artifact tabular)\n-> [model train]\n-> (color_embedding_1: artifact numeric)"
+    },
+    {
+      "name": "Envision and continue mandala coloring",
+      "description": "After coloring part of a printed mandala, the user presses a keypad button for suggestions. tool_2 photographs and processes the drawing, groups regions, recommends harmonious colors, creates several completed versions and projects a preview; the user continues coloring and repeats until the paper mandala is finished.",
+      "rawExpression": "(sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric)\n-> [human specify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (request_1: instruction categorical)\n-> [tool_1 translate]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (capture_1: artifact visual)\n-> [tool_2 modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (processed_image_1: artifact visual)\n-> [tool_2 extract]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (pieces_1: artifact spatial)* + (used_colors_1: artifact numeric)*\n-> [tool_2 compose]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (used_colors_1: artifact numeric)*\n-> [model match]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (used_colors_1: artifact numeric)* + (suggested_colors_1: artifact numeric)*\n-> [tool_2 select]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (ai_palettes_1: artifact numeric)*\n-> [tool_2 modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (completed_mandalas_1: artifact visual)*\n-> [tool_3 execute]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (completed_mandalas_1: artifact visual)* + (projected_view_1: artifact visual)\n-> [human modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric)"
+    },
+    {
+      "name": "Browse completed versions",
+      "description": "After tool_2 generates completed versions, the user uses the keypad to choose another version and view its projection on the paper. The user can choose another version again.",
+      "rawExpression": "(completed_mandalas_1: artifact visual)*\n-> [human select]\n-> (completed_mandalas_1: artifact visual)* + (completion_choice_1: selection categorical)\n-> [tool_2 select]\n-> (selected_completion_1: artifact visual)\n-> [tool_3 execute]\n-> (projected_view_2: artifact visual)"
+    },
+    {
+      "name": "View a mandala layer",
+      "description": "After completed versions are available, the user selects layer projection and a layer with the keypad. tool_2 divides the chosen mandala into five concentric layers and projects the selected layer view onto the paper.",
+      "rawExpression": "(completed_mandalas_1: artifact visual)*\n-> [human select]\n-> (completed_mandalas_1: artifact visual)* + (layer_choice_1: selection record)\n-> [tool_2 decompose]\n-> (layers_1: artifact visual)* + (layer_choice_1: selection record)\n-> [tool_2 select]\n-> (selected_layer_1: artifact visual)\n-> [tool_3 execute]\n-> (projected_view_3: artifact visual)"
+    }
+  ],
+  "representations": {
+    "training_palettes": "a large collection of color palettes made by people",
+    "color_embedding": "a learned vector space in which harmonious colors lie close together",
+    "sketch": "the user's partly colored paper drawing",
+    "mandala": "the printed mandala outline being colored",
+    "request": "the user's keypad press asking for suggestions",
+    "capture": "a camera photo of the paper drawing",
+    "processed_image": "the photo cropped, rectified and cleaned up",
+    "pieces": "the individual enclosed regions of the drawing",
+    "used_colors": "the colors the user has already applied",
+    "segments": "groups of related regions to be colored alike",
+    "suggested_colors": "colors that go well with the colors already used",
+    "ai_palettes": "palettes chosen to fill the uncolored regions",
+    "completed_mandalas": "several fully colored versions of the drawing",
+    "projected_view": "a completed version projected onto the paper",
+    "completion_choice": "the completed version the user picks with the keypad",
+    "selected_completion": "the completed version to show",
+    "layer_choice": "the layer-view mode and which layer to show",
+    "layers": "the concentric rings the mandala is divided into",
+    "selected_layer": "the completed coloring of the chosen ring only"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,54 @@
+:root { --fg: #1d2330; --muted: #5d6677; --bg: #f4f5f8; --card: #fff; --accent: #2f5fd0; --accent-soft: #e6edfc; --border: #d9dde6; --err: #b3261e; --ok: #1e7b3a; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color: var(--fg); background: var(--bg); }
+body > header { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1.5rem; background: var(--card); border-bottom: 1px solid var(--border); }
+h1 { font-size: 1.2rem; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 .5rem; }
+h3 { font-size: 1rem; margin: 0; }
+a.new { color: var(--accent); }
+main { padding: 1.5rem; max-width: 1300px; margin: 0 auto; }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+.col { display: flex; flex-direction: column; gap: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; position: relative; }
+#start-form { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: .75rem; }
+.drop { border: 2px dashed var(--border); border-radius: 10px; padding: 1rem; text-align: center; cursor: pointer; display: block; }
+.drop input { display: block; margin: 0 auto .5rem; }
+.drop img, #image { max-width: 100%; max-height: 420px; display: block; margin: 0 auto; border-radius: 6px; }
+label { font-weight: 600; font-size: .9rem; display: block; margin-top: .5rem; }
+textarea, input[readonly] { width: 100%; font: inherit; padding: .5rem; border: 1px solid var(--border); border-radius: 6px; }
+button, .button { font: inherit; padding: .45rem .9rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; display: inline-block; }
+button.secondary, .button.secondary { background: #fff; color: var(--accent); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+#regenerate { margin-top: .5rem; }
+.row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.row input { flex: 1; }
+.muted { color: var(--muted); font-size: .9rem; margin: .25rem 0; }
+.error { color: var(--err); margin: .25rem 0; }
+.error:empty { display: none; }
+.ok { color: var(--ok); }
+.choices { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+.choices button { background: #fff; color: var(--fg); border-color: var(--border); }
+.choices button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.descriptions { display: grid; gap: .75rem; margin: .75rem 0; }
+.descr { border: 1px solid var(--border); border-radius: 8px; padding: .75rem; }
+.descr header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .25rem; }
+.descr.preferred { border: 2px solid var(--accent); background: var(--accent-soft); }
+.descr.preferred .use { background: var(--ok); border-color: var(--ok); }
+.descr p { margin: .25rem 0; }
+.count { font-size: .8rem; color: var(--muted); }
+#details { padding-left: 1.2rem; margin: .25rem 0; }
+.busy { position: absolute; inset: 0; background: rgba(255,255,255,.8); display: flex; align-items: center; justify-content: center; gap: .6rem; border-radius: 10px; z-index: 2; font-weight: 600; }
+.spinner { width: 1.2rem; height: 1.2rem; border: 3px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#versions { font-size: .9rem; color: var(--muted); margin: .25rem 0; }
+#versions select { font: inherit; }
+.note { border-top: 1px solid var(--border); padding-top: .6rem; margin-top: .6rem; }
+.note audio { width: 100%; margin: .3rem 0; }
+.note .tag { font-size: .75rem; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 .35rem; margin-left: .3rem; }
+blockquote { margin: .5rem 0; padding: .5rem .75rem; border-left: 3px solid var(--accent); background: var(--bg); }
+.question { font-size: 1.15rem; font-weight: 600; }
+#record.recording { background: var(--err); border-color: var(--err); }
+#playback { width: 100%; margin-top: .5rem; }
+#send { margin-top: .5rem; }
+.changed { background: #fff6d6; }

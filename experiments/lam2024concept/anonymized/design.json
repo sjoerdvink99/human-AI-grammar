@@ -1,0 +1,70 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [human specify]\n-> (r1_1: artifact tabular) + (r2_1: instruction record)\n-> [tool_1 select]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r3_1: artifact language)* + (r4_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r2_1: instruction record) + (r3_1: artifact language)* + (r4_1: artifact record)*\n-> [model_1 extract]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)*\n-> [model_1 generate]~\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)* + (r6_1: artifact language)*\n-> [tool_1 compose]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)* + (r7_1: artifact language)*\n-> [model_3 translate]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)* + (r7_1: artifact language)* + (r8_1: artifact numeric)*\n-> [tool_2 assign]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)* + (r7_1: artifact language)* + (r9_1: label categorical)*\n-> [model_2 generate]~\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r4_1: artifact record)* + (r5_1: artifact language)* + (r10_1: artifact record)*\n-> [tool_1 compose]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r5_1: artifact language)* + (r4_2: artifact record)*\n-> [model_1 evaluate]~\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r5_1: artifact language)* + (r4_2: artifact record)* + (r11_1: evaluation record)*\n-> [tool_1 translate]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r5_1: artifact language)* + (r4_2: artifact record)* + (r11_1: evaluation record)* + (r12_1: evaluation tabular)\n-> [tool_1 assign]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r5_1: artifact language)* + (r4_2: artifact record)* + (r11_1: evaluation record)* + (r12_1: evaluation tabular) + (r13_1: label tabular)\n-> [tool_1 select]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r3_1: artifact language)* + (r4_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r4_2: artifact record)* + (r13_1: label tabular)\n-> [tool_3 compose]\n-> (r4_2: artifact record)* + (r14_1: selection record)* + (r15_1: artifact tabular)\n-> [tool_3 translate]\n-> (r16_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual) + (r1_1: artifact tabular) + (r13_1: label tabular) + (r14_1: selection record)*\n-> [human specify]\n-> (r16_1: artifact visual) + (r1_1: artifact tabular) + (r13_1: label tabular) + (r14_1: selection record)* + (r17_1: instruction record)\n-> [tool_3 select]\n-> (r16_1: artifact visual) + (r13_1: label tabular) + (r14_2: selection record)*\n-> [tool_3 compose]\n-> (r16_1: artifact visual) + (r14_2: selection record)* + (r15_2: artifact tabular)\n-> [tool_3 modify]\n-> (r16_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual) + (r15_1: artifact tabular)\n-> [human specify]\n-> (r16_1: artifact visual) + (r15_1: artifact tabular) + (r18_1: instruction categorical)\n-> [tool_3 modify]\n-> (r19_1: artifact tabular)\n-> [tool_3 translate]\n-> (r20_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual) + (r1_1: artifact tabular) + (r4_2: artifact record)* + (r5_1: artifact language)* + (r11_1: evaluation record)* + (r12_1: evaluation tabular) + (r13_1: label tabular) + (r15_1: artifact tabular)\n-> [human select]\n-> (r21_1: selection record) + (r1_1: artifact tabular) + (r4_2: artifact record)* + (r5_1: artifact language)* + (r11_1: evaluation record)* + (r12_1: evaluation tabular) + (r13_1: label tabular) + (r15_1: artifact tabular)\n-> [tool_3 extract]\n-> (r21_1: selection record) + (r22_1: artifact record) + (r23_1: artifact tabular) + (r24_1: artifact tabular)\n-> [tool_3 compose]\n-> (r21_1: selection record) + (r25_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual) + (r14_1: selection record)* + (r1_1: artifact tabular) + (r12_1: evaluation tabular) + (r15_1: artifact tabular)\n-> [human select]\n-> (r26_1: selection record) + (r1_1: artifact tabular) + (r12_1: evaluation tabular) + (r15_1: artifact tabular)\n-> [tool_3 extract]\n-> (r26_1: selection record) + (r27_1: artifact tabular) + (r28_1: artifact tabular)\n-> [tool_3 compose]\n-> (r29_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r2_1: instruction record) + (r16_1: artifact visual) + (r4_2: artifact record)* + (r14_1: selection record)*\n-> [human specify]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r16_1: artifact visual) + (r4_2: artifact record)* + (r14_1: selection record)* + (r30_1: artifact record)\n-> [model_1 evaluate]~\n-> (r2_1: instruction record) + (r16_1: artifact visual) + (r4_2: artifact record)* + (r14_1: selection record)* + (r30_1: artifact record) + (r31_1: evaluation record)*\n-> [tool_1 translate]\n-> (r2_1: instruction record) + (r16_1: artifact visual) + (r4_2: artifact record)* + (r14_1: selection record)* + (r30_1: artifact record) + (r31_1: evaluation record)* + (r32_1: evaluation tabular)\n-> [tool_1 assign]\n-> (r16_1: artifact visual) + (r4_2: artifact record)* + (r14_1: selection record)* + (r30_1: artifact record) + (r31_1: evaluation record)* + (r32_1: evaluation tabular) + (r33_1: label tabular)\n-> [tool_3 compose]\n-> (r4_3: artifact record)* + (r31_1: evaluation record)* + (r32_1: evaluation tabular) + (r33_1: label tabular) + (r34_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r21_1: selection record) + (r4_2: artifact record)* + (r1_1: artifact tabular) + (r2_1: instruction record) + (r14_1: selection record)*\n-> [tool_3 extract]\n-> (r35_1: artifact record) + (r1_1: artifact tabular) + (r2_1: instruction record) + (r14_1: selection record)*\n-> [human modify]\n-> (r35_2: artifact record) + (r1_1: artifact tabular) + (r2_1: instruction record) + (r14_1: selection record)*\n-> [model_1 evaluate]~\n-> (r35_2: artifact record) + (r2_1: instruction record) + (r14_1: selection record)* + (r36_1: evaluation record)*\n-> [tool_1 translate]\n-> (r35_2: artifact record) + (r2_1: instruction record) + (r14_1: selection record)* + (r36_1: evaluation record)* + (r37_1: evaluation tabular)\n-> [tool_1 assign]\n-> (r35_2: artifact record) + (r14_1: selection record)* + (r36_1: evaluation record)* + (r37_1: evaluation tabular) + (r38_1: label tabular)\n-> [tool_3 compose]\n-> (r35_2: artifact record) + (r36_1: evaluation record)* + (r37_1: evaluation tabular) + (r38_1: label tabular) + (r39_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_2: artifact record)*\n-> [human select]\n-> (r4_2: artifact record)* + (r40_1: selection record)\n-> [model_4 compose]~\n-> (r41_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_2: artifact record)*\n-> [human select]\n-> (r4_2: artifact record)* + (r42_1: selection record)\n-> [model_4 decompose]~\n-> (r43_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r12_1: evaluation tabular) + (r13_1: label tabular) + (r2_1: instruction record)\n-> [human modify]\n-> (r12_1: evaluation tabular) + (r13_1: label tabular) + (r2_2: instruction record)\n-> [tool_1 assign]\n-> (r12_1: evaluation tabular) + (r13_2: label tabular) + (r2_2: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

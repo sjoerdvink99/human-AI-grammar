@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)*\n-> [human select]\n-> (r2_1: artifact tabular)\n-> [tool select]\n-> (r2_1: artifact tabular) + (r3_1: artifact graph)\n-> [human modify]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph)\n-> [tool train]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r5_1: evaluation numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric)\n-> [tool generate]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r6_1: artifact numeric)*\n-> [tool translate]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r7_1: artifact graph)*\n-> [tool evaluate]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)*\n-> [tool evaluate]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)* + (r9_1: evaluation numeric)*\n-> [tool select]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r10_1: selection graph)* + (r11_1: selection graph)* + (r9_1: evaluation numeric)*\n-> [tool compose]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r10_1: selection graph)* + (r12_1: artifact numeric)*\n-> [tool modify]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r10_1: selection graph)* + (r12_2: artifact numeric)*\n-> [tool translate]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r10_1: selection graph)* + (r13_1: artifact graph)*\n-> [tool compose]\n-> (r2_1: artifact tabular) + (r3_2: artifact graph) + (r4_1: artifact numeric) + (r7_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_2: artifact graph) + (r8_1: evaluation numeric)*\n-> [tool generate]\n-> (r3_2: artifact graph) + (r8_1: evaluation numeric)* + (r14_1: artifact graph)*\n-> [tool match]\n-> (r3_2: artifact graph) + (r8_1: evaluation numeric)* + (r14_1: artifact graph)* + (r15_1: artifact tabular)\n-> [tool translate]\n-> (r3_2: artifact graph) + (r8_1: evaluation numeric)* + (r14_1: artifact graph)* + (r16_1: artifact spatial)\n-> [tool compose]\n-> (r3_2: artifact graph) + (r14_1: artifact graph)* + (r17_1: artifact visual)\n-> [human select]\n-> (r3_2: artifact graph) + (r17_1: artifact visual) + (r18_1: selection graph)\n-> [tool translate]\n-> (r17_1: artifact visual) + (r19_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r17_1: artifact visual) + (r14_1: artifact graph)*\n-> [human select]\n-> (r17_1: artifact visual) + (r14_1: artifact graph)* + (r20_1: selection spatial)\n-> [tool select]\n-> (r20_1: selection spatial) + (r21_1: selection graph)*\n-> [tool generate]\n-> (r20_1: selection spatial) + (r21_1: selection graph)* + (r6_2: artifact numeric)*\n-> [tool translate]\n-> (r22_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_2: artifact graph) + (r7_1: artifact graph)* + (r9_1: evaluation numeric)*\n-> [tool extract]\n-> (r3_2: artifact graph) + (r9_1: evaluation numeric)* + (r23_1: artifact numeric)\n-> [human select]\n-> (r3_2: artifact graph) + (r9_1: evaluation numeric)* + (r23_1: artifact numeric) + (r24_1: selection graph)*\n-> [human modify]\n-> (r3_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact graph)* + (r8_1: evaluation numeric)*\n-> [human specify]\n-> (r7_1: artifact graph)* + (r8_1: evaluation numeric)* + (r25_1: instruction categorical)\n-> [tool select]\n-> (r26_1: artifact graph)\n-> [tool evaluate]\n-> (r26_1: artifact graph) + (r27_1: evaluation numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

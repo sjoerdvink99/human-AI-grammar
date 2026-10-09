@@ -1,0 +1,67 @@
+{
+  "name": "System X",
+  "goal": "User-facing free generation, example creation, constraint construction and editing, generation forecasting, and export.",
+  "description": "tool is an interactive visual system for collaboratively controlling neural text generation from tabular data. Users construct and refine constraint graphs over learned control states, inspect how those constraints affect generated descriptions across different inputs, and export the resulting controlled generation system. Actors: model_1 = recurrent neural network text generator with attention-based encoder; model_2 = neural linear-chain conditional random field inference network; tool = interactive visualization, constraint editing, and generation forecasting interface.",
+  "processes": [
+    {
+      "name": "Inspect Free Generation",
+      "description": "The user selects a record from the input dataset. The neural decoder generates a textual description and its associated control states, which tool displays alongside the words to reveal how the model organizes its output.",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human select]\n-> (dataset_1: artifact tabular) + (input_1: artifact record)\n-> [model_1 generate]~\n-> (dataset_1: artifact tabular) + (input_1: artifact record) + (generated_text_1: artifact language) + (generated_states_1: label categorical)"
+    },
+    {
+      "name": "Create Constraints from Manual Output",
+      "description": "For a selected input record, the user writes a preferred description. The inference network assigns control states to its words, and the user can add the example so tool constructs a constraint graph from the inferred sequence.",
+      "rawExpression": "(input_1: artifact record)\n-> [human specify]\n-> (input_1: artifact record) + (manual_text_1: artifact language)\n-> [model_2 assign]\n-> (input_1: artifact record) + (manual_text_1: artifact language) + (inferred_states_1: label categorical)\n-> [human select]\n-> (input_1: artifact record) + (manual_text_1: artifact language) + (inferred_states_1: label categorical) + (selected_example_1: selection categorical)\n-> [tool compose]\n-> (constraint_graph_1: artifact graph)"
+    },
+    {
+      "name": "Create Alternative Model Outputs",
+      "description": "In the example-creation view, the user explores the decoder's beam-search tree and selects an alternative token or control-state path. The model produces an alternative description, which the user can add to the preferred examples and merge into the existing constraint graph.",
+      "rawExpression": "(constraint_graph_1: artifact graph) + (input_1: artifact record) + (generated_text_1: artifact language) + (generated_states_1: label categorical)\n-> [tool extract]\n-> (constraint_graph_1: artifact graph) + (input_1: artifact record) + (beam_tree_1: artifact graph)\n-> [human select]\n-> (constraint_graph_1: artifact graph) + (input_1: artifact record) + (beam_tree_1: artifact graph) + (beam_path_1: selection graph)\n-> [model_1 generate]~\n-> (constraint_graph_1: artifact graph) + (alternative_text_1: artifact language) + (alternative_states_1: label categorical)\n-> [human select]\n-> (constraint_graph_1: artifact graph) + (alternative_text_1: artifact language) + (alternative_states_1: label categorical) + (selected_alternative_1: selection categorical)\n-> [tool compose]\n-> (constraint_graph_2: artifact graph)"
+    },
+    {
+      "name": "Edit Constraint Graph",
+      "description": "The user directly modifies an existing constraint graph through its visual node-link editor or textual regular-expression editor. The changes can introduce alternatives, optional states, and repetitions to control which descriptions the model may generate.",
+      "rawExpression": "(constraint_graph_2: artifact graph)\n-> [human modify]\n-> (constraint_graph_3: artifact graph)"
+    },
+    {
+      "name": "Global Forecast and Constraint Refinement",
+      "description": "After defining a constraint graph, tool samples input records and uses the decoder to generate constrained descriptions for them. The user inspects the outputs and revises the graph, repeating forecasting and refinement until the constraints produce satisfactory descriptions across different inputs.",
+      "rawExpression": "(dataset_1: artifact tabular) + (constraint_graph_3: artifact graph)\n-> [tool select]\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph) + (forecast_inputs_1: artifact record)*\n-> [model_1 generate]~\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph) + (forecast_inputs_1: artifact record)* + (forecast_texts_1: artifact language)* + (forecast_states_1: label categorical)*\n-> [human modify]\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph)"
+    },
+    {
+      "name": "Range-Based Generation Forecast",
+      "description": "The user specifies values or ranges for selected input fields to examine the model's behavior on targeted combinations. tool constructs the corresponding input records, and the decoder generates descriptions under the current constraint graph for comparison.",
+      "rawExpression": "(constraint_graph_3: artifact graph)\n-> [human specify]\n-> (constraint_graph_3: artifact graph) + (field_ranges_1: instruction record)\n-> [tool execute]\n-> (constraint_graph_3: artifact graph) + (range_inputs_1: artifact record)*\n-> [model_1 generate]~\n-> (range_inputs_1: artifact record)* + (range_texts_1: artifact language)* + (range_states_1: label categorical)*"
+    },
+    {
+      "name": "Export Controlled Generator",
+      "description": "Once the user is satisfied with the constraints, tool exports code for using the constrained generation system in broader testing or production applications.",
+      "rawExpression": "(constraint_graph_3: artifact graph)\n-> [tool translate]\n-> (controlled_code_1: artifact formal)"
+    }
+  ],
+  "representations": {
+    "dataset": "a table of structured records to be described in text",
+    "input": "the record the user picks",
+    "generated_text": "the description the model generates for the record",
+    "generated_states": "the hidden control state behind each generated word",
+    "manual_text": "a description the user writes for the record",
+    "inferred_states": "control states inferred for each word of the user's description",
+    "selected_example": "the user's choice to keep a description as a preferred example",
+    "constraint_graph": "a graph of allowed control-state sequences the generator must follow",
+    "beam_tree": "the tree of candidate tokens and states explored by beam search",
+    "beam_path": "an alternative branch the user picks in the beam tree",
+    "alternative_text": "the description generated along the chosen branch",
+    "alternative_states": "the control states of the alternative description",
+    "selected_alternative": "the user's choice to keep the alternative as an example",
+    "forecast_inputs": "sampled records used to preview the constraints",
+    "forecast_texts": "constrained descriptions generated for the sampled records",
+    "forecast_states": "the control states of the forecast descriptions",
+    "field_ranges": "values or ranges the user sets for chosen input fields",
+    "range_inputs": "records constructed from the chosen values and ranges",
+    "range_texts": "constrained descriptions generated for those records",
+    "range_states": "the control states of those descriptions",
+    "controlled_code": "exported code that runs the generator under the constraints"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "pip-puddle",
+    "title": "Pip and the Big Puddle",
+    "author": "System X sample library",
+    "cover": "/books/pip-puddle-cover.svg",
+    "pages": [
+      { "text": "Pip the little duck woke up to a gray sky. Drip, drop! Rain began to fall on the farm.", "image": "/books/pip-puddle-1.svg" },
+      { "text": "The rain made a big puddle by the red barn. Pip jumped in with a happy splash.", "image": "/books/pip-puddle-2.svg" },
+      { "text": "Then the clouds went away and the warm sun came out. Pip watched the puddle get smaller and smaller.", "image": "/books/pip-puddle-3.svg" },
+      { "text": "\"Where did my puddle go?\" asked Pip. Grandma Goose said, \"The sun turned the water into tiny bits of air. They float up to make new clouds.\"", "image": "/books/pip-puddle-4.svg" },
+      { "text": "The next day, a new cloud came over the farm. Pip smiled and waited for the rain to come back.", "image": "/books/pip-puddle-5.svg" }
+    ]
+  },
+  {
+    "id": "mila-garden",
+    "title": "Mila Grows a Garden",
+    "author": "System X sample library",
+    "cover": "/books/mila-garden-cover.svg",
+    "pages": [
+      { "text": "Mila had three small seeds. She dug three holes in the soft brown dirt and put one seed in each.", "image": "/books/mila-garden-1.svg" },
+      { "text": "Every morning Mila gave the seeds water. Every day the sun gave them light.", "image": "/books/mila-garden-2.svg" },
+      { "text": "One week later, two green sprouts popped up! But one hole stayed empty. Mila felt a little sad.", "image": "/books/mila-garden-3.svg" },
+      { "text": "Her friend Omar said, \"Let's plant a new seed together.\" Mila smiled. Working together felt good.", "image": "/books/mila-garden-4.svg" },
+      { "text": "By summer there were three tall sunflowers. Mila and Omar shared the seeds with everyone on their street.", "image": "/books/mila-garden-5.svg" }
+    ]
+  },
+  {
+    "id": "cat-cafe",
+    "title": "The Counting Cat Café",
+    "author": "System X sample library",
+    "cover": "/books/cat-cafe-cover.svg",
+    "pages": [
+      { "text": "Miss Whiskers opened her little café on Maple Street. \"Today I will be ready for my friends!\" she said.", "image": "/books/cat-cafe-1.svg" },
+      { "text": "She put two cups on the blue table and two cups on the yellow table. How many cups in all?", "image": "/books/cat-cafe-2.svg" },
+      { "text": "Ding! The door opened. In came three mice, one rabbit, and one bird. Everyone was hungry.", "image": "/books/cat-cafe-3.svg" },
+      { "text": "Miss Whiskers baked six round cookies. She cut each one in half so everyone could share.", "image": "/books/cat-cafe-4.svg" },
+      { "text": "At the end of the day, the friends helped wash the cups. \"Thank you,\" said Miss Whiskers. \"Kind friends make a happy café.\"", "image": "/books/cat-cafe-5.svg" }
+    ]
+  }
+]

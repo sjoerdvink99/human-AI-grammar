@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r2_1: artifact record)* + (r3_1: artifact record)* + (r4_1: instruction language)\n-> [human_1 select]\n-> (r5_1: artifact multimodal) + (r2_1: artifact record)* + (r3_1: artifact record)* + (r4_1: instruction language)\n-> [human_1 specify]\n-> (r5_1: artifact multimodal) + (r2_1: artifact record)* + (r3_1: artifact record)* + (r4_1: instruction language) + (r6_1: instruction record)\n-> [tool_1 compose]\n-> (r5_1: artifact multimodal) + (r7_1: instruction record)\n-> [model select]\n-> (r5_1: artifact multimodal) + (r7_1: instruction record) + (r8_1: selection categorical)*\n-> [model generate]~\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)*\n-> [human_1 select]\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)* + (r10_1: selection record)\n-> [human_1 modify]\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)*\n-> [human_1 select]\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)* + (r11_1: selection record)\n-> [tool_1 compose]\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)* + (r12_1: instruction record)\n-> [model modify]~\n-> (r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact multimodal) + (r8_1: selection categorical)* + (r9_1: artifact record)*\n-> [human_1 select]\n-> (r5_1: artifact multimodal) + (r8_2: selection categorical)* + (r9_1: artifact record)*\n-> [tool_1 compose]\n-> (r5_1: artifact multimodal) + (r8_2: selection categorical)* + (r9_1: artifact record)* + (r13_1: instruction record)\n-> [model modify]~\n-> (r5_1: artifact multimodal) + (r8_2: selection categorical)* + (r9_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact multimodal) + (r9_1: artifact record)*\n-> [human_1 specify]\n-> (r5_1: artifact multimodal) + (r9_1: artifact record)* + (r14_1: instruction categorical)\n-> [tool_1 assign]\n-> (r5_1: artifact multimodal) + (r9_1: artifact record)* + (r14_1: instruction categorical) + (r15_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact record)* + (r15_1: instruction record)\n-> [human_1 modify]\n-> (r9_1: artifact record)* + (r15_2: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact record)* + (r15_1: instruction record)\n-> [tool_1 select]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record)\n-> [model select]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record) + (r17_1: selection categorical)\n-> [tool_2 translate]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record) + (r17_1: selection categorical) + (r18_1: artifact audio)\n-> [tool_3 execute]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record) + (r19_1: artifact multimodal)\n-> [human_2 specify]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record) + (r20_1: instruction categorical)\n-> [tool_1 select]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r16_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact record)* + (r15_1: instruction record)\n-> [tool_1 select]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r21_1: artifact record)\n-> [human_1 translate]\n-> (r9_1: artifact record)* + (r15_1: instruction record) + (r21_1: artifact record) + (r22_1: artifact audio)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

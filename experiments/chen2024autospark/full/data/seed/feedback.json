@@ -1,0 +1,338 @@
+[
+ {
+  "id": "vela-gt-1",
+  "carId": "vela-gt",
+  "source": "consumer",
+  "text": "The long hood and low roof make it look so aggressive and fast. Pure sporty excitement every time I walk up to it."
+ },
+ {
+  "id": "vela-gt-2",
+  "carId": "vela-gt",
+  "source": "consumer",
+  "text": "Bright red paint is loud and passionate. Some people think it's too flashy, I think it's thrilling."
+ },
+ {
+  "id": "vela-gt-3",
+  "carId": "vela-gt",
+  "source": "critic",
+  "text": "A dramatic, muscular silhouette: wide haunches, a tense shoulder line and a predatory front end give the Vela GT an unmistakably dynamic presence."
+ },
+ {
+  "id": "vela-gt-4",
+  "carId": "vela-gt",
+  "source": "critic",
+  "text": "Sharp creases and slim lamps feel aggressive, though the overall shape remains balanced and confident."
+ },
+ {
+  "id": "noor-saloon-1",
+  "carId": "noor-saloon",
+  "source": "consumer",
+  "text": "Dark navy with chrome trim looks elegant and dignified. Feels like a proper executive car."
+ },
+ {
+  "id": "noor-saloon-2",
+  "carId": "noor-saloon",
+  "source": "consumer",
+  "text": "Calm and refined, nothing shouty. Very mature and trustworthy look."
+ },
+ {
+  "id": "noor-saloon-3",
+  "carId": "noor-saloon",
+  "source": "critic",
+  "text": "The Noor Saloon is restrained and sophisticated; its gentle surfaces and chrome beltline convey quiet luxury."
+ },
+ {
+  "id": "noor-saloon-4",
+  "carId": "noor-saloon",
+  "source": "critic",
+  "text": "Classic three-box proportions give a formal, stately stance, perhaps a little conservative."
+ },
+ {
+  "id": "pebble-1",
+  "carId": "pebble",
+  "source": "consumer",
+  "text": "So cute and friendly! The round shape and mint color make me smile."
+ },
+ {
+  "id": "pebble-2",
+  "carId": "pebble",
+  "source": "consumer",
+  "text": "Looks soft and approachable, like a toy. Very cheerful and playful."
+ },
+ {
+  "id": "pebble-3",
+  "carId": "pebble",
+  "source": "critic",
+  "text": "Pebble embraces rounded, bubbly forms; the result is charming and gentle, if a bit childish for some buyers."
+ },
+ {
+  "id": "pebble-4",
+  "carId": "pebble",
+  "source": "critic",
+  "text": "A compact, simple design with a warm, innocent character."
+ },
+ {
+  "id": "ridgeback-1",
+  "carId": "ridgeback",
+  "source": "consumer",
+  "text": "Boxy, tough and rugged. Matte green looks military and strong."
+ },
+ {
+  "id": "ridgeback-2",
+  "carId": "ridgeback",
+  "source": "consumer",
+  "text": "Tall stance and huge wheels make it look adventurous and dependable."
+ },
+ {
+  "id": "ridgeback-3",
+  "carId": "ridgeback",
+  "source": "critic",
+  "text": "The Ridgeback is unapologetically robust: flat panels, hard edges and a commanding height signal durability and power."
+ },
+ {
+  "id": "ridgeback-4",
+  "carId": "ridgeback",
+  "source": "critic",
+  "text": "Its utilitarian design reads as honest and capable, though hardly elegant."
+ },
+ {
+  "id": "aurel-1",
+  "carId": "aurel",
+  "source": "consumer",
+  "text": "Pearl white with gold accents looks luxurious and graceful."
+ },
+ {
+  "id": "aurel-2",
+  "carId": "aurel",
+  "source": "consumer",
+  "text": "Elegant and classy, it feels premium and timeless."
+ },
+ {
+  "id": "aurel-3",
+  "carId": "aurel",
+  "source": "critic",
+  "text": "Aurel's flowing lines and refined chrome detailing create a graceful, luxurious sedan with a classic sense of prestige."
+ },
+ {
+  "id": "aurel-4",
+  "carId": "aurel",
+  "source": "critic",
+  "text": "Soft, calm surfaces give a serene and sophisticated impression."
+ },
+ {
+  "id": "flux-e-1",
+  "carId": "flux-e",
+  "source": "consumer",
+  "text": "Clean silver body with cyan accents looks futuristic and techy."
+ },
+ {
+  "id": "flux-e-2",
+  "carId": "flux-e",
+  "source": "consumer",
+  "text": "Minimal and smart, it feels innovative and modern."
+ },
+ {
+  "id": "flux-e-3",
+  "carId": "flux-e",
+  "source": "critic",
+  "text": "Flux E presents a crisp, minimalist and futuristic appearance; the short nose emphasises its electric, high-tech identity."
+ },
+ {
+  "id": "flux-e-4",
+  "carId": "flux-e",
+  "source": "critic",
+  "text": "Clean surfaces and light-bar graphics feel modern, though a bit cold."
+ },
+ {
+  "id": "spire-1",
+  "carId": "spire",
+  "source": "consumer",
+  "text": "Open top, yellow paint, pure fun! Feels free and youthful."
+ },
+ {
+  "id": "spire-2",
+  "carId": "spire",
+  "source": "consumer",
+  "text": "Sporty and playful little roadster, looks lively and energetic."
+ },
+ {
+  "id": "spire-3",
+  "carId": "spire",
+  "source": "critic",
+  "text": "Spire is joyful and dynamic, its low open body expresses freedom and agility."
+ },
+ {
+  "id": "spire-4",
+  "carId": "spire",
+  "source": "critic",
+  "text": "The bright, energetic color and lean proportions feel sporty and youthful."
+ },
+ {
+  "id": "haven-1",
+  "carId": "haven",
+  "source": "consumer",
+  "text": "Big friendly van, looks calm, practical and spacious."
+ },
+ {
+  "id": "haven-2",
+  "carId": "haven",
+  "source": "consumer",
+  "text": "Simple and soft design, feels safe and family-oriented."
+ },
+ {
+  "id": "haven-3",
+  "carId": "haven",
+  "source": "critic",
+  "text": "Haven's tall, rounded box is gentle and practical, communicating comfort and reliability rather than excitement."
+ },
+ {
+  "id": "haven-4",
+  "carId": "haven",
+  "source": "critic",
+  "text": "A warm, approachable face and simple surfaces make it feel homely."
+ },
+ {
+  "id": "basalt-1",
+  "carId": "basalt",
+  "source": "consumer",
+  "text": "Black pickup with chrome looks tough, powerful and intimidating."
+ },
+ {
+  "id": "basalt-2",
+  "carId": "basalt",
+  "source": "consumer",
+  "text": "Massive wheels and hard edges, very rugged and strong."
+ },
+ {
+  "id": "basalt-3",
+  "carId": "basalt",
+  "source": "critic",
+  "text": "Basalt is brawny and imposing: a dominant, powerful truck with aggressive angular forms."
+ },
+ {
+  "id": "basalt-4",
+  "carId": "basalt",
+  "source": "critic",
+  "text": "Chrome details add a bold, flashy note to an otherwise rugged design."
+ },
+ {
+  "id": "lumen-1",
+  "carId": "lumen",
+  "source": "consumer",
+  "text": "White coupe with blue lights looks futuristic and sharp, like a concept car."
+ },
+ {
+  "id": "lumen-2",
+  "carId": "lumen",
+  "source": "consumer",
+  "text": "Sleek and modern, very sharp and high-tech."
+ },
+ {
+  "id": "lumen-3",
+  "carId": "lumen",
+  "source": "critic",
+  "text": "Lumen's razor-sharp geometry and luminous accents feel futuristic, avant-garde and precise."
+ },
+ {
+  "id": "lumen-4",
+  "carId": "lumen",
+  "source": "critic",
+  "text": "A sleek, sporty wedge with cool, clean surfaces; bold yet minimal."
+ },
+ {
+  "id": "marlow-1",
+  "carId": "marlow",
+  "source": "consumer",
+  "text": "Brown wagon with chrome is classic and nostalgic, very charming."
+ },
+ {
+  "id": "marlow-2",
+  "carId": "marlow",
+  "source": "consumer",
+  "text": "Warm color and gentle shapes make it feel cozy and elegant."
+ },
+ {
+  "id": "marlow-3",
+  "carId": "marlow",
+  "source": "critic",
+  "text": "Marlow evokes a retro, classic estate; its warm tones and chrome trims create a nostalgic, refined mood."
+ },
+ {
+  "id": "marlow-4",
+  "carId": "marlow",
+  "source": "critic",
+  "text": "Practical and elegant at once, with timeless proportions."
+ },
+ {
+  "id": "kito-1",
+  "carId": "kito",
+  "source": "consumer",
+  "text": "Pink, tiny and round, it's the cutest car ever. Super playful."
+ },
+ {
+  "id": "kito-2",
+  "carId": "kito",
+  "source": "consumer",
+  "text": "Looks cheerful and lovely, a bit too cute for my husband."
+ },
+ {
+  "id": "kito-3",
+  "carId": "kito",
+  "source": "critic",
+  "text": "Kito is a cute, bubbly city car with a playful, friendly character and soft rounded forms."
+ },
+ {
+  "id": "kito-4",
+  "carId": "kito",
+  "source": "critic",
+  "text": "Its youthful, lighthearted design will charm younger buyers."
+ },
+ {
+  "id": "tempest-1",
+  "carId": "tempest",
+  "source": "consumer",
+  "text": "Deep blue SUV, looks powerful but still elegant."
+ },
+ {
+  "id": "tempest-2",
+  "carId": "tempest",
+  "source": "consumer",
+  "text": "Strong and confident, modern and premium."
+ },
+ {
+  "id": "tempest-3",
+  "carId": "tempest",
+  "source": "critic",
+  "text": "Tempest balances robust SUV proportions with refined surfaces, giving a confident, sophisticated and powerful presence."
+ },
+ {
+  "id": "tempest-4",
+  "carId": "tempest",
+  "source": "critic",
+  "text": "Chrome accents add a premium, dignified feel to its muscular stance."
+ },
+ {
+  "id": "obsidian-r-1",
+  "carId": "obsidian-r",
+  "source": "consumer",
+  "text": "Matte black with red accents, looks menacing and aggressive. Brutal."
+ },
+ {
+  "id": "obsidian-r-2",
+  "carId": "obsidian-r",
+  "source": "consumer",
+  "text": "Super sharp and sporty, extremely bold and dramatic."
+ },
+ {
+  "id": "obsidian-r-3",
+  "carId": "obsidian-r",
+  "source": "critic",
+  "text": "Obsidian R is all angles: an aggressive, futuristic stealth-fighter aesthetic that is bold and intimidating."
+ },
+ {
+  "id": "obsidian-r-4",
+  "carId": "obsidian-r",
+  "source": "critic",
+  "text": "Matte paint and razor edges give it a dark, powerful and mysterious mood."
+ }
+]

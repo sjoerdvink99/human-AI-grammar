@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(application_goal_1: instruction language)\n-> [human decompose]\n-> (subtasks_1: instruction language)*\n-> [human compose]\n-> (chain_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chain_1: artifact graph)\n-> [human specify]\n-> (chain_1: artifact graph) + (node_prompt_1: instruction language)\n-> [tool_1 extract]\n-> (chain_1: artifact graph) + (node_prompt_1: instruction language) + (input_handles_1: artifact record)\n-> [tool_1 modify]\n-> (chain_2: artifact graph) + (node_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(node_prompt_1: instruction language) + (test_input_1: artifact language)\n-> [tool_1 compose]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (filled_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (test_output_1: artifact language)\n-> [human evaluate]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (node_feedback_1: evaluation language)\n-> [human modify]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chain_2: artifact graph) + (chain_input_1: instruction language)\n-> [tool_1 execute]\n-> (chain_output_1: artifact language) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language)\n-> [human evaluate]\n-> (chain_output_1: artifact language) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language) + (chain_feedback_1: evaluation language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chain_2: artifact graph) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language)\n-> [human modify]\n-> (chain_2: artifact graph) + (execution_trace_1: artifact record) + (intermediate_output_2: artifact language)\n-> [tool_1 execute]\n-> (downstream_output_1: artifact language) + (downstream_trace_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(artist_question_1: instruction language)\n-> [model_1 assign]\n-> (artist_question_1: instruction language) + (music_relevance_1: label categorical)\n-> [model_1 assign]\n-> (artist_question_1: instruction language) + (music_intent_1: label categorical)\n-> [model_1 generate]~\n-> (artist_list_1: artifact language)\n-> [tool_2 decompose]\n-> (artists_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(music_play_request_1: instruction language)\n-> [model_1 assign]\n-> (music_play_request_1: instruction language) + (play_relevance_1: label categorical)\n-> [model_1 assign]\n-> (music_play_request_1: instruction language) + (play_intent_1: label categorical)\n-> [model_1 extract]\n-> (entities_text_1: artifact language)\n-> [tool_2 decompose]\n-> (artists_or_songs_1: artifact language)*\n-> [tool_2 translate]\n-> (youtube_query_1: instruction record)\n-> [tool_3 execute]\n-> (youtube_matches_1: artifact record)*\n-> [tool_2 compose]\n-> (search_reply_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chat_message_1: instruction language)\n-> [model_1 assign]\n-> (chat_message_1: instruction language) + (chat_relevance_1: label categorical)\n-> [model_1 generate]~\n-> (draft_reply_1: artifact language)\n-> [model_2 assign]\n-> (draft_reply_1: artifact language) + (toxicity_label_1: label categorical)\n-> [tool_1 select]\n-> (allowed_reply_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(review_attributes_1: artifact language)\n-> [model_1 assign]\n-> (review_attributes_1: artifact language) + (review_class_1: label categorical)\n-> [model_1 generate]~\n-> (advertisement_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(vacation_theme_1: instruction language)\n-> [model_1 generate]~\n-> (vacation_theme_1: instruction language) + (activities_text_1: artifact language)\n-> [tool_2 decompose]\n-> (vacation_theme_1: instruction language) + (activities_1: artifact language)*\n-> [model_1 assign]\n-> (vacation_theme_1: instruction language) + (activities_1: artifact language)* + (activity_labels_1: label categorical)*\n-> [tool_2 select]\n-> (vacation_theme_1: instruction language) + (summer_activities_1: artifact language)*\n-> [model_1 generate]~\n-> (vacation_theme_1: instruction language) + (summer_activities_1: artifact language)* + (destinations_text_1: artifact language)\n-> [tool_2 decompose]\n-> (summer_activities_1: artifact language)* + (destinations_1: artifact language)*\n-> [model_1 generate]~\n-> (photo_descriptions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(character_description_1: instruction language)\n-> [model_1 generate]~\n-> (story_spines_1: artifact language)*\n-> [human select]\n-> (story_spine_1: artifact language)\n-> [tool_2 decompose]\n-> (story_points_1: artifact language)*\n-> [model_1 expand]~\n-> (story_paragraphs_1: artifact language)*\n-> [tool_2 compose]\n-> (story_1: artifact language)\n-> [tool_2 modify]\n-> (story_2: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

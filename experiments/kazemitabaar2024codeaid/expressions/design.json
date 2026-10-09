@@ -1,0 +1,125 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (general_question_v2_1: instruction language) + (general_prompt_v2_1: instruction language)\n-> [model_2 generate]~\n-> (general_question_v2_1: instruction language) + (general_answer_v2_1: artifact language) + (general_hidden_code_v2_1: artifact formal) + (general_function_names_v2_1: artifact language)* + (general_followup_suggestions_v2_1: instruction language)*\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (general_hidden_code_v2_1: artifact formal) + (general_function_names_v2_1: artifact language)* + (general_followup_suggestions_v2_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_hidden_code_v2_1: artifact formal)\n-> [model_2 translate]~\n-> (general_annotated_pseudocode_v2_1: artifact language)\n-> [tool_1 extract]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)*\n-> [human select]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)* + (pseudocode_line_selection_1: selection numeric)\n-> [tool_1 select]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)* + (pseudocode_line_selection_1: selection numeric) + (selected_pseudocode_explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_function_names_v2_1: artifact language)* + (c_documentation_database_1: artifact record)\n-> [tool_3 match]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)*\n-> [human select]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)* + (selected_documented_function_1: selection language)\n-> [tool_1 select]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)* + (selected_documented_function_1: selection language) + (selected_function_documentation_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(context_code_v2_1: artifact formal)\n-> [human specify]\n-> (context_code_v2_1: artifact formal) + (context_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (context_prompt_v2_1: instruction record)\n-> [model_2 generate]~\n-> (context_answer_v2_1: artifact language) + (context_hidden_code_v2_1: artifact formal) + (context_function_names_v2_1: artifact language)*\n-> [model_2 translate]~\n-> (context_answer_v2_1: artifact language) + (context_annotated_pseudocode_v2_1: artifact language) + (context_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (context_answer_v2_1: artifact language) + (context_pseudocode_v2_1: artifact language) + (context_pseudocode_explanations_v2_1: artifact record)* + (context_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(program_requirements_v2_1: instruction language)\n-> [tool_1 compose]\n-> (write_code_prompt_v2_1: instruction language)\n-> [model_2 generate]~\n-> (write_hidden_code_v2_1: artifact formal) + (write_function_names_v2_1: artifact language)*\n-> [model_2 translate]~\n-> (write_annotated_pseudocode_v2_1: artifact language) + (write_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (write_pseudocode_v2_1: artifact language) + (write_pseudocode_explanations_v2_1: artifact record)* + (write_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(explain_code_v2_1: artifact formal)\n-> [tool_1 compose]\n-> (explain_code_v2_1: artifact formal) + (explain_prompt_v2_1: instruction record)\n-> [model_2 expand]~\n-> (explain_code_v2_1: artifact formal) + (explained_code_v2_1: artifact formal) + (code_summary_v2_1: artifact language) + (explain_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (explain_code_v2_1: artifact formal) + (code_summary_v2_1: artifact language) + (code_line_explanations_v2_1: artifact record)* + (explain_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)*\n-> [human select]\n-> (explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)* + (code_line_selection_1: selection numeric)\n-> [tool_1 select]\n-> (explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)* + (code_line_selection_1: selection numeric) + (selected_code_explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(buggy_code_v2_1: artifact formal)\n-> [human specify]\n-> (buggy_code_v2_1: artifact formal) + (debug_context_v2_1: instruction language)\n-> [tool_1 modify]\n-> (buggy_code_v2_2: artifact formal) + (debug_context_v2_1: instruction language)\n-> [tool_1 compose]\n-> (buggy_code_v2_2: artifact formal) + (fix_prompt_v2_1: instruction record)\n-> [model_2 modify]~\n-> (buggy_code_v2_2: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language)\n-> [tool_2 match]\n-> (buggy_code_v2_2: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language) + (code_line_matches_v2_1: artifact record)*\n-> [tool_1 assign]\n-> (annotated_buggy_code_v2_1: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)*\n-> [model_2 expand]~\n-> (annotated_buggy_code_v2_2: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)*\n-> [tool_1 extract]\n-> (annotated_buggy_code_v2_2: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)*\n-> [human select]\n-> (annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)* + (selected_fix_location_1: selection numeric)\n-> [tool_1 select]\n-> (annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)* + (selected_fix_location_1: selection numeric) + (selected_fix_explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_thread_v2_1: artifact record)\n-> [human specify]\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language) + (followup_prompt_v2_1: instruction record)\n-> [model_2 generate]~\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language) + (followup_answer_v2_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_thread_v2_1: artifact record) + (general_followup_suggestions_v2_1: instruction language)*\n-> [human select]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_1: instruction language)\n-> [human modify]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language) + (suggested_followup_prompt_1: instruction record)\n-> [model_2 generate]~\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language) + (suggested_followup_answer_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v2_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_thread_v2_1: artifact record)\n-> [human evaluate]\n-> (general_thread_v2_1: artifact record) + (usefulness_feedback_1: evaluation record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (general_question_v1_1: instruction language) + (general_prompt_v1_1: instruction language)\n-> [model_1 generate]~\n-> (general_question_v1_1: instruction language) + (marked_general_answer_v1_1: artifact language)\n-> [tool_1 extract]\n-> (general_question_v1_1: instruction language) + (general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record) + (general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(context_code_v1_1: artifact formal)\n-> [human specify]\n-> (context_code_v1_1: artifact formal) + (context_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (context_prompt_v1_1: instruction record)\n-> [model_1 generate]~\n-> (context_answer_v1_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(program_requirements_v1_1: instruction language)\n-> [tool_1 compose]\n-> (write_code_prompt_v1_1: instruction language)\n-> [model_1 decompose]~\n-> (program_subgoals_v1_1: instruction language)* + (write_pseudocode_v1_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(explain_code_v1_1: artifact formal)\n-> [tool_1 compose]\n-> (explain_code_v1_1: artifact formal) + (explain_prompt_v1_1: instruction record)\n-> [model_1 expand]~\n-> (explain_code_v1_1: artifact formal) + (explained_code_v1_1: artifact formal) + (code_summary_v1_1: artifact language)\n-> [tool_1 extract]\n-> (explain_code_v1_1: artifact formal) + (code_summary_v1_1: artifact language) + (code_line_explanations_v1_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(buggy_code_v1_1: artifact formal)\n-> [human specify]\n-> (buggy_code_v1_1: artifact formal) + (debug_context_v1_1: instruction language)\n-> [tool_1 compose]\n-> (fix_prompt_v1_1: instruction record)\n-> [model_1 modify]~\n-> (hidden_fixed_code_v1_1: artifact formal) + (fix_suggestions_v1_1: instruction language)*\n-> [tool_1 select]\n-> (fix_suggestions_v1_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_example_keyword_1: selection language)\n-> [human specify]\n-> (selected_example_keyword_1: selection language) + (example_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (example_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (keyword_example_code_1: artifact formal) + (keyword_example_explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_documentation_keyword_1: selection language)\n-> [human specify]\n-> (selected_documentation_keyword_1: selection language) + (documentation_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (documentation_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (generated_keyword_documentation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_question_keyword_1: selection language)\n-> [human specify]\n-> (selected_question_keyword_1: selection language) + (keyword_question_1: instruction language)\n-> [tool_1 compose]\n-> (keyword_question_prompt_1: instruction record)\n-> [model_1 generate]~\n-> (keyword_answer_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(general_thread_v1_1: artifact record)\n-> [human specify]\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language) + (followup_prompt_v1_1: instruction record)\n-> [model_1 generate]~\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language) + (followup_answer_v1_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

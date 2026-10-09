@@ -1,0 +1,70 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record)\n-> [tool_1 select]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (induction_examples_1: artifact language)* + (concepts_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (settings_1: instruction record) + (induction_examples_1: artifact language)* + (concepts_1: artifact record)*\n-> [model_1 extract]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)*\n-> [model_1 generate]~\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)* + (bullets_1: artifact language)*\n-> [tool_1 compose]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)* + (pooled_bullets_1: artifact language)*\n-> [model_3 translate]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)* + (pooled_bullets_1: artifact language)* + (embeddings_1: artifact numeric)*\n-> [tool_2 assign]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)* + (pooled_bullets_1: artifact language)* + (cluster_memberships_1: label categorical)*\n-> [model_2 generate]~\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (concepts_1: artifact record)* + (quotes_1: artifact language)* + (proposed_concepts_1: artifact record)*\n-> [tool_1 compose]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (quotes_1: artifact language)* + (concepts_2: artifact record)*\n-> [model_1 evaluate]~\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (quotes_1: artifact language)* + (concepts_2: artifact record)* + (concept_judgments_1: evaluation record)*\n-> [tool_1 translate]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (quotes_1: artifact language)* + (concepts_2: artifact record)* + (concept_judgments_1: evaluation record)* + (concept_scores_1: evaluation tabular)\n-> [tool_1 assign]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (quotes_1: artifact language)* + (concepts_2: artifact record)* + (concept_judgments_1: evaluation record)* + (concept_scores_1: evaluation tabular) + (concept_matches_1: label tabular)\n-> [tool_1 select]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (induction_examples_1: artifact language)* + (concepts_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (concepts_2: artifact record)* + (concept_matches_1: label tabular)\n-> [tool_3 compose]\n-> (concepts_2: artifact record)* + (slices_1: selection record)* + (prevalence_1: artifact tabular)\n-> [tool_3 translate]\n-> (matrix_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(matrix_view_1: artifact visual) + (dataset_1: artifact tabular) + (concept_matches_1: label tabular) + (slices_1: selection record)*\n-> [human specify]\n-> (matrix_view_1: artifact visual) + (dataset_1: artifact tabular) + (concept_matches_1: label tabular) + (slices_1: selection record)* + (slice_filter_1: instruction record)\n-> [tool_3 select]\n-> (matrix_view_1: artifact visual) + (concept_matches_1: label tabular) + (slices_2: selection record)*\n-> [tool_3 compose]\n-> (matrix_view_1: artifact visual) + (slices_2: selection record)* + (prevalence_2: artifact tabular)\n-> [tool_3 modify]\n-> (matrix_view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(matrix_view_1: artifact visual) + (prevalence_1: artifact tabular)\n-> [human specify]\n-> (matrix_view_1: artifact visual) + (prevalence_1: artifact tabular) + (normalization_1: instruction categorical)\n-> [tool_3 modify]\n-> (normalized_prevalence_1: artifact tabular)\n-> [tool_3 translate]\n-> (normalized_matrix_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(matrix_view_1: artifact visual) + (dataset_1: artifact tabular) + (concepts_2: artifact record)* + (quotes_1: artifact language)* + (concept_judgments_1: evaluation record)* + (concept_scores_1: evaluation tabular) + (concept_matches_1: label tabular) + (prevalence_1: artifact tabular)\n-> [human select]\n-> (selected_concept_1: selection record) + (dataset_1: artifact tabular) + (concepts_2: artifact record)* + (quotes_1: artifact language)* + (concept_judgments_1: evaluation record)* + (concept_scores_1: evaluation tabular) + (concept_matches_1: label tabular) + (prevalence_1: artifact tabular)\n-> [tool_3 extract]\n-> (selected_concept_1: selection record) + (concept_provenance_1: artifact record) + (matching_examples_1: artifact tabular) + (concept_prevalence_1: artifact tabular)\n-> [tool_3 compose]\n-> (selected_concept_1: selection record) + (concept_detail_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(matrix_view_1: artifact visual) + (slices_1: selection record)* + (dataset_1: artifact tabular) + (concept_scores_1: evaluation tabular) + (prevalence_1: artifact tabular)\n-> [human select]\n-> (selected_slice_1: selection record) + (dataset_1: artifact tabular) + (concept_scores_1: evaluation tabular) + (prevalence_1: artifact tabular)\n-> [tool_3 extract]\n-> (selected_slice_1: selection record) + (slice_examples_1: artifact tabular) + (slice_prevalence_1: artifact tabular)\n-> [tool_3 compose]\n-> (slice_detail_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (settings_1: instruction record) + (matrix_view_1: artifact visual) + (concepts_2: artifact record)* + (slices_1: selection record)*\n-> [human specify]\n-> (dataset_1: artifact tabular) + (settings_1: instruction record) + (matrix_view_1: artifact visual) + (concepts_2: artifact record)* + (slices_1: selection record)* + (custom_concept_1: artifact record)\n-> [model_1 evaluate]~\n-> (settings_1: instruction record) + (matrix_view_1: artifact visual) + (concepts_2: artifact record)* + (slices_1: selection record)* + (custom_concept_1: artifact record) + (custom_concept_judgments_1: evaluation record)*\n-> [tool_1 translate]\n-> (settings_1: instruction record) + (matrix_view_1: artifact visual) + (concepts_2: artifact record)* + (slices_1: selection record)* + (custom_concept_1: artifact record) + (custom_concept_judgments_1: evaluation record)* + (custom_concept_scores_1: evaluation tabular)\n-> [tool_1 assign]\n-> (matrix_view_1: artifact visual) + (concepts_2: artifact record)* + (slices_1: selection record)* + (custom_concept_1: artifact record) + (custom_concept_judgments_1: evaluation record)* + (custom_concept_scores_1: evaluation tabular) + (custom_concept_matches_1: label tabular)\n-> [tool_3 compose]\n-> (concepts_3: artifact record)* + (custom_concept_judgments_1: evaluation record)* + (custom_concept_scores_1: evaluation tabular) + (custom_concept_matches_1: label tabular) + (augmented_matrix_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_concept_1: selection record) + (concepts_2: artifact record)* + (dataset_1: artifact tabular) + (settings_1: instruction record) + (slices_1: selection record)*\n-> [tool_3 extract]\n-> (editable_concept_1: artifact record) + (dataset_1: artifact tabular) + (settings_1: instruction record) + (slices_1: selection record)*\n-> [human modify]\n-> (editable_concept_2: artifact record) + (dataset_1: artifact tabular) + (settings_1: instruction record) + (slices_1: selection record)*\n-> [model_1 evaluate]~\n-> (editable_concept_2: artifact record) + (settings_1: instruction record) + (slices_1: selection record)* + (edited_concept_judgments_1: evaluation record)*\n-> [tool_1 translate]\n-> (editable_concept_2: artifact record) + (settings_1: instruction record) + (slices_1: selection record)* + (edited_concept_judgments_1: evaluation record)* + (edited_concept_scores_1: evaluation tabular)\n-> [tool_1 assign]\n-> (editable_concept_2: artifact record) + (slices_1: selection record)* + (edited_concept_judgments_1: evaluation record)* + (edited_concept_scores_1: evaluation tabular) + (edited_concept_matches_1: label tabular)\n-> [tool_3 compose]\n-> (editable_concept_2: artifact record) + (edited_concept_judgments_1: evaluation record)* + (edited_concept_scores_1: evaluation tabular) + (edited_concept_matches_1: label tabular) + (edited_concept_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concepts_2: artifact record)*\n-> [human select]\n-> (concepts_2: artifact record)* + (merge_selection_1: selection record)\n-> [model_4 compose]~\n-> (merged_concept_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concepts_2: artifact record)*\n-> [human select]\n-> (concepts_2: artifact record)* + (split_selection_1: selection record)\n-> [model_4 decompose]~\n-> (subconcepts_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_scores_1: evaluation tabular) + (concept_matches_1: label tabular) + (settings_1: instruction record)\n-> [human modify]\n-> (concept_scores_1: evaluation tabular) + (concept_matches_1: label tabular) + (settings_2: instruction record)\n-> [tool_1 assign]\n-> (concept_scores_1: evaluation tabular) + (concept_matches_2: label tabular) + (settings_2: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

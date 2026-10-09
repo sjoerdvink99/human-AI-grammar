@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — table wrangling</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>table wrangling with demonstrations, conversation and scripts</span></h1>
+    <div class="header-actions">
+      <label class="btn">Upload CSV<input id="csv-input" type="file" accept=".csv,text/csv" multiple hidden /></label>
+      <button id="load-samples" class="btn">Load sample tables</button>
+      <button id="reset" class="btn ghost">Reset session</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- tables_1 / demo_tables_1 / table_diffs_1 (process 1) -->
+    <section id="tables-panel" class="panel">
+      <div class="panel-head"><h2>Tables</h2><div id="table-tabs" class="tabs"></div></div>
+      <div id="table-toolbar" class="toolbar"></div>
+      <div id="table-view" class="table-view"></div>
+      <div id="diffs-view" class="diffs"></div>
+    </section>
+
+    <!-- chat_history_1 / chat_instruction_1 / questions_1 / answers_1 (process 2) -->
+    <section id="chat-panel" class="panel">
+      <div class="panel-head"><h2>Conversation</h2></div>
+      <div id="chat-history" class="chat-history"></div>
+      <div id="questions" class="questions"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-instruction" rows="3" placeholder="Describe the transformation you want, e.g. “Combine orders with customers and total the amount per country”. Demonstrated edits are sent along."></textarea>
+        <div class="row">
+          <span id="chat-status" class="status"></span>
+          <button type="button" id="generate-now" class="btn ghost" title="Skip clarifying questions and generate the script">Generate script now</button>
+          <button type="submit" id="send" class="btn primary">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- intent_1 / plan_1 / script_1 / syntax_check_1 / explanation_1 / feedback_1 (processes 3–6) -->
+    <section id="script-panel" class="panel">
+      <div class="panel-head"><h2>Script</h2><div id="versions"></div></div>
+      <div id="pipeline" class="pipeline"></div>
+      <div id="script-body"></div>
+    </section>
+  </main>
+
+  <!-- python_code_1 / result_tables_1 / provenance_1 / table_node_1 / selected_table_1 (process 7) -->
+  <section id="run-panel" class="panel wide">
+    <div class="panel-head"><h2>Results &amp; provenance</h2><span id="run-status" class="status"></span></div>
+    <div class="run-grid">
+      <div><div id="provenance" class="provenance"></div><details id="python-details"><summary>Python code</summary><pre id="python-code" class="code"></pre></details></div>
+      <div id="selected-table" class="selected-table"></div>
+    </div>
+  </section>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

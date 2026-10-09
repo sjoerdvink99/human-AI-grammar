@@ -1,0 +1,769 @@
+month,region,product,channel,units,revenue
+2024-01,North,Espresso,Store,795,2067
+2024-01,North,Espresso,Online,242,679.54
+2024-01,North,Latte,Store,1605,6580.5
+2024-01,North,Latte,Online,453,2005.88
+2024-01,North,Cold Brew,Store,151,694.6
+2024-01,North,Cold Brew,Online,44,218.59
+2024-01,North,Tea,Store,536,1608
+2024-01,North,Tea,Online,152,492.48
+2024-01,South,Espresso,Store,729,1895.4
+2024-01,South,Espresso,Online,228,640.22
+2024-01,South,Latte,Store,1085,4448.5
+2024-01,South,Latte,Online,317,1403.68
+2024-01,South,Cold Brew,Store,128,588.8
+2024-01,South,Cold Brew,Online,36,178.85
+2024-01,South,Tea,Store,401,1203
+2024-01,South,Tea,Online,125,405
+2024-01,East,Espresso,Store,1069,2779.4
+2024-01,East,Espresso,Online,340,954.72
+2024-01,East,Latte,Store,1712,7019.2
+2024-01,East,Latte,Online,602,2665.66
+2024-01,East,Cold Brew,Store,176,809.6
+2024-01,East,Cold Brew,Online,61,303.05
+2024-01,East,Tea,Store,625,1875
+2024-01,East,Tea,Online,185,599.4
+2024-01,West,Espresso,Store,784,2038.4
+2024-01,West,Espresso,Online,244,685.15
+2024-01,West,Latte,Store,1384,5674.4
+2024-01,West,Latte,Online,436,1930.61
+2024-01,West,Cold Brew,Store,128,588.8
+2024-01,West,Cold Brew,Online,47,233.5
+2024-01,West,Tea,Store,520,1560
+2024-01,West,Tea,Online,158,511.92
+2024-02,North,Espresso,Store,945,2457
+2024-02,North,Espresso,Online,311,873.29
+2024-02,North,Latte,Store,1459,5981.9
+2024-02,North,Latte,Online,481,2129.87
+2024-02,North,Cold Brew,Store,214,984.4
+2024-02,North,Cold Brew,Online,54,268.27
+2024-02,North,Tea,Store,490,1470
+2024-02,North,Tea,Online,158,511.92
+2024-02,South,Espresso,Store,711,1848.6
+2024-02,South,Espresso,Online,198,555.98
+2024-02,South,Latte,Store,1021,4186.1
+2024-02,South,Latte,Online,372,1647.22
+2024-02,South,Cold Brew,Store,153,703.8
+2024-02,South,Cold Brew,Online,48,238.46
+2024-02,South,Tea,Store,422,1266
+2024-02,South,Tea,Online,145,469.8
+2024-02,East,Espresso,Store,1187,3086.2
+2024-02,East,Espresso,Online,365,1024.92
+2024-02,East,Latte,Store,1698,6961.8
+2024-02,East,Latte,Online,528,2337.98
+2024-02,East,Cold Brew,Store,226,1039.6
+2024-02,East,Cold Brew,Online,70,347.76
+2024-02,East,Tea,Store,730,2190
+2024-02,East,Tea,Online,196,635.04
+2024-02,West,Espresso,Store,796,2069.6
+2024-02,West,Espresso,Online,274,769.39
+2024-02,West,Latte,Store,1293,5301.3
+2024-02,West,Latte,Online,370,1638.36
+2024-02,West,Cold Brew,Store,196,901.6
+2024-02,West,Cold Brew,Online,64,317.95
+2024-02,West,Tea,Store,510,1530
+2024-02,West,Tea,Online,168,544.32
+2024-03,North,Espresso,Store,945,2457
+2024-03,North,Espresso,Online,318,892.94
+2024-03,North,Latte,Store,1213,4973.3
+2024-03,North,Latte,Online,427,1890.76
+2024-03,North,Cold Brew,Store,341,1568.6
+2024-03,North,Cold Brew,Online,114,566.35
+2024-03,North,Tea,Store,556,1668
+2024-03,North,Tea,Online,172,557.28
+2024-03,South,Espresso,Store,745,1937
+2024-03,South,Espresso,Online,257,721.66
+2024-03,South,Latte,Store,1189,4874.9
+2024-03,South,Latte,Online,343,1518.8
+2024-03,South,Cold Brew,Store,283,1301.8
+2024-03,South,Cold Brew,Online,74,367.63
+2024-03,South,Tea,Store,402,1206
+2024-03,South,Tea,Online,122,395.28
+2024-03,East,Espresso,Store,1200,3120
+2024-03,East,Espresso,Online,365,1024.92
+2024-03,East,Latte,Store,1772,7265.2
+2024-03,East,Latte,Online,590,2612.52
+2024-03,East,Cold Brew,Store,417,1918.2
+2024-03,East,Cold Brew,Online,141,700.49
+2024-03,East,Tea,Store,616,1848
+2024-03,East,Tea,Online,205,664.2
+2024-03,West,Espresso,Store,915,2379
+2024-03,West,Espresso,Online,278,780.62
+2024-03,West,Latte,Store,1212,4969.2
+2024-03,West,Latte,Online,377,1669.36
+2024-03,West,Cold Brew,Store,276,1269.6
+2024-03,West,Cold Brew,Online,88,437.18
+2024-03,West,Tea,Store,527,1581
+2024-03,West,Tea,Online,163,528.12
+2024-04,North,Espresso,Store,945,2457
+2024-04,North,Espresso,Online,264,741.31
+2024-04,North,Latte,Store,1256,5149.6
+2024-04,North,Latte,Online,407,1802.2
+2024-04,North,Cold Brew,Store,535,2461
+2024-04,North,Cold Brew,Online,185,919.08
+2024-04,North,Tea,Store,434,1302
+2024-04,North,Tea,Online,167,541.08
+2024-04,South,Espresso,Store,759,1973.4
+2024-04,South,Espresso,Online,256,718.85
+2024-04,South,Latte,Store,1006,4124.6
+2024-04,South,Latte,Online,343,1518.8
+2024-04,South,Cold Brew,Store,372,1711.2
+2024-04,South,Cold Brew,Online,148,735.26
+2024-04,South,Tea,Store,367,1101
+2024-04,South,Tea,Online,121,392.04
+2024-04,East,Espresso,Store,1052,2735.2
+2024-04,East,Espresso,Online,364,1022.11
+2024-04,East,Latte,Store,1421,5826.1
+2024-04,East,Latte,Online,535,2368.98
+2024-04,East,Cold Brew,Store,691,3178.6
+2024-04,East,Cold Brew,Online,219,1087.99
+2024-04,East,Tea,Store,594,1782
+2024-04,East,Tea,Online,208,673.92
+2024-04,West,Espresso,Store,893,2321.8
+2024-04,West,Espresso,Online,300,842.4
+2024-04,West,Latte,Store,1287,5276.7
+2024-04,West,Latte,Online,377,1669.36
+2024-04,West,Cold Brew,Store,452,2079.2
+2024-04,West,Cold Brew,Online,161,799.85
+2024-04,West,Tea,Store,466,1398
+2024-04,West,Tea,Online,154,498.96
+2024-05,North,Espresso,Store,853,2217.8
+2024-05,North,Espresso,Online,312,876.1
+2024-05,North,Latte,Store,1100,4510
+2024-05,North,Latte,Online,372,1647.22
+2024-05,North,Cold Brew,Store,638,2934.8
+2024-05,North,Cold Brew,Online,217,1078.06
+2024-05,North,Tea,Store,409,1227
+2024-05,North,Tea,Online,138,447.12
+2024-05,South,Espresso,Store,679,1765.4
+2024-05,South,Espresso,Online,217,609.34
+2024-05,South,Latte,Store,815,3341.5
+2024-05,South,Latte,Online,262,1160.14
+2024-05,South,Cold Brew,Store,501,2304.6
+2024-05,South,Cold Brew,Online,201,998.57
+2024-05,South,Tea,Store,370,1110
+2024-05,South,Tea,Online,99,320.76
+2024-05,East,Espresso,Store,1062,2761.2
+2024-05,East,Espresso,Online,376,1055.81
+2024-05,East,Latte,Store,1382,5666.2
+2024-05,East,Latte,Online,487,2156.44
+2024-05,East,Cold Brew,Store,837,3850.2
+2024-05,East,Cold Brew,Online,279,1386.07
+2024-05,East,Tea,Store,555,1665
+2024-05,East,Tea,Online,182,589.68
+2024-05,West,Espresso,Store,939,2441.4
+2024-05,West,Espresso,Online,295,828.36
+2024-05,West,Latte,Store,1126,4616.6
+2024-05,West,Latte,Online,343,1518.8
+2024-05,West,Cold Brew,Store,667,3068.2
+2024-05,West,Cold Brew,Online,208,1033.34
+2024-05,West,Tea,Store,397,1191
+2024-05,West,Tea,Online,140,453.6
+2024-06,North,Espresso,Store,834,2168.4
+2024-06,North,Espresso,Online,298,836.78
+2024-06,North,Latte,Store,1102,4518.2
+2024-06,North,Latte,Online,377,1669.36
+2024-06,North,Cold Brew,Store,882,4057.2
+2024-06,North,Cold Brew,Online,278,1381.1
+2024-06,North,Tea,Store,370,1110
+2024-06,North,Tea,Online,144,466.56
+2024-06,South,Espresso,Store,697,1812.2
+2024-06,South,Espresso,Online,245,687.96
+2024-06,South,Latte,Store,813,3333.3
+2024-06,South,Latte,Online,302,1337.26
+2024-06,South,Cold Brew,Store,647,2976.2
+2024-06,South,Cold Brew,Online,252,1251.94
+2024-06,South,Tea,Store,310,930
+2024-06,South,Tea,Online,103,333.72
+2024-06,East,Espresso,Store,1114,2896.4
+2024-06,East,Espresso,Online,400,1123.2
+2024-06,East,Latte,Store,1214,4977.4
+2024-06,East,Latte,Online,477,2112.16
+2024-06,East,Cold Brew,Store,1052,4839.2
+2024-06,East,Cold Brew,Online,395,1962.36
+2024-06,East,Tea,Store,518,1554
+2024-06,East,Tea,Online,164,531.36
+2024-06,West,Espresso,Store,867,2254.2
+2024-06,West,Espresso,Online,316,887.33
+2024-06,West,Latte,Store,1071,4391.1
+2024-06,West,Latte,Online,336,1487.81
+2024-06,West,Cold Brew,Store,816,3753.6
+2024-06,West,Cold Brew,Online,247,1227.1
+2024-06,West,Tea,Store,381,1143
+2024-06,West,Tea,Online,121,392.04
+2024-07,North,Espresso,Store,957,2488.2
+2024-07,North,Espresso,Online,355,996.84
+2024-07,North,Latte,Store,967,3964.7
+2024-07,North,Latte,Online,331,1465.67
+2024-07,North,Cold Brew,Store,794,3652.4
+2024-07,North,Cold Brew,Online,322,1599.7
+2024-07,North,Tea,Store,394,1182
+2024-07,North,Tea,Online,145,469.8
+2024-07,South,Espresso,Store,713,1853.8
+2024-07,South,Espresso,Online,246,690.77
+2024-07,South,Latte,Store,713,2923.3
+2024-07,South,Latte,Online,294,1301.83
+2024-07,South,Cold Brew,Store,777,3574.2
+2024-07,South,Cold Brew,Online,264,1311.55
+2024-07,South,Tea,Store,322,966
+2024-07,South,Tea,Online,116,375.84
+2024-07,East,Espresso,Store,1089,2831.4
+2024-07,East,Espresso,Online,455,1277.64
+2024-07,East,Latte,Store,1178,4829.8
+2024-07,East,Latte,Online,440,1948.32
+2024-07,East,Cold Brew,Store,1072,4931.2
+2024-07,East,Cold Brew,Online,405,2012.04
+2024-07,East,Tea,Store,495,1485
+2024-07,East,Tea,Online,168,544.32
+2024-07,West,Espresso,Store,934,2428.4
+2024-07,West,Espresso,Online,319,895.75
+2024-07,West,Latte,Store,966,3960.6
+2024-07,West,Latte,Online,313,1385.96
+2024-07,West,Cold Brew,Store,903,4153.8
+2024-07,West,Cold Brew,Online,292,1450.66
+2024-07,West,Tea,Store,324,972
+2024-07,West,Tea,Online,131,424.44
+2024-08,North,Espresso,Store,930,2418
+2024-08,North,Espresso,Online,341,957.53
+2024-08,North,Latte,Store,1047,4292.7
+2024-08,North,Latte,Online,405,1793.34
+2024-08,North,Cold Brew,Store,928,4268.8
+2024-08,North,Cold Brew,Online,275,1366.2
+2024-08,North,Tea,Store,351,1053
+2024-08,North,Tea,Online,132,427.68
+2024-08,South,Espresso,Store,755,1963
+2024-08,South,Espresso,Online,262,735.7
+2024-08,South,Latte,Store,908,3722.8
+2024-08,South,Latte,Online,322,1425.82
+2024-08,South,Cold Brew,Store,674,3100.4
+2024-08,South,Cold Brew,Online,263,1306.58
+2024-08,South,Tea,Store,294,882
+2024-08,South,Tea,Online,111,359.64
+2024-08,East,Espresso,Store,1292,3359.2
+2024-08,East,Espresso,Online,438,1229.9
+2024-08,East,Latte,Store,1384,5674.4
+2024-08,East,Latte,Online,445,1970.46
+2024-08,East,Cold Brew,Store,1149,5285.4
+2024-08,East,Cold Brew,Online,417,2071.66
+2024-08,East,Tea,Store,524,1572
+2024-08,East,Tea,Online,153,495.72
+2024-08,West,Espresso,Store,820,2132
+2024-08,West,Espresso,Online,339,951.91
+2024-08,West,Latte,Store,889,3644.9
+2024-08,West,Latte,Online,317,1403.68
+2024-08,West,Cold Brew,Store,874,4020.4
+2024-08,West,Cold Brew,Online,269,1336.39
+2024-08,West,Tea,Store,376,1128
+2024-08,West,Tea,Online,124,401.76
+2024-09,North,Espresso,Store,1010,2626
+2024-09,North,Espresso,Online,364,1022.11
+2024-09,North,Latte,Store,1012,4149.2
+2024-09,North,Latte,Online,409,1811.05
+2024-09,North,Cold Brew,Store,789,3629.4
+2024-09,North,Cold Brew,Online,233,1157.54
+2024-09,North,Tea,Store,382,1146
+2024-09,North,Tea,Online,151,489.24
+2024-09,South,Espresso,Store,807,2098.2
+2024-09,South,Espresso,Online,289,811.51
+2024-09,South,Latte,Store,856,3509.6
+2024-09,South,Latte,Online,332,1470.1
+2024-09,South,Cold Brew,Store,512,2355.2
+2024-09,South,Cold Brew,Online,206,1023.41
+2024-09,South,Tea,Store,334,1002
+2024-09,South,Tea,Online,126,408.24
+2024-09,East,Espresso,Store,1085,2821
+2024-09,East,Espresso,Online,460,1291.68
+2024-09,East,Latte,Store,1348,5526.8
+2024-09,East,Latte,Online,542,2399.98
+2024-09,East,Cold Brew,Store,955,4393
+2024-09,East,Cold Brew,Online,288,1430.78
+2024-09,East,Tea,Store,490,1470
+2024-09,East,Tea,Online,205,664.2
+2024-09,West,Espresso,Store,981,2550.6
+2024-09,West,Espresso,Online,311,873.29
+2024-09,West,Latte,Store,1163,4768.3
+2024-09,West,Latte,Online,408,1806.62
+2024-09,West,Cold Brew,Store,643,2957.8
+2024-09,West,Cold Brew,Online,222,1102.9
+2024-09,West,Tea,Store,365,1095
+2024-09,West,Tea,Online,165,534.6
+2024-10,North,Espresso,Store,993,2581.8
+2024-10,North,Espresso,Online,334,937.87
+2024-10,North,Latte,Store,1270,5207
+2024-10,North,Latte,Online,425,1881.9
+2024-10,North,Cold Brew,Store,529,2433.4
+2024-10,North,Cold Brew,Online,194,963.79
+2024-10,North,Tea,Store,506,1518
+2024-10,North,Tea,Online,163,528.12
+2024-10,South,Espresso,Store,803,2087.8
+2024-10,South,Espresso,Online,262,735.7
+2024-10,South,Latte,Store,948,3886.8
+2024-10,South,Latte,Online,352,1558.66
+2024-10,South,Cold Brew,Store,460,2116
+2024-10,South,Cold Brew,Online,140,695.52
+2024-10,South,Tea,Store,337,1011
+2024-10,South,Tea,Online,157,508.68
+2024-10,East,Espresso,Store,1306,3395.6
+2024-10,East,Espresso,Online,442,1241.14
+2024-10,East,Latte,Store,1610,6601
+2024-10,East,Latte,Online,621,2749.79
+2024-10,East,Cold Brew,Store,607,2792.2
+2024-10,East,Cold Brew,Online,248,1232.06
+2024-10,East,Tea,Store,532,1596
+2024-10,East,Tea,Online,227,735.48
+2024-10,West,Espresso,Store,949,2467.4
+2024-10,West,Espresso,Online,365,1024.92
+2024-10,West,Latte,Store,1077,4415.7
+2024-10,West,Latte,Online,457,2023.6
+2024-10,West,Cold Brew,Store,485,2231
+2024-10,West,Cold Brew,Online,167,829.66
+2024-10,West,Tea,Store,496,1488
+2024-10,West,Tea,Online,159,515.16
+2024-11,North,Espresso,Store,875,2275
+2024-11,North,Espresso,Online,346,971.57
+2024-11,North,Latte,Store,1348,5526.8
+2024-11,North,Latte,Online,572,2532.82
+2024-11,North,Cold Brew,Store,371,1706.6
+2024-11,North,Cold Brew,Online,143,710.42
+2024-11,North,Tea,Store,559,1677
+2024-11,North,Tea,Online,210,680.4
+2024-11,South,Espresso,Store,830,2158
+2024-11,South,Espresso,Online,301,845.21
+2024-11,South,Latte,Store,1174,4813.4
+2024-11,South,Latte,Online,447,1979.32
+2024-11,South,Cold Brew,Store,263,1209.8
+2024-11,South,Cold Brew,Online,103,511.7
+2024-11,South,Tea,Store,436,1308
+2024-11,South,Tea,Online,154,498.96
+2024-11,East,Espresso,Store,1119,2909.4
+2024-11,East,Espresso,Online,455,1277.64
+2024-11,East,Latte,Store,1790,7339
+2024-11,East,Latte,Online,696,3081.89
+2024-11,East,Cold Brew,Store,423,1945.8
+2024-11,East,Cold Brew,Online,173,859.46
+2024-11,East,Tea,Store,615,1845
+2024-11,East,Tea,Online,265,858.6
+2024-11,West,Espresso,Store,911,2368.6
+2024-11,West,Espresso,Online,341,957.53
+2024-11,West,Latte,Store,1295,5309.5
+2024-11,West,Latte,Online,546,2417.69
+2024-11,West,Cold Brew,Store,298,1370.8
+2024-11,West,Cold Brew,Online,127,630.94
+2024-11,West,Tea,Store,503,1509
+2024-11,West,Tea,Online,198,641.52
+2024-12,North,Espresso,Store,989,2571.4
+2024-12,North,Espresso,Online,336,943.49
+2024-12,North,Latte,Store,1472,6035.2
+2024-12,North,Latte,Online,647,2864.92
+2024-12,North,Cold Brew,Store,221,1016.6
+2024-12,North,Cold Brew,Online,82,407.38
+2024-12,North,Tea,Store,589,1767
+2024-12,North,Tea,Online,210,680.4
+2024-12,South,Espresso,Store,855,2223
+2024-12,South,Espresso,Online,268,752.54
+2024-12,South,Latte,Store,1276,5231.6
+2024-12,South,Latte,Online,462,2045.74
+2024-12,South,Cold Brew,Store,157,722.2
+2024-12,South,Cold Brew,Online,65,322.92
+2024-12,South,Tea,Store,421,1263
+2024-12,South,Tea,Online,190,615.6
+2024-12,East,Espresso,Store,1343,3491.8
+2024-12,East,Espresso,Online,471,1322.57
+2024-12,East,Latte,Store,2076,8511.6
+2024-12,East,Latte,Online,673,2980.04
+2024-12,East,Cold Brew,Store,261,1200.6
+2024-12,East,Cold Brew,Online,94,466.99
+2024-12,East,Tea,Store,626,1878
+2024-12,East,Tea,Online,287,929.88
+2024-12,West,Espresso,Store,969,2519.4
+2024-12,West,Espresso,Online,331,929.45
+2024-12,West,Latte,Store,1257,5153.7
+2024-12,West,Latte,Online,553,2448.68
+2024-12,West,Cold Brew,Store,207,952.2
+2024-12,West,Cold Brew,Online,74,367.63
+2024-12,West,Tea,Store,539,1617
+2024-12,West,Tea,Online,230,745.2
+2025-01,North,Espresso,Store,917,2384.2
+2025-01,North,Espresso,Online,388,1089.5
+2025-01,North,Latte,Store,1616,6625.6
+2025-01,North,Latte,Online,584,2585.95
+2025-01,North,Cold Brew,Store,146,671.6
+2025-01,North,Cold Brew,Online,66,327.89
+2025-01,North,Tea,Store,526,1578
+2025-01,North,Tea,Online,233,754.92
+2025-01,South,Espresso,Store,763,1983.8
+2025-01,South,Espresso,Online,319,895.75
+2025-01,South,Latte,Store,1329,5448.9
+2025-01,South,Latte,Online,519,2298.13
+2025-01,South,Cold Brew,Store,131,602.6
+2025-01,South,Cold Brew,Online,55,273.24
+2025-01,South,Tea,Store,466,1398
+2025-01,South,Tea,Online,195,631.8
+2025-01,East,Espresso,Store,1239,3221.4
+2025-01,East,Espresso,Online,492,1381.54
+2025-01,East,Latte,Store,1976,8101.6
+2025-01,East,Latte,Online,799,3537.97
+2025-01,East,Cold Brew,Store,214,984.4
+2025-01,East,Cold Brew,Online,84,417.31
+2025-01,East,Tea,Store,789,2367
+2025-01,East,Tea,Online,312,1010.88
+2025-01,West,Espresso,Store,955,2483
+2025-01,West,Espresso,Online,375,1053
+2025-01,West,Latte,Store,1343,5506.3
+2025-01,West,Latte,Online,548,2426.54
+2025-01,West,Cold Brew,Store,171,786.6
+2025-01,West,Cold Brew,Online,56,278.21
+2025-01,West,Tea,Store,604,1812
+2025-01,West,Tea,Online,194,628.56
+2025-02,North,Espresso,Store,1028,2672.8
+2025-02,North,Espresso,Online,395,1109.16
+2025-02,North,Latte,Store,1636,6707.6
+2025-02,North,Latte,Online,581,2572.67
+2025-02,North,Cold Brew,Store,196,901.6
+2025-02,North,Cold Brew,Online,82,407.38
+2025-02,North,Tea,Store,597,1791
+2025-02,North,Tea,Online,239,774.36
+2025-02,South,Espresso,Store,744,1934.4
+2025-02,South,Espresso,Online,285,800.28
+2025-02,South,Latte,Store,1159,4751.9
+2025-02,South,Latte,Online,543,2404.4
+2025-02,South,Cold Brew,Store,153,703.8
+2025-02,South,Cold Brew,Online,63,312.98
+2025-02,South,Tea,Store,428,1284
+2025-02,South,Tea,Online,195,631.8
+2025-02,East,Espresso,Store,1067,2774.2
+2025-02,East,Espresso,Online,516,1448.93
+2025-02,East,Latte,Store,1671,6851.1
+2025-02,East,Latte,Online,856,3790.37
+2025-02,East,Cold Brew,Store,266,1223.6
+2025-02,East,Cold Brew,Online,120,596.16
+2025-02,East,Tea,Store,730,2190
+2025-02,East,Tea,Online,280,907.2
+2025-02,West,Espresso,Store,981,2550.6
+2025-02,West,Espresso,Online,353,991.22
+2025-02,West,Latte,Store,1396,5723.6
+2025-02,West,Latte,Online,606,2683.37
+2025-02,West,Cold Brew,Store,214,984.4
+2025-02,West,Cold Brew,Online,82,407.38
+2025-02,West,Tea,Store,572,1716
+2025-02,West,Tea,Online,213,690.12
+2025-03,North,Espresso,Store,1002,2605.2
+2025-03,North,Espresso,Online,378,1061.42
+2025-03,North,Latte,Store,1281,5252.1
+2025-03,North,Latte,Online,576,2550.53
+2025-03,North,Cold Brew,Store,329,1513.4
+2025-03,North,Cold Brew,Online,154,765.07
+2025-03,North,Tea,Store,493,1479
+2025-03,North,Tea,Online,212,686.88
+2025-03,South,Espresso,Store,705,1833
+2025-03,South,Espresso,Online,309,867.67
+2025-03,South,Latte,Store,1264,5182.4
+2025-03,South,Latte,Online,516,2284.85
+2025-03,South,Cold Brew,Store,288,1324.8
+2025-03,South,Cold Brew,Online,123,611.06
+2025-03,South,Tea,Store,467,1401
+2025-03,South,Tea,Online,156,505.44
+2025-03,East,Espresso,Store,1131,2940.6
+2025-03,East,Espresso,Online,468,1314.14
+2025-03,East,Latte,Store,1751,7179.1
+2025-03,East,Latte,Online,731,3236.87
+2025-03,East,Cold Brew,Store,404,1858.4
+2025-03,East,Cold Brew,Online,180,894.24
+2025-03,East,Tea,Store,650,1950
+2025-03,East,Tea,Online,244,790.56
+2025-03,West,Espresso,Store,817,2124.2
+2025-03,West,Espresso,Online,395,1109.16
+2025-03,West,Latte,Store,1335,5473.5
+2025-03,West,Latte,Online,534,2364.55
+2025-03,West,Cold Brew,Store,298,1370.8
+2025-03,West,Cold Brew,Online,136,675.65
+2025-03,West,Tea,Store,543,1629
+2025-03,West,Tea,Online,229,741.96
+2025-04,North,Espresso,Store,991,2576.6
+2025-04,North,Espresso,Online,433,1215.86
+2025-04,North,Latte,Store,1461,5990.1
+2025-04,North,Latte,Online,610,2701.08
+2025-04,North,Cold Brew,Store,523,2405.8
+2025-04,North,Cold Brew,Online,249,1237.03
+2025-04,North,Tea,Store,528,1584
+2025-04,North,Tea,Online,221,716.04
+2025-04,South,Espresso,Store,867,2254.2
+2025-04,South,Espresso,Online,345,968.76
+2025-04,South,Latte,Store,1098,4501.8
+2025-04,South,Latte,Online,420,1859.76
+2025-04,South,Cold Brew,Store,415,1909
+2025-04,South,Cold Brew,Online,196,973.73
+2025-04,South,Tea,Store,377,1131
+2025-04,South,Tea,Online,175,567
+2025-04,East,Espresso,Store,1097,2852.2
+2025-04,East,Espresso,Online,524,1471.39
+2025-04,East,Latte,Store,1666,6830.6
+2025-04,East,Latte,Online,643,2847.2
+2025-04,East,Cold Brew,Store,674,3100.4
+2025-04,East,Cold Brew,Online,297,1475.5
+2025-04,East,Tea,Store,673,2019
+2025-04,East,Tea,Online,245,793.8
+2025-04,West,Espresso,Store,823,2139.8
+2025-04,West,Espresso,Online,398,1117.58
+2025-04,West,Latte,Store,1237,5071.7
+2025-04,West,Latte,Online,464,2054.59
+2025-04,West,Cold Brew,Store,462,2125.2
+2025-04,West,Cold Brew,Online,212,1053.22
+2025-04,West,Tea,Store,431,1293
+2025-04,West,Tea,Online,204,660.96
+2025-05,North,Espresso,Store,1042,2709.2
+2025-05,North,Espresso,Online,451,1266.41
+2025-05,North,Latte,Store,1261,5170.1
+2025-05,North,Latte,Online,540,2391.12
+2025-05,North,Cold Brew,Store,740,3404
+2025-05,North,Cold Brew,Online,348,1728.86
+2025-05,North,Tea,Store,488,1464
+2025-05,North,Tea,Online,191,618.84
+2025-05,South,Espresso,Store,874,2272.4
+2025-05,South,Espresso,Online,371,1041.77
+2025-05,South,Latte,Store,910,3731
+2025-05,South,Latte,Online,444,1966.03
+2025-05,South,Cold Brew,Store,634,2916.4
+2025-05,South,Cold Brew,Online,252,1251.94
+2025-05,South,Tea,Store,347,1041
+2025-05,South,Tea,Online,144,466.56
+2025-05,East,Espresso,Store,1232,3203.2
+2025-05,East,Espresso,Online,584,1639.87
+2025-05,East,Latte,Store,1562,6404.2
+2025-05,East,Latte,Online,608,2692.22
+2025-05,East,Cold Brew,Store,983,4521.8
+2025-05,East,Cold Brew,Online,419,2081.59
+2025-05,East,Tea,Store,573,1719
+2025-05,East,Tea,Online,250,810
+2025-05,West,Espresso,Store,964,2506.4
+2025-05,West,Espresso,Online,431,1210.25
+2025-05,West,Latte,Store,1012,4149.2
+2025-05,West,Latte,Online,514,2275.99
+2025-05,West,Cold Brew,Store,773,3555.8
+2025-05,West,Cold Brew,Online,277,1376.14
+2025-05,West,Tea,Store,412,1236
+2025-05,West,Tea,Online,190,615.6
+2025-06,North,Espresso,Store,1058,2750.8
+2025-06,North,Espresso,Online,432,1213.06
+2025-06,North,Latte,Store,1074,4403.4
+2025-06,North,Latte,Online,525,2324.7
+2025-06,North,Cold Brew,Store,989,4549.4
+2025-06,North,Cold Brew,Online,352,1748.74
+2025-06,North,Tea,Store,426,1278
+2025-06,North,Tea,Online,167,541.08
+2025-06,South,Espresso,Store,807,2098.2
+2025-06,South,Espresso,Online,342,960.34
+2025-06,South,Latte,Store,884,3624.4
+2025-06,South,Latte,Online,371,1642.79
+2025-06,South,Cold Brew,Store,738,3394.8
+2025-06,South,Cold Brew,Online,315,1564.92
+2025-06,South,Tea,Store,355,1065
+2025-06,South,Tea,Online,129,417.96
+2025-06,East,Espresso,Store,1148,2984.8
+2025-06,East,Espresso,Online,585,1642.68
+2025-06,East,Latte,Store,1226,5026.6
+2025-06,East,Latte,Online,638,2825.06
+2025-06,East,Cold Brew,Store,1058,4866.8
+2025-06,East,Cold Brew,Online,497,2469.1
+2025-06,East,Tea,Store,494,1482
+2025-06,East,Tea,Online,239,774.36
+2025-06,West,Espresso,Store,879,2285.4
+2025-06,West,Espresso,Online,374,1050.19
+2025-06,West,Latte,Store,1031,4227.1
+2025-06,West,Latte,Online,463,2050.16
+2025-06,West,Cold Brew,Store,761,3500.6
+2025-06,West,Cold Brew,Online,406,2017.01
+2025-06,West,Tea,Store,349,1047
+2025-06,West,Tea,Online,174,563.76
+2025-07,North,Espresso,Store,1000,2600
+2025-07,North,Espresso,Online,406,1140.05
+2025-07,North,Latte,Store,1141,4678.1
+2025-07,North,Latte,Online,518,2293.7
+2025-07,North,Cold Brew,Store,981,4512.6
+2025-07,North,Cold Brew,Online,369,1833.19
+2025-07,North,Tea,Store,369,1107
+2025-07,North,Tea,Online,180,583.2
+2025-07,South,Espresso,Store,745,1937
+2025-07,South,Espresso,Online,336,943.49
+2025-07,South,Latte,Store,838,3435.8
+2025-07,South,Latte,Online,346,1532.09
+2025-07,South,Cold Brew,Store,682,3137.2
+2025-07,South,Cold Brew,Online,331,1644.41
+2025-07,South,Tea,Store,334,1002
+2025-07,South,Tea,Online,156,505.44
+2025-07,East,Espresso,Store,1293,3361.8
+2025-07,East,Espresso,Online,571,1603.37
+2025-07,East,Latte,Store,1320,5412
+2025-07,East,Latte,Online,566,2506.25
+2025-07,East,Cold Brew,Store,1060,4876
+2025-07,East,Cold Brew,Online,497,2469.1
+2025-07,East,Tea,Store,507,1521
+2025-07,East,Tea,Online,226,732.24
+2025-07,West,Espresso,Store,1037,2696.2
+2025-07,West,Espresso,Online,375,1053
+2025-07,West,Latte,Store,951,3899.1
+2025-07,West,Latte,Online,400,1771.2
+2025-07,West,Cold Brew,Store,892,4103.2
+2025-07,West,Cold Brew,Online,415,2061.72
+2025-07,West,Tea,Store,418,1254
+2025-07,West,Tea,Online,150,486
+2025-08,North,Espresso,Store,1067,2774.2
+2025-08,North,Espresso,Online,499,1401.19
+2025-08,North,Latte,Store,1092,4477.2
+2025-08,North,Latte,Online,541,2395.55
+2025-08,North,Cold Brew,Store,967,4448.2
+2025-08,North,Cold Brew,Online,398,1977.26
+2025-08,North,Tea,Store,370,1110
+2025-08,North,Tea,Online,174,563.76
+2025-08,South,Espresso,Store,862,2241.2
+2025-08,South,Espresso,Online,329,923.83
+2025-08,South,Latte,Store,856,3509.6
+2025-08,South,Latte,Online,424,1877.47
+2025-08,South,Cold Brew,Store,746,3431.6
+2025-08,South,Cold Brew,Online,314,1559.95
+2025-08,South,Tea,Store,332,996
+2025-08,South,Tea,Online,159,515.16
+2025-08,East,Espresso,Store,1313,3413.8
+2025-08,East,Espresso,Online,584,1639.87
+2025-08,East,Latte,Store,1311,5375.1
+2025-08,East,Latte,Online,573,2537.24
+2025-08,East,Cold Brew,Store,1239,5699.4
+2025-08,East,Cold Brew,Online,541,2687.69
+2025-08,East,Tea,Store,502,1506
+2025-08,East,Tea,Online,232,751.68
+2025-08,West,Espresso,Store,980,2548
+2025-08,West,Espresso,Online,461,1294.49
+2025-08,West,Latte,Store,949,3890.9
+2025-08,West,Latte,Online,421,1864.19
+2025-08,West,Cold Brew,Store,801,3684.6
+2025-08,West,Cold Brew,Online,417,2071.66
+2025-08,West,Tea,Store,425,1275
+2025-08,West,Tea,Online,196,635.04
+2025-09,North,Espresso,Store,1078,2802.8
+2025-09,North,Espresso,Online,454,1274.83
+2025-09,North,Latte,Store,1160,4756
+2025-09,North,Latte,Online,534,2364.55
+2025-09,North,Cold Brew,Store,682,3137.2
+2025-09,North,Cold Brew,Online,342,1699.06
+2025-09,North,Tea,Store,420,1260
+2025-09,North,Tea,Online,187,605.88
+2025-09,South,Espresso,Store,774,2012.4
+2025-09,South,Espresso,Online,370,1038.96
+2025-09,South,Latte,Store,912,3739.2
+2025-09,South,Latte,Online,455,2014.74
+2025-09,South,Cold Brew,Store,669,3077.4
+2025-09,South,Cold Brew,Online,308,1530.14
+2025-09,South,Tea,Store,326,978
+2025-09,South,Tea,Online,182,589.68
+2025-09,East,Espresso,Store,1362,3541.2
+2025-09,East,Espresso,Online,602,1690.42
+2025-09,East,Latte,Store,1648,6756.8
+2025-09,East,Latte,Online,680,3011.04
+2025-09,East,Cold Brew,Store,1010,4646
+2025-09,East,Cold Brew,Online,473,2349.86
+2025-09,East,Tea,Store,612,1836
+2025-09,East,Tea,Online,248,803.52
+2025-09,West,Espresso,Store,874,2272.4
+2025-09,West,Espresso,Online,426,1196.21
+2025-09,West,Latte,Store,1028,4214.8
+2025-09,West,Latte,Online,463,2050.16
+2025-09,West,Cold Brew,Store,767,3528.2
+2025-09,West,Cold Brew,Online,294,1460.59
+2025-09,West,Tea,Store,402,1206
+2025-09,West,Tea,Online,193,625.32
+2025-10,North,Espresso,Store,950,2470
+2025-10,North,Espresso,Online,517,1451.74
+2025-10,North,Latte,Store,1419,5817.9
+2025-10,North,Latte,Online,603,2670.08
+2025-10,North,Cold Brew,Store,628,2888.8
+2025-10,North,Cold Brew,Online,249,1237.03
+2025-10,North,Tea,Store,477,1431
+2025-10,North,Tea,Online,239,774.36
+2025-10,South,Espresso,Store,811,2108.6
+2025-10,South,Espresso,Online,416,1168.13
+2025-10,South,Latte,Store,1162,4764.2
+2025-10,South,Latte,Online,445,1970.46
+2025-10,South,Cold Brew,Store,490,2254
+2025-10,South,Cold Brew,Online,231,1147.61
+2025-10,South,Tea,Store,434,1302
+2025-10,South,Tea,Online,165,534.6
+2025-10,East,Espresso,Store,1256,3265.6
+2025-10,East,Espresso,Online,547,1535.98
+2025-10,East,Latte,Store,1693,6941.3
+2025-10,East,Latte,Online,698,3090.74
+2025-10,East,Cold Brew,Store,646,2971.6
+2025-10,East,Cold Brew,Online,351,1743.77
+2025-10,East,Tea,Store,578,1734
+2025-10,East,Tea,Online,268,868.32
+2025-10,West,Espresso,Store,976,2537.6
+2025-10,West,Espresso,Online,486,1364.69
+2025-10,West,Latte,Store,1266,5190.6
+2025-10,West,Latte,Online,648,2869.34
+2025-10,West,Cold Brew,Store,590,2714
+2025-10,West,Cold Brew,Online,238,1182.38
+2025-10,West,Tea,Store,424,1272
+2025-10,West,Tea,Online,198,641.52
+2025-11,North,Espresso,Store,1010,2626
+2025-11,North,Espresso,Online,530,1488.24
+2025-11,North,Latte,Store,1625,6662.5
+2025-11,North,Latte,Online,697,3086.32
+2025-11,North,Cold Brew,Store,369,1697.4
+2025-11,North,Cold Brew,Online,181,899.21
+2025-11,North,Tea,Store,596,1788
+2025-11,North,Tea,Online,256,829.44
+2025-11,South,Espresso,Store,731,1900.6
+2025-11,South,Espresso,Online,398,1117.58
+2025-11,South,Latte,Store,1099,4505.9
+2025-11,South,Latte,Online,513,2271.56
+2025-11,South,Cold Brew,Store,294,1352.4
+2025-11,South,Cold Brew,Online,140,695.52
+2025-11,South,Tea,Store,395,1185
+2025-11,South,Tea,Online,198,641.52
+2025-11,East,Espresso,Store,1422,3697.2
+2025-11,East,Espresso,Online,608,1707.26
+2025-11,East,Latte,Store,1995,8179.5
+2025-11,East,Latte,Online,956,4233.17
+2025-11,East,Cold Brew,Store,479,2203.4
+2025-11,East,Cold Brew,Online,212,1053.22
+2025-11,East,Tea,Store,759,2277
+2025-11,East,Tea,Online,325,1053
+2025-11,West,Espresso,Store,1030,2678
+2025-11,West,Espresso,Online,443,1243.94
+2025-11,West,Latte,Store,1279,5243.9
+2025-11,West,Latte,Online,718,3179.3
+2025-11,West,Cold Brew,Store,320,1472
+2025-11,West,Cold Brew,Online,149,740.23
+2025-11,West,Tea,Store,495,1485
+2025-11,West,Tea,Online,234,758.16
+2025-12,North,Espresso,Store,1100,2860
+2025-12,North,Espresso,Online,431,1210.25
+2025-12,North,Latte,Store,1618,6633.8
+2025-12,North,Latte,Online,734,3250.15
+2025-12,North,Cold Brew,Store,227,1044.2
+2025-12,North,Cold Brew,Online,97,481.9
+2025-12,North,Tea,Store,540,1620
+2025-12,North,Tea,Online,254,822.96
+2025-12,South,Espresso,Store,866,2251.6
+2025-12,South,Espresso,Online,368,1033.34
+2025-12,South,Latte,Store,1213,4973.3
+2025-12,South,Latte,Online,634,2807.35
+2025-12,South,Cold Brew,Store,182,837.2
+2025-12,South,Cold Brew,Online,81,402.41
+2025-12,South,Tea,Store,477,1431
+2025-12,South,Tea,Online,223,722.52
+2025-12,East,Espresso,Store,1180,3068
+2025-12,East,Espresso,Online,670,1881.36
+2025-12,East,Latte,Store,1907,7818.7
+2025-12,East,Latte,Online,1014,4489.99
+2025-12,East,Cold Brew,Store,278,1278.8
+2025-12,East,Cold Brew,Online,138,685.58
+2025-12,East,Tea,Store,817,2451
+2025-12,East,Tea,Online,389,1260.36
+2025-12,West,Espresso,Store,930,2418
+2025-12,West,Espresso,Online,492,1381.54
+2025-12,West,Latte,Store,1551,6359.1
+2025-12,West,Latte,Online,753,3334.28
+2025-12,West,Cold Brew,Store,238,1094.8
+2025-12,West,Cold Brew,Online,108,536.54
+2025-12,West,Tea,Store,588,1764
+2025-12,West,Tea,Online,263,852.12

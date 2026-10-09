@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X · Class monitor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="/vendor/d3/d3.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span class="sub">live class monitor</span></div>
+    <div class="clock" id="clock">–</div>
+    <div class="sim">
+      <button id="simToggle" title="Pause or resume the class session">Pause</button>
+      <label>speed <select id="simSpeed"><option>1</option><option>3</option><option selected>6</option><option>12</option><option>30</option></select>×</label>
+    </div>
+    <div class="status" id="modelStatus" title="Model activity"></div>
+    <a class="studentLink" href="student.html" target="_blank">Open student client ↗</a>
+  </header>
+
+  <main class="grid">
+    <!-- Process 3: dashboard (scatterplot + information table) -->
+    <section class="panel main">
+      <div class="panelHead">
+        <div class="tabs" id="viewTabs" role="tablist">
+          <button data-view="group">Group View</button>
+          <button data-view="structure">Structure View</button>
+          <button data-view="individual" class="active">Individual View</button>
+        </div>
+        <div class="axes" id="axes">
+          <label>x <select id="xAttr"></select></label>
+          <label>y <select id="yAttr"></select></label>
+        </div>
+      </div>
+      <div class="scatterWrap">
+        <svg id="scatter"></svg>
+        <div class="hint" id="scatterHint">Click a point or drag to highlight a region.</div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="infoTable" id="infoTable"></div>
+    </section>
+
+    <!-- Process 3: focused dashboard -->
+    <section class="panel detail">
+      <h2>Details <button class="link" id="clearFocus" hidden>clear selection</button></h2>
+      <div id="detail" class="detailBody"><p class="muted">Select students, groups or conversations in the scatterplot to inspect their performance, discussions and history.</p></div>
+    </section>
+
+    <!-- Processes 4–9: notifications -->
+    <section class="panel notify">
+      <h2>Alerts</h2>
+      <div id="alerts"></div>
+
+      <h2>Active notifications</h2>
+      <div id="active"></div>
+
+      <h2>Suggested notifications</h2>
+      <div class="recoBar">
+        <button id="recommendBtn">Recommend from history</button>
+        <select id="recommendScope"><option value="student">students</option><option value="group">groups</option></select>
+        <button class="link" id="newNotification">+ create manually</button>
+      </div>
+      <div id="recommendation"></div>
+      <div id="suggestions"></div>
+
+    </section>
+  </main>
+
+  <footer class="jobs" id="jobs"></footer>
+
+  <!-- Process 6 (modify) and 7 (specify): notification editor -->
+  <dialog id="editor">
+    <form method="dialog" id="editorForm">
+      <h3 id="editorTitle">Notification</h3>
+      <p class="muted small" id="editorRationale"></p>
+      <div class="row">
+        <label>Type <select name="kind"><option value="alert">Alert</option><option value="tracker">Tracker</option></select></label>
+        <label>Monitors <select name="scope"><option value="student">students</option><option value="group">groups</option></select></label>
+      </div>
+      <label class="block">Name <input name="name" placeholder="(generated from the criteria if empty)" /></label>
+      <fieldset>
+        <legend>Conditions</legend>
+        <div id="conditions"></div>
+        <button type="button" class="link" id="addCondition">+ condition</button>
+      </fieldset>
+      <fieldset class="trackerOnly">
+        <legend>Tracker</legend>
+        <label>Count by <select name="groupBy"></select></label>
+        <label>Chart <select name="chart"><option value="bar">bar</option><option value="line">time series</option></select></label>
+      </fieldset>
+      <fieldset class="alertOnly">
+        <legend>Trigger</legend>
+        <label><input type="radio" name="triggerType" value="count" checked /> when at least <input name="minCount" type="number" min="1" value="2" class="num" /> match</label>
+        <label><input type="radio" name="triggerType" value="duration" /> when one stays matching for <input name="minutes" type="number" min="0.5" step="0.5" value="5" class="num" /> min</label>
+      </fieldset>
+      <p class="preview" id="editorPreview"></p>
+      <p class="error" id="editorError"></p>
+      <div class="actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button id="activateBtn" value="activate" class="primary">Activate</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="valueOptions"></datalist>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

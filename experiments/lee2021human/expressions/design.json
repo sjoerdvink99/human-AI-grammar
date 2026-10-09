@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(training_motions_1: artifact tabular) + (training_annotations_1: label tabular)\n-> [tool_1 extract]\n-> (training_features_1: artifact tabular) + (training_annotations_1: label tabular)\n-> [model train]\n-> (assessment_model_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_motion_1: artifact tabular) + (unaffected_motion_1: artifact tabular) + (exercise_video_1: artifact visual)\n-> [tool_1 extract]\n-> (assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual)\n-> [model select]\n-> (assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)*\n-> [model evaluate]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric)\n-> [tool_2 execute]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (rule_scores_1: evaluation numeric)\n-> [tool_3 compose]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (hybrid_scores_1: evaluation numeric)\n-> [tool_3 assign]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (hybrid_scores_1: evaluation numeric) + (quality_predictions_1: label record)\n-> [tool_4 translate]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(analysis_view_1: artifact visual)\n-> [human assign]\n-> (analysis_view_1: artifact visual) + (therapist_assessment_1: label record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)\n-> [human select]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (selected_feature_1: selection categorical)\n-> [human specify]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (feature_feedback_1: instruction record)\n-> [tool_2 modify]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)\n-> [tool_2 execute]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (rule_scores_2: evaluation numeric)\n-> [tool_3 compose]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (hybrid_scores_2: evaluation numeric)\n-> [tool_3 assign]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (hybrid_scores_2: evaluation numeric) + (quality_predictions_2: label record)\n-> [tool_4 translate]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — music sketching</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>describe → sketch → refine → compose</span></h1>
+    <ol id="steps" aria-label="Pipeline progress"></ol>
+  </header>
+
+  <main>
+    <!-- Left: intent_1, attributes, guidance -->
+    <section class="col" id="col-left">
+      <h2>1 · Intent</h2>
+      <textarea id="intent" rows="4" placeholder="e.g. a warm, slow piano piece for a rainy evening that builds a little hope at the end"></textarea>
+      <button id="btn-sketch" class="primary">Sketch it</button>
+
+      <h2>2 · Attributes <small id="attr-version"></small></h2>
+      <form id="attributes" class="disabled" autocomplete="off">
+        <label>Genre <input name="genre" required /></label>
+        <label>Mood <input name="mood" required /></label>
+        <label>Tempo (BPM) <input name="tempo_bpm" type="number" min="40" max="220" required /></label>
+        <label>Key
+          <select name="key">
+            <option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option><option>F</option>
+            <option>F#</option><option>G</option><option>G#</option><option>A</option><option>A#</option><option>B</option>
+          </select>
+        </label>
+        <fieldset><legend>Mode</legend>
+          <label class="seg"><input type="radio" name="mode" value="major" />major</label>
+          <label class="seg"><input type="radio" name="mode" value="minor" />minor</label>
+        </fieldset>
+        <fieldset><legend>Energy</legend>
+          <label class="seg"><input type="radio" name="energy" value="low" />low</label>
+          <label class="seg"><input type="radio" name="energy" value="medium" />medium</label>
+          <label class="seg"><input type="radio" name="energy" value="high" />high</label>
+        </fieldset>
+        <label>Meter
+          <select name="time_signature"><option>4/4</option><option>3/4</option><option>6/8</option></select>
+        </label>
+        <label>Length (bars) <input name="bars" type="number" min="4" max="64" required /></label>
+        <label class="wide">Instruments (comma-separated) <input name="instruments" required /></label>
+        <button id="btn-resketch" type="submit">Re-sketch with these attributes</button>
+      </form>
+
+      <h2>Guidance</h2>
+      <ul id="guidance" class="guidance"><li class="muted">Appears after the intent is expanded.</li></ul>
+    </section>
+
+    <!-- Centre: matched_pattern, refinement_rules, symbolic_sketch, sketch_audio, sketch_visual -->
+    <section class="col" id="col-mid">
+      <h2>3 · Sketch <small id="sketch-version"></small></h2>
+      <div id="match" class="card muted">No sketch yet.</div>
+      <div id="rules" class="card hidden"></div>
+      <div id="sketch-visual" class="roll"></div>
+      <audio id="sketch-audio" controls class="hidden"></audio>
+      <details id="sketch-code-wrap" class="hidden"><summary>Symbolic sketch (MSK)</summary><pre id="sketch-code" class="code"></pre></details>
+      <div class="row">
+        <button id="btn-confirm" class="primary" disabled>Confirm sketch → generate full music</button>
+      </div>
+      <h3>Sketch versions</h3>
+      <ol id="history" class="history"><li class="muted">Every sketch is kept here; click one to compare or restore it.</li></ol>
+    </section>
+
+    <!-- Right: music, alignment_report, music_library -->
+    <section class="col" id="col-right">
+      <h2>4 · Music</h2>
+      <div id="music" class="card muted">Confirm a sketch to compose the full piece.</div>
+      <h2>Alignment</h2>
+      <div id="report" class="card muted">The generated music is checked against the attributes.</div>
+      <h2>Library</h2>
+      <ul id="library" class="library"></ul>
+    </section>
+  </main>
+  <div id="toast" role="alert" class="hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

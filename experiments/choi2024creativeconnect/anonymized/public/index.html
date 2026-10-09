@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — reference recombination studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>reference recombination studio</span></h1>
+    <div id="status" role="status"></div>
+  </header>
+  <main>
+    <!-- Process 1: reference analysis (r1..r6) and keyword selection (r7) -->
+    <section id="col-reference" class="panel">
+      <h2>1 · Reference</h2>
+      <label class="upload">
+        <input type="file" id="file" accept="image/*" />
+        <span>Upload reference image</span>
+      </label>
+      <div id="pipeline" class="pipeline"></div>
+      <div id="reference-view" class="reference-view hidden">
+        <img id="reference-img" alt="reference image" />
+        <div id="reference-overlay" class="overlay"></div>
+      </div>
+      <div id="crops" class="crops"></div>
+      <h3>Keywords <small>click to select for the canvas</small></h3>
+      <div id="keywords" class="chips"><p class="hint">Keywords appear after analysis.</p></div>
+    </section>
+
+    <!-- r8 composition canvas; Processes 2 and 3 -->
+    <section id="col-canvas" class="panel">
+      <h2>2 · Composition canvas</h2>
+      <div class="toolbar">
+        <button id="btn-undo" title="Revert to previous layout version" disabled>Undo</button>
+        <span id="layout-version" class="muted"></span>
+        <label><input type="checkbox" id="show-ghost" checked /> reference layout</label>
+        <button id="btn-region" class="toggle" title="Drag on the canvas to mark a region">Draw region</button>
+        <button id="btn-clear-region" disabled>Clear region</button>
+      </div>
+      <div id="canvas-wrap"><div id="canvas" class="canvas"><p class="hint center">Select keywords to compose a layout.</p></div></div>
+      <div class="sub">
+        <h3>Expand keywords</h3>
+        <button id="btn-expand" disabled>Suggest related keywords</button>
+        <div id="suggestions" class="chips"></div>
+      </div>
+      <div class="sub">
+        <h3>Add your own keyword</h3>
+        <form id="form-custom" class="inline">
+          <input id="custom-keyword" maxlength="40" placeholder="e.g. paper lantern" />
+          <button type="submit">Add</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Processes 4, 5, 6 -->
+    <section id="col-generate" class="panel">
+      <h2>3 · Generate ideas</h2>
+      <div id="gen-keywords" class="checks"><p class="hint">Keywords on the canvas appear here.</p></div>
+      <p id="region-info" class="muted">No region drawn.</p>
+      <div class="inline">
+        <button id="btn-gen-region" class="primary" disabled>Generate in region</button>
+        <button id="btn-gen-free" disabled>Generate on full canvas</button>
+      </div>
+      <div id="rounds"></div>
+    </section>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — personal search</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <h1>System&nbsp;X <span>personal search that learns about you</span></h1>
+    <div class="topbar-actions">
+      <button id="redo-onboarding" class="ghost">Redo onboarding</button>
+      <button id="reset" class="ghost danger">Reset all data</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- user_knowledge* + task_histories* -->
+    <aside class="panel" id="profile">
+      <div class="panel-head">
+        <h2>What I know about you</h2>
+        <select id="knowledge-version" title="user_knowledge versions"></select>
+      </div>
+      <p class="muted small" id="knowledge-reason"></p>
+      <ul id="knowledge" class="knowledge"></ul>
+      <h2>Task history</h2>
+      <ul id="histories" class="histories"></ul>
+      <h2>Past searches</h2>
+      <ul id="sessions" class="sessions"></ul>
+    </aside>
+
+    <!-- search_query → search_task → inferred_interests → results_table → search_feedback -->
+    <section class="panel main" id="search">
+      <form id="search-form" class="search-form">
+        <input id="search-query" placeholder="What are you looking for? e.g. a lightweight rain jacket for city cycling" autocomplete="off" />
+        <button type="submit" class="primary">Search</button>
+      </form>
+      <div id="steps" class="steps"></div>
+      <div id="task" class="task hidden"></div>
+      <div id="interests" class="interests hidden"></div>
+      <div id="results" class="results hidden"></div>
+      <form id="feedback" class="feedback hidden"></form>
+      <div id="feedback-result" class="feedback-result hidden"></div>
+    </section>
+
+    <!-- clarification / exploratory questions + pipeline trace -->
+    <aside class="panel" id="questions-panel">
+      <h2>Questions for you</h2>
+      <p class="muted small" id="questions-empty">Questions appear here after you search.</p>
+      <div id="questions"></div>
+      <div class="question-actions hidden" id="question-actions">
+        <button id="ask-clarify" class="ghost">Ask another clarifying question</button>
+        <button id="ask-explore" class="ghost">Ask me something new</button>
+      </div>
+      <details class="trace">
+        <summary>Pipeline trace</summary>
+        <ol id="trace"></ol>
+      </details>
+    </aside>
+  </main>
+
+  <!-- onboarding_survey → initial_preferences -->
+  <div id="onboarding" class="overlay hidden">
+    <form id="onboarding-form" class="modal">
+      <h2 id="survey-title"></h2>
+      <p class="muted">Pick everything that applies. This seeds what the assistant knows about you; it keeps learning from your searches.</p>
+      <div id="survey-questions"></div>
+      <div class="modal-actions">
+        <span id="onboarding-status" class="muted small"></span>
+        <button type="submit" class="primary">Save preferences</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

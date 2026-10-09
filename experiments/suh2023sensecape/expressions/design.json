@@ -1,0 +1,120 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact graph)\n-> [human specify]\n-> (canvas_1: artifact graph) + (node_text_1: artifact language)\n-> [tool modify]\n-> (canvas_2: artifact graph) + (node_text_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph)\n-> [human select]\n-> (canvas_2: artifact graph) + (selected_node_1: selection categorical)\n-> [tool extract]\n-> (canvas_2: artifact graph) + (prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_2: artifact graph) + (response_1: artifact language)\n-> [tool modify]\n-> (canvas_3: artifact graph) + (response_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph)\n-> [human select]\n-> (canvas_2: artifact graph) + (explain_node_1: selection categorical)\n-> [tool compose]\n-> (canvas_2: artifact graph) + (explanation_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_2: artifact graph) + (explanation_1: artifact language)\n-> [tool modify]\n-> (canvas_4: artifact graph) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph)\n-> [human select]\n-> (canvas_2: artifact graph) + (question_node_1: selection categorical)\n-> [tool compose]\n-> (canvas_2: artifact graph) + (question_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (canvas_2: artifact graph) + (questions_1: artifact language)*\n-> [tool modify]\n-> (canvas_5: artifact graph) + (questions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph)\n-> [human select]\n-> (canvas_2: artifact graph) + (subtopic_node_1: selection categorical)\n-> [tool compose]\n-> (canvas_2: artifact graph) + (subtopic_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (canvas_2: artifact graph) + (subtopics_1: artifact language)*\n-> [tool modify]\n-> (canvas_6: artifact graph) + (subtopics_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact graph) + (response_1: artifact language)\n-> [human specify]\n-> (canvas_3: artifact graph) + (response_1: artifact language) + (followup_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_3: artifact graph) + (response_1: artifact language) + (followup_response_1: artifact language)\n-> [tool modify]\n-> (canvas_3: artifact graph) + (response_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(response_1: artifact language)\n-> [tool compose]\n-> (response_1: artifact language) + (abstraction_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)*\n-> [human specify]\n-> (response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (zoom_level_1: instruction numeric)\n-> [tool select]\n-> (response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (semantic_level_1: selection categorical)\n-> [tool extract]\n-> (displayed_text_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)*\n-> [human select]\n-> (response_1: artifact language) + (line_summaries_1: artifact language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (manual_semantic_level_1: selection categorical)\n-> [tool extract]\n-> (displayed_text_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact graph) + (response_1: artifact language)\n-> [human select]\n-> (canvas_3: artifact graph) + (response_1: artifact language) + (text_span_1: selection spatial)\n-> [tool extract]\n-> (canvas_3: artifact graph) + (response_1: artifact language) + (extracted_text_1: artifact language)\n-> [tool modify]\n-> (canvas_7: artifact graph) + (extracted_text_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_7: artifact graph) + (extracted_text_1: artifact language)\n-> [human select]\n-> (canvas_7: artifact graph) + (extracted_text_1: artifact language) + (extracted_node_1: selection categorical)\n-> [tool compose]\n-> (canvas_7: artifact graph) + (extracted_content_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_7: artifact graph) + (extracted_content_explanation_1: artifact language)\n-> [tool modify]\n-> (canvas_8: artifact graph) + (extracted_content_explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_7: artifact graph) + (canvas_layout_1: artifact spatial)\n-> [human modify]\n-> (canvas_7: artifact graph) + (canvas_layout_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_7: artifact graph)\n-> [human modify]\n-> (canvas_9: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact graph)\n-> [tool extract]\n-> (canvas_3: artifact graph) + (canvas_texts_1: artifact language)*\n-> [model_2 generate]~\n-> (canvas_3: artifact graph) + (canvas_topic_1: label language)\n-> [tool assign]\n-> (canvas_10: artifact graph) + (canvas_topic_1: label language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_7: artifact graph) + (hierarchy_1: artifact graph)\n-> [human select]\n-> (canvas_7: artifact graph) + (hierarchy_1: artifact graph) + (dive_node_1: selection categorical)\n-> [tool extract]\n-> (canvas_7: artifact graph) + (hierarchy_1: artifact graph) + (dive_topic_1: artifact language)\n-> [tool modify]\n-> (canvas_11: artifact graph) + (hierarchy_2: artifact graph) + (child_canvas_1: artifact graph) + (dive_topic_1: artifact language)\n-> [tool compose]\n-> (canvas_11: artifact graph) + (hierarchy_2: artifact graph) + (child_canvas_1: artifact graph) + (dive_subtopic_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (canvas_11: artifact graph) + (hierarchy_2: artifact graph) + (child_canvas_1: artifact graph) + (dive_subtopics_1: artifact language)*\n-> [tool modify]\n-> (canvas_11: artifact graph) + (hierarchy_2: artifact graph) + (child_canvas_2: artifact graph) + (dive_subtopics_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_2: artifact graph)\n-> [human select]\n-> (hierarchy_2: artifact graph) + (custom_parent_1: selection categorical)\n-> [human specify]\n-> (hierarchy_2: artifact graph) + (custom_parent_1: selection categorical) + (custom_topic_1: instruction language)\n-> [tool modify]\n-> (hierarchy_3: artifact graph) + (custom_child_canvas_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_2: artifact graph)\n-> [human select]\n-> (hierarchy_2: artifact graph) + (generated_parent_1: selection categorical)\n-> [tool compose]\n-> (hierarchy_2: artifact graph) + (generated_parent_1: selection categorical) + (hierarchy_subtopic_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (hierarchy_2: artifact graph) + (generated_parent_1: selection categorical) + (generated_topic_1: artifact language)\n-> [tool modify]\n-> (hierarchy_4: artifact graph) + (generated_child_canvas_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_2: artifact graph)\n-> [human specify]\n-> (hierarchy_2: artifact graph) + (broad_topic_1: instruction language)\n-> [tool modify]\n-> (hierarchy_5: artifact graph) + (parent_canvas_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_2: artifact graph)\n-> [human specify]\n-> (hierarchy_2: artifact graph) + (independent_topic_1: instruction language)\n-> [tool modify]\n-> (hierarchy_6: artifact graph) + (independent_canvas_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_6: artifact graph)\n-> [human specify]\n-> (hierarchy_6: artifact graph) + (common_topic_1: instruction language)\n-> [tool modify]\n-> (hierarchy_7: artifact graph) + (common_parent_canvas_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_11: artifact graph) + (child_canvas_2: artifact graph)\n-> [human select]\n-> (canvas_11: artifact graph) + (child_canvas_2: artifact graph) + (transfer_selection_1: selection spatial)\n-> [tool extract]\n-> (canvas_11: artifact graph) + (child_canvas_2: artifact graph) + (copied_subgraph_1: artifact graph)\n-> [human specify]\n-> (canvas_11: artifact graph) + (child_canvas_2: artifact graph) + (copied_subgraph_1: artifact graph) + (paste_location_1: instruction spatial)\n-> [tool compose]\n-> (canvas_11: artifact graph) + (child_canvas_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hierarchy_2: artifact graph)\n-> [human select]\n-> (hierarchy_2: artifact graph) + (branch_selection_1: selection categorical)\n-> [tool modify]\n-> (hierarchy_8: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

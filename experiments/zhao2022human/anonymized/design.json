@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: label categorical)*\n-> [model_1 assign]\n-> (r1_1: artifact visual)* + (r2_1: label categorical)* + (r3_1: label categorical)*\n-> [tool_1 decompose]\n-> (r4_1: artifact visual)* + (r2_1: label categorical)* + (r3_1: label categorical)*\n-> [model_1 extract]\n-> (r4_1: artifact visual)* + (r5_1: artifact numeric)* + (r2_1: label categorical)* + (r3_1: label categorical)*\n-> [tool_2 translate]\n-> (r4_1: artifact visual)* + (r5_1: artifact numeric)* + (r6_1: artifact spatial) + (r2_1: label categorical)* + (r3_1: label categorical)*\n-> [tool_2 compose]\n-> (r7_1: artifact visual) + (r4_1: artifact visual)* + (r5_1: artifact numeric)* + (r2_1: label categorical)* + (r3_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_1: label categorical)* + (r2_1: label categorical)*\n-> [tool_4 evaluate]\n-> (r8_1: evaluation tabular)\n-> [tool_2 translate]\n-> (r9_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)\n-> [human specify]\n-> (r7_1: artifact visual) + (r10_1: instruction record)\n-> [tool_2 select]\n-> (r11_1: selection visual)*\n-> [human select]\n-> (r12_1: selection visual)*\n-> [human specify]\n-> (r12_1: selection visual)* + (r13_1: instruction language)\n-> [human assign]\n-> (r13_1: instruction language) + (r14_1: artifact visual)* + (r15_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: instruction language) + (r14_1: artifact visual)* + (r15_1: label categorical)* + (r5_1: artifact numeric)*\n-> [tool_3 expand]\n-> (r16_1: artifact visual)* + (r15_1: label categorical)* + (r5_1: artifact numeric)*\n-> [model_1 extract]\n-> (r17_1: artifact numeric)* + (r15_1: label categorical)* + (r5_1: artifact numeric)*\n-> [model_2 train]\n-> (r18_1: artifact numeric) + (r5_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (r18_1: artifact numeric) + (r19_1: evaluation numeric)*\n-> [tool_2 compose]\n-> (r18_1: artifact numeric) + (r19_1: evaluation numeric)* + (r20_1: artifact visual)\n-> [human specify]\n-> (r21_1: instruction record) + (r20_1: artifact visual) + (r18_1: artifact numeric)\n-> [tool_2 select]\n-> (r22_1: selection visual)* + (r18_1: artifact numeric)\n-> [human evaluate]\n-> (r22_1: selection visual)* + (r23_1: evaluation language) + (r18_1: artifact numeric)\n-> [human assign]\n-> (r13_1: instruction language) + (r14_1: artifact visual)* + (r15_1: label categorical)* + (r5_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r19_1: evaluation numeric)* + (r18_1: artifact numeric) + (r3_1: label categorical)* + (r2_1: label categorical)*\n-> [tool_4 select]\n-> (r24_1: selection visual)* + (r18_1: artifact numeric) + (r3_1: label categorical)* + (r2_1: label categorical)*\n-> [tool_1 extract]\n-> (r25_1: artifact visual)* + (r18_1: artifact numeric) + (r3_1: label categorical)* + (r2_1: label categorical)*\n-> [tool_4 evaluate]\n-> (r25_1: artifact visual)* + (r26_1: evaluation numeric)* + (r27_1: evaluation tabular)\n-> [tool_2 compose]\n-> (r28_1: artifact visual) + (r25_1: artifact visual)* + (r27_1: evaluation tabular)\n-> [human evaluate]\n-> (r29_1: evaluation language) + (r25_1: artifact visual)* + (r27_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r25_1: artifact visual)* + (r27_1: evaluation tabular)\n-> [human specify]\n-> (r25_1: artifact visual)* + (r27_1: evaluation tabular) + (r30_1: instruction record)\n-> [model_3 assign]\n-> (r25_1: artifact visual)* + (r27_1: evaluation tabular) + (r31_1: label categorical)*\n-> [tool_4 evaluate]\n-> (r27_1: evaluation tabular) + (r32_1: evaluation tabular)\n-> [tool_4 evaluate]\n-> (r33_1: evaluation tabular)\n-> [tool_2 translate]\n-> (r34_1: artifact visual)\n-> [human evaluate]\n-> (r35_1: evaluation language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

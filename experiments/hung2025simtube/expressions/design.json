@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact multimodal) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_1 decompose]\n-> (frames_1: artifact visual)* + (audio_1: artifact audio) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_1 translate]\n-> (frames_1: artifact visual)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_1 compose]\n-> (panel_dialogues_1: artifact multimodal)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_2 generate]~\n-> (captions_1: artifact language)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_3 generate]~\n-> (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_4 translate]\n-> (keyword_embedding_1: artifact numeric) + (persona_embeddings_1: artifact numeric)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_2 match]\n-> (persona_scores_1: evaluation numeric)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_2 select]\n-> (selected_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (primary_comments_1: artifact language)* + (selected_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 select]\n-> (primary_comments_1: artifact language)* + (selected_primary_comments_1: selection language)* + (thread_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (primary_comments_1: artifact language)* + (thread_comments_1: artifact language)* + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 compose]\n-> (comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human select]\n-> (comments_1: artifact graph) + (selected_comment_1: selection language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human specify]\n-> (comments_1: artifact graph) + (selected_comment_1: selection language) + (user_reply_1: instruction language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (comments_1: artifact graph) + (generated_reply_1: artifact language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 compose]\n-> (comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human specify]\n-> (comments_1: artifact graph) + (custom_persona_1: instruction language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (comments_1: artifact graph) + (persona_comment_1: artifact language)\n-> [tool_3 compose]\n-> (comments_2: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

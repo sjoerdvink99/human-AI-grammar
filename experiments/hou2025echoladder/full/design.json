@@ -1,0 +1,73 @@
+{
+  "name": "System X",
+  "goal": "Offline 3D asset annotation and retrieval, voice-driven suggestion and action generation, selective scene modification, suggestion regeneration and undo, and manual VR authoring.",
+  "description": "the system is an immersive VR authoring system that uses a vision-language model to propose and execute modifications to 3D scenes from spoken instructions. Users progressively construct environments by applying, undoing, or regenerating individual AI suggestions alongside direct manual editing. Actors: model_1 = large vision-language model; model_2 = speech recognition model; model_3 = sentence embedding model; tool = VR scene authoring and execution environment.",
+  "processes": [
+    {
+      "name": "Annotate 3D Asset Library",
+      "description": "During asset preparation, the system extracts thumbnails from its 3D model library. model_1 analyzes each thumbnail and produces a name, category, and descriptive labels in JSON format, which the developers subsequently review.",
+      "rawExpression": "(assets_1: artifact spatial)*\n-> [tool translate]\n-> (assets_1: artifact spatial)* + (thumbnails_1: artifact visual)*\n-> [model_1 extract]~\n-> (assets_1: artifact spatial)* + (asset_labels_1: label record)*"
+    },
+    {
+      "name": "Generate Scene Modification Suggestions",
+      "description": "The user speaks a design request in VR, which model_2 transcribes into text. model_1 uses the request, a top-view scene image, and object parameters to generate multiple design suggestions, which are displayed as interactive widgets and translated into executable action lists. The user can issue further requests as the scene evolves.",
+      "rawExpression": "(scene_1: artifact spatial) + (voice_request_1: instruction audio)\n-> [model_2 translate]\n-> (scene_1: artifact spatial) + (request_1: instruction language)\n-> [tool translate]\n-> (scene_1: artifact spatial) + (request_1: instruction language) + (scene_view_1: artifact visual)\n-> [tool extract]\n-> (scene_1: artifact spatial) + (request_1: instruction language) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)*\n-> [model_1 generate]~\n-> (scene_1: artifact spatial) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)* + (suggestions_1: artifact record)*\n-> [tool translate]\n-> (scene_1: artifact spatial) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)* + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)*\n-> [model_1 translate]~\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*"
+    },
+    {
+      "name": "Retrieve Assets for Add Actions",
+      "description": "When an AI-generated action requires adding an object, model_1 determines the appropriate asset category and generates a description of the desired object. model_3 matches this description against the annotated 3D asset library to retrieve a suitable model.",
+      "rawExpression": "(actions_1: artifact record)* + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [tool select]\n-> (add_action_1: artifact record) + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [model_1 generate]~\n-> (asset_query_1: instruction record) + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [model_3 match]\n-> (matched_asset_1: artifact spatial)"
+    },
+    {
+      "name": "Apply Scene Modification Suggestions",
+      "description": "After suggestions are prepared, the user selects an individual suggestion to apply. tool executes its associated actions, changing the VR scene; the user can inspect the result and continue applying suggestions until satisfied.",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)* + (selected_suggestion_1: selection record)\n-> [tool execute]\n-> (scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*"
+    },
+    {
+      "name": "Regenerate Suggestion Actions",
+      "description": "When dissatisfied with a suggestion's result, the user selects its Regenerate control without repeating the original instruction. model_1 generates a replacement set of actions for that suggestion using the current scene image and object parameters.",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record)\n-> [tool translate]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record) + (scene_view_2: artifact visual)\n-> [tool extract]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record) + (scene_view_2: artifact visual) + (object_parameters_2: artifact record)*\n-> [model_1 translate]~\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_2: artifact record)*"
+    },
+    {
+      "name": "Undo Applied Suggestion",
+      "description": "After applying a suggestion, the user can select it again to undo its effects. tool reverses the modifications associated with that suggestion while preserving changes made by other suggestions.",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (actions_1: artifact record)* + (undo_target_1: selection record)\n-> [tool execute]\n-> (scene_2: artifact spatial)"
+    },
+    {
+      "name": "Manually Modify Scene Objects",
+      "description": "During scene authoring, the user can select an object with the VR controller and directly modify its position, rotation, scale, color, or material, or delete it. The changes are reflected in the VR scene without requiring an AI suggestion.",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [human select]\n-> (scene_1: artifact spatial) + (object_selection_1: selection spatial)\n-> [human modify]\n-> (scene_3: artifact spatial)"
+    },
+    {
+      "name": "Manually Add Scene Objects",
+      "description": "During scene authoring, the user can browse categories in the manual object library, inspect available object previews, and select an object to add. tool inserts the selected asset into the VR scene.",
+      "rawExpression": "(scene_1: artifact spatial) + (manual_assets_1: artifact spatial)*\n-> [human select]\n-> (scene_1: artifact spatial) + (manual_assets_1: artifact spatial)* + (asset_category_1: selection categorical)\n-> [tool select]\n-> (scene_1: artifact spatial) + (asset_previews_1: artifact visual)*\n-> [human select]\n-> (scene_1: artifact spatial) + (manual_asset_choice_1: selection record)\n-> [tool execute]\n-> (scene_4: artifact spatial)"
+    }
+  ],
+  "representations": {
+    "assets": "the library of 3D object models",
+    "thumbnails": "rendered preview images of each 3D model",
+    "asset_labels": "name, category and descriptive labels for each 3D model",
+    "scene": "the VR scene being authored",
+    "voice_request": "the user's spoken design request",
+    "request": "the transcribed text of the design request",
+    "scene_view": "a top-down image of the current scene",
+    "object_parameters": "position, rotation, scale and appearance of each scene object",
+    "suggestions": "alternative design suggestions answering the request",
+    "suggestion_widgets": "interactive panels showing each suggestion in VR",
+    "actions": "executable scene-editing operations for each suggestion",
+    "add_action": "an operation that requires adding a new object",
+    "asset_query": "the desired object's category and description",
+    "matched_asset": "the library model that best matches the description",
+    "selected_suggestion": "the suggestion the user chooses to apply",
+    "regenerate_target": "the suggestion the user asks to regenerate",
+    "undo_target": "the applied suggestion the user chooses to undo",
+    "object_selection": "the scene object the user points at with the controller",
+    "manual_assets": "the object library available for manual placement",
+    "asset_category": "the object category the user browses",
+    "asset_previews": "preview images of objects in the chosen category",
+    "manual_asset_choice": "the object the user picks to add"
+  },
+  "references": [],
+  "images": []
+}

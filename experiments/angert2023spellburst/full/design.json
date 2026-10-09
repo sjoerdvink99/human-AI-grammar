@@ -1,0 +1,85 @@
+{
+  "name": "System X",
+  "goal": "Sketch initialization, prompt-based modification, prompt autocomplete, semantic and global parameter adjustment, direct code editing, branching, semantic merging, property extraction, sketch comparison, regeneration, and history management.",
+  "description": "A node-based creative coding environment that combines natural language code generation, semantic parameter manipulation, and direct code editing. Artists explore, combine, and compare executable tool_2 sketches within a graph that preserves their exploration history. Actors: model = large language model; tool_1 = application backend and node-based interface; tool_2 = JavaScript graphics library executed in browser iframes.",
+  "processes": [
+    {
+      "name": "Initialize sketch",
+      "description": "The artist starts with manually authored, imported, or example tool_2 code. tool_1 executes the code and places the resulting sketch in a root node on the exploration canvas.",
+      "rawExpression": "(source_code_1: artifact formal)\n-> [tool_2 execute]\n-> (source_code_1: artifact formal) + (source_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (source_rendering_1: artifact visual) + (history_1: artifact graph)"
+    },
+    {
+      "name": "Modify sketch through natural language",
+      "description": "The artist selects a sketch and describes a desired change in natural language. tool_1 constructs a contextual prompt for model, which modifies the tool_2 code, after which the system executes the code and adds a new sketch to the exploration graph.",
+      "rawExpression": "(history_1: artifact graph)\n-> [human select]\n-> (history_1: artifact graph) + (source_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_1: artifact graph) + (source_code_1: artifact formal)\n-> [human specify]\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (modification_request_1: instruction record)\n-> [model modify]~\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (modified_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_1: artifact graph) + (modified_code_1: artifact formal) + (modified_rendering_1: artifact visual) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (modified_code_1: artifact formal) + (modified_rendering_1: artifact visual) + (modification_prompt_1: instruction language)"
+    },
+    {
+      "name": "Prompt autocomplete",
+      "description": "While the artist writes a modification prompt, tool_1 queries model using the current text, connected sketch, and few-shot examples. The model proposes up to three creative continuations, from which the artist can select a suggestion to extend the prompt.",
+      "rawExpression": "(source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (autocomplete_request_1: instruction record)\n-> [model generate]~\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (prompt_suggestions_1: instruction language)*\n-> [human select]\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (selected_suggestion_1: instruction language)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (modification_prompt_2: instruction language)"
+    },
+    {
+      "name": "Generate semantic parameter mapping",
+      "description": "When generating a prompted sketch with semantic controls, model identifies key phrases in the artist's prompt and establishes a mapping between those phrases and intended global variables. A subsequent model call generates tool_2 code using this mapping, and tool_1 exposes the mapped parameters through sliders.",
+      "rawExpression": "(history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [model generate]~\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (semantic_map_1: artifact record)\n-> [tool_1 compose]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (semantic_generation_request_1: instruction record)\n-> [model generate]~\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual)\n-> [tool_1 translate]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)\n-> [tool_1 compose]\n-> (history_3: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)"
+    },
+    {
+      "name": "Adjust semantic parameters",
+      "description": "After semantic sliders are generated, the artist adjusts the influence of a phrase from the original prompt. tool_1 maps the adjustment to the corresponding code variable and immediately renders the changed sketch; this continues until the artist is satisfied with the parameter values.",
+      "rawExpression": "(semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)\n-> [human specify]\n-> (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (semantic_controls_1: artifact visual) + (semantic_parameter_values_1: instruction record)\n-> [tool_1 modify]\n-> (semantic_map_1: artifact record) + (parameterized_code_2: artifact formal) + (semantic_controls_1: artifact visual)\n-> [tool_2 execute]\n-> (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)"
+    },
+    {
+      "name": "Construct global variable controls",
+      "description": "When a sketch contains global variables, tool_1 exposes those variables through automatically generated sliders. The artist can subsequently manipulate the variables without locating their declarations in the source code.",
+      "rawExpression": "(parameterized_code_1: artifact formal)\n-> [tool_1 extract]\n-> (parameterized_code_1: artifact formal) + (global_variables_1: artifact record)\n-> [tool_1 translate]\n-> (parameterized_code_1: artifact formal) + (global_variables_1: artifact record) + (global_controls_1: artifact visual)"
+    },
+    {
+      "name": "Adjust global variables",
+      "description": "The artist changes global variable values using the generated sliders, and tool_1 updates and executes the corresponding tool_2 code. The artist continues adjusting values and inspecting the rendered result until satisfied.",
+      "rawExpression": "(parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (global_controls_1: artifact visual)\n-> [human specify]\n-> (parameterized_code_1: artifact formal) + (global_controls_1: artifact visual) + (global_parameter_values_1: instruction record)\n-> [tool_1 modify]\n-> (parameterized_code_3: artifact formal) + (global_controls_1: artifact visual)\n-> [tool_2 execute]\n-> (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (global_controls_1: artifact visual)"
+    },
+    {
+      "name": "Duplicate and branch",
+      "description": "The artist selects an existing sketch and invokes a duplication or branching operation. tool_1 copies the sketch's code, executes the copy, and adds a separate node to the exploration graph while preserving the original sketch.",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (branch_source_selection_1: selection record)\n-> [human specify]\n-> (history_2: artifact graph) + (branch_source_selection_1: selection record) + (branch_operation_1: instruction categorical)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (duplicate_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)"
+    },
+    {
+      "name": "Direct code editing",
+      "description": "After generating or duplicating a sketch, the artist edits its tool_2 source code directly. tool_1 reloads the sketch's iframe after each edit, allowing the artist to inspect the updated output and continue editing until satisfied.",
+      "rawExpression": "(duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)\n-> [human modify]\n-> (duplicate_code_2: artifact formal)\n-> [tool_2 execute]\n-> (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)"
+    },
+    {
+      "name": "Automatic semantic merging",
+      "description": "The artist selects two sketches from the exploration canvas for merging. model determines how to combine their features, expresses this combination as a natural language merge instruction, and generates executable tool_2 code that tool_1 adds as a new sketch.",
+      "rawExpression": "(history_4: artifact graph)\n-> [human select]\n-> (history_4: artifact graph) + (merge_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)*\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)* + (merge_request_1: instruction record)\n-> [model generate]~\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)* + (merge_prompt_1: instruction language)\n-> [model generate]~\n-> (history_4: artifact graph) + (merge_prompt_1: instruction language) + (merged_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_4: artifact graph) + (merge_prompt_1: instruction language) + (merged_code_1: artifact formal) + (merged_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_5: artifact graph) + (merged_code_1: artifact formal) + (merged_rendering_1: artifact visual)"
+    },
+    {
+      "name": "Extract sketch property",
+      "description": "The artist selects a sketch and describes a property to isolate, such as its color gradient. model produces tool_2 code implementing the requested property as an independent sketch that is executed and added to the exploration canvas.",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (extraction_source_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal)\n-> [human specify]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal) + (extraction_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal) + (extraction_prompt_1: instruction language) + (extraction_request_1: instruction record)\n-> [model extract]~\n-> (history_2: artifact graph) + (extracted_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (extracted_code_1: artifact formal) + (extracted_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_6: artifact graph) + (extracted_code_1: artifact formal) + (extracted_rendering_1: artifact visual)"
+    },
+    {
+      "name": "Compare sketches",
+      "description": "The artist invokes a diff operation to compare two sketches. model examines their source code and generates a natural language description of their semantic, visual-property, and code-level similarities and differences.",
+      "rawExpression": "(history_4: artifact graph)\n-> [human select]\n-> (history_4: artifact graph) + (comparison_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_4: artifact graph) + (comparison_codes_1: artifact formal)*\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (comparison_codes_1: artifact formal)* + (comparison_request_1: instruction record)\n-> [model extract]~\n-> (history_4: artifact graph) + (comparison_summary_1: artifact language)"
+    },
+    {
+      "name": "Reuse sketch comparison for modification",
+      "description": "After inspecting the generated comparison, the artist can reuse its natural language description to formulate a subsequent modification prompt. model modifies the selected sketch accordingly, and tool_1 executes and adds the resulting sketch to the exploration graph.",
+      "rawExpression": "(comparison_summary_1: artifact language) + (history_4: artifact graph)\n-> [human select]\n-> (comparison_summary_1: artifact language) + (history_4: artifact graph) + (comparison_target_selection_1: selection record)\n-> [tool_1 extract]\n-> (comparison_summary_1: artifact language) + (history_4: artifact graph) + (comparison_target_code_1: artifact formal)\n-> [human specify]\n-> (history_4: artifact graph) + (comparison_target_code_1: artifact formal) + (comparison_modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (comparison_target_code_1: artifact formal) + (comparison_modification_request_1: instruction record)\n-> [model modify]~\n-> (history_4: artifact graph) + (comparison_modified_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_4: artifact graph) + (comparison_modified_code_1: artifact formal) + (comparison_modified_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_7: artifact graph) + (comparison_modified_code_1: artifact formal) + (comparison_modified_rendering_1: artifact visual)"
+    },
+    {
+      "name": "Regenerate sketch",
+      "description": "The artist reruns an existing modification operator to obtain a different output or recover from unsuccessful generated code. model generates new code using the operator's input, and tool_1 updates the immediately connected sketch without recursively regenerating its descendants.",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (regeneration_operator_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (source_code_1: artifact formal) + (regeneration_request_1: instruction record)\n-> [model modify]~\n-> (history_2: artifact graph) + (modified_code_2: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (modified_code_2: artifact formal) + (modified_rendering_2: artifact visual)\n-> [tool_1 modify]\n-> (history_8: artifact graph) + (modified_code_2: artifact formal) + (modified_rendering_2: artifact visual)"
+    },
+    {
+      "name": "Prune exploration history",
+      "description": "The artist selects and deletes an unwanted sketch node. tool_1 removes that node, reconnects its descendants to its parent, and updates the exploration graph.",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (deletion_selection_1: selection record)\n-> [tool_1 modify]\n-> (history_9: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

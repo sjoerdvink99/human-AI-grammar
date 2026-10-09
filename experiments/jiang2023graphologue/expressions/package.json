@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Annotated question answering with per-paragraph node-link diagrams (implementation of design.json)",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check server/model.js && node --check server/prompts.js && node --check shared/annotation.js && node --check public/app.js && node --check public/diagram.js"
+  },
+  "engines": { "node": ">=20" }
+}

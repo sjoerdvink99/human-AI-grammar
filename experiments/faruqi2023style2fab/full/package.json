@@ -1,0 +1,13 @@
+{
+  "name": "system-x-mesh-stylization",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Function-preserving mesh stylization (design.json implementation)",
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM answers as synchronized text and interactive node-link diagrams (implemented from design.json)",
+  "scripts": {
+    "start": "node server.js",
+    "start:mock": "MOCK_MODEL=1 node server.js",
+    "test": "node --test test/",
+    "typecheck": "npx -y -p typescript@5 tsc -p jsconfig.json"
+  },
+  "engines": { "node": ">=20" }
+}

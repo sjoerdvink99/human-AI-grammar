@@ -1,0 +1,36 @@
+{
+  "name": "System X",
+  "goal": "End-to-end preliminary interior design exploration, including room image analysis, initial design generation, and iterative preference-guided generation. The same system supports self-guided exploration and collaboration between homeowners and interior designers.",
+  "description": "the system is a generative-AI interior design tool that produces photorealistic design alternatives based on a photograph of an actual room. Users iteratively explore and refine designs through likes, bookmarks, requirements, and controls that balance new design directions with variations of previously preferred designs. Actors: model_1 = semantic segmentation model; model_2 = monocular depth estimation model; model_3 = language model; model_4 = interior-design diffusion image generation model with depth and segmentation conditioning; tool = prompt composition and preference-based sampling software.",
+  "processes": [
+    {
+      "name": "Analyze room image",
+      "description": "When the user uploads a photograph of an existing or empty room, a model_1 segmentation model identifies room elements and a monocular depth estimation model produces a depth map. These maps capture the room's elements and spatial layout for subsequent image generation.",
+      "rawExpression": "(room_image_1: artifact visual)\n-> [model_1 extract]\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial)\n-> [model_2 extract]\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial)"
+    },
+    {
+      "name": "Generate initial design alternatives",
+      "description": "After the room image is analyzed, users can provide design requirements and adjust adherence controls, or use the defaults. model_3 generates new design directions, the system combines these with user requirements, and model_4 generates a batch of photorealistic interior designs conditioned on the room's segmentation and depth maps.",
+      "rawExpression": "(room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)*\n-> [model_3 expand]~\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (new_directions_1: instruction language)*\n-> [tool compose]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)*\n-> [model_4 generate]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*"
+    },
+    {
+      "name": "Iteratively refine design alternatives",
+      "description": "After viewing generated designs, the user likes or bookmarks preferred images and can adjust requirements, adherence controls, and the ratio of New Design Directions. The system stores the prompts associated with preferred images, combines sampled preferred prompts with new directions from model_3, and uses model_4 to generate another batch of designs. This repeats as users explore and converge toward satisfactory design directions.",
+      "rawExpression": "(segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*\n-> [human select]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)* + (liked_bookmarked_1: selection record)\n-> [tool expand]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_2: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*\n-> [human modify]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)*\n-> [model_3 expand]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)* + (new_directions_2: instruction language)*\n-> [tool compose]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)* + (image_prompts_2: instruction language)*\n-> [model_4 generate]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "room_image": "a photograph of an existing or empty room",
+    "segmentation_map": "a map labeling the room's elements such as walls, floor and windows",
+    "depth_map": "estimated depth of the room photograph",
+    "requirements": "the user's text requirements for the design",
+    "controls": "settings for adherence to the room and the share of new directions",
+    "preferred_prompts": "the prompts behind images the user liked or bookmarked",
+    "new_directions": "newly generated design-direction phrases",
+    "image_prompts": "composed text prompts for generating interior designs",
+    "designs": "a batch of photorealistic interior design images of the room",
+    "liked_bookmarked": "the generated designs the user likes or bookmarks"
+  },
+  "references": [],
+  "images": []
+}

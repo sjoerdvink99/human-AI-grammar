@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Data analogies to illustrations, implemented from a Human-AI grammar design (design.json).",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "typecheck": "tsc -p jsconfig.json"
+  },
+  "engines": { "node": ">=20" }
+}

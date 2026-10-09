@@ -1,0 +1,209 @@
+{
+  "id": "vacation_photos",
+  "name": "Imaginary vacation photos",
+  "description": "Process 10: activities → summer filter → destinations → photo descriptions.",
+  "plan": {
+    "goal": "Generate queries describing imaginary summer vacation photos.",
+    "subtasks": [
+      "Propose activities",
+      "Keep summer activities",
+      "Propose destinations",
+      "Describe a photo per activity and destination"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "vacation_theme",
+      "type": "input",
+      "title": "Vacation theme",
+      "x": 40,
+      "y": 190,
+      "breakpoint": false,
+      "inputs": []
+    },
+    {
+      "id": "activities_text",
+      "type": "llm",
+      "title": "Propose activities (model_1 generate)",
+      "x": 290,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "List 6 vacation activities for the theme \"{{theme}}\". Mix seasons. Numbered list, short names only.",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "theme"
+      ]
+    },
+    {
+      "id": "activities",
+      "type": "js",
+      "title": "Split activities (tool_2)",
+      "x": 540,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "split_list",
+      "inputs": [
+        "text"
+      ],
+      "code": "// Split a numbered / bulleted / comma list into items\nreturn helpers.splitList(inputs.text);"
+    },
+    {
+      "id": "activity_labels",
+      "type": "llm",
+      "title": "Summer? (model_1 assign)",
+      "x": 790,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Is the vacation activity \"{{activity}}\" typically done in summer?",
+      "categories": [
+        "summer",
+        "not_summer"
+      ],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "activity"
+      ]
+    },
+    {
+      "id": "summer_activities",
+      "type": "js",
+      "title": "Keep summer ones (tool_2 select)",
+      "x": 1040,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "filter_by_labels",
+      "inputs": [
+        "items",
+        "labels"
+      ],
+      "code": "// Keep items whose label is in KEEP\nconst KEEP = ['summer'];\nreturn inputs.items.filter((_, i) => KEEP.includes(String(inputs.labels[i])));"
+    },
+    {
+      "id": "destinations_text",
+      "type": "llm",
+      "title": "Propose destinations (model_1 generate)",
+      "x": 1290,
+      "y": 190,
+      "breakpoint": false,
+      "prompt": "Suggest one destination per activity below for a \"{{theme}}\" vacation, in the same order. Numbered list, place names only.\n\nActivities:\n{{activities}}",
+      "map": false,
+      "categories": [],
+      "samples": 1,
+      "inputs": [
+        "theme",
+        "activities"
+      ]
+    },
+    {
+      "id": "destinations",
+      "type": "js",
+      "title": "Split destinations (tool_2)",
+      "x": 1540,
+      "y": 190,
+      "breakpoint": false,
+      "preset": "split_list",
+      "inputs": [
+        "text"
+      ],
+      "code": "// Split a numbered / bulleted / comma list into items\nreturn helpers.splitList(inputs.text);"
+    },
+    {
+      "id": "photo_descriptions",
+      "type": "llm",
+      "title": "Describe photo (model_1 generate)",
+      "x": 1790,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Describe, in one vivid sentence, an imaginary vacation photo of someone doing \"{{activity}}\" in {{destination}}.",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "activity",
+        "destination"
+      ]
+    },
+    {
+      "id": "photos",
+      "type": "output",
+      "title": "Photo descriptions",
+      "x": 2040,
+      "y": 40,
+      "breakpoint": false,
+      "inputs": [
+        "value"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_vacation_theme_activities_text_theme",
+      "from": "vacation_theme",
+      "to": "activities_text",
+      "toHandle": "theme"
+    },
+    {
+      "id": "e_activities_text_activities_text",
+      "from": "activities_text",
+      "to": "activities",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_activities_activity_labels_activity",
+      "from": "activities",
+      "to": "activity_labels",
+      "toHandle": "activity"
+    },
+    {
+      "id": "e_activities_summer_activities_items",
+      "from": "activities",
+      "to": "summer_activities",
+      "toHandle": "items"
+    },
+    {
+      "id": "e_activity_labels_summer_activities_labels",
+      "from": "activity_labels",
+      "to": "summer_activities",
+      "toHandle": "labels"
+    },
+    {
+      "id": "e_vacation_theme_destinations_text_theme",
+      "from": "vacation_theme",
+      "to": "destinations_text",
+      "toHandle": "theme"
+    },
+    {
+      "id": "e_summer_activities_destinations_text_activities",
+      "from": "summer_activities",
+      "to": "destinations_text",
+      "toHandle": "activities"
+    },
+    {
+      "id": "e_destinations_text_destinations_text",
+      "from": "destinations_text",
+      "to": "destinations",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_summer_activities_photo_descriptions_activity",
+      "from": "summer_activities",
+      "to": "photo_descriptions",
+      "toHandle": "activity"
+    },
+    {
+      "id": "e_destinations_photo_descriptions_destination",
+      "from": "destinations",
+      "to": "photo_descriptions",
+      "toHandle": "destination"
+    },
+    {
+      "id": "e_photo_descriptions_photos_value",
+      "from": "photo_descriptions",
+      "to": "photos",
+      "toHandle": "value"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scholar_url_1: instruction language) + (intent_1: instruction language)\n-> [tool_1 execute]\n-> (papers_1: artifact record)* + (intent_1: instruction language)\n-> [model_1 assign]\n-> (papers_1: artifact record)* + (paper_topics_1: label record) + (intent_1: instruction language)\n-> [human modify]\n-> (papers_1: artifact record)* + (paper_topics_2: label record) + (intent_1: instruction language)\n-> [human select]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_papers_1: selection record)* + (intent_1: instruction language)\n-> [human specify]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_1: instruction categorical)\n-> [model_1 generate]~\n-> (selected_papers_1: selection record)* + (framework_1: instruction categorical) + (candidate_perspectives_1: artifact record)*\n-> [model_2 translate]\n-> (selected_papers_1: selection record)* + (framework_1: instruction categorical) + (candidate_perspectives_1: artifact record)* + (embeddings_1: artifact numeric)*\n-> [tool_2 evaluate]\n-> (candidate_perspectives_1: artifact record)* + (scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (sparks_1: artifact record)*\n-> [human select]\n-> (topdown_perspective_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(topdown_perspective_1: artifact record)\n-> [human modify]\n-> (topdown_perspective_2: artifact record)\n-> [human specify]\n-> (topdown_perspective_2: artifact record) + (locked_fields_1: instruction record)\n-> [model_1 modify]~\n-> (topdown_perspective_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_papers_1: selection record)* + (intent_1: instruction language)\n-> [human specify]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_2: instruction categorical)\n-> [human assign]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_2: instruction categorical) + (paper_grouping_1: label record)\n-> [model_1 generate]~\n-> (bottomup_perspective_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human modify]\n-> (bottomup_perspective_2: artifact record)\n-> [human specify]\n-> (bottomup_perspective_2: artifact record) + (locked_fields_2: instruction record)\n-> [model_1 modify]~\n-> (bottomup_perspective_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(topdown_perspective_1: artifact record)\n-> [human specify]\n-> (topdown_perspective_1: artifact record) + (slide_request_1: instruction categorical)\n-> [model_3 generate]~\n-> (topdown_perspective_1: artifact record) + (illustration_1: artifact visual)\n-> [tool_3 compose]\n-> (slide_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human specify]\n-> (bottomup_perspective_1: artifact record) + (slide_request_2: instruction categorical)\n-> [model_3 generate]~\n-> (bottomup_perspective_1: artifact record) + (illustration_2: artifact visual)\n-> [tool_3 compose]\n-> (slide_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human specify]\n-> (bottomup_perspective_1: artifact record) + (rationale_strategy_1: instruction categorical)\n-> [model_1 generate]~\n-> (bottomup_perspective_1: artifact record) + (rationale_1: artifact language)\n-> [human specify]\n-> (rationale_1: artifact language) + (rationale_confirmation_1: instruction categorical)\n-> [tool_3 compose]\n-> (slide_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(slide_1: artifact visual) + (slide_2: artifact visual) + (slide_3: artifact visual)\n-> [human select]\n-> (chosen_slides_1: selection visual)*\n-> [tool_3 compose]\n-> (slide_deck_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,4 @@
+node_modules
+dist
+data/workspace.json
+data/model_cache/

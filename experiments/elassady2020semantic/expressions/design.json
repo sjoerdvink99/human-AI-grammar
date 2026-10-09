@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [tool_1 extract]\n-> (corpus_keywords_1: artifact language)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [model_1 extract]\n-> (seed_concepts_1: artifact language)* + (corpus_keywords_1: artifact language)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [tool_2 expand]\n-> (concept_vectors_1: artifact numeric)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [human modify]\n-> (concept_vectors_2: artifact numeric)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [tool_1 evaluate]\n-> (concept_vectors_2: artifact numeric)* + (descriptor_scores_1: evaluation numeric)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [tool_3 translate]\n-> (word_positions_1: artifact spatial)* + (concept_vectors_2: artifact numeric)* + (descriptor_scores_1: evaluation numeric)* + (documents_1: artifact language)* + (word_embeddings_1: artifact numeric)*\n-> [tool_4 assign]\n-> (concept_hierarchy_1: artifact graph) + (word_positions_1: artifact spatial)* + (descriptor_scores_1: evaluation numeric)* + (documents_1: artifact language)*\n-> [tool_4 modify]\n-> (weighted_keywords_1: artifact numeric)* + (concept_hierarchy_1: artifact graph) + (word_positions_1: artifact spatial)* + (documents_1: artifact language)*\n-> [model_2 train]\n-> (topic_hierarchy_1: artifact graph) + (concept_hierarchy_1: artifact graph) + (word_positions_1: artifact spatial)* + (weighted_keywords_1: artifact numeric)* + (documents_1: artifact language)*\n-> [tool_4 translate]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (topic_view_1: artifact visual) + (word_positions_1: artifact spatial)* + (weighted_keywords_1: artifact numeric)* + (documents_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(topic_view_1: artifact visual) + (topic_hierarchy_1: artifact graph)\n-> [human select]\n-> (selected_topic_1: selection categorical) + (topic_hierarchy_1: artifact graph)\n-> [tool_4 select]\n-> (topic_documents_1: selection language)* + (topic_view_1: artifact visual)\n-> [human select]\n-> (selected_document_1: selection language) + (topic_view_1: artifact visual)\n-> [tool_4 extract]\n-> (document_keywords_1: artifact language)* + (topic_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual)\n-> [human select]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (selected_words_1: selection language)*\n-> [human specify]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (selected_words_1: selection language)* + (edit_action_1: instruction categorical)\n-> [tool_4 modify]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual)\n-> [tool_5 evaluate]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (quality_scores_1: evaluation numeric)*\n-> [tool_5 assign]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (recommendations_1: instruction record)*\n-> [tool_5 select]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (recommendation_1: instruction record) + (target_region_1: selection spatial)\n-> [human select]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (accepted_action_1: selection categorical)\n-> [tool_4 modify]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (concept_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (word_embeddings_1: artifact numeric)* + (word_positions_1: artifact spatial)*\n-> [human specify]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (word_embeddings_1: artifact numeric)* + (word_positions_1: artifact spatial)* + (projection_update_1: instruction categorical)\n-> [tool_3 translate]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_1: artifact visual) + (word_positions_2: artifact spatial)*\n-> [tool_4 translate]\n-> (concept_hierarchy_1: artifact graph) + (concept_view_2: artifact visual) + (word_positions_2: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (topic_view_1: artifact visual) + (weighted_keywords_1: artifact numeric)* + (documents_1: artifact language)*\n-> [human specify]\n-> (concept_hierarchy_1: artifact graph) + (topic_hierarchy_1: artifact graph) + (topic_view_1: artifact visual) + (weighted_keywords_1: artifact numeric)* + (documents_1: artifact language)* + (topic_update_1: instruction categorical)\n-> [tool_4 modify]\n-> (weighted_keywords_2: artifact numeric)* + (topic_hierarchy_1: artifact graph) + (topic_view_1: artifact visual) + (documents_1: artifact language)*\n-> [model_2 train]\n-> (topic_hierarchy_2: artifact graph) + (topic_view_1: artifact visual)\n-> [tool_4 translate]\n-> (topic_hierarchy_2: artifact graph) + (topic_view_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

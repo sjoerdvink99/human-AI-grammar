@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: artifact tabular)\n-> [tool extract]\n-> (r1_1: artifact visual)* + (r2_1: artifact tabular) + (r3_1: artifact tabular)\n-> [tool translate]\n-> (r1_1: artifact visual)* + (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact visual)\n-> [human_1 select]\n-> (r1_1: artifact visual)* + (r2_1: artifact tabular) + (r5_1: selection categorical)\n-> [human_1 specify]\n-> (r1_1: artifact visual)* + (r2_1: artifact tabular) + (r5_1: selection categorical) + (r6_1: instruction record)\n-> [tool decompose]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r5_1: selection categorical) + (r6_1: instruction record)\n-> [tool train]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record)\n-> [model assign]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r11_1: label tabular)\n-> [tool translate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r11_1: label tabular) + (r12_1: artifact visual)*\n-> [human_1 select]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r11_1: label tabular) + (r12_1: artifact visual)* + (r13_1: selection categorical) + (r14_1: selection categorical)\n-> [tool rank]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r12_1: artifact visual)* + (r15_1: artifact tabular)\n-> [human_1 select]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r12_1: artifact visual)* + (r16_1: selection visual)*\n-> [human_1 specify]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r12_1: artifact visual)* + (r17_1: instruction spatial)*\n-> [tool train]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric) + (r12_1: artifact visual)*\n-> [model assign]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric) + (r12_1: artifact visual)* + (r18_1: label tabular)\n-> [tool evaluate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric) + (r12_1: artifact visual)* + (r19_1: evaluation tabular)\n-> [tool translate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric) + (r19_1: evaluation tabular) + (r20_1: artifact visual)*\n-> [human_2 evaluate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric) + (r19_1: evaluation tabular) + (r20_1: artifact visual)* + (r21_1: evaluation language)\n-> [human_1 evaluate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r12_1: artifact visual)*\n-> [human_1 select]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r22_1: selection visual)*\n-> [tool translate]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_1: artifact numeric) + (r6_1: instruction record) + (r23_1: instruction spatial)*\n-> [tool train]\n-> (r7_1: artifact visual)* + (r8_1: artifact visual)* + (r9_1: artifact visual)* + (r2_1: artifact tabular) + (r10_2: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

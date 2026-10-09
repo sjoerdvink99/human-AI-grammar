@@ -1,0 +1,19 @@
+{
+  "name": "family-composite-stories",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Family members contribute meaningful images; a model composes them into one composite that prompts recorded stories.",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/rooms.js && node --check server/model.js && node --check server/compose.js && node --check public/app.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^1.4.4"
+  }
+}

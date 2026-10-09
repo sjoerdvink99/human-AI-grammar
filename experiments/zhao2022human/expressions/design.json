@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (ground_truth_labels_1: label categorical)*\n-> [model_1 assign]\n-> (images_1: artifact visual)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_1 decompose]\n-> (patches_1: artifact visual)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [model_1 extract]\n-> (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_2 translate]\n-> (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (layout_1: artifact spatial) + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (patch_view_1: artifact visual) + (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 evaluate]\n-> (model_metrics_1: evaluation tabular)\n-> [tool_2 translate]\n-> (model_summary_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(patch_view_1: artifact visual)\n-> [human specify]\n-> (patch_view_1: artifact visual) + (patch_filter_1: instruction record)\n-> [tool_2 select]\n-> (filtered_patches_1: selection visual)*\n-> [human select]\n-> (selected_examples_1: selection visual)*\n-> [human specify]\n-> (selected_examples_1: selection visual)* + (concept_name_1: instruction language)\n-> [human assign]\n-> (concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [tool_3 expand]\n-> (augmented_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [model_1 extract]\n-> (augmented_embeddings_1: artifact numeric)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [model_2 train]\n-> (concept_extractor_1: artifact numeric) + (embeddings_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (concept_extractor_1: artifact numeric) + (concept_scores_1: evaluation numeric)*\n-> [tool_2 compose]\n-> (concept_extractor_1: artifact numeric) + (concept_scores_1: evaluation numeric)* + (scored_view_1: artifact visual)\n-> [human specify]\n-> (confidence_filter_1: instruction record) + (scored_view_1: artifact visual) + (concept_extractor_1: artifact numeric)\n-> [tool_2 select]\n-> (candidate_patches_1: selection visual)* + (concept_extractor_1: artifact numeric)\n-> [human evaluate]\n-> (candidate_patches_1: selection visual)* + (concept_judgment_1: evaluation language) + (concept_extractor_1: artifact numeric)\n-> [human assign]\n-> (concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_scores_1: evaluation numeric)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 select]\n-> (concept_patches_1: selection visual)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_1 extract]\n-> (concept_images_1: artifact visual)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 evaluate]\n-> (concept_images_1: artifact visual)* + (tcav_scores_1: evaluation numeric)* + (confusion_matrix_1: evaluation tabular)\n-> [tool_2 compose]\n-> (analysis_view_1: artifact visual) + (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)\n-> [human evaluate]\n-> (diagnosis_1: evaluation language) + (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)\n-> [human specify]\n-> (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular) + (comparison_model_1: instruction record)\n-> [model_3 assign]\n-> (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular) + (comparison_predictions_1: label categorical)*\n-> [tool_4 evaluate]\n-> (confusion_matrix_1: evaluation tabular) + (other_confusion_matrix_1: evaluation tabular)\n-> [tool_4 evaluate]\n-> (difference_matrix_1: evaluation tabular)\n-> [tool_2 translate]\n-> (comparison_view_1: artifact visual)\n-> [human evaluate]\n-> (comparison_judgment_1: evaluation language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

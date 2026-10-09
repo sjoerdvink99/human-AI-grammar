@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial) + (r2_1: artifact record)*\n-> [tool_1 modify]\n-> (r1_2: artifact spatial) + (r2_1: artifact record)*\n-> [tool_2 extract]\n-> (r1_2: artifact spatial) + (r2_1: artifact record)* + (r3_1: instruction numeric)\n-> [tool_2 decompose]\n-> (r1_2: artifact spatial) + (r2_1: artifact record)* + (r3_1: instruction numeric) + (r4_1: artifact spatial)*\n-> [tool_2 match]\n-> (r1_2: artifact spatial) + (r3_1: instruction numeric) + (r4_1: artifact spatial)* + (r5_1: artifact record)*\n-> [tool_2 assign]\n-> (r1_2: artifact spatial) + (r3_1: instruction numeric) + (r4_1: artifact spatial)* + (r6_1: label categorical)*\n-> [human modify]\n-> (r1_2: artifact spatial) + (r3_1: instruction numeric) + (r4_1: artifact spatial)* + (r6_2: label categorical)*\n-> [human specify]\n-> (r1_2: artifact spatial) + (r4_1: artifact spatial)* + (r6_2: label categorical)* + (r7_1: instruction language)\n-> [model modify]~\n-> (r1_2: artifact spatial) + (r1_3: artifact spatial)\n-> [tool_3 translate]\n-> (r1_2: artifact spatial) + (r1_3: artifact spatial) + (r8_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact spatial) + (r2_1: artifact record)* + (r3_1: instruction numeric) + (r4_1: artifact spatial)*\n-> [human modify]\n-> (r1_2: artifact spatial) + (r2_1: artifact record)* + (r3_2: instruction numeric)\n-> [tool_2 decompose]\n-> (r1_2: artifact spatial) + (r2_1: artifact record)* + (r3_2: instruction numeric) + (r4_2: artifact spatial)*\n-> [tool_2 match]\n-> (r1_2: artifact spatial) + (r3_2: instruction numeric) + (r4_2: artifact spatial)* + (r5_2: artifact record)*\n-> [tool_2 assign]\n-> (r1_2: artifact spatial) + (r4_2: artifact spatial)* + (r9_1: label categorical)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

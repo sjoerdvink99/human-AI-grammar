@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — notebook to slides</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X <span>notebook → outline → slides</span></h1>
+    <div class="header-actions">
+      <label class="btn">Open .ipynb<input id="file-input" type="file" accept=".ipynb,application/json" hidden /></label>
+      <button id="load-sample" class="btn ghost">Load sample notebook</button>
+      <button id="reset" class="btn ghost" title="Clear everything">Reset</button>
+    </div>
+    <div id="status" class="status"></div>
+  </header>
+
+  <main>
+    <!-- Column 1: notebook_cells + notebook_overview (process 1, 5, 8) -->
+    <section id="notebook-pane" class="pane">
+      <div class="pane-head">
+        <h2>Notebook</h2>
+        <button id="re-keywords" class="btn small ghost" title="Run keyword extraction again">↻ keywords</button>
+      </div>
+      <div id="overview" class="overview"></div>
+      <div id="selection-bar" class="selection-bar" hidden></div>
+      <div id="cells" class="cells"></div>
+    </section>
+
+    <!-- Column 2: outline (processes 2, 3, 4, 6) -->
+    <section id="outline-pane" class="pane">
+      <div class="pane-head"><h2>Outline</h2></div>
+      <div id="outline" class="outline"></div>
+      <div class="outline-add">
+        <input id="new-section" placeholder="New section title…" />
+        <button id="add-section" class="btn small">Add section</button>
+      </div>
+
+      <details id="topics-panel" class="panel" open>
+        <summary>Topic suggestions</summary>
+        <div id="topics"></div>
+      </details>
+
+      <details id="options-panel" class="panel" open>
+        <summary>Generate slides</summary>
+        <form id="slide-options" class="options">
+          <label>Text style
+            <select name="style"><option value="concise">Concise phrases</option><option value="detailed">Detailed sentences</option></select>
+          </label>
+          <label>Max bullets per slide <input name="maxBullets" type="number" min="1" max="8" value="4" /></label>
+          <label>Audience <input name="audience" placeholder="e.g. product managers" /></label>
+          <button class="btn" type="submit" id="generate">Generate slides from outline</button>
+          <p class="hint">Each leaf of the outline becomes one slide.</p>
+        </form>
+      </details>
+    </section>
+
+    <!-- Column 3: slides (processes 4, 5, 7, 8) -->
+    <section id="slides-pane" class="pane">
+      <div class="pane-head"><h2>Slides</h2><span id="slide-count" class="muted"></span></div>
+      <div id="slides" class="slides"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

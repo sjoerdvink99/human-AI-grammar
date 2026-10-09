@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(available_apps_1: artifact language)* + (other_users_data_1: artifact tabular)\n-> [human select]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular)\n-> [tool_1 extract]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (usage_context_1: artifact tabular)\n-> [tool_2 extract]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular)\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular) + (label_prompt_1: instruction language)\n-> [human assign]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular) + (overuse_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular)\n-> [model train]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)\n-> [tool_1 extract]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_context_1: artifact record)\n-> [tool_2 extract]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record)\n-> [model assign]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical)\n-> [tool_3 evaluate]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (feature_importances_1: evaluation numeric)\n-> [tool_3 translate]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (explanations_1: artifact record)*\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (explanations_1: artifact record)* + (intervention_1: instruction record)\n-> [human assign]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (intervention_1: instruction record) + (feedback_1: label categorical)\n-> [human specify]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (feedback_1: label categorical) + (user_response_1: instruction record)\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (feedback_1: label categorical) + (app_access_1: artifact categorical)\n-> [tool_2 compose]\n-> (monitored_apps_1: selection language)* + (training_data_2: artifact tabular) + (overuse_model_1: artifact formal)\n-> [model train]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(intervention_1: instruction record) + (explanations_1: artifact record)*\n-> [human select]\n-> (explanations_1: artifact record)* + (detail_request_1: selection categorical)\n-> [tool_4 extract]\n-> (explanation_details_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(usage_context_1: artifact tabular)\n-> [tool_4 extract]\n-> (app_usage_history_1: artifact record)*\n-> [human assign]\n-> (retrospective_labels_1: label categorical)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

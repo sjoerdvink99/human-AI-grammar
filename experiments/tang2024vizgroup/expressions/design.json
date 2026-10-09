@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(code_submissions_1: artifact record)* + (chat_messages_1: artifact record)*\n-> [tool_1 execute]\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)*\n-> [model_1 assign]\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)* + (message_categories_1: label categorical)*\n-> [model_1 generate]~\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)* + (message_categories_1: label categorical)* + (group_discussion_summaries_1: artifact language)*\n-> [tool_3 compose]\n-> (live_metrics_1: artifact tabular) + (group_discussion_summaries_1: artifact language)* + (chat_messages_1: artifact record)* + (test_results_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chat_messages_1: artifact record)*\n-> [model_2 translate]\n-> (conversation_embeddings_1: artifact numeric)*\n-> [tool_2 assign]\n-> (topic_clusters_1: label categorical)*\n-> [model_1 generate]~\n-> (cluster_summaries_1: artifact language)*\n-> [tool_3 match]\n-> (conversation_topics_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(live_metrics_1: artifact tabular) + (conversation_topics_1: label language)* + (group_discussion_summaries_1: artifact language)*\n-> [tool_3 translate]\n-> (dashboard_1: artifact visual)\n-> [human specify]\n-> (dashboard_1: artifact visual) + (view_mode_1: instruction categorical)\n-> [tool_3 translate]\n-> (dashboard_view_1: artifact visual)\n-> [human select]\n-> (dashboard_view_1: artifact visual) + (focus_1: selection spatial)\n-> [tool_3 translate]\n-> (focused_dashboard_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dashboard_view_1: artifact visual) + (live_metrics_1: artifact tabular)\n-> [human select]\n-> (dashboard_view_1: artifact visual) + (live_metrics_1: artifact tabular) + (interaction_focus_1: selection record)\n-> [tool_3 compose]\n-> (interaction_suggestions_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chat_messages_1: artifact record)* + (test_results_1: artifact record)* + (live_metrics_1: artifact tabular) + (conversation_topics_1: label language)*\n-> [tool_3 compose]\n-> (student_histories_1: artifact record)*\n-> [model_1 evaluate]~\n-> (identified_issues_1: evaluation record)*\n-> [model_1 evaluate]~\n-> (ranked_issues_1: evaluation record)*\n-> [tool_3 select]\n-> (top_issues_1: selection record)*\n-> [model_1 generate]~\n-> (common_issue_summary_1: artifact language)\n-> [model_1 assign]\n-> (common_issue_summary_1: artifact language) + (issue_attributes_1: label categorical)*\n-> [tool_3 compose]\n-> (historic_suggestions_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(interaction_suggestions_1: instruction record)* + (historic_suggestions_1: instruction record)*\n-> [human select]\n-> (selected_suggestion_1: selection record)\n-> [human modify]\n-> (notification_configuration_1: instruction record)\n-> [tool_3 execute]\n-> (active_notifications_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dashboard_view_1: artifact visual)\n-> [human specify]\n-> (manual_notification_configuration_1: instruction record)\n-> [tool_3 execute]\n-> (manual_notifications_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(active_notifications_1: instruction record)* + (manual_notifications_1: instruction record)* + (live_metrics_1: artifact tabular) + (student_histories_1: artifact record)*\n-> [tool_3 extract]\n-> (tracker_counts_1: artifact tabular)\n-> [tool_3 translate]\n-> (tracker_charts_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(active_notifications_1: instruction record)* + (manual_notifications_1: instruction record)* + (live_metrics_1: artifact tabular) + (student_histories_1: artifact record)*\n-> [tool_3 evaluate]\n-> (alert_matches_1: selection record)*\n-> [tool_3 translate]\n-> (alert_notifications_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

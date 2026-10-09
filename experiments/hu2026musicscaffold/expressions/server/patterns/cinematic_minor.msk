@@ -1,0 +1,9 @@
+@name cinematic_minor
+@tags cinematic epic dramatic tense orchestral film strings dark
+@tempo 80
+@key D
+@mode minor
+@meter 4/4
+track strings wave=sawtooth vel=0.4: [D3,F3,A3]:4 | [A#2,D3,F3]:4 | [G2,A#2,D3]:4 | [A2,C#3,E3]:4 |
+track ostinato wave=triangle vel=0.55: D3:0.5 A3:0.5 D4:0.5 A3:0.5 D3:0.5 A3:0.5 D4:0.5 A3:0.5 | A#2:0.5 F3:0.5 A#3:0.5 F3:0.5 A#2:0.5 F3:0.5 A#3:0.5 F3:0.5 | G2:0.5 D3:0.5 G3:0.5 D3:0.5 G2:0.5 D3:0.5 G3:0.5 D3:0.5 | A2:0.5 E3:0.5 A3:0.5 E3:0.5 A2:0.5 E3:0.5 A3:0.5 E3:0.5 |
+track melody wave=sine vel=0.7: A4:3 F4:1 | D5:2 C5:1 A#4:1 | A#4:2 G4:1 A4:1 | A4:4 |

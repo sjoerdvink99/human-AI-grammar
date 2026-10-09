@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(damaged_image_1: artifact visual) + (mask_1: selection spatial)\n-> [model train]\n-> (damaged_image_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [human generate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_layer_1: artifact visual)\n-> [human specify]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_layer_1: artifact visual) + (paint_iterations_1: instruction numeric)\n-> [tool compose]\n-> (painted_image_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_iterations_1: instruction numeric)\n-> [model train]\n-> (painted_image_1: artifact visual) + (mask_1: selection spatial) + (generator_2: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [human modify]\n-> (restoration_1: artifact visual) + (mask_2: selection spatial) + (generator_1: artifact numeric)\n-> [human specify]\n-> (restoration_1: artifact visual) + (mask_2: selection spatial) + (generator_1: artifact numeric) + (mask_iterations_1: instruction numeric)\n-> [model train]\n-> (mask_2: selection spatial) + (generator_2: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(restoration_1: artifact visual)\n-> [human select]\n-> (restoration_1: artifact visual) + (export_choice_1: instruction categorical)\n-> [tool execute]\n-> (exported_image_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

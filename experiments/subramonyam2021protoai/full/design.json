@@ -1,0 +1,43 @@
+{
+  "name": "System X",
+  "goal": "Model-informed prototyping of an AI-powered interface, covering model configuration and simulation, instance-based interface design, data-driven previews, and iterative analysis and repair. Also includes the alternative workflow for drafting desired model behavior.",
+  "description": "tool is a web-based prototyping environment that lets designers run machine learning models on example data, incorporate model outputs into interface designs, and automatically preview those designs across different inputs. Designers can inspect model failures and iteratively revise interface states, data transformations, and error-recovery mechanisms. Actors: model = machine learning model; tool = web-based interface prototyping application.",
+  "processes": [
+    {
+      "name": "Configure and simulate model",
+      "description": "The designer selects an available model, imports example inputs and ground-truth labels, and maps spreadsheet columns to the model's required inputs. Running the model adds the model's outputs, such as confidence scores, flags, and explanations, to the data table.",
+      "rawExpression": "(model_catalog_1: artifact record)* + (persona_data_1: artifact tabular)\n-> [human select]\n-> (model_choice_1: selection categorical) + (persona_data_1: artifact tabular)\n-> [human specify]\n-> (model_choice_1: selection categorical) + (persona_data_1: artifact tabular) + (input_mapping_1: instruction record)\n-> [model evaluate]\n-> (model_data_1: artifact tabular)"
+    },
+    {
+      "name": "Design interface by instance",
+      "description": "After obtaining model outputs, the designer selects a data context and a particular example, then constructs an interface wireframe using the selected example and model output values. The designer adds interface controls and can include the model's confidence score as an explanation overlay.",
+      "rawExpression": "(model_data_1: artifact tabular)\n-> [human select]\n-> (model_data_1: artifact tabular) + (instance_1: selection record)\n-> [human compose]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial)"
+    },
+    {
+      "name": "Preview, analyze, and repair interface",
+      "description": "After the initial wireframe is created, tool renders it across the imported examples and automatically tags false positives and false negatives using ground-truth labels. The designer inspects failures, defines a calculated condition for problematic inputs, and revises the interface with conditional guidance and a manual fallback option. The designer can repeat this process to address further breakdowns.",
+      "rawExpression": "(model_data_1: artifact tabular) + (prototype_1: artifact spatial)\n-> [tool translate]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (previews_1: artifact visual)*\n-> [tool assign]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (previews_1: artifact visual)* + (error_tags_1: label tabular)\n-> [human evaluate]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (diagnosis_1: evaluation language)\n-> [human specify]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (condition_1: instruction record)\n-> [tool execute]\n-> (model_data_2: artifact tabular) + (prototype_1: artifact spatial) + (condition_1: instruction record)\n-> [human modify]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial)"
+    },
+    {
+      "name": "Specify desired model behavior",
+      "description": "When no implemented model is available, the designer can enter desired model outputs for example inputs directly into the spreadsheet. These outputs serve as specifications of the intended model behavior that can be shared with the engineering team.",
+      "rawExpression": "(persona_data_1: artifact tabular)\n-> [human specify]\n-> (persona_data_1: artifact tabular) + (desired_outputs_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "model_catalog": "the machine learning models available to run",
+    "persona_data": "a spreadsheet of example inputs with ground-truth labels",
+    "model_choice": "the model the designer picks",
+    "input_mapping": "which spreadsheet columns feed each required model input",
+    "model_data": "the example data with model outputs added as columns",
+    "instance": "the example row the designer designs around",
+    "prototype": "an interface wireframe bound to data and model output values",
+    "previews": "the wireframe rendered for each example in the data",
+    "error_tags": "false-positive and false-negative tags for each example",
+    "diagnosis": "the designer's notes on why the interface fails",
+    "condition": "a calculated rule flagging problematic inputs",
+    "desired_outputs": "model outputs the designer enters by hand as a specification"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)*\n-> [tool_1 translate]\n-> (r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)* + (r4_1: artifact numeric)*\n-> [model translate]\n-> (r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)* + (r5_1: artifact audio)*\n-> [tool_1 modify]\n-> (r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)* + (r6_1: artifact audio)*\n-> [human select]\n-> (r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)* + (r7_1: selection record)*\n-> [tool_2 compose]\n-> (r1_1: artifact visual)* + (r2_1: artifact language)* + (r3_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)*\n-> [human assign]\n-> (r1_1: artifact visual)* + (r8_1: label language)*\n-> [human evaluate]\n-> (r1_1: artifact visual)* + (r8_1: label language)* + (r9_1: evaluation record)*\n-> [human assign]\n-> (r1_1: artifact visual)* + (r8_2: label language)* + (r9_1: evaluation record)*\n-> [tool_2 modify]\n-> (r1_1: artifact visual)* + (r8_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact audio)*\n-> [human assign]\n-> (r6_1: artifact audio)* + (r10_1: label language)*\n-> [human evaluate]\n-> (r6_1: artifact audio)* + (r10_1: label language)* + (r11_1: evaluation record)*\n-> [human assign]\n-> (r6_1: artifact audio)* + (r10_2: label language)* + (r11_1: evaluation record)*\n-> [tool_2 modify]\n-> (r6_1: artifact audio)* + (r10_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: label language)* + (r10_1: label language)* + (r12_1: label language)*\n-> [human select]\n-> (r13_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r13_1: selection language)*\n-> [human evaluate]\n-> (r14_1: evaluation tabular)\n-> [tool_2 compose]\n-> (r15_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact audio)* + (r13_1: selection language)*\n-> [human evaluate]\n-> (r16_1: evaluation tabular)\n-> [tool_2 compose]\n-> (r17_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r15_1: evaluation tabular)\n-> [tool_3 extract]\n-> (r18_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r3_1: artifact record)*\n-> [human select]\n-> (r19_1: selection record) + (r3_1: artifact record)*\n-> [tool_3 match]\n-> (r20_1: artifact record)* + (r21_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r18_1: artifact numeric) + (r15_1: evaluation tabular) + (r3_1: artifact record)*\n-> [human specify]\n-> (r22_1: instruction numeric) + (r18_1: artifact numeric) + (r15_1: evaluation tabular) + (r3_1: artifact record)*\n-> [tool_3 match]\n-> (r23_1: artifact record)* + (r24_1: evaluation numeric)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

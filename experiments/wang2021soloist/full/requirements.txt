@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+numpy
+scipy
+imageio-ffmpeg
+python-multipart
+pytest

@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "Iterative crowd-based voice matching, iterative open-ended tag labeling, perceptual attribute rating, and interactive voice prediction. Independent validation and control experiments are excluded.",
+  "description": "the system combines human-guided voice synthesis, open-ended perceptual labeling, and similarity-based retrieval to create and recommend synthetic voices that match robot appearances. An interactive prediction tool lets designers find suitable voice configurations using existing robots or perceptual attributes. Actors: model = text-to-speech model; tool_1 = voice synthesis preprocessing and audio effects pipeline; tool_2 = adaptive human-in-the-loop experiment framework; tool_3 = factor analysis and similarity-based voice retrieval software.",
+  "processes": [
+    {
+      "name": "Match voices to robots",
+      "description": "Participants view robot images and adjust one voice parameter at a time while listening to synthesized speech. model generates the speech, an audio processing pipeline applies speed changes and effects, and the median of five participants' choices, or majority vote for effect selection, determines the next configuration. The process repeats across voice dimensions for 15 or 16 iterations per robot.",
+      "rawExpression": "(robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)*\n-> [tool_1 translate]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (speaker_embeddings_1: artifact numeric)*\n-> [model translate]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (speech_1: artifact audio)*\n-> [tool_1 modify]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (voices_1: artifact audio)*\n-> [human select]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (slider_choices_1: selection record)*\n-> [tool_2 compose]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)*"
+    },
+    {
+      "name": "Label robot images",
+      "description": "Participants view robot images and propose descriptive tags. Subsequent participants rate existing tags, flag inappropriate ones, and add new tags; the system removes tags after two flags. The process repeats until ten participants have annotated each robot.",
+      "rawExpression": "(robot_images_1: artifact visual)*\n-> [human assign]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)*\n-> [human evaluate]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)* + (image_tag_feedback_1: evaluation record)*\n-> [human assign]\n-> (robot_images_1: artifact visual)* + (image_tags_2: label language)* + (image_tag_feedback_1: evaluation record)*\n-> [tool_2 modify]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)*"
+    },
+    {
+      "name": "Label robot voices",
+      "description": "Participants listen to the matched robot voices and propose descriptive tags. Subsequent participants rate existing tags, flag inappropriate ones, and add new descriptions; the system updates the available tags. The process repeats until ten participants have annotated each voice.",
+      "rawExpression": "(voices_1: artifact audio)*\n-> [human assign]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)*\n-> [human evaluate]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)* + (voice_tag_feedback_1: evaluation record)*\n-> [human assign]\n-> (voices_1: artifact audio)* + (voice_tags_2: label language)* + (voice_tag_feedback_1: evaluation record)*\n-> [tool_2 modify]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)*"
+    },
+    {
+      "name": "Select perceptual attributes",
+      "description": "After collecting tags for the robot images and voices, the researchers compare them with attributes from the literature and select 40 descriptors for subsequent ratings. The selection combines 26 overlapping attributes with seven salient descriptors from each modality.",
+      "rawExpression": "(image_tags_1: label language)* + (voice_tags_1: label language)* + (literature_labels_1: label language)*\n-> [human select]\n-> (attributes_1: selection language)*"
+    },
+    {
+      "name": "Rate robot appearances",
+      "description": "Participants view robot images and rate their perceived attributes using five-point sliders. Each participant rates five randomly selected attributes, and the responses are combined into ratings across the 40 descriptors for all robots.",
+      "rawExpression": "(robot_images_1: artifact visual)* + (attributes_1: selection language)*\n-> [human evaluate]\n-> (image_ratings_raw_1: evaluation tabular)\n-> [tool_2 compose]\n-> (image_ratings_1: evaluation tabular)"
+    },
+    {
+      "name": "Rate robot voices",
+      "description": "Participants listen to the matched robot voices and rate them on five randomly selected perceptual attributes using five-point sliders. The responses are combined into ratings across the same 40 descriptors for all voices.",
+      "rawExpression": "(voices_1: artifact audio)* + (attributes_1: selection language)*\n-> [human evaluate]\n-> (voice_ratings_raw_1: evaluation tabular)\n-> [tool_2 compose]\n-> (voice_ratings_1: evaluation tabular)"
+    },
+    {
+      "name": "Derive perceptual factors",
+      "description": "After the image ratings have been collected, the system applies factor analysis with Varimax rotation to the 40-dimensional ratings. Seven factors are extracted to provide a lower-dimensional perceptual space for the interactive voice prediction tool.",
+      "rawExpression": "(image_ratings_1: evaluation tabular)\n-> [tool_3 extract]\n-> (perceptual_factors_1: artifact numeric)"
+    },
+    {
+      "name": "Find voices using a similar robot",
+      "description": "A designer searches the existing robot images and selects one that visually resembles their target robot. The prediction tool retrieves similar voice configurations from the matched voices and presents candidates with similarity scores that can be downloaded.",
+      "rawExpression": "(robot_images_1: artifact visual)* + (voice_configs_1: artifact record)*\n-> [human select]\n-> (selected_robot_1: selection record) + (voice_configs_1: artifact record)*\n-> [tool_3 match]\n-> (visual_voice_candidates_1: artifact record)* + (visual_similarities_1: evaluation numeric)*"
+    },
+    {
+      "name": "Find voices using perceptual attributes",
+      "description": "A designer adjusts sliders representing seven perceptual factors to describe the intended robot. The prediction tool compares that profile with the rated robots and retrieves suitable voice configurations with similarity scores that can be downloaded.",
+      "rawExpression": "(perceptual_factors_1: artifact numeric) + (image_ratings_1: evaluation tabular) + (voice_configs_1: artifact record)*\n-> [human specify]\n-> (target_profile_1: instruction numeric) + (perceptual_factors_1: artifact numeric) + (image_ratings_1: evaluation tabular) + (voice_configs_1: artifact record)*\n-> [tool_3 match]\n-> (profile_voice_candidates_1: artifact record)* + (profile_similarities_1: evaluation numeric)*"
+    }
+  ],
+  "representations": {
+    "robot_images": "pictures of different robots",
+    "sentences": "the text sentences the voices speak",
+    "voice_configs": "parameter settings of a synthetic voice, including speed and effects",
+    "speaker_embeddings": "speaker vectors controlling the synthesized voice identity",
+    "speech": "audio of a sentence synthesized with a voice configuration",
+    "voices": "the final voice configuration matched to each robot, as audio",
+    "slider_choices": "participants' chosen values for the one parameter being adjusted",
+    "image_tags": "descriptive words participants propose for a robot image",
+    "image_tag_feedback": "ratings and flags participants give existing image tags",
+    "voice_tags": "descriptive words participants propose for a robot voice",
+    "voice_tag_feedback": "ratings and flags participants give existing voice tags",
+    "literature_labels": "perceptual attributes of robots and voices from prior research",
+    "attributes": "the selected set of descriptors used for ratings",
+    "image_ratings_raw": "individual participants' slider ratings of robot images",
+    "image_ratings": "aggregated attribute ratings per robot image",
+    "voice_ratings_raw": "individual participants' slider ratings of robot voices",
+    "voice_ratings": "aggregated attribute ratings per robot voice",
+    "perceptual_factors": "a low-dimensional factor space derived from the image ratings",
+    "selected_robot": "the existing robot a designer picks as resembling their own",
+    "visual_voice_candidates": "voice configurations retrieved for robots similar to the selection",
+    "visual_similarities": "similarity scores of those candidates",
+    "target_profile": "factor slider values describing the intended robot",
+    "profile_voice_candidates": "voice configurations retrieved for robots matching the profile",
+    "profile_similarities": "similarity scores of those candidates"
+  },
+  "references": [],
+  "images": []
+}

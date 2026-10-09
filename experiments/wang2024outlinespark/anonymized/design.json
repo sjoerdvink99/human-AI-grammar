@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)*\n-> [model extract]~\n-> (r1_1: artifact multimodal)* + (r2_1: artifact language)*\n-> [tool compose]\n-> (r1_1: artifact multimodal)* + (r2_1: artifact language)* + (r3_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r3_1: artifact visual)\n-> [human specify]\n-> (r1_1: artifact multimodal)* + (r3_1: artifact visual) + (r4_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r4_1: artifact graph)\n-> [model extract]~\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r5_1: artifact language)*\n-> [human specify]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r5_1: artifact language)* + (r6_1: instruction record)\n-> [model select]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r7_1: selection language)*\n-> [human select]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r8_1: selection language)\n-> [tool modify]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r4_1: artifact graph)\n-> [human specify]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r9_1: instruction record)\n-> [tool translate]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r9_1: instruction record) + (r10_1: artifact record)*\n-> [model match]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r10_1: artifact record)* + (r11_1: selection record)* + (r12_1: evaluation numeric)*\n-> [model translate]~\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_1: selection record)* + (r12_1: evaluation numeric)* + (r13_1: artifact language)*\n-> [tool compose]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_1: selection record)* + (r14_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_1: selection record)* + (r14_1: artifact visual)*\n-> [human modify]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_2: selection record)* + (r14_1: artifact visual)*\n-> [model translate]~\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_2: selection record)* + (r14_1: artifact visual)* + (r13_2: artifact language)*\n-> [tool modify]\n-> (r1_1: artifact multimodal)* + (r4_1: artifact graph) + (r11_2: selection record)* + (r14_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact graph) + (r14_2: artifact visual)*\n-> [human modify]\n-> (r4_2: artifact graph) + (r14_2: artifact visual)*\n-> [tool modify]\n-> (r4_2: artifact graph) + (r14_3: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_2: artifact graph) + (r14_3: artifact visual)*\n-> [human modify]\n-> (r4_2: artifact graph) + (r14_4: artifact visual)*\n-> [tool modify]\n-> (r4_3: artifact graph) + (r14_4: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)* + (r3_1: artifact visual)\n-> [human select]\n-> (r1_1: artifact multimodal)* + (r15_1: selection record)*\n-> [model translate]~\n-> (r1_1: artifact multimodal)* + (r15_1: selection record)* + (r13_3: artifact language)*\n-> [tool compose]\n-> (r16_1: artifact language) + (r17_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(watch_history_1: artifact record)\n-> [tool_1 extract]\n-> (video_urls_1: artifact language)*\n-> [tool_1 extract]\n-> (video_ids_1: artifact language)*\n-> [tool_2 execute]\n-> (video_metadata_1: artifact record)*\n-> [tool_1 compose]\n-> (weekly_metadata_1: artifact record)\n-> [model_1 generate]~\n-> (summary_1: artifact language)\n-> [model_1 expand]~\n-> (summary_1: artifact language) + (image_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (summary_1: artifact language) + (image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (correction_1: instruction language)\n-> [model_2 modify]~\n-> (image_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(summary_1: artifact language) + (image_1: artifact visual)\n-> [tool_1 select]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_1: artifact language)\n-> [human specify]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_2: artifact language)\n-> [model_1 generate]~\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_2: artifact language) + (followup_1: instruction language)\n-> [human specify]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_3: artifact language)\n-> [tool_1 select]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_1: artifact language)\n-> [model_1 generate]~\n-> (session_summary_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(session_summary_1: artifact language)\n-> [human specify]\n-> (session_summary_1: artifact language) + (chat_message_1: instruction language)\n-> [model_1 generate]~\n-> (session_summary_1: artifact language) + (chat_reply_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

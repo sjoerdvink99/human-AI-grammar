@@ -1,0 +1,77 @@
+{
+  "name": "System X",
+  "goal": "Generation and interactive editing of text, code, and SVG images, including localized and global edits, object references, reusable commands, and reversible operations.",
+  "description": "tool combines natural-language prompting with direct manipulation of generated text, code, and vector images. Users can select objects to constrain edits, drag objects into prompts as references, reuse previous prompts as commands, and undo or redo modifications. Actors: model = language model; tool = interactive interface for prompt construction, object rendering, reusable commands, and undo and redo.",
+  "processes": [
+    {
+      "name": "Generate text",
+      "description": "The user enters a natural-language prompt, and model generates a text artifact. tool displays the result as an editable document that remains visible during subsequent interactions.",
+      "rawExpression": "(text_instruction_1: instruction language)\n-> [model generate]~\n-> (text_1: artifact language)"
+    },
+    {
+      "name": "Localized text editing",
+      "description": "The user selects a passage in the document and describes a modification. tool constructs a contextual prompt that asks model to rewrite only the selected passage, then inserts the response into the original document without changing the surrounding text. The same mechanism supports localized code editing.",
+      "rawExpression": "(text_1: artifact language)\n-> [human select]\n-> (text_1: artifact language) + (span_1: selection language)\n-> [human specify]\n-> (text_1: artifact language) + (span_1: selection language) + (local_instruction_1: instruction language)\n-> [tool compose]\n-> (text_1: artifact language) + (localized_prompt_1: instruction language)\n-> [model modify]~\n-> (text_1: artifact language) + (replacement_1: artifact language)\n-> [tool compose]\n-> (text_2: artifact language)"
+    },
+    {
+      "name": "Refer to text inside a prompt",
+      "description": "The user writes an instruction and drags specific words or passages from the document into the prompt. tool identifies those references by inserting unique delimiters into the source text and constructs an instruction using the delimiters. model then modifies the document according to the referenced objects.",
+      "rawExpression": "(text_2: artifact language)\n-> [human specify]\n-> (text_2: artifact language) + (reference_instruction_1: instruction language)\n-> [human select]\n-> (text_2: artifact language) + (reference_instruction_1: instruction language) + (referents_1: selection language)*\n-> [tool compose]\n-> (text_2: artifact language) + (referential_prompt_1: instruction language)\n-> [model modify]~\n-> (text_3: artifact language)"
+    },
+    {
+      "name": "Global text editing",
+      "description": "Without selecting any specific passage, the user enters an instruction that applies to the entire document, such as converting all sentences to the future tense. model rewrites the complete document, and tool displays the updated content.",
+      "rawExpression": "(text_3: artifact language)\n-> [human specify]\n-> (text_3: artifact language) + (global_instruction_1: instruction language)\n-> [model modify]~\n-> (text_4: artifact language)"
+    },
+    {
+      "name": "Undo and redo modifications",
+      "description": "After editing an artifact, the user can invoke undo to restore its previous content and redo to reapply the modification. tool performs these operations on saved states without requiring another model prompt.",
+      "rawExpression": "(text_4: artifact language)\n-> [tool modify]\n-> (text_5: artifact language)\n-> [tool modify]\n-> (text_6: artifact language)"
+    },
+    {
+      "name": "Generate and render a vector image",
+      "description": "The user describes an image, and model generates SVG code. tool ensures that SVG elements have unique identifiers and renders the code as a vector image whose individual elements can be selected and referenced.",
+      "rawExpression": "(image_instruction_1: instruction language)\n-> [model generate]~\n-> (svg_1: artifact formal)\n-> [tool modify]\n-> (svg_2: artifact formal)\n-> [tool translate]\n-> (svg_2: artifact formal) + (drawing_1: artifact visual)"
+    },
+    {
+      "name": "Localized vector image editing",
+      "description": "The user selects one or more elements in the rendered vector image and enters an instruction, such as applying a color gradient. tool constructs a prompt that identifies the selected SVG elements and constrains the requested changes. model modifies the SVG code, which tool renders as an updated image.",
+      "rawExpression": "(svg_2: artifact formal) + (drawing_1: artifact visual)\n-> [human select]\n-> (svg_2: artifact formal) + (drawing_1: artifact visual) + (shapes_1: selection spatial)*\n-> [human specify]\n-> (svg_2: artifact formal) + (shapes_1: selection spatial)* + (image_edit_instruction_1: instruction language)\n-> [tool compose]\n-> (svg_2: artifact formal) + (image_edit_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_3: artifact formal)\n-> [tool translate]\n-> (svg_3: artifact formal) + (drawing_2: artifact visual)"
+    },
+    {
+      "name": "Refer to objects and locations in an image prompt",
+      "description": "The user types an instruction such as drawing a line from one location to another, then drags objects or locations from the image into the prompt. tool replaces these references with SVG element identifiers or coordinates and constructs a prompt for model, which modifies the SVG code. The updated code is rendered as an image.",
+      "rawExpression": "(svg_3: artifact formal) + (drawing_2: artifact visual)\n-> [human specify]\n-> (svg_3: artifact formal) + (drawing_2: artifact visual) + (draw_instruction_1: instruction language)\n-> [human select]\n-> (svg_3: artifact formal) + (draw_instruction_1: instruction language) + (locations_1: selection spatial)*\n-> [tool compose]\n-> (svg_3: artifact formal) + (draw_instruction_1: instruction language) + (svg_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_4: artifact formal) + (draw_instruction_1: instruction language)\n-> [tool translate]\n-> (svg_4: artifact formal) + (drawing_3: artifact visual) + (draw_instruction_1: instruction language)"
+    },
+    {
+      "name": "Reuse a prompt as a command",
+      "description": "After a prompt has been executed, tool abstracts its object references into placeholders and adds the resulting command to a toolbar. The user activates the command and selects new objects or locations, which tool inserts into the stored prompt before invoking model. The resulting modification is rendered, and the command remains available for further use.",
+      "rawExpression": "(svg_4: artifact formal) + (drawing_3: artifact visual) + (draw_instruction_1: instruction language)\n-> [tool translate]\n-> (svg_4: artifact formal) + (drawing_3: artifact visual) + (command_1: instruction language)\n-> [human select]\n-> (svg_4: artifact formal) + (command_1: instruction language) + (locations_2: selection spatial)*\n-> [tool compose]\n-> (svg_4: artifact formal) + (command_1: instruction language) + (reused_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_5: artifact formal) + (command_1: instruction language)\n-> [tool translate]\n-> (svg_5: artifact formal) + (drawing_4: artifact visual) + (command_1: instruction language)"
+    }
+  ],
+  "representations": {
+    "text_instruction": "the user's prompt asking for a text",
+    "text": "the generated, editable text document",
+    "span": "a passage the user selects in the document",
+    "local_instruction": "the user's instruction for changing the selected passage",
+    "localized_prompt": "a constructed prompt asking to rewrite only the selection",
+    "replacement": "the rewritten passage inserted back into the document",
+    "reference_instruction": "an instruction with words dragged in from the document",
+    "referents": "the document passages dragged into the prompt",
+    "referential_prompt": "a prompt marking the referenced passages with delimiters",
+    "global_instruction": "an instruction applying to the whole document",
+    "image_instruction": "the user's description of an image to draw",
+    "svg": "generated vector graphics code with unique element ids",
+    "drawing": "the rendered vector image",
+    "shapes": "image elements the user selects",
+    "image_edit_instruction": "the user's instruction for changing selected elements",
+    "image_edit_prompt": "a prompt naming the selected elements and requested change",
+    "draw_instruction": "an instruction with objects or locations dragged in from the image",
+    "locations": "image elements or coordinates dragged into the prompt",
+    "svg_prompt": "a prompt with references replaced by element ids or coordinates",
+    "command": "a past prompt saved as a reusable toolbar command with placeholders",
+    "reused_prompt": "the stored command filled with newly selected objects"
+  },
+  "references": [],
+  "images": []
+}

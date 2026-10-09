@@ -1,0 +1,21 @@
+customer_id,name,region,signup_date
+1,Customer 1,East,2023-03-13
+2,Customer 2,North,2023-02-27
+3,Customer 3,North,2023-06-19
+4,Customer 4,North,2023-09-07
+5,Customer 5,North,2023-02-14
+6,Customer 6,West,2023-02-08
+7,Customer 7,North,2023-09-14
+8,Customer 8,North,2023-10-04
+9,Customer 9,South,2023-11-21
+10,Customer 10,North,2023-10-19
+11,Customer 11,West,2023-01-08
+12,Customer 12,North,2023-09-28
+13,Customer 13,South,2023-05-14
+14,Customer 14,South,2023-09-04
+15,Customer 15,East,2023-09-27
+16,Customer 16,South,2023-02-19
+17,Customer 17,South,2023-06-04
+18,Customer 18,North,2023-10-02
+19,Customer 19,South,2023-08-22
+20,Customer 20,West,2023-06-15

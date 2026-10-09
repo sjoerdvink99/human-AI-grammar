@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact multimodal)\n-> [tool_1 extract]\n-> (video_1: artifact multimodal) + (audio_1: artifact audio)\n-> [model_1 decompose]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio)\n-> [tool_1 extract]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)*\n-> [model_2 extract]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)* + (pitch_estimates_1: artifact numeric)*\n-> [tool_1 translate]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [tool_2 compose]\n-> (tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human modify]\n-> (tutorial_2: artifact multimodal) + (regions_2: selection spatial)* + (reference_notes_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human select]\n-> (query_region_1: selection spatial) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [tool_1 match]\n-> (query_region_1: selection spatial) + (matched_regions_1: selection spatial)*\n-> [tool_2 translate]\n-> (matched_regions_1: selection spatial)* + (matched_regions_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human select]\n-> (tutorial_1: artifact multimodal) + (selected_region_1: selection spatial) + (reference_notes_1: artifact numeric)*\n-> [tool_1 select]\n-> (tutorial_1: artifact multimodal) + (selected_region_1: selection spatial) + (target_notes_1: artifact numeric)*\n-> [tool_2 execute]\n-> (reference_playback_1: artifact multimodal) + (target_notes_1: artifact numeric)*\n-> [human generate]\n-> (performance_audio_1: artifact audio) + (target_notes_1: artifact numeric)*\n-> [tool_2 execute]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)*\n-> [model_2 extract]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (detected_pitches_1: artifact numeric)*\n-> [tool_1 translate]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (performed_notes_1: artifact numeric)*\n-> [tool_1 evaluate]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (performed_notes_1: artifact numeric)* + (score_1: evaluation numeric) + (error_intervals_1: evaluation spatial)*\n-> [tool_2 compose]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (error_intervals_1: evaluation spatial)*\n-> [tool_1 assign]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)*\n-> [tool_2 translate]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)\n-> [human modify]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)\n-> [tool_1 assign]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_2: label categorical)*\n-> [tool_2 translate]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_2: label categorical)* + (progress_view_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Family Composite — share images, tell stories</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Family Composite</div>
+    <div id="room-meta" class="room-meta" hidden>
+      <span id="room-name"></span>
+      <span class="code-pill" title="Room code">Code <b id="room-code"></b></span>
+      <button id="copy-link" class="ghost small">Copy invite link</button>
+      <span id="members" class="members"></span>
+    </div>
+  </header>
+
+  <!-- Start state: room_1 — create or join the shared session -->
+  <main id="lobby" class="lobby">
+    <section class="card">
+      <h2>Start a family room</h2>
+      <form id="create-form">
+        <label>Room name <input name="roomName" placeholder="e.g. The Okafor-Lindqvist family" maxlength="80" /></label>
+        <label>Your name <input name="memberName" required maxlength="40" placeholder="e.g. Grandma Ada" /></label>
+        <button type="submit">Create room</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Join a room</h2>
+      <form id="join-form">
+        <label>Room code <input name="code" required maxlength="6" placeholder="6 letters" class="code-input" /></label>
+        <label>Your name <input name="memberName" required maxlength="40" /></label>
+        <button type="submit">Join</button>
+      </form>
+    </section>
+    <p class="hint">Each family member adds one personally meaningful image. The images are woven into one composite picture, and then you tell — and record — the stories it brings up. Start another round whenever you like.</p>
+  </main>
+
+  <main id="room" class="room" hidden>
+    <nav id="rounds" class="rounds" aria-label="Rounds"></nav>
+
+    <!-- [human select] -> images_1* -->
+    <section class="panel" id="images-panel">
+      <div class="panel-head">
+        <h2><span class="step">1</span> Our images</h2>
+        <span id="images-status" class="muted"></span>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div id="my-image" class="my-image">
+        <div id="drop" class="drop" tabindex="0">
+          <input id="file" type="file" accept="image/*" hidden />
+          <img id="preview" alt="" hidden />
+          <span id="drop-text">Choose or drop a photo that means something to you</span>
+        </div>
+        <div class="my-image-side">
+          <label>Why this image? <span class="muted">(optional)</span>
+            <textarea id="caption" maxlength="200" rows="3" placeholder="My grandfather's boat in Lagos harbour, 1972"></textarea>
+          </label>
+          <div class="row">
+            <button id="add-image" disabled>Add my image</button>
+            <button id="remove-image" class="ghost" hidden>Take mine back</button>
+          </div>
+        </div>
+      </div>
+      <div class="row center">
+        <button id="compose" class="primary big" disabled>Combine our images</button>
+      </div>
+    </section>
+
+    <!-- [model compose]~ -> composite_image_1 -->
+    <section class="panel" id="composite-panel" hidden>
+      <div class="panel-head"><h2><span class="step">2</span> Our composite</h2></div>
+      <div id="composing" class="composing" hidden>
+        <div class="spinner"></div>
+        <p>Weaving your images together… this usually takes a minute or two.</p>
+      </div>
+      <div id="compose-error" class="error" hidden></div>
+      <figure id="composite" class="composite" hidden>
+        <img id="composite-img" alt="Composite image" />
+        <figcaption>
+          <h3 id="composite-title"></h3>
+          <p id="composite-desc"></p>
+          <ul id="story-prompts" class="prompts"></ul>
+          <div class="row">
+            <button id="recompose" class="ghost small">Try another composition</button>
+            <a id="download-svg" class="ghost small button" download>Download</a>
+            <button id="fullscreen" class="ghost small">View large</button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- [human generate] -> stories_1* -->
+    <section class="panel" id="stories-panel" hidden>
+      <div class="panel-head">
+        <h2><span class="step">3</span> Our stories</h2>
+        <span class="muted">Look at the composite together and record the memories it brings up.</span>
+      </div>
+      <div id="recorder" class="recorder">
+        <button id="rec" class="rec">● Record a story</button>
+        <span id="rec-time" class="rec-time" hidden>0:00</span>
+        <div id="rec-review" class="rec-review" hidden>
+          <audio id="rec-audio" controls></audio>
+          <input id="story-title" maxlength="120" placeholder="Give it a title (optional)" />
+          <button id="share-story">Share story</button>
+          <button id="discard-story" class="ghost">Discard</button>
+        </div>
+        <span id="rec-error" class="error-inline"></span>
+      </div>
+      <ol id="stories" class="stories"></ol>
+      <div class="row center">
+        <button id="new-round" class="primary">Begin another round with new images</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="large"><img id="large-img" alt="Composite, large" /><form method="dialog"><button>Close</button></form></dialog>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

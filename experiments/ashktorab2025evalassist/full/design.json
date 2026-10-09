@@ -1,0 +1,76 @@
+{
+  "name": "System X",
+  "goal": "Criteria setup, interactive evaluation and refinement, and export to bulk evaluation; response generation and experimental study activities are excluded.",
+  "description": "A web-based environment for defining, testing, and refining task-specific LLM-as-a-judge criteria with either direct rubric assessments or pairwise comparisons. Users can review AI judgments and explanations, inspect positional bias, change evaluators, and export criteria for dataset-wide evaluation with a Python toolkit. Actors: model = instruction-tuned language model; tool = web application, evaluation backend, and Python toolkit.",
+  "processes": [
+    {
+      "name": "Direct assessment and criteria refinement",
+      "description": "The user enters existing model responses, optional task context and expected labels, defines rubric criteria with answer options, and selects an AI evaluator. tool generates assessment explanations, selects rubric judgments, checks whether decisions change when option order is reversed, and displays agreement and confidence; users can revise their settings and rerun until satisfied.",
+      "rawExpression": "(direct_responses_1: artifact language)*\n-> [human specify]\n-> (direct_responses_1: artifact language)* + (direct_context_1: artifact record) + (direct_criteria_1: instruction record)\n-> [human assign]\n-> (direct_responses_1: artifact language)* + (direct_context_1: artifact record) + (direct_criteria_1: instruction record) + (direct_expected_1: label categorical)*\n-> [human select]\n-> (direct_responses_1: artifact language)* + (direct_context_1: artifact record) + (direct_criteria_1: instruction record) + (direct_expected_1: label categorical)* + (direct_evaluator_1: selection categorical)\n-> [tool compose]\n-> (direct_requests_1: instruction record)*\n-> [model generate]~\n-> (direct_requests_1: instruction record)* + (direct_assessments_1: evaluation language)*\n-> [model extract]~\n-> (direct_requests_1: instruction record)* + (direct_assessments_1: evaluation language)* + (direct_explanations_1: evaluation language)*\n-> [model evaluate]\n-> (direct_requests_1: instruction record)* + (direct_explanations_1: evaluation language)* + (direct_scores_1: evaluation numeric)*\n-> [tool select]\n-> (direct_requests_1: instruction record)* + (direct_explanations_1: evaluation language)* + (direct_judgments_1: label categorical)*\n-> [tool modify]\n-> (direct_reordered_requests_1: instruction record)* + (direct_explanations_1: evaluation language)* + (direct_judgments_1: label categorical)*\n-> [model generate]~\n-> (direct_reordered_assessments_1: evaluation language)* + (direct_explanations_1: evaluation language)* + (direct_judgments_1: label categorical)*\n-> [model evaluate]\n-> (direct_reordered_scores_1: evaluation numeric)* + (direct_explanations_1: evaluation language)* + (direct_judgments_1: label categorical)*\n-> [tool select]\n-> (direct_reordered_judgments_1: label categorical)* + (direct_explanations_1: evaluation language)* + (direct_judgments_1: label categorical)*\n-> [tool evaluate]\n-> (direct_responses_1: artifact language)* + (direct_context_1: artifact record) + (direct_criteria_1: instruction record) + (direct_expected_1: label categorical)* + (direct_evaluator_1: selection categorical) + (direct_results_1: evaluation tabular)\n-> [human modify]\n-> (direct_responses_1: artifact language)* + (direct_context_1: artifact record) + (direct_criteria_1: instruction record) + (direct_expected_1: label categorical)* + (direct_evaluator_1: selection categorical)"
+    },
+    {
+      "name": "Pairwise comparison and criteria refinement",
+      "description": "The user enters responses and optional task context, defines comparison criteria and an optional expected ranking, and selects an evaluator. The evaluator compares response pairs and supplies explanations, while tool derives win-rate rankings and order-sensitivity indicators; users can refine their criteria or settings and rerun until satisfied.",
+      "rawExpression": "(pairwise_responses_1: artifact language)*\n-> [human specify]\n-> (pairwise_responses_1: artifact language)* + (pairwise_context_1: artifact record) + (pairwise_criteria_1: instruction record)\n-> [human assign]\n-> (pairwise_responses_1: artifact language)* + (pairwise_context_1: artifact record) + (pairwise_criteria_1: instruction record) + (pairwise_expected_ranks_1: label numeric)*\n-> [human select]\n-> (pairwise_responses_1: artifact language)* + (pairwise_context_1: artifact record) + (pairwise_criteria_1: instruction record) + (pairwise_expected_ranks_1: label numeric)* + (pairwise_evaluator_1: selection categorical)\n-> [tool compose]\n-> (pairwise_requests_1: instruction record)*\n-> [model generate]~\n-> (pairwise_requests_1: instruction record)* + (pairwise_assessments_1: evaluation language)*\n-> [model extract]~\n-> (pairwise_requests_1: instruction record)* + (pairwise_assessments_1: evaluation language)* + (pairwise_explanations_1: evaluation language)*\n-> [model evaluate]\n-> (pairwise_requests_1: instruction record)* + (pairwise_explanations_1: evaluation language)* + (pairwise_scores_1: evaluation numeric)*\n-> [tool select]\n-> (pairwise_requests_1: instruction record)* + (pairwise_explanations_1: evaluation language)* + (pairwise_pair_winners_1: label categorical)*\n-> [tool modify]\n-> (pairwise_reversed_requests_1: instruction record)* + (pairwise_explanations_1: evaluation language)* + (pairwise_pair_winners_1: label categorical)*\n-> [model generate]~\n-> (pairwise_reversed_assessments_1: evaluation language)* + (pairwise_explanations_1: evaluation language)* + (pairwise_pair_winners_1: label categorical)*\n-> [model evaluate]\n-> (pairwise_reversed_scores_1: evaluation numeric)* + (pairwise_explanations_1: evaluation language)* + (pairwise_pair_winners_1: label categorical)*\n-> [tool select]\n-> (pairwise_reversed_winners_1: label categorical)* + (pairwise_explanations_1: evaluation language)* + (pairwise_pair_winners_1: label categorical)*\n-> [tool evaluate]\n-> (pairwise_responses_1: artifact language)* + (pairwise_context_1: artifact record) + (pairwise_criteria_1: instruction record) + (pairwise_expected_ranks_1: label numeric)* + (pairwise_evaluator_1: selection categorical) + (pairwise_results_1: evaluation tabular)\n-> [human modify]\n-> (pairwise_responses_1: artifact language)* + (pairwise_context_1: artifact record) + (pairwise_criteria_1: instruction record) + (pairwise_expected_ranks_1: label numeric)* + (pairwise_evaluator_1: selection categorical)"
+    },
+    {
+      "name": "Export direct assessment criteria and evaluate a dataset",
+      "description": "After refining a rubric, the user exports its JSON definition and uses the Python toolkit to run that criterion on a larger pre-existing dataset. The toolkit returns evaluation results for the dataset.",
+      "rawExpression": "(direct_criteria_1: instruction record) + (bulk_direct_responses_1: artifact tabular)\n-> [tool translate]\n-> (direct_criteria_json_1: artifact record) + (bulk_direct_responses_1: artifact tabular)\n-> [tool execute]\n-> (bulk_direct_results_1: evaluation tabular)"
+    },
+    {
+      "name": "Export pairwise comparison criteria and evaluate a dataset",
+      "description": "After refining a pairwise criterion, the user exports its JSON definition and uses the Python toolkit to apply it to a larger dataset of existing responses. The toolkit produces comparison results for those responses.",
+      "rawExpression": "(pairwise_criteria_1: instruction record) + (bulk_pairwise_responses_1: artifact tabular)\n-> [tool translate]\n-> (pairwise_criteria_json_1: artifact record) + (bulk_pairwise_responses_1: artifact tabular)\n-> [tool execute]\n-> (bulk_pairwise_results_1: evaluation tabular)"
+    },
+    {
+      "name": "Load a catalog test case",
+      "description": "The user chooses a predefined test case in the example catalog, and tool loads its criterion and example responses for customization and testing.",
+      "rawExpression": "(example_cases_1: artifact record)*\n-> [human select]\n-> (selected_example_1: artifact record)\n-> [tool extract]\n-> (example_criteria_1: instruction record) + (example_responses_1: artifact language)*"
+    }
+  ],
+  "representations": {
+    "direct_responses": "existing model outputs to be rated against a rubric",
+    "direct_context": "optional task context accompanying the outputs",
+    "direct_criteria": "a rubric criterion with its answer options",
+    "direct_expected": "the user's expected rubric answer for each output",
+    "direct_evaluator": "the language model chosen to act as judge",
+    "direct_requests": "judge prompts built from criterion, context and one output",
+    "direct_assessments": "the judge's free-text reasoning about each output",
+    "direct_explanations": "the explanation extracted from the judge's reasoning",
+    "direct_scores": "the judge's likelihood for each rubric answer option",
+    "direct_judgments": "the rubric answer selected for each output",
+    "direct_reordered_requests": "the same judge prompts with answer options in reversed order",
+    "direct_reordered_assessments": "the judge's reasoning for the reversed-order prompts",
+    "direct_reordered_scores": "answer-option likelihoods under the reversed order",
+    "direct_reordered_judgments": "the rubric answers selected under the reversed order",
+    "direct_results": "a results table with judgments, agreement, confidence and bias flags",
+    "pairwise_responses": "existing model outputs to be compared against each other",
+    "pairwise_context": "optional task context accompanying the outputs",
+    "pairwise_criteria": "a criterion describing what makes one output better",
+    "pairwise_expected_ranks": "the user's expected ranking of the outputs",
+    "pairwise_evaluator": "the language model chosen to act as judge",
+    "pairwise_requests": "judge prompts comparing two outputs under the criterion",
+    "pairwise_assessments": "the judge's free-text reasoning about each pair",
+    "pairwise_explanations": "the explanation extracted from the judge's reasoning",
+    "pairwise_scores": "the judge's preference strength for each output in a pair",
+    "pairwise_pair_winners": "which output wins each pairwise comparison",
+    "pairwise_reversed_requests": "the same pair prompts with the two outputs swapped",
+    "pairwise_reversed_assessments": "the judge's reasoning for the swapped pairs",
+    "pairwise_reversed_scores": "preference strengths under the swapped order",
+    "pairwise_reversed_winners": "pair winners under the swapped order",
+    "pairwise_results": "a results table with win rates, rankings and order-sensitivity flags",
+    "bulk_direct_responses": "a larger dataset of outputs to rate with a rubric",
+    "direct_criteria_json": "the refined rubric criterion exported as JSON",
+    "bulk_direct_results": "rubric judgments for every output in the larger dataset",
+    "bulk_pairwise_responses": "a larger dataset of outputs to compare pairwise",
+    "pairwise_criteria_json": "the refined comparison criterion exported as JSON",
+    "bulk_pairwise_results": "comparison results for every output in the larger dataset",
+    "example_cases": "a catalog of predefined evaluation test cases",
+    "selected_example": "the test case the user picks from the catalog",
+    "example_criteria": "the criterion stored in the chosen test case",
+    "example_responses": "the example outputs stored in the chosen test case"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — document sensemaking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <nav>
+      <button class="tab active" data-tab="documents">Documents</button>
+      <button class="tab" data-tab="literature">Literature search</button>
+    </nav>
+    <span id="status" class="muted"></span>
+  </header>
+
+  <!-- ===================== Documents mode: processes 1–5 ===================== -->
+  <main id="tab-documents" class="tabpane three">
+    <section class="panel" id="docs-panel">
+      <h2>Documents <small class="muted" id="doc-count"></small></h2>
+      <div class="row">
+        <button id="load-sample">Load sample</button>
+        <label class="button">Upload files<input type="file" id="upload" multiple accept=".txt,.md,.json" hidden /></label>
+        <button id="toggle-paste" class="secondary">Paste…</button>
+      </div>
+      <div id="paste-box" hidden>
+        <textarea id="paste-text" rows="8" placeholder="Paste documents. Separate documents with a line containing only ---. The first line of each document is its title."></textarea>
+        <button id="paste-load">Use pasted documents</button>
+      </div>
+      <div class="row">
+        <button id="p1-run" title="Process 1: model composes a summary per document">Summarize all</button>
+        <span class="sep"></span>
+        <button id="select-all" class="secondary small">Select all</button>
+        <button id="select-none" class="secondary small">Clear selection</button>
+      </div>
+      <ul id="doc-list" class="doc-list"></ul>
+    </section>
+
+    <section class="panel" id="map-panel">
+      <h2>Topic map</h2>
+      <div class="row">
+        <label>Topics <input type="number" id="p3-k" min="2" max="12" placeholder="auto" /></label>
+        <button id="p3-run" title="Process 3: cluster, label, describe and lay out topics">Build topic map</button>
+      </div>
+      <details id="theme-box">
+        <summary>Map selected documents by my own themes <span class="muted" id="sel-count"></span></summary>
+        <textarea id="p4-themes" rows="4" placeholder="One theme per line, e.g.&#10;renewable energy&#10;mental health"></textarea>
+        <button id="p4-run" title="Process 4: match selected documents to your themes and map them">Build themed map</button>
+      </details>
+      <div id="map-versions" class="row versions"></div>
+      <div id="map-wrap"><p class="muted empty">Build a map to see topics laid out by similarity. Click a document dot to select it.</p></div>
+      <div id="map-overview"></div>
+      <div id="map-topics"></div>
+      <form id="p5-form" class="ask" hidden>
+        <h3>Ask about this map</h3>
+        <input id="p5-q" placeholder="e.g. Which topics are closest to each other?" />
+        <button type="submit">Ask</button>
+      </form>
+      <div id="p5-answers"></div>
+    </section>
+
+    <section class="panel" id="qa-panel">
+      <h2>Ask the documents</h2>
+      <form id="p2-form" class="ask">
+        <input id="p2-q" placeholder="Ask a question answered from the documents" />
+        <button type="submit">Ask</button>
+      </form>
+      <div id="p2-out"></div>
+    </section>
+  </main>
+
+  <!-- ===================== Literature mode: processes 6–8 ===================== -->
+  <main id="tab-literature" class="tabpane two" hidden>
+    <section class="panel">
+      <h2>Search papers (arXiv)</h2>
+      <form id="p6-form" class="ask">
+        <input id="p6-q" placeholder="e.g. topic modeling large language models" />
+        <select id="p6-max"><option>30</option><option selected>60</option><option>100</option><option>150</option></select>
+        <button type="submit">Search</button>
+      </form>
+      <p id="rec-count" class="muted"></p>
+      <ul id="rec-list" class="rec-list"></ul>
+    </section>
+    <section class="panel">
+      <h2>Organize results</h2>
+      <div class="row">
+        <label>Clusters <input type="number" id="lit-k" min="2" max="12" placeholder="auto" /></label>
+        <button id="p7-run" title="Process 7: cluster and label automatically">Cluster &amp; label automatically</button>
+      </div>
+      <details>
+        <summary>Organize by my own themes</summary>
+        <textarea id="p8-themes" rows="4" placeholder="One theme per line"></textarea>
+        <button id="p8-run" title="Process 8: assign clusters to your themes">Organize by my themes</button>
+      </details>
+      <div id="ana-versions" class="row versions"></div>
+      <div id="ana-out"><p class="muted empty">Search first, then organize the results into a table and chart.</p></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hierarchical script co-writer implemented from a Human-AI grammar design (design.json)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check src/model.js && node --check src/ops.js && node --check public/app.js && node --check public/shared/tools.js"
+  },
+  "engines": { "node": ">=20" }
+}

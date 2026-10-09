@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted writing with a provenance map, implemented from design.json",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "check": "node --check server.mjs && node --check lib/model.mjs && node --check public/tools.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

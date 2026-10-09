@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(primer_1: artifact formal)\n-> [human specify]\n-> (primer_1: artifact formal) + (sampling_settings_1: instruction record)\n-> [model generate]~\n-> (monophonic_samples_1: artifact formal)* + (sampling_settings_1: instruction record)\n-> [tool modify]\n-> (monophonic_samples_2: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [tool extract]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular)\n-> [tool match]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (similarities_1: artifact tabular)\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (similarities_1: artifact tabular) + (layout_1: artifact spatial)\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (layout_1: artifact spatial) + (view_settings_1: instruction record)\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (overview_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (selected_samples_1: selection categorical)*\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (selected_samples_1: selection categorical)* + (detail_view_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (marked_samples_1: selection categorical)*\n-> [tool execute]\n-> (exported_samples_1: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(monophonic_samples_2: artifact formal)* + (similarities_1: artifact tabular)\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (similarities_1: artifact tabular) + (clustering_settings_1: instruction record)\n-> [tool assign]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)*\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)* + (cluster_view_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)* + (selected_clusters_1: selection categorical)*\n-> [tool extract]\n-> (selected_clusters_1: selection categorical)* + (cluster_summaries_1: artifact tabular)\n-> [tool translate]\n-> (cluster_comparison_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [tool compose]\n-> (polyphonic_samples_1: artifact formal)*\n-> [tool extract]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular)\n-> [tool match]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (polyphonic_similarities_1: artifact tabular) + (shared_voice_links_1: artifact graph)\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (shared_voice_links_1: artifact graph) + (polyphonic_layout_1: artifact spatial)\n-> [human specify]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (shared_voice_links_1: artifact graph) + (polyphonic_layout_1: artifact spatial) + (polyphonic_view_settings_1: instruction record)\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_overview_1: artifact visual)\n-> [human select]\n-> (polyphonic_samples_1: artifact formal)* + (selected_polyphonic_samples_1: selection categorical)*\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (selected_polyphonic_samples_1: selection categorical)* + (polyphonic_detail_view_1: artifact visual)\n-> [human select]\n-> (polyphonic_samples_1: artifact formal)* + (marked_polyphonic_samples_1: selection categorical)*\n-> [tool execute]\n-> (exported_polyphonic_samples_1: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (revised_filters_1: instruction record)\n-> [tool modify]\n-> (monophonic_samples_3: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(exported_samples_1: artifact formal)*\n-> [human select]\n-> (primer_2: artifact formal)\n-> [human specify]\n-> (primer_2: artifact formal) + (sampling_settings_2: instruction record)\n-> [model generate]~\n-> (monophonic_samples_4: artifact formal)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

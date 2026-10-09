@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)\n-> [tool decompose]\n-> (r1_1: artifact visual) + (r2_1: artifact visual)*\n-> [model_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact visual)* + (r3_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (r1_1: artifact visual) + (r2_1: artifact visual)* + (r3_1: artifact numeric)* + (r4_1: evaluation numeric)*\n-> [model_3 evaluate]\n-> (r1_1: artifact visual) + (r2_1: artifact visual)* + (r3_1: artifact numeric)* + (r4_1: evaluation numeric)* + (r5_1: evaluation numeric)*\n-> [tool compose]\n-> (r1_1: artifact visual) + (r6_1: artifact tabular) + (r5_1: evaluation numeric)*\n-> [tool select]\n-> (r1_1: artifact visual) + (r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r7_1: selection spatial)* + (r8_1: selection spatial)* + (r9_1: selection spatial)*\n-> [tool rank]\n-> (r1_1: artifact visual) + (r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r7_1: selection spatial)* + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r10_1: artifact numeric)*\n-> [tool translate]\n-> (r1_1: artifact visual) + (r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r7_1: selection spatial)* + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r10_1: artifact numeric)* + (r11_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r7_1: selection spatial)* + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r10_1: artifact numeric)* + (r11_1: artifact language)*\n-> [human select]\n-> (r1_1: artifact visual) + (r12_1: selection spatial) + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r11_1: artifact language)*\n-> [tool translate]\n-> (r13_1: artifact visual) + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r11_1: artifact language)*\n-> [human select]\n-> (r13_1: artifact visual) + (r14_1: selection spatial) + (r9_1: selection spatial)* + (r11_1: artifact language)*\n-> [tool translate]\n-> (r15_1: artifact visual) + (r14_1: selection spatial) + (r9_1: selection spatial)* + (r11_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r15_1: artifact visual) + (r9_1: selection spatial)*\n-> [human select]\n-> (r15_1: artifact visual) + (r16_1: selection spatial)\n-> [tool translate]\n-> (r17_1: artifact visual) + (r16_1: selection spatial)\n-> [human evaluate]\n-> (r17_1: artifact visual) + (r18_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: selection spatial) + (r1_1: artifact visual) + (r5_1: evaluation numeric)*\n-> [human select]\n-> (r16_1: selection spatial) + (r1_1: artifact visual) + (r5_1: evaluation numeric)* + (r19_1: selection categorical)\n-> [tool compose]\n-> (r16_1: selection spatial) + (r20_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r7_1: selection spatial)* + (r8_1: selection spatial)* + (r9_1: selection spatial)* + (r10_1: artifact numeric)*\n-> [human specify]\n-> (r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r21_1: instruction record)\n-> [tool select]\n-> (r6_1: artifact tabular) + (r5_1: evaluation numeric)* + (r21_1: instruction record) + (r7_2: selection spatial)* + (r8_2: selection spatial)* + (r9_2: selection spatial)*\n-> [tool rank]\n-> (r6_1: artifact tabular) + (r21_1: instruction record) + (r7_2: selection spatial)* + (r8_2: selection spatial)* + (r9_2: selection spatial)* + (r10_2: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r15_1: artifact visual) + (r8_1: selection spatial)* + (r10_1: artifact numeric)*\n-> [human select]\n-> (r15_1: artifact visual) + (r22_1: selection spatial)\n-> [tool translate]\n-> (r15_2: artifact visual) + (r22_1: selection spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

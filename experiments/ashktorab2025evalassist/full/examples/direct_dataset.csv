@@ -1,0 +1,6 @@
+response,expected
+"Tomorrow will be cloudy with a high of 14°C (57°F) and a low of 8°C (46°F).",Yes
+"Expect light rain and a high of 14°C, dropping to 8°C overnight.",No
+"Mostly sunny, high around 57°F (14°C), low near 8°C.",Partially
+"Bring an umbrella: showers are likely all afternoon.",No
+"Highs of 20°C / 68°F and lows of 12°C / 54°F.",Yes

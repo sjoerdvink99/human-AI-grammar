@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — annotated answers with diagrams</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <form id="ask-form">
+      <!-- question_1: instruction language -->
+      <input id="question" type="text" placeholder="Ask a question, e.g. How do vaccines train the immune system?" autocomplete="off" />
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+    <details id="rules-panel">
+      <summary>Annotation rules</summary>
+      <!-- annotation_rules_1: instruction language -->
+      <textarea id="annotation-rules" rows="12" spellcheck="false"></textarea>
+      <button type="button" id="rules-reset">Reset to default</button>
+    </details>
+  </header>
+
+  <div id="toolbar" hidden>
+    <label>Annotations
+      <span class="seg" id="annotation-visibility" data-name="annotationVisibility">
+        <button data-value="highlighted">Highlighted</button><button data-value="plain">Plain</button><button data-value="raw">Raw</button>
+      </span>
+    </label>
+    <label>Relationships
+      <span class="seg" id="saliency-filter" data-name="saliencyFilter">
+        <button data-value="all">All</button><button data-value="salient">Salient only</button>
+      </span>
+    </label>
+    <label>Detail
+      <span class="seg" id="detail-view" data-name="detailView">
+        <button data-value="full">Full text</button><button data-value="summary">Summary</button><button data-value="outline">Outline</button>
+      </span>
+    </label>
+    <button id="merge-toggle">Merge diagrams</button>
+    <span id="status"></span>
+  </div>
+
+  <div id="banner" hidden></div>
+  <main id="main"></main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

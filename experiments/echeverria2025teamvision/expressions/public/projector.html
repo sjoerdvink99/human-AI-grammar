@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Projector — Simulation Debrief</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #10141c; color: #e8ebf1; font-family: Inter, Helvetica, Arial, sans-serif; }
+    #bar { position: fixed; top: 0; left: 0; right: 0; padding: 10px 20px; font-size: 18px; display: flex; justify-content: space-between; background: #10141ccc; z-index: 2; }
+    #stage { position: absolute; inset: 48px 12px 12px 12px; display: grid; gap: 12px; }
+    #stage.n1 { grid-template-columns: 1fr; }
+    #stage.n2 { grid-template-columns: 1fr 1fr; }
+    #stage.n3, #stage.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .panel { background: #fff; border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .panel svg { width: 100%; height: 100%; }
+    video { width: 100%; height: 100%; background: #000; border-radius: 8px; }
+    .idle { display: flex; align-items: center; justify-content: center; font-size: 28px; color: #5b6475; grid-column: 1 / -1; }
+    #fs { background: none; color: #9aa3b2; border: 1px solid #3a4252; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="bar"><span id="title">Projector</span><button id="fs">Full screen</button></div>
+  <div id="stage" class="n1"><div class="idle">Waiting for the teacher…</div></div>
+  <script>
+    const fmt = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+    const stage = document.getElementById('stage'), title = document.getElementById('title');
+    document.getElementById('fs').onclick = () => document.documentElement.requestFullscreen?.();
+    function show(p) {
+      const iv = p.interval ? ` · ${fmt(p.interval.start)}–${fmt(p.interval.end)}` : '';
+      if (p.kind === 'idle') { stage.className = 'n1'; stage.innerHTML = '<div class="idle">Waiting for the teacher…</div>'; title.textContent = 'Projector'; return; }
+      if (p.kind === 'video') {
+        title.textContent = `${p.sessionName} — video excerpt${iv}`;
+        stage.className = 'n1';
+        stage.innerHTML = `<video id="v" autoplay controls src="${p.video.src}#t=${p.video.start},${p.video.end}"></video>`;
+        const v = document.getElementById('v');
+        v.ontimeupdate = () => { if (v.currentTime >= p.video.end) v.pause(); };
+        return;
+      }
+      title.textContent = `${p.sessionName} — ${p.kind === 'overview' ? 'whole session' : 'selected interval'}${iv}`;
+      stage.className = `n${Math.min(4, p.items.length)}`;
+      stage.innerHTML = p.items.map((i) => `<div class="panel">${i.svg}</div>`).join('');
+    }
+    new EventSource('/api/projector/stream').onmessage = (m) => show(JSON.parse(m.data));
+  </script>
+</body>
+</html>

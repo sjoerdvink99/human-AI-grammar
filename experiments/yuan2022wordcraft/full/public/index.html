@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — story editor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">story editor with a language-model collaborator</span>
+    <div class="spacer"></div>
+    <button id="undo" title="Revert to the previous story version">Undo</button>
+    <span id="version" class="muted"></span>
+  </header>
+
+  <main>
+    <!-- story: artifact language (main view) -->
+    <section class="editor-col">
+      <textarea id="story" spellcheck="true" placeholder="Write your story here, or seed one from a writing prompt →"></textarea>
+      <div id="selinfo" class="muted"></div>
+    </section>
+
+    <aside class="controls-col">
+      <!-- Process 1: Seed a story -->
+      <div class="control" id="seed-control">
+        <h2>Start a story</h2>
+        <textarea id="writing-prompt" rows="2" placeholder="Writing prompt, e.g. A lighthouse keeper finds a message in a bottle"></textarea>
+        <button id="btn-seed">Seed story</button>
+      </div>
+
+      <!-- Writing controls: processes 2, 3, 5, 6 -->
+      <div class="control">
+        <h2>Writing controls</h2>
+        <div class="btnrow">
+          <button id="btn-continue" title="Place the cursor in the story first">Generate text</button>
+          <button id="btn-replace" class="needs-sel" title="Highlight a passage first">Replace selection</button>
+          <button id="btn-elaborate" class="needs-sel" title="Highlight a passage first">Elaborate selection</button>
+        </div>
+        <div class="inline">
+          <input id="style-request" placeholder="Rewrite selection to be… (e.g. more melodramatic)" />
+          <button id="btn-rewrite" class="needs-sel">Rewrite</button>
+        </div>
+      </div>
+
+      <!-- Process 7: custom request; Process 8: suggested requests -->
+      <div class="control">
+        <h2>Ask about your story</h2>
+        <div class="inline">
+          <input id="custom-request" placeholder="Any request, e.g. Describe the villain's house" />
+          <button id="btn-custom">Ask</button>
+        </div>
+        <button id="btn-meta" class="link">What could I ask? ✨</button>
+      </div>
+
+      <!-- Generated suggestions; newest round on top, earlier rounds kept -->
+      <div id="rounds"></div>
+    </aside>
+  </main>
+
+  <template id="round-tpl">
+    <div class="round">
+      <div class="round-head">
+        <span class="round-title"></span>
+        <span class="spacer"></span>
+        <button class="regen link" title="Generate again with the same inputs">↻ Regenerate</button>
+        <button class="close link" title="Dismiss">✕</button>
+      </div>
+      <div class="round-context muted"></div>
+      <div class="round-body"></div>
+      <details class="round-prompt"><summary>prompt sent to model</summary><pre></pre></details>
+    </div>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

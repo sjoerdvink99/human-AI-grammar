@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — data analogies to illustrations</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>System X</h1>
+    <p>Turn a number into a concrete analogy, then into an illustration.</p>
+    <nav>
+      <a href="#p1">1 · Generate analogies</a>
+      <a href="#p2">2 · Rank &amp; choose</a>
+      <a href="#p3">3 · Illustrate</a>
+      <button id="export-session" class="ghost">Export session JSON</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PROCESS 1 -->
+    <section id="p1" class="panel">
+      <h2><span class="num">1</span> Generate analogies</h2>
+      <div class="grid2">
+        <div>
+          <label for="data-sentence">Data sentence <small>(data_sentence)</small></label>
+          <textarea id="data-sentence" rows="3" placeholder="e.g. The Amazon rainforest lost 11,568 km² of forest in 2022."></textarea>
+
+          <fieldset id="settings">
+            <legend>Analogy settings <small>(analogy_settings)</small></legend>
+            <label>Audience <input name="audience" /></label>
+            <label>Number of analogies <input name="count" type="number" min="1" max="15" /></label>
+            <label>Preferred domains <input name="domains" /></label>
+            <label>Analogy style
+              <select name="analogyStyle">
+                <option>size or quantity comparison</option>
+                <option>time or duration comparison</option>
+                <option>money or cost comparison</option>
+                <option>any comparison that fits</option>
+              </select>
+            </label>
+            <label>Cultural context <input name="locale" /></label>
+          </fieldset>
+        </div>
+        <div>
+          <label>Few-shot examples <small>(few_shot_examples)</small></label>
+          <ul id="few-shot" class="editable-list"></ul>
+          <button id="add-example" class="ghost">+ Add example</button>
+          <div class="actions">
+            <button id="run-p1" class="primary">Generate analogies</button>
+          </div>
+        </div>
+      </div>
+
+      <ol id="p1-steps" class="steps"></ol>
+    </section>
+
+    <!-- PROCESS 2 -->
+    <section id="p2" class="panel disabled">
+      <h2><span class="num">2</span> Rank &amp; choose</h2>
+      <div class="grid-rank">
+        <aside>
+          <h3>Ranking weights <small>(ranking_weights)</small></h3>
+          <div id="weights"></div>
+          <button id="reset-weights" class="ghost">Reset weights</button>
+          <p class="hint">Rankings update as you move the sliders. Arrows show movement relative to the default ranking.</p>
+        </aside>
+        <div>
+          <h3>Ranked analogies <small>(ranked_analogies)</small></h3>
+          <ol id="ranked" class="ranked"></ol>
+        </div>
+      </div>
+      <div id="chosen-box" class="chosen hidden">
+        <h3>Chosen analogy <small>(chosen_analogy)</small></h3>
+        <textarea id="chosen" rows="3"></textarea>
+        <div class="actions">
+          <button id="revert-chosen" class="ghost">Revert to original</button>
+          <button id="commit-chosen" class="primary">Use this analogy →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS 3 -->
+    <section id="p3" class="panel disabled">
+      <h2><span class="num">3</span> Illustrate</h2>
+      <p class="committed" id="committed-analogy"></p>
+      <div class="actions"><button id="run-theme" class="primary">Generate theme &amp; keywords</button></div>
+      <div id="theme-box" class="hidden">
+        <h3>Theme <small>(theme)</small></h3>
+        <p id="theme" class="theme"></p>
+        <h3>Design keywords <small>(design_keywords · click to select, × to remove, + to add)</small></h3>
+        <div id="keywords"></div>
+        <div class="actions">
+          <button id="compose-prompts" class="primary">Compose image prompts</button>
+        </div>
+      </div>
+      <div id="prompts-box" class="hidden">
+        <h3>Image prompts <small>(image_prompts)</small></h3>
+        <ol id="image-prompts" class="prompts"></ol>
+        <div class="actions"><button id="run-materials" class="primary">Generate illustration materials</button></div>
+      </div>
+      <div id="materials-box" class="hidden">
+        <h3>Illustration materials <small>(illustration_materials · click to add to canvas)</small></h3>
+        <div id="materials" class="gallery"></div>
+      </div>
+      <div id="composer-box" class="hidden">
+        <h3>Illustration <small>(illustration · drag to move, use the controls to resize, rotate and layer)</small></h3>
+        <div class="composer">
+          <div id="stage" class="stage"></div>
+          <aside class="inspector">
+            <label>Background <input id="bg" type="color" value="#fdf8ef" /></label>
+            <button id="add-caption" class="ghost">+ Add analogy caption</button>
+            <div id="item-controls" class="hidden">
+              <label>Size <input id="ctl-size" type="range" min="20" max="600" /></label>
+              <label>Rotation <input id="ctl-rot" type="range" min="-180" max="180" /></label>
+              <div class="row">
+                <button id="ctl-front" class="ghost">Bring front</button>
+                <button id="ctl-back" class="ghost">Send back</button>
+              </div>
+              <button id="ctl-delete" class="ghost danger">Remove</button>
+            </div>
+            <button id="export-png" class="primary">Export PNG</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+id,text,neighborhood,mode,month
+1,"The 12 bus was 25 minutes late again this morning and I missed the start of my shift. This happens at least twice a week.",Northside,bus,Jan
+2,"Drivers on the tram line are always friendly and patient with older passengers. One waited for my mother to sit down before moving.",Old Town,tram,Jan
+3,"The new contactless payment is great, I just tap my phone. No more hunting for coins.",Riverside,metro,Jan
+4,"Ticket prices went up again but service has not improved at all. Paying more for the same crowded buses feels unfair.",Northside,bus,Feb
+5,"The elevator at Central station has been broken for three weeks. I use a wheelchair and simply cannot get to the platform.",Old Town,metro,Feb
+6,"Night buses stop running at midnight, so I have to take an expensive taxi home after my late shift at the hospital.",Eastgate,bus,Feb
+7,"Real-time arrival screens at stops are wrong half the time. It says 2 minutes and then the bus never shows up.",Northside,bus,Mar
+8,"The metro is clean and fast. I get from Riverside to downtown in 12 minutes, much faster than driving.",Riverside,metro,Mar
+9,"I don't feel safe waiting at the Eastgate stop after dark. The lighting is poor and there is no shelter.",Eastgate,bus,Mar
+10,"Rush hour trams are so packed I often have to let two or three go by before I can squeeze in.",Old Town,tram,Jan
+11,"Monthly pass for students is too expensive. Many of my classmates walk 40 minutes to save money.",Eastgate,bus,Jan
+12,"Ramp on the low-floor buses is fantastic, my stroller fits easily now. Thank you for the upgrade!",Riverside,bus,Feb
+13,"The app crashes every time I try to buy a day ticket. I ended up paying a fine because I could not validate in time.",Northside,metro,Feb
+14,"Bus 7 skips the hospital stop when it is running late, which is exactly when patients need it.",Eastgate,bus,Mar
+15,"The tram driver yelled at a teenager for no reason and the whole car felt uncomfortable.",Old Town,tram,Mar
+16,"Weekend service is so infrequent that I wait 30 minutes for a bus that comes every 10 minutes on weekdays.",Northside,bus,Jan
+17,"Announcements on the metro are clear and in two languages, which really helps visitors and newcomers.",Riverside,metro,Jan
+18,"There is broken glass and graffiti at the Northside shelter that nobody has cleaned in months.",Northside,bus,Feb
+19,"Fare inspectors were aggressive and humiliated a woman who had just a little trouble with her card.",Old Town,tram,Feb
+20,"Please add a direct route from Eastgate to the industrial park. Right now it takes two transfers and over an hour.",Eastgate,bus,Mar
+21,"I love the new bike racks on the front of buses. Combining cycling and transit makes my commute easy.",Riverside,bus,Mar
+22,"Audio announcements on the tram are often silent, so as a blind rider I miss my stop.",Old Town,tram,Jan
+23,"Metro trains are on time almost every day. Reliability has improved a lot since last year.",Riverside,metro,Feb
+24,"A man was harassing passengers on the late tram and there was no staff or security around to help.",Old Town,tram,Mar
+25,"Air conditioning on the buses does not work in summer. It is unbearable, especially for elderly riders.",Eastgate,bus,Jan
+26,"Customer service never answered my complaint about the missed connection. I sent three emails.",Northside,bus,Feb
+27,"Senior discount card made it possible for me to visit my grandchildren every week. Very grateful.",Eastgate,bus,Mar
+28,"Construction detours are not communicated. My bus suddenly took another road and I got lost.",Northside,bus,Mar
+29,"The tram stops are too far apart in Old Town and walking with heavy shopping bags is hard.",Old Town,tram,Jan
+30,"Buying tickets with cash on the bus slows everything down; boarding takes forever at busy stops.",Eastgate,bus,Feb
+31,"Station staff at Riverside helped me find the right exit and even walked me to the street. Wonderful service.",Riverside,metro,Mar
+32,"The platform gap at Harbor station is dangerous; my foot slipped and I nearly fell.",Riverside,metro,Jan
+33,"Buses bunch together: three number 12s arrive at once, then nothing for 40 minutes.",Northside,bus,Feb
+34,"Price for a single ride is higher than in neighboring cities and the zones are confusing.",Old Town,tram,Mar
+35,"Seats on the new trams are comfortable and there is space for wheelchairs and bikes.",Old Town,tram,Feb
+36,"I wish there were more electric buses. The diesel fumes at the main square are awful.",Eastgate,bus,Jan
+37,"The phone charging ports on the metro are a small thing but I use them every day.",Riverside,metro,Feb
+38,"Security cameras and the emergency button at the stations make me feel much safer at night.",Riverside,metro,Mar
+39,"My bus driver kept checking his phone while driving which is really dangerous.",Northside,bus,Jan
+40,"The transit agency should publish delay statistics so we can see which lines are failing.",Northside,bus,Mar

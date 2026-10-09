@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Community Simulator</h1>
+    <span id="model-info" class="muted"></span>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <section>
+        <h2>Community design</h2>
+        <form id="design-form">
+          <label>Name <input name="name" required placeholder="e.g. r/HomeCookingHelp" /></label>
+          <label>Goal <textarea name="goal" rows="3" required placeholder="What is this community for?"></textarea></label>
+          <label>Rules <span class="hint">one per line</span><textarea name="rules" rows="4"></textarea></label>
+          <label>Expected members <span class="hint">one per line</span><textarea name="seedMembers" rows="3" placeholder="e.g. Busy parents looking for quick weeknight recipes"></textarea></label>
+          <div class="row3">
+            <label>Members <input name="personaCount" type="number" min="3" max="30" value="10" /></label>
+            <label>Posts <input name="postCount" type="number" min="1" max="12" value="5" /></label>
+            <label>Replies/post <input name="repliesPerPost" type="number" min="1" max="10" value="4" /></label>
+          </div>
+          <button type="submit" id="generate-btn" class="primary">Generate community</button>
+          <p id="design-error" class="error"></p>
+        </form>
+      </section>
+      <section>
+        <h2>Rounds</h2>
+        <ol id="rounds" class="rounds"></ol>
+      </section>
+      <section>
+        <h2>Members <span id="persona-count" class="muted"></span></h2>
+        <ul id="personas" class="personas"></ul>
+      </section>
+    </aside>
+    <main>
+      <nav class="tabs" id="tabs">
+        <button data-tab="community" class="active">Community</button>
+        <button data-tab="whatif">What if…</button>
+        <button data-tab="alternatives">Alternatives</button>
+        <button data-tab="multiverse">Multiverse</button>
+      </nav>
+      <div id="status" class="status hidden"></div>
+      <section id="tab-community" class="tab"></section>
+      <section id="tab-whatif" class="tab hidden"></section>
+      <section id="tab-alternatives" class="tab hidden"></section>
+      <section id="tab-multiverse" class="tab hidden"></section>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scene &amp; Voice — System X</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Scene &amp; Voice</h1>
+    <div class="projects">
+      <select id="project-select" aria-label="Open page"></select>
+      <button id="new-project">+ New page</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- r1: artifact record -->
+    <section class="panel" id="page-panel">
+      <h2><span class="step">1</span> Story page</h2>
+      <form id="page-form">
+        <label>Title <input name="title" maxlength="120" /></label>
+        <label>Page text <textarea name="text" rows="7"></textarea></label>
+        <label>Setting <input name="setting" placeholder="e.g. a meadow at sunset" /></label>
+        <label>Mood
+          <select name="mood">
+            <option value="">—</option><option>cheerful</option><option>calm</option><option>mysterious</option><option>adventurous</option><option>sleepy</option><option>sad</option><option>funny</option>
+          </select>
+        </label>
+        <label>Reader age <select name="age"><option value="">—</option><option>0–3</option><option>4–6</option><option>7–9</option><option>10+</option></select></label>
+      </form>
+      <p class="hint" id="save-status"></p>
+    </section>
+
+    <!-- [human select] -> r2: artifact visual* -->
+    <section class="panel" id="elements-panel">
+      <h2><span class="step">2</span> Pick elements</h2>
+      <div class="tray-head"><strong>Selected</strong> <span id="sel-count"></span></div>
+      <div id="tray" class="tray"></div>
+      <div class="lib-controls">
+        <input id="lib-filter" placeholder="Filter library (e.g. animal, sky)" />
+        <label class="upload">Upload image<input type="file" id="upload" accept="image/*" hidden /></label>
+      </div>
+      <div id="library" class="grid"></div>
+    </section>
+
+    <!-- [model compose]~ -> r3: artifact visual ; [human generate] -> r4: artifact audio* -->
+    <section class="panel" id="scene-panel">
+      <h2><span class="step">3</span> Compose scene</h2>
+      <div class="row">
+        <button id="compose" class="primary">Compose scene</button>
+        <button id="download" disabled>Download SVG</button>
+      </div>
+      <p id="compose-status" class="hint"></p>
+      <div id="scene" class="scene empty">No scene yet. Pick elements, then compose.</div>
+      <p id="rationale" class="hint"></p>
+      <div id="history" class="history"></div>
+
+      <h2><span class="step">4</span> Record narration</h2>
+      <div class="row">
+        <button id="record" class="rec" disabled>● Record</button>
+        <span id="rec-timer" class="hint"></span>
+      </div>
+      <p id="rec-status" class="hint"></p>
+      <ol id="narrations" class="narrations"></ol>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

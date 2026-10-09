@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "End-to-end visual prompt composition, image generation, and iterative editing across the implemented pen functions and generation modes.",
+  "description": "tool_1 lets designers extract objects, colors, and textures from inspirational images and combine them with pen strokes to construct editable visual prompts. model with ControlNet generates images from these compositions through global, local, or text-first generation, and designers can reuse generated images for further editing. Actors: model = diffusion model; tool_1 = web application; tool_2 = color palette extraction package; tool_3 = image search engine.",
+  "processes": [
+    {
+      "name": "Search inspirational images",
+      "description": "The designer searches for inspirational images through the source panel, which retrieves images from tool_3. Alternatively, the designer can start with images uploaded from an existing collection.",
+      "rawExpression": "(image_query_1: instruction language)\n-> [tool_3 match]\n-> (source_images_1: artifact visual)*"
+    },
+    {
+      "name": "Compose with object pen",
+      "description": "The designer circles an object in a source image and transfers it onto the canvas, where it can be moved, resized, and combined with other visual material. The designer repeats this process to build the desired composition.",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (object_region_1: selection spatial)\n-> [tool_1 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (object_1: artifact visual)\n-> [human compose]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "Compose with color pen",
+      "description": "The designer selects an area of a source image, and tool_2 extracts six colors into a palette. The designer chooses a color and brushes it onto the canvas, repeating with other colors or regions as needed.",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (color_region_1: selection spatial)\n-> [tool_2 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (colors_1: artifact visual)*\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (color_1: selection visual)\n-> [human modify]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "Compose with texture pen",
+      "description": "The designer selects a textured area of an inspirational image and loads the extracted pattern into the texture pen. They adjust its size or repetition gap and brush textured strokes onto the canvas, repeating until the desired texture composition is achieved.",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (texture_region_1: selection spatial)\n-> [tool_1 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (texture_1: artifact visual)\n-> [human modify]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "Draw with basic pen",
+      "description": "The designer draws directly onto the canvas using ordinary pen strokes with adjustable colors and thicknesses. They can draw as many strokes as the composition needs.",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human modify]\n-> (canvas_1: artifact visual)"
+    },
+    {
+      "name": "Add text prompt",
+      "description": "After composing visual material on the canvas, the designer can enter a text prompt to specify additional details or an overall style. The text accompanies the visual composition as input for generation.",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human specify]\n-> (canvas_1: artifact visual) + (text_prompt_1: instruction language)"
+    },
+    {
+      "name": "Global image-first generation",
+      "description": "When the designer clicks the image-first generate button without restricting the generation area, tool_1 prepares separate image inputs from the full canvas for model and three ControlNet units. model generates an image that follows the composition while preserving its specified colors, textures, and objects.",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [tool_1 decompose]\n-> (canvas_1: artifact visual) + (image_input_1: artifact visual) + (color_control_1: artifact visual) + (edge_control_1: artifact visual) + (softedge_control_1: artifact visual)\n-> [model generate]~\n-> (canvas_1: artifact visual) + (generated_image_1: artifact visual)"
+    },
+    {
+      "name": "Local image-first generation",
+      "description": "The designer activates area selection mode and circles one or more regions of the canvas. tool_1 converts these regions into a mask, and model generates new content only within the selected areas while preserving the rest of the image.",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human select]\n-> (canvas_1: artifact visual) + (generation_regions_1: selection spatial)\n-> [tool_1 translate]\n-> (canvas_1: artifact visual) + (mask_1: artifact spatial)\n-> [model modify]~\n-> (canvas_1: artifact visual) + (generated_image_2: artifact visual)"
+    },
+    {
+      "name": "Text-first generation",
+      "description": "When the designer enters a text prompt and clicks the text-first generate button, tool_1 prepares two ControlNet inputs from the visual composition. model generates an image primarily from the text while using the composed visual material to guide its appearance.",
+      "rawExpression": "(canvas_1: artifact visual) + (text_prompt_1: instruction language)\n-> [tool_1 decompose]\n-> (canvas_1: artifact visual) + (text_prompt_1: instruction language) + (color_control_2: artifact visual) + (edge_control_2: artifact visual)\n-> [model generate]~\n-> (canvas_1: artifact visual) + (generated_image_3: artifact visual)"
+    },
+    {
+      "name": "Reuse and re-edit generated image",
+      "description": "After generating an image, the designer can choose to transfer the result back onto the canvas. They can then edit the new composition with the available pens and use it for another generation.",
+      "rawExpression": "(generated_image_1: artifact visual)\n-> [human select]\n-> (image_to_reuse_1: selection visual)\n-> [tool_1 translate]\n-> (canvas_2: artifact visual)\n-> [human modify]\n-> (canvas_3: artifact visual)"
+    }
+  ],
+  "representations": {
+    "image_query": "search keywords for inspirational images",
+    "source_images": "inspirational images found by search or uploaded",
+    "canvas": "the drawing canvas holding the visual composition",
+    "object_region": "a circled object area in a source image",
+    "object": "the cut-out object transferred to the canvas",
+    "color_region": "an area of a source image to take colors from",
+    "colors": "a six-color palette extracted from that area",
+    "color": "the palette color the designer picks to paint with",
+    "texture_region": "a textured area of a source image",
+    "texture": "the extracted texture pattern loaded into a brush",
+    "text_prompt": "text describing extra details or overall style",
+    "image_input": "the full canvas image used as the base generation input",
+    "color_control": "a color-layout conditioning image derived from the canvas",
+    "edge_control": "an edge-map conditioning image derived from the canvas",
+    "softedge_control": "a soft-edge conditioning image derived from the canvas",
+    "generated_image": "the image produced by the generative model",
+    "generation_regions": "canvas areas the designer circles for local regeneration",
+    "mask": "a mask of the regions to regenerate",
+    "image_to_reuse": "a generated image the designer sends back to the canvas"
+  },
+  "references": [],
+  "images": []
+}

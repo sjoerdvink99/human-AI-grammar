@@ -1,0 +1,78 @@
+{
+  "name": "System X",
+  "goal": "Publication collection and selection, top-down and bottom-up narrative exploration, iterative refinement, rationale development, and slide generation and export.",
+  "description": "the system helps researchers organize their publications into coherent research narratives by exploring alternative narrative frameworks, contribution statements, and thematic paper groupings. It supports top-down AI suggestions, bottom-up user-driven organization, iterative refinement, rationale generation, and editable presentation slides. Actors: model_1 = language model; model_2 = embedding model; model_3 = image generation model; tool_1 = Python library for Google Scholar publication retrieval; tool_2 = evaluation and ranking module; tool_3 = PowerPoint generation library.",
+  "processes": [
+    {
+      "name": "Collect and Select Publications",
+      "description": "The researcher enters a Google Scholar URL and describes their research focus and narrative intent. the system retrieves publication metadata and uses model_1 to categorize papers by topic; the researcher can rename categories and select the papers to include.",
+      "rawExpression": "(scholar_url_1: instruction language) + (intent_1: instruction language)\n-> [tool_1 execute]\n-> (papers_1: artifact record)* + (intent_1: instruction language)\n-> [model_1 assign]\n-> (papers_1: artifact record)* + (paper_topics_1: label record) + (intent_1: instruction language)\n-> [human modify]\n-> (papers_1: artifact record)* + (paper_topics_2: label record) + (intent_1: instruction language)\n-> [human select]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language)"
+    },
+    {
+      "name": "Top-Down Narrative Exploration",
+      "description": "The researcher chooses a parallel, linear, coordinate, or circular narrative framework. An model_1 language model generates candidate contribution statements, thematic clusters, and paper assignments; an embedding model and ranking module assess the candidates, and the four highest-scoring perspectives are presented for the researcher to choose from.",
+      "rawExpression": "(selected_papers_1: selection record)* + (intent_1: instruction language)\n-> [human specify]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_1: instruction categorical)\n-> [model_1 generate]~\n-> (selected_papers_1: selection record)* + (framework_1: instruction categorical) + (candidate_perspectives_1: artifact record)*\n-> [model_2 translate]\n-> (selected_papers_1: selection record)* + (framework_1: instruction categorical) + (candidate_perspectives_1: artifact record)* + (embeddings_1: artifact numeric)*\n-> [tool_2 evaluate]\n-> (candidate_perspectives_1: artifact record)* + (scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (sparks_1: artifact record)*\n-> [human select]\n-> (topdown_perspective_1: artifact record)"
+    },
+    {
+      "name": "Refine Top-Down Perspective",
+      "description": "After choosing a suggested perspective, the researcher can edit its contribution statement, cluster themes, or paper assignments. They can preserve satisfactory components and ask the language model to regenerate only the remaining components, repeating until satisfied.",
+      "rawExpression": "(topdown_perspective_1: artifact record)\n-> [human modify]\n-> (topdown_perspective_2: artifact record)\n-> [human specify]\n-> (topdown_perspective_2: artifact record) + (locked_fields_1: instruction record)\n-> [model_1 modify]~\n-> (topdown_perspective_1: artifact record)"
+    },
+    {
+      "name": "Bottom-Up Narrative Exploration",
+      "description": "The researcher chooses a narrative framework and manually groups selected papers according to their own understanding. They then request suggestions, and the model_1 language model generates contribution statements and thematic cluster labels that fit the user-defined groupings.",
+      "rawExpression": "(selected_papers_1: selection record)* + (intent_1: instruction language)\n-> [human specify]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_2: instruction categorical)\n-> [human assign]\n-> (selected_papers_1: selection record)* + (intent_1: instruction language) + (framework_2: instruction categorical) + (paper_grouping_1: label record)\n-> [model_1 generate]~\n-> (bottomup_perspective_1: artifact record)"
+    },
+    {
+      "name": "Refine Bottom-Up Perspective",
+      "description": "After receiving a perspective based on their groupings, the researcher can rearrange papers, revise labels, and lock components they want to preserve. The language model regenerates the unlocked components based on the retained structure, and the researcher can repeat this until satisfied.",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human modify]\n-> (bottomup_perspective_2: artifact record)\n-> [human specify]\n-> (bottomup_perspective_2: artifact record) + (locked_fields_2: instruction record)\n-> [model_1 modify]~\n-> (bottomup_perspective_1: artifact record)"
+    },
+    {
+      "name": "Generate Top-Down Slide Draft",
+      "description": "When the researcher confirms a top-down narrative perspective, the system uses model_3 to generate an accompanying image and assembles the confirmed contribution statement, thematic clusters, paper assignments, and illustration into an editable slide draft.",
+      "rawExpression": "(topdown_perspective_1: artifact record)\n-> [human specify]\n-> (topdown_perspective_1: artifact record) + (slide_request_1: instruction categorical)\n-> [model_3 generate]~\n-> (topdown_perspective_1: artifact record) + (illustration_1: artifact visual)\n-> [tool_3 compose]\n-> (slide_1: artifact visual)"
+    },
+    {
+      "name": "Generate Bottom-Up Slide Draft",
+      "description": "When the researcher confirms a bottom-up perspective, the system generates an accompanying illustration with model_3 and assembles the user-defined narrative structure and generated content into an editable presentation slide.",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human specify]\n-> (bottomup_perspective_1: artifact record) + (slide_request_2: instruction categorical)\n-> [model_3 generate]~\n-> (bottomup_perspective_1: artifact record) + (illustration_2: artifact visual)\n-> [tool_3 compose]\n-> (slide_2: artifact visual)"
+    },
+    {
+      "name": "Develop Narrative Rationale",
+      "description": "After choosing a narrative perspective, the researcher switches to a rationale mode and selects a rhetorical strategy, such as an expert quotation or historical trend. the system generates a narration explaining the significance of the research contribution, which the researcher can confirm to create a rationale slide.",
+      "rawExpression": "(bottomup_perspective_1: artifact record)\n-> [human specify]\n-> (bottomup_perspective_1: artifact record) + (rationale_strategy_1: instruction categorical)\n-> [model_1 generate]~\n-> (bottomup_perspective_1: artifact record) + (rationale_1: artifact language)\n-> [human specify]\n-> (rationale_1: artifact language) + (rationale_confirmation_1: instruction categorical)\n-> [tool_3 compose]\n-> (slide_3: artifact visual)"
+    },
+    {
+      "name": "Export Presentation",
+      "description": "After exploring different narrative perspectives and reviewing their slide previews, the researcher selects the drafts they want to keep. the system exports the selected slides into an editable PowerPoint presentation for further revision or discussion.",
+      "rawExpression": "(slide_1: artifact visual) + (slide_2: artifact visual) + (slide_3: artifact visual)\n-> [human select]\n-> (chosen_slides_1: selection visual)*\n-> [tool_3 compose]\n-> (slide_deck_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "scholar_url": "the link to the researcher's public publication profile",
+    "intent": "the researcher's description of their research focus and narrative goal",
+    "papers": "metadata records of the researcher's retrieved publications",
+    "paper_topics": "topic categories assigned to the publications",
+    "selected_papers": "the publications the researcher chooses to include",
+    "framework": "the chosen narrative structure type, e.g. parallel, linear or circular",
+    "candidate_perspectives": "generated narratives with a contribution statement, theme clusters and paper assignments",
+    "embeddings": "vector embeddings of the candidate narratives and papers",
+    "scores": "quality scores assigned to each candidate narrative",
+    "sparks": "the top-ranked candidate narratives shown to the researcher",
+    "topdown_perspective": "the AI-suggested narrative the researcher picks and refines",
+    "locked_fields": "narrative components the researcher marks to keep during regeneration",
+    "paper_grouping": "the researcher's own manual grouping of papers into themes",
+    "bottomup_perspective": "a narrative built from the researcher's own paper groupings",
+    "slide_request": "the researcher's confirmation to turn a narrative into a slide",
+    "illustration": "a generated image accompanying a narrative slide",
+    "slide": "an editable presentation slide summarizing a narrative or rationale",
+    "rationale_strategy": "the chosen rhetorical strategy, e.g. expert quotation or historical trend",
+    "rationale": "generated narration explaining why the research contribution matters",
+    "rationale_confirmation": "the researcher's confirmation to turn the rationale into a slide",
+    "chosen_slides": "the slide drafts the researcher keeps for export",
+    "slide_deck": "the exported editable presentation file"
+  },
+  "references": [],
+  "images": []
+}

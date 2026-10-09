@@ -1,0 +1,9 @@
+{
+  "name": "system-x-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static frontend for System X; Three.js is served from node_modules by the backend.",
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

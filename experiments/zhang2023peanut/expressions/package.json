@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sounding-object annotation tool built from the System X Human-AI grammar design",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/tools.test.js",
+    "check": "node --check server.mjs && node --check lib/llm.mjs && node --check lib/models.mjs && node --check public/app.js && node --check public/decompose.js && node --check public/shared/tools.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(writing_prompt_1: instruction language)\n-> [tool compose]\n-> (seed_prompt_1: instruction language)\n-> [model generate]~\n-> (opening_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [human select]\n-> (story_1: artifact language) + (cursor_1: selection spatial)\n-> [tool compose]\n-> (continuation_prompt_1: instruction language)\n-> [model generate]~\n-> (continuations_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [human select]\n-> (story_1: artifact language) + (replacement_span_1: selection spatial)\n-> [tool compose]\n-> (replacement_prompt_1: instruction language)\n-> [model modify]~\n-> (alternatives_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language) + (alternatives_1: artifact language)*\n-> [human select]\n-> (story_1: artifact language) + (alternative_1: artifact language)\n-> [human modify]\n-> (story_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [human select]\n-> (story_1: artifact language) + (elaboration_span_1: selection spatial)\n-> [tool compose]\n-> (elaboration_prompt_1: instruction language)\n-> [model expand]~\n-> (elaborations_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [human select]\n-> (story_1: artifact language) + (rewrite_span_1: selection spatial)\n-> [human specify]\n-> (story_1: artifact language) + (rewrite_span_1: selection spatial) + (style_request_1: instruction language)\n-> [tool compose]\n-> (rewrite_prompt_1: instruction language)\n-> [model modify]~\n-> (rewrites_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [human specify]\n-> (story_1: artifact language) + (custom_request_1: instruction language)\n-> [tool compose]\n-> (custom_prompt_1: instruction language)\n-> [model generate]~\n-> (custom_output_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_1: artifact language)\n-> [tool compose]\n-> (meta_prompt_1: instruction language)\n-> [model generate]~\n-> (suggested_requests_1: instruction language)*\n-> [human select]\n-> (story_1: artifact language) + (suggested_request_1: instruction language)\n-> [tool compose]\n-> (followup_prompt_1: instruction language)\n-> [model generate]~\n-> (followup_output_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

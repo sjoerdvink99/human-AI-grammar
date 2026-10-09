@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Author personalised SQL worked examples with model feedback (implements design.json)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check lib/llm.js && node --check lib/operations.js && node --check lib/validate.js && node --check lib/compose.js && node --check lib/store.js && node --check public/app.js && node --check public/sql-highlight.js"
+  },
+  "engines": { "node": ">=20" }
+}

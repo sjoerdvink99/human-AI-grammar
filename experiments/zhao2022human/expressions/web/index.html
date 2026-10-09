@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System X — concept-based classifier analysis</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header>
+  <h1>System X <span class="sub">concept-based analysis of an image classifier</span></h1>
+  <nav id="tabs">
+    <button data-tab="overview" class="active">1 · Overview</button>
+    <button data-tab="patches">2 · Patches &amp; new concept</button>
+    <button data-tab="concept">3 · Concept extractor</button>
+    <button data-tab="analysis">4 · Concept analysis</button>
+    <button data-tab="compare">5 · Compare models</button>
+  </nav>
+  <div id="job"></div>
+</header>
+
+<main>
+  <!-- Process 1 + 2 -->
+  <section id="tab-overview" class="tab active">
+    <div class="row">
+      <div class="card grow">
+        <h2>Dataset &amp; classifier (model_1)</h2>
+        <p class="hint">Runs process 1: model_1 assigns a class to every image, tool_1 cuts images into patches,
+          model_1 extracts an attribute embedding per patch, tool_2 lays them out.</p>
+        <button id="run-p1" class="primary">Run model_1 on dataset</button>
+        <div id="image-gallery" class="gallery"></div>
+      </div>
+      <div class="card side">
+        <h2>Model summary</h2>
+        <div id="model-summary"></div>
+        <table id="model-metrics" class="metrics"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process 3 -->
+  <section id="tab-patches" class="tab">
+    <div class="row">
+      <div class="card">
+        <h2>Patch view</h2>
+        <div class="legend" id="pv-legend"></div>
+        <svg id="patch-view" width="560" height="560"></svg>
+        <p class="hint">Drag on the view to brush a region. Colour = ground-truth class; ring = misclassified image.</p>
+      </div>
+      <div class="card grow">
+        <h2>Patch filter</h2>
+        <div id="filter-form" class="filter-form"></div>
+        <button id="apply-filter" class="primary">Filter patches</button>
+        <span id="filter-count" class="hint"></span>
+        <h3>Filtered patches <span class="hint">click = positive example, shift-click = negative example</span></h3>
+        <div id="filtered" class="patch-grid"></div>
+        <div class="concept-form">
+          <h3>Selected examples (<span id="sel-count">0</span>)</h3>
+          <div id="selected" class="patch-grid small"></div>
+          <label>Concept name <input id="concept-name" placeholder="e.g. striped texture"></label>
+          <button id="create-concept" class="primary">Create concept &amp; train extractor</button>
+          <span id="concept-err" class="err"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process 4 -->
+  <section id="tab-concept" class="tab">
+    <div class="concept-picker">Concept: <select class="concept-select"></select></div>
+    <div id="concept-empty" class="hint">Create a concept on the Patches tab first.</div>
+    <div id="concept-body" class="row">
+      <div class="card">
+        <h2>Scored view <span class="hint" id="round-info"></span></h2>
+        <svg id="scored-view" width="520" height="520"></svg>
+        <div id="score-hist"></div>
+        <details><summary>Training rounds</summary><div id="rounds"></div></details>
+      </div>
+      <div class="card grow">
+        <h2>Confidence filter</h2>
+        <div class="filter-form">
+          <label>min score <input type="range" id="cf-min" min="0" max="1" step="0.05" value="0.3"><output id="cf-min-v">0.3</output></label>
+          <label>max score <input type="range" id="cf-max" min="0" max="1" step="0.05" value="0.8"><output id="cf-max-v">0.8</output></label>
+          <label><input type="checkbox" id="cf-unlabeled" checked> only patches without a label</label>
+          <label>show at most <input type="number" id="cf-limit" value="30" min="1" max="200"></label>
+        </div>
+        <button id="get-candidates" class="primary">Show candidate patches</button>
+        <h3>Candidates <span class="hint">mark each: ✓ is the concept, ✗ is not, leave blank to skip</span></h3>
+        <div id="candidates" class="patch-grid judge"></div>
+        <label class="block">Concept judgment
+          <textarea id="concept-judgment" rows="3" placeholder="How well does the extractor capture the concept? What does it confuse?"></textarea></label>
+        <button id="judge" class="primary">Add judged patches to training set &amp; retrain</button>
+        <button id="retrain" class="ghost">Retry training</button>
+        <span id="judge-err" class="err"></span>
+        <details><summary>Earlier judgments</summary><div id="judgments"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process 5 -->
+  <section id="tab-analysis" class="tab">
+    <div class="concept-picker">Concept: <select class="concept-select"></select>
+      <label>concept threshold <input type="range" id="an-th" min="0.05" max="0.95" step="0.05" value="0.5"><output id="an-th-v">0.5</output></label>
+      <button id="analyze" class="primary">Analyse concept</button></div>
+    <div id="analysis-body" class="row">
+      <div class="card grow">
+        <h2>Images containing the concept <span id="an-count" class="hint"></span></h2>
+        <div id="concept-images" class="gallery"></div>
+      </div>
+      <div class="card side">
+        <h2>TCAV-style concept scores</h2>
+        <div id="tcav"></div>
+        <h2>Confusion matrix (concept images, model_1)</h2>
+        <div id="confusion"></div>
+        <label class="block">Diagnosis
+          <textarea id="diagnosis" rows="5" placeholder="What does this concept reveal about the classifier's errors?"></textarea></label>
+        <button id="save-diagnosis">Save diagnosis</button> <span id="diag-saved" class="hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process 6 -->
+  <section id="tab-compare" class="tab">
+    <div class="concept-picker">Concept: <select class="concept-select"></select></div>
+    <div class="card">
+      <h2>Comparison model (model_3)</h2>
+      <div class="filter-form">
+        <label>model <select id="cmp-model">
+          <option value="haiku">Claude Haiku</option>
+          <option value="sonnet">Claude Sonnet</option>
+          <option value="opus">Claude Opus</option>
+        </select></label>
+        <label>or custom model id <input id="cmp-custom" placeholder="e.g. claude-haiku-5-5"></label>
+      </div>
+      <button id="compare" class="primary">Classify concept images with comparison model</button>
+      <span id="cmp-err" class="err"></span>
+    </div>
+    <div id="comparison-view" class="row"></div>
+    <div class="card">
+      <label class="block">Comparison judgment
+        <textarea id="cmp-judgment" rows="4" placeholder="Which model handles this concept better, and why?"></textarea></label>
+      <button id="save-cmp">Save judgment</button> <span id="cmp-saved" class="hint"></span>
+    </div>
+  </section>
+</main>
+<div id="tooltip"></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

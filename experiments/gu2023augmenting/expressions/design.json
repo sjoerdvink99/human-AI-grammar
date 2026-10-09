@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scan_1: artifact visual)\n-> [tool decompose]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)*\n-> [model_1 extract]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)* + (proliferation_scores_1: evaluation numeric)*\n-> [model_3 evaluate]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)* + (proliferation_scores_1: evaluation numeric)* + (mitosis_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)*\n-> [tool select]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)*\n-> [tool rank]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [tool translate]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)* + (verbal_explanations_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scan_1: artifact visual) + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)* + (verbal_explanations_1: artifact language)*\n-> [human select]\n-> (scan_1: artifact visual) + (selected_local_1: selection spatial) + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [tool translate]\n-> (local_view_1: artifact visual) + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [human select]\n-> (local_view_1: artifact visual) + (selected_hpf_1: selection spatial) + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [tool translate]\n-> (hpf_view_1: artifact visual) + (selected_hpf_1: selection spatial) + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hpf_view_1: artifact visual) + (cell_recommendations_1: selection spatial)*\n-> [human select]\n-> (hpf_view_1: artifact visual) + (selected_cell_1: selection spatial)\n-> [tool translate]\n-> (cell_view_1: artifact visual) + (selected_cell_1: selection spatial)\n-> [human evaluate]\n-> (cell_view_1: artifact visual) + (mitosis_judgment_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_cell_1: selection spatial) + (scan_1: artifact visual) + (mitosis_scores_1: evaluation numeric)*\n-> [human select]\n-> (selected_cell_1: selection spatial) + (scan_1: artifact visual) + (mitosis_scores_1: evaluation numeric)* + (evidence_request_1: selection categorical)\n-> [tool compose]\n-> (selected_cell_1: selection spatial) + (evidence_card_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [human specify]\n-> (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (recommendation_settings_1: instruction record)\n-> [tool select]\n-> (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (recommendation_settings_1: instruction record) + (local_recommendations_2: selection spatial)* + (hpf_recommendations_2: selection spatial)* + (cell_recommendations_2: selection spatial)*\n-> [tool rank]\n-> (criteria_1: artifact tabular) + (recommendation_settings_1: instruction record) + (local_recommendations_2: selection spatial)* + (hpf_recommendations_2: selection spatial)* + (cell_recommendations_2: selection spatial)* + (recommendation_ranks_2: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(hpf_view_1: artifact visual) + (hpf_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [human select]\n-> (hpf_view_1: artifact visual) + (selected_next_hpf_1: selection spatial)\n-> [tool translate]\n-> (hpf_view_2: artifact visual) + (selected_next_hpf_1: selection spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

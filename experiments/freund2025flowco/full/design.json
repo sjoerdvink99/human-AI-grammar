@@ -1,0 +1,82 @@
+{
+  "name": "System X",
+  "goal": "Interactive graph authoring, code synthesis and execution, chat-based exploration and editing, change propagation, error repair, and validation.",
+  "description": "the system lets analysts design end-to-end data analyses as dataflow graphs and uses an LLM to synthesize requirements and Python code for individual nodes. Analysts can explore and modify analyses through a graph editor or chat, inspect intermediate results, and validate or repair node behavior with assertions and unit tests. Actors: model = large language model; tool_1 = code execution environment; tool_2 = graph-editing tools.",
+  "processes": [
+    {
+      "name": "Draw the analysis graph",
+      "description": "The analyst starts with a dataset and creates labeled nodes for loading, transforming, analyzing, and plotting data, connecting them to specify dependencies.",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human compose]\n-> (dataset_1: artifact tabular) + (graph_1: artifact graph)"
+    },
+    {
+      "name": "Synthesize and execute the graph",
+      "description": "When the analyst runs the graph, model generates requirements and extended output types for each node, writes Python functions from those specifications, and the system executes nodes in dependency order to show their values and plots.",
+      "rawExpression": "(dataset_1: artifact tabular) + (graph_1: artifact graph)\n-> [model generate]~\n-> (dataset_1: artifact tabular) + (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (output_types_1: artifact formal)*\n-> [model generate]~\n-> (dataset_1: artifact tabular) + (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (output_types_1: artifact formal)* + (node_codes_1: artifact formal)*\n-> [tool_1 execute]\n-> (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (output_types_1: artifact formal)* + (node_codes_1: artifact formal)* + (node_values_1: artifact record) + (node_plots_1: artifact visual)*"
+    },
+    {
+      "name": "Repair code execution errors",
+      "description": "If a generated node fails syntax checking, execution, or output-type validation, the system locates the offending function and asks model to repair it before trying the corrected function again.",
+      "rawExpression": "(graph_1: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)*\n-> [tool_1 execute]\n-> (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)* + (execution_error_1: evaluation language)\n-> [tool_1 select]\n-> (node_requirements_1: instruction language)* + (offending_code_1: artifact formal) + (execution_error_1: evaluation language)\n-> [model modify]~\n-> (node_requirements_1: instruction language)* + (offending_code_2: artifact formal)\n-> [tool_1 execute]\n-> (repaired_output_1: artifact record)"
+    },
+    {
+      "name": "Explore data through chat",
+      "description": "After a graph has run, the analyst asks a question about its data or results. model writes and runs exploratory Python code, examines the resulting statistics and plots, and answers in chat.",
+      "rawExpression": "(graph_1: artifact graph) + (node_values_1: artifact record)\n-> [human specify]\n-> (graph_1: artifact graph) + (node_values_1: artifact record) + (question_1: instruction language)\n-> [model generate]~\n-> (graph_1: artifact graph) + (node_values_1: artifact record) + (question_1: instruction language) + (exploration_code_1: artifact formal)\n-> [tool_1 execute]\n-> (question_1: instruction language) + (statistics_1: artifact record) + (histograms_1: artifact visual)*\n-> [model generate]~\n-> (answer_1: artifact language)"
+    },
+    {
+      "name": "Edit and rerun the graph through chat",
+      "description": "The analyst asks the chat assistant to change the analysis, such as altering plot colors. model calls the system graph-editing tools, and on the next build it updates affected requirements and code and executes the changed graph.",
+      "rawExpression": "(graph_1: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)* + (node_values_1: artifact record) + (node_plots_1: artifact visual)*\n-> [human specify]\n-> (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)* + (edit_request_1: instruction language)\n-> [model generate]~\n-> (graph_1: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)* + (graph_edit_calls_1: instruction record)*\n-> [tool_2 execute]\n-> (graph_2: artifact graph) + (node_requirements_1: instruction language)* + (node_codes_1: artifact formal)*\n-> [model modify]~\n-> (graph_2: artifact graph) + (node_requirements_2: instruction language)* + (node_codes_1: artifact formal)*\n-> [model modify]~\n-> (graph_2: artifact graph) + (node_requirements_2: instruction language)* + (node_codes_2: artifact formal)*\n-> [tool_1 execute]\n-> (graph_2: artifact graph) + (node_requirements_2: instruction language)* + (node_codes_2: artifact formal)* + (node_values_2: artifact record) + (node_plots_2: artifact visual)*"
+    },
+    {
+      "name": "Directly edit a node and propagate changes",
+      "description": "The analyst edits a node requirement or code in the node editor and chooses to propagate the change. model updates related node components and affected downstream nodes, and the system recomputes their outputs.",
+      "rawExpression": "(graph_2: artifact graph) + (node_requirements_2: instruction language)* + (node_codes_2: artifact formal)*\n-> [human modify]\n-> (graph_3: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_2: artifact formal)*\n-> [model modify]~\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)*\n-> [tool_1 execute]\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (node_values_3: artifact record) + (node_plots_3: artifact visual)*"
+    },
+    {
+      "name": "Add, run, and repair assertion checks",
+      "description": "The analyst writes output checks and asks model to suggest more. the system converts the checks into executable assertions and reports failures; when the analyst chooses Fix, model adjusts the affected requirements and code and the system reruns the analysis and checks.",
+      "rawExpression": "(graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (node_values_3: artifact record)\n-> [human specify]\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (checks_1: instruction language)*\n-> [model expand]~\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (checks_2: instruction language)*\n-> [model translate]~\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (checks_2: instruction language)* + (check_codes_1: artifact formal)*\n-> [tool_1 execute]\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (check_codes_1: artifact formal)* + (check_results_1: evaluation record)\n-> [human specify]\n-> (graph_4: artifact graph) + (node_requirements_3: instruction language)* + (node_codes_3: artifact formal)* + (check_codes_1: artifact formal)* + (check_results_1: evaluation record) + (fix_request_1: instruction categorical)\n-> [model modify]~\n-> (graph_5: artifact graph) + (node_requirements_4: instruction language)* + (node_codes_4: artifact formal)* + (check_codes_1: artifact formal)*\n-> [tool_1 execute]\n-> (graph_5: artifact graph) + (node_requirements_4: instruction language)* + (node_codes_4: artifact formal)* + (check_codes_1: artifact formal)* + (node_values_4: artifact record) + (node_plots_4: artifact visual)*\n-> [tool_1 execute]\n-> (graph_5: artifact graph) + (node_requirements_4: instruction language)* + (node_codes_4: artifact formal)* + (node_values_4: artifact record) + (node_plots_4: artifact visual)* + (check_results_2: evaluation record)"
+    },
+    {
+      "name": "Specify and run unit tests",
+      "description": "After building the analysis, the analyst writes input scenarios and expected outcomes for individual nodes and can ask model for additional tests. model generates code for test inputs and checks, and the system runs the tests and reports results.",
+      "rawExpression": "(graph_5: artifact graph) + (node_codes_4: artifact formal)* + (node_values_4: artifact record)\n-> [human specify]\n-> (graph_5: artifact graph) + (node_codes_4: artifact formal)* + (test_cases_1: instruction language)*\n-> [model expand]~\n-> (graph_5: artifact graph) + (node_codes_4: artifact formal)* + (test_cases_2: instruction language)*\n-> [model generate]~\n-> (graph_5: artifact graph) + (node_codes_4: artifact formal)* + (test_cases_2: instruction language)* + (test_codes_1: artifact formal)*\n-> [tool_1 execute]\n-> (test_results_1: evaluation record)"
+    },
+    {
+      "name": "Validate qualitative plot assertions",
+      "description": "For a node that produces a visualization, the analyst states a visual check, such as whether colors distinguish the groups. model examines the plot and judges whether the statement holds.",
+      "rawExpression": "(node_plots_4: artifact visual)*\n-> [human specify]\n-> (node_plots_4: artifact visual)* + (visual_check_1: instruction language)\n-> [model evaluate]\n-> (visual_check_result_1: evaluation categorical)"
+    }
+  ],
+  "representations": {
+    "dataset": "the data file the analysis starts from",
+    "graph": "a dataflow graph of labeled analysis steps and their dependencies",
+    "node_requirements": "natural-language requirements describing what each step must do",
+    "output_types": "detailed output types each step must return",
+    "node_codes": "the Python function implementing each step",
+    "node_values": "the computed output of each step",
+    "node_plots": "plots produced by plotting steps",
+    "execution_error": "an error from syntax checking, running, or type validation",
+    "offending_code": "the step function that caused the error",
+    "repaired_output": "the output after the repaired function runs",
+    "question": "the analyst's chat question about the data or results",
+    "exploration_code": "ad-hoc Python code written to answer the question",
+    "statistics": "summary statistics produced by the exploratory code",
+    "histograms": "plots produced by the exploratory code",
+    "answer": "the chat answer to the analyst's question",
+    "edit_request": "the analyst's chat request to change the analysis",
+    "graph_edit_calls": "tool calls that add, remove or change graph steps",
+    "checks": "natural-language statements that a step's output should satisfy",
+    "check_codes": "executable assertions generated from the checks",
+    "check_results": "which assertions passed or failed",
+    "fix_request": "the analyst's request to fix failing checks",
+    "test_cases": "input scenarios and expected outcomes for a single step",
+    "test_codes": "executable unit tests generated from the test cases",
+    "test_results": "which unit tests passed or failed",
+    "visual_check": "a statement about what a plot should show",
+    "visual_check_result": "whether the plot satisfies the statement"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(training_videos_1: artifact visual)*\n-> [human_1 select]\n-> (exemplar_videos_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (exemplar_videos_1: artifact visual)* + (animation_library_1: artifact visual)*\n-> [model_1 extract]\n-> (patient_features_1: artifact numeric) + (exemplar_features_1: artifact numeric)* + (patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (animation_library_1: artifact visual)*\n-> [model_2 evaluate]\n-> (patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (machine_grade_1: evaluation categorical) + (animation_library_1: artifact visual)*\n-> [tool_1 match]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual)\n-> [model_2 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial)\n-> [model_3 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial)\n-> [model_4 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial) + (scene_surfaces_1: artifact spatial)\n-> [model_5 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial) + (scene_surfaces_1: artifact spatial) + (patient_pose_1: artifact spatial)\n-> [tool_2 select]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (ar_placement_1: selection spatial) + (joint_highlights_1: selection spatial)\n-> [tool_3 compose]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (augmented_scene_1: artifact visual)\n-> [human_2 evaluate]\n-> (final_grade_1: evaluation categorical)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

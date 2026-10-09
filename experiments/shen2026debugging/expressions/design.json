@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(question_1: instruction language) + (defective_spec_1: artifact formal) + (images_1: artifact visual)*\n-> [model_1 translate]~\n-> (question_1: instruction language) + (defective_spec_1: artifact formal) + (intent_1: instruction language)\n-> [human modify]\n-> (question_1: instruction language) + (defective_spec_1: artifact formal) + (intent_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(intent_1: instruction language)\n-> [model_2 generate]~\n-> (intent_1: instruction language) + (plans_1: artifact language)*\n-> [tool_1 match]\n-> (intent_1: instruction language) + (plans_1: artifact language)* + (documents_1: artifact language)*\n-> [model_2 compose]~\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (summaries_1: artifact language)*\n-> [model_2 generate]~\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (candidate_specs_1: artifact formal)*\n-> [tool_2 execute]\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (candidate_specs_1: artifact formal)* + (candidate_views_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(intent_1: instruction language) + (candidate_specs_1: artifact formal)* + (candidate_views_1: artifact visual)*\n-> [human select]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (selected_view_1: artifact visual)\n-> [human specify]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (annotation_1: instruction spatial) + (feedback_text_1: instruction language)\n-> [model_2 compose]~\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (feedback_intent_1: instruction language)\n-> [human modify]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (feedback_intent_2: instruction language)\n-> [tool_3 compose]\n-> (historical_context_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(historical_context_1: instruction record)\n-> [model_2 generate]~\n-> (historical_context_1: instruction record) + (plans_2: artifact language)*\n-> [tool_1 match]\n-> (historical_context_1: instruction record) + (plans_2: artifact language)* + (documents_2: artifact language)*\n-> [model_2 compose]~\n-> (historical_context_1: instruction record) + (documents_2: artifact language)* + (summaries_2: artifact language)*\n-> [model_2 generate]~\n-> (historical_context_1: instruction record) + (revised_specs_1: artifact formal)*\n-> [tool_2 execute]\n-> (historical_context_1: instruction record) + (revised_specs_1: artifact formal)* + (revised_views_1: artifact visual)*\n-> [human select]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (revised_view_1: artifact visual)\n-> [human specify]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (revised_view_1: artifact visual) + (annotation_2: instruction spatial) + (feedback_text_2: instruction language)\n-> [model_2 compose]~\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (feedback_intent_3: instruction language)\n-> [human modify]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (feedback_intent_4: instruction language)\n-> [tool_3 compose]\n-> (historical_context_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_spec_1: artifact formal) + (selected_view_1: artifact visual)\n-> [tool_2 execute]\n-> (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (compiler_feedback_1: artifact record)\n-> [human modify]\n-> (selected_spec_2: artifact formal) + (compiler_feedback_1: artifact record)\n-> [tool_2 execute]\n-> (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (compiler_feedback_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

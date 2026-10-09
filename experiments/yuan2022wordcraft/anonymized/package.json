@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted writing editor implemented from design.json (Human-AI grammar)",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "MOCK_MODEL=1 node --test test/",
+    "check": "node --check server/server.js && node --check server/llm.js && node --check server/compose.js && node --check server/operations.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

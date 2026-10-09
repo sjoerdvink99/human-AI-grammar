@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X: Stagewise UI co-critique</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>System X</strong> <span>Stagewise UI co-critique</span></div>
+    <nav class="stages" id="stage-nav"></nav>
+    <div class="session-actions">
+      <button id="btn-sample" class="ghost">Load sample</button>
+      <button id="btn-export" class="ghost">Export session</button>
+      <label class="ghost button">Import<input type="file" id="file-import" accept="application/json" hidden /></label>
+      <button id="btn-new" class="ghost danger">New session</button>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="left">
+      <div id="setup"></div>
+      <div id="canvas-wrap" class="canvas-wrap">
+        <div id="canvas" class="canvas"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+    <section class="right" id="pipeline"></section>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

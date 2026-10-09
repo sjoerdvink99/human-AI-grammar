@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(log_line_1: instruction language) + (prompt_sets_1: instruction record)*\n-> [human select]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language)\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (character_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (plot_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)*\n-> [tool extract]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (location_names_1: artifact language)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (location_prompts_1: instruction language)*\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (locations_1: artifact record)*\n-> [tool match]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (locations_1: artifact record)* + (scene_characters_1: selection record)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (scenes_1: artifact record)* + (locations_1: artifact record)* + (dialogue_prompts_1: instruction language)*\n-> [model generate]~\n-> (title_1: artifact language) + (scenes_1: artifact record)* + (locations_1: artifact record)* + (dialogues_1: artifact language)*\n-> [tool compose]\n-> (script_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(title_prompt_1: instruction language)\n-> [model generate]~\n-> (title_candidates_1: artifact language)*\n-> [human select]\n-> (title_selection_1: selection categorical)\n-> [tool extract]\n-> (title_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(character_prompt_1: instruction language) + (characters_1: artifact record)*\n-> [human specify]\n-> (character_prompt_1: instruction language) + (characters_1: artifact record)* + (character_regeneration_request_1: instruction categorical)\n-> [model generate]~\n-> (character_prompt_1: instruction language) + (characters_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (characters_1: artifact record)*\n-> [human modify]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (characters_2: artifact record)*\n-> [tool compose]\n-> (characters_2: artifact record)* + (plot_prompt_2: instruction language)\n-> [model generate]~\n-> (characters_2: artifact record)* + (scenes_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(plot_prompt_1: instruction language) + (scenes_1: artifact record)*\n-> [human modify]\n-> (plot_prompt_1: instruction language) + (scenes_3: artifact record)*\n-> [tool compose]\n-> (scenes_3: artifact record)* + (plot_continuation_prompt_1: instruction language)\n-> [model expand]~\n-> (scenes_4: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(locations_1: artifact record)*\n-> [human select]\n-> (locations_1: artifact record)* + (location_selection_1: selection categorical)\n-> [human modify]\n-> (locations_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dialogues_1: artifact language)*\n-> [human select]\n-> (dialogues_1: artifact language)* + (scene_selection_1: selection categorical)\n-> [human modify]\n-> (dialogues_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dialogue_prompts_1: instruction language)* + (dialogues_1: artifact language)*\n-> [human select]\n-> (dialogue_prompts_1: instruction language)* + (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical)\n-> [tool extract]\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_prompt_1: instruction language) + (dialogue_1: artifact language)\n-> [tool compose]\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_1: artifact language) + (dialogue_continuation_prompt_1: instruction language)\n-> [model expand]~\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_2: artifact language)\n-> [tool modify]\n-> (dialogues_3: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(log_line_1: instruction language) + (script_1: artifact language)\n-> [human modify]\n-> (log_line_2: instruction language) + (script_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact language)\n-> [human modify]\n-> (script_2: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

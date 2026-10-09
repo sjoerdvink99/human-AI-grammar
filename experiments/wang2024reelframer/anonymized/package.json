@@ -1,0 +1,16 @@
+{
+  "name": "storybook-studio",
+  "version": "1.0.0",
+  "description": "System X implemented as a learning-material to illustrated storybook studio",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/provider.js && node --check server/steps.js && node --check server/tools.js && node --check server/schemas.js && node --check public/app.js && node --check public/views.js",
+    "test": "node --test test/"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

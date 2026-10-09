@@ -1,0 +1,20 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node server/index.js",
+    "sample": "node scripts/make-sample.js",
+    "check": "node --check server/index.js && node --check public/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^1.4.4"
+  },
+  "type": "module"
+}

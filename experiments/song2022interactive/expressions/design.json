@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(graph_database_1: artifact graph)*\n-> [model_1 translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)*\n-> [tool translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)* + (database_overview_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(graph_database_1: artifact graph)* + (database_overview_1: artifact visual)\n-> [human select]\n-> (source_graph_1: artifact graph)\n-> [human select]\n-> (source_graph_1: artifact graph) + (query_region_1: selection spatial)\n-> [tool extract]\n-> (query_graph_1: instruction graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(query_graph_1: instruction graph) + (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_2 match]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (alignment_scores_1: artifact tabular)\n-> [tool assign]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular) + (results_view_1: artifact visual) + (result_distribution_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular) + (results_view_1: artifact visual)\n-> [human select]\n-> (query_graph_1: instruction graph) + (selected_match_1: artifact graph) + (node_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (comparison_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (results_view_1: artifact visual)\n-> [human specify]\n-> (attribute_constraints_1: instruction record) + (matching_graphs_1: artifact graph)*\n-> [tool select]\n-> (filtered_matches_1: artifact graph)*\n-> [tool translate]\n-> (filtered_results_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (approximate_mode_1: instruction categorical) + (match_embeddings_1: artifact numeric)*\n-> [tool modify]\n-> (perturbed_query_1: instruction graph) + (matching_graphs_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (perturbed_query_1: instruction graph) + (matching_graphs_1: artifact graph)* + (additional_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool compose]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool modify]\n-> (perturbed_query_2: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (perturbed_query_2: instruction graph) + (approximate_matches_1: artifact graph)* + (new_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool compose]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_2 match]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (approximate_alignment_scores_1: artifact tabular)\n-> [tool assign]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (approximate_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (approximate_results_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

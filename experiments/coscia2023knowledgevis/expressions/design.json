@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_grid_1: instruction tabular) + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)\n-> [tool_1 compose]\n-> (prompts_1: instruction language)* + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)\n-> [model predict]\n-> (predictions_1: artifact tabular)\n-> [tool_2 assign]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [tool_1 translate]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human modify]\n-> (prompt_grid_1: instruction tabular) + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(set_view_1: artifact visual) + (predictions_1: artifact tabular)\n-> [human specify]\n-> (set_view_1: artifact visual) + (predictions_1: artifact tabular) + (sort_mode_1: instruction categorical)\n-> [human select]\n-> (set_view_1: artifact visual) + (predictions_1: artifact tabular) + (sort_mode_1: instruction categorical) + (selected_word_1: selection language)\n-> [tool_1 modify]\n-> (set_view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scatter_plot_1: artifact visual) + (predictions_1: artifact tabular)\n-> [human specify]\n-> (scatter_plot_1: artifact visual) + (predictions_1: artifact tabular) + (prompt_positions_1: instruction spatial)\n-> [tool_1 modify]\n-> (scatter_plot_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (filters_1: instruction record)\n-> [tool_1 select]\n-> (filtered_predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [tool_1 translate]\n-> (heat_map_2: artifact visual) + (set_view_3: artifact visual) + (scatter_plot_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predictions_1: artifact tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual) + (search_term_1: instruction language)\n-> [tool_1 match]\n-> (matches_1: selection tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [tool_1 modify]\n-> (heat_map_3: artifact visual) + (set_view_4: artifact visual) + (scatter_plot_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (export_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (export_table_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

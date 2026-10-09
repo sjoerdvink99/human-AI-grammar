@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — virtual cinematography toolkit</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <strong>System X</strong>
+        <span class="sub">virtual cinematography toolkit · WebXR</span>
+        <span id="status" class="status"></span>
+      </header>
+      <main>
+        <section id="stage">
+          <div id="viewport">
+            <div id="toolbar" class="toolbar"></div>
+            <div id="hint" class="hint"></div>
+          </div>
+          <div id="strip" class="strip"></div>
+        </section>
+        <aside id="side">
+          <div class="monitors">
+            <div class="monitor">
+              <div class="monitor-title preview-title"><span id="preview-title">Preview</span></div>
+              <div id="preview" class="screen" title="Click to control with the keyboard; drag to pan/tilt; wheel to zoom"></div>
+            </div>
+            <div class="monitor">
+              <div class="monitor-title program-title"><span id="rec-dot" class="rec-dot"></span><span id="program-title">Program</span></div>
+              <div id="program" class="screen"></div>
+            </div>
+          </div>
+          <nav id="tabs" class="tabs"></nav>
+          <div id="panels" class="panels"></div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

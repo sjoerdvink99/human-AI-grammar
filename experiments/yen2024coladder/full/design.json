@@ -1,0 +1,69 @@
+{
+  "name": "System X",
+  "goal": "The core workflow from hierarchical prompt authoring to generated code, including code refinement, automated task decomposition, prompt assistance, semantic highlighting, direct code editing, revision inspection, and execution.",
+  "description": "the system is an LLM-powered programming interface in which programmers organize instructions into a hierarchical tree of prompt blocks linked to generated code segments. Programmers can incrementally develop and restructure their programs through prompt manipulation, inspect corresponding code, and obtain AI-generated suggestions during authoring. Actors: model = large language model; tool_1 = the system interface logic for prompt serialization, response parsing, block synchronization, and visual highlighting; tool_2 = browser-based Python execution runtime.",
+  "processes": [
+    {
+      "name": "Hierarchical Code Generation",
+      "description": "The programmer breaks a programming task into a hierarchy of prompt blocks containing natural language and optional code syntax. the system converts the tree into a prompt with indexed blocks and their depths, and model generates code aligned with the hierarchy.",
+      "rawExpression": "(task_1: instruction language)\n-> [human decompose]\n-> (prompt_tree_1: instruction graph)\n-> [tool_1 translate]\n-> (prompt_tree_1: instruction graph) + (generation_prompt_1: instruction language)\n-> [model generate]~\n-> (prompt_tree_1: instruction graph) + (code_1: artifact formal)"
+    },
+    {
+      "name": "List Steps",
+      "description": "When the programmer invokes List Steps on a prompt block, the language model segments its corresponding generated code and summarizes the segments as lower-level subtasks. the system inserts these summaries as child prompt blocks, allowing the programmer to inspect how the code implements the task.",
+      "rawExpression": "(prompt_tree_1: instruction graph) + (code_1: artifact formal)\n-> [model decompose]~\n-> (prompt_tree_1: instruction graph) + (code_1: artifact formal) + (step_mappings_1: artifact record)*\n-> [tool_1 compose]\n-> (prompt_tree_2: instruction graph) + (code_1: artifact formal)"
+    },
+    {
+      "name": "Prompt Auto-Completion",
+      "description": "While the programmer edits a prompt block, the system offers contextual completions based on existing variables, related phrases, or the surrounding prompt tree. The programmer can accept an inline suggestion with Tab, incorporating it into the prompt and updating the generated code.",
+      "rawExpression": "(prompt_tree_2: instruction graph) + (code_1: artifact formal)\n-> [model generate]~\n-> (prompt_tree_2: instruction graph) + (code_1: artifact formal) + (completion_1: instruction language)\n-> [human modify]\n-> (prompt_tree_3: instruction graph) + (code_1: artifact formal)\n-> [model modify]~\n-> (prompt_tree_3: instruction graph) + (code_2: artifact formal)"
+    },
+    {
+      "name": "Next-Step Recommendations",
+      "description": "After a new prompt block is added, the language model suggests possible next steps based on the current prompt hierarchy, ordered by relevance. The programmer can inspect these suggestions to assess whether the system understands the task and select one to add as another prompt block.",
+      "rawExpression": "(prompt_tree_3: instruction graph) + (code_2: artifact formal)\n-> [model generate]~\n-> (prompt_tree_3: instruction graph) + (code_2: artifact formal) + (recommendations_1: instruction language)*\n-> [human select]\n-> (prompt_tree_4: instruction graph) + (code_2: artifact formal)\n-> [model modify]~\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal)"
+    },
+    {
+      "name": "Semantic Highlighting",
+      "description": "When the programmer selects a phrase in a prompt block, the language model segments related prompts and matches their contents to corresponding code fragments. the system uses the resulting associations and relevance scores to highlight related phrases across the prompt tree and code editor, making dependencies and prompt-code correspondence visible.",
+      "rawExpression": "(prompt_tree_4: instruction graph) + (code_3: artifact formal)\n-> [human select]\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal) + (selected_phrase_1: selection language)\n-> [model match]\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal) + (correspondences_1: selection record)*\n-> [tool_1 translate]\n-> (highlight_view_1: artifact visual)"
+    },
+    {
+      "name": "Direct Code Editing",
+      "description": "When the programmer directly changes a generated code segment in the code editor, the system propagates the changes back to the corresponding prompt blocks so that the prompt hierarchy reflects the edited program.",
+      "rawExpression": "(prompt_tree_4: instruction graph) + (code_3: artifact formal)\n-> [human modify]\n-> (prompt_tree_4: instruction graph) + (code_4: artifact formal)\n-> [tool_1 modify]\n-> (prompt_tree_5: instruction graph) + (code_4: artifact formal)"
+    },
+    {
+      "name": "Iterative Prompt-Based Code Refinement",
+      "description": "The programmer edits, supplements, adds, deletes, duplicates, or rearranges prompt blocks to change the program at different abstraction levels. The language model regenerates affected code segments using the updated hierarchy and prior context, propagating necessary changes to related code. This repeats until the generated program aligns with the programmer's intentions.",
+      "rawExpression": "(prompt_tree_5: instruction graph) + (code_4: artifact formal)\n-> [human modify]\n-> (prompt_tree_6: instruction graph) + (code_4: artifact formal)\n-> [model modify]~\n-> (prompt_tree_5: instruction graph) + (code_4: artifact formal)"
+    },
+    {
+      "name": "Code Execution",
+      "description": "When the programmer runs the generated Python program, tool_2 executes the code and displays the results in the system's output panel.",
+      "rawExpression": "(code_4: artifact formal)\n-> [tool_2 execute]\n-> (plots_1: artifact visual)*"
+    },
+    {
+      "name": "Inspect Revision History",
+      "description": "When the programmer opens a prompt block's revision history, the system compares earlier and later versions of the prompts and generated code. It presents the differences visually, helping the programmer inspect changes and recover earlier iterations.",
+      "rawExpression": "(prompt_tree_1: instruction graph) + (code_1: artifact formal) + (prompt_tree_5: instruction graph) + (code_4: artifact formal)\n-> [tool_1 extract]\n-> (changes_1: selection record)*\n-> [tool_1 translate]\n-> (history_view_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "task": "the programming task the programmer wants to accomplish",
+    "prompt_tree": "a hierarchy of natural-language prompt blocks, each linked to code",
+    "generation_prompt": "the prompt tree serialized with block indices and depths",
+    "code": "the generated program, segmented by prompt block",
+    "step_mappings": "code segments mapped to summarized lower-level subtasks",
+    "completion": "an inline suggestion to complete the prompt being typed",
+    "recommendations": "suggested next-step prompts ordered by relevance",
+    "selected_phrase": "a phrase the programmer selects in a prompt block",
+    "correspondences": "links between prompt phrases and code fragments with relevance scores",
+    "highlight_view": "prompts and code with related parts highlighted",
+    "plots": "plots and other output from running the program",
+    "changes": "differences between earlier and later prompts and code",
+    "history_view": "a visual diff of a prompt block's revisions"
+  },
+  "references": [],
+  "images": []
+}

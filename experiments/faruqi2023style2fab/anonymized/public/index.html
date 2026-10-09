@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — layout zoning & editing</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">layout zoning &amp; instructed editing</span></h1>
+    <ol id="stepper" class="stepper"></ol>
+  </header>
+
+  <main>
+    <!-- Left: inputs and instructions -->
+    <aside class="panel left">
+      <section>
+        <h2>1 · Layout <code>r1_1</code></h2>
+        <div class="row">
+          <select id="sampleSelect"></select>
+          <button id="loadSample">Load</button>
+        </div>
+        <div class="row">
+          <label class="file">Import JSON<input type="file" id="fileInput" accept=".json,application/json" /></label>
+          <button id="exportRaw" class="ghost">Export</button>
+        </div>
+        <div class="row">
+          <select id="kindSelect"></select>
+          <button id="addObject" class="ghost">Add object</button>
+          <button id="deleteObject" class="ghost" disabled>Delete</button>
+        </div>
+        <p class="hint">Drag objects on the canvas to move them. Raw units: <b id="rawUnit">–</b></p>
+        <button id="analyze" class="primary">Analyze layout</button>
+      </section>
+
+      <section>
+        <h2>Grouping distance <code id="thresholdId">r3</code></h2>
+        <div class="row">
+          <input type="range" id="threshold" min="0" max="3" step="0.05" value="0.5" disabled />
+          <output id="thresholdOut">–</output>
+        </div>
+        <p class="hint">Extracted automatically from object spacing. Change it and re-segment to regroup zones.</p>
+        <button id="resegment" disabled>Re-segment zones</button>
+      </section>
+
+      <section>
+        <h2>Edit instruction <code>r7_1</code></h2>
+        <textarea id="instruction" rows="4" placeholder="e.g. Move the work zone next to the window on the right and add a second armchair to the living zone." disabled></textarea>
+        <button id="applyEdit" class="primary" disabled>Apply edit with model</button>
+      </section>
+
+      <details>
+        <summary>Zone types <code>r2_1</code></summary>
+        <ul id="zoneTypeList" class="zone-types"></ul>
+      </details>
+
+      <div id="status" class="status" role="status"></div>
+    </aside>
+
+    <!-- Centre: the spatial artifact -->
+    <section class="canvas-wrap">
+      <div class="canvas-head">
+        <span id="canvasTitle">Raw layout r1_1</span>
+        <span id="canvasLegend" class="legend"></span>
+      </div>
+      <svg id="canvas" class="canvas"></svg>
+    </section>
+
+    <!-- Right: zones, matches, labels -->
+    <aside class="panel right">
+      <h2>Zones <code id="zonesId">r4</code> &amp; labels <code id="labelsId">r6</code></h2>
+      <p class="hint" id="zonesHint">Analyze a layout to find zones.</p>
+      <ul id="zoneList" class="zone-list"></ul>
+      <button id="resetLabels" class="ghost" hidden>Reset to automatic labels</button>
+    </aside>
+  </main>
+
+  <section id="resultSection" class="result" hidden>
+    <div class="result-head">
+      <h2>Edited layout</h2>
+      <div class="row">
+        <button id="regenerate">Regenerate</button>
+        <button id="downloadSvg" class="ghost">Download image</button>
+        <button id="downloadJson" class="ghost">Download layout JSON</button>
+      </div>
+    </div>
+    <ul id="warnings" class="warnings"></ul>
+    <div class="compare">
+      <figure><figcaption>Before <code>r1_2</code></figcaption><svg id="beforeSvg" class="mini"></svg></figure>
+      <figure><figcaption>After <code>r1_3</code> (changed objects highlighted)</figcaption><svg id="afterSvg" class="mini"></svg></figure>
+      <figure><figcaption>Rendered image <code>r8_1</code></figcaption><div id="renderOut" class="render"></div></figure>
+    </div>
+  </section>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

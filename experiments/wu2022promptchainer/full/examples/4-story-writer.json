@@ -1,0 +1,167 @@
+{
+  "id": "story_writer",
+  "name": "Story writer",
+  "description": "Process 11: story spines → designer picks one → paragraph per point → joined story with ending.",
+  "plan": {
+    "goal": "Write a short story about a character the user describes.",
+    "subtasks": [
+      "Propose outlines",
+      "Pick one",
+      "Write a paragraph per point",
+      "Join and add an ending"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "character_description",
+      "type": "input",
+      "title": "Character description",
+      "x": 40,
+      "y": 40,
+      "breakpoint": false,
+      "inputs": []
+    },
+    {
+      "id": "story_spines",
+      "type": "llm",
+      "title": "Propose story spines (model_1 generate)",
+      "x": 290,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Write a story spine for a short story about this character, as 5 numbered lines following the pattern: Once upon a time… / Every day… / One day… / Because of that… / Until finally…\n\nCharacter: {{character}}",
+      "samples": 3,
+      "map": false,
+      "categories": [],
+      "inputs": [
+        "character"
+      ]
+    },
+    {
+      "id": "story_spine",
+      "type": "human_select",
+      "title": "Pick a spine (human select)",
+      "x": 540,
+      "y": 40,
+      "breakpoint": false,
+      "inputs": [
+        "options"
+      ]
+    },
+    {
+      "id": "story_points",
+      "type": "js",
+      "title": "Split into points (tool_2)",
+      "x": 790,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "split_list",
+      "inputs": [
+        "text"
+      ],
+      "code": "// Split a numbered / bulleted / comma list into items\nreturn helpers.splitList(inputs.text);"
+    },
+    {
+      "id": "story_paragraphs",
+      "type": "llm",
+      "title": "Write paragraph (model_1 expand)",
+      "x": 1040,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Expand this plot point into one paragraph of a children's story (3–4 sentences). Output only the paragraph.\n\nCharacter: {{character}}\nPlot point: {{point}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "character",
+        "point"
+      ]
+    },
+    {
+      "id": "story",
+      "type": "js",
+      "title": "Join paragraphs (tool_2)",
+      "x": 1290,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "join",
+      "inputs": [
+        "items"
+      ],
+      "code": "const items = Array.isArray(inputs.items) ? inputs.items : [inputs.items];\nreturn items.map(helpers.asText).join('\\n\\n');"
+    },
+    {
+      "id": "story_ending",
+      "type": "js",
+      "title": "Append ending (tool_2)",
+      "x": 1540,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "append_text",
+      "inputs": [
+        "text"
+      ],
+      "code": "return helpers.asText(inputs.text) + '\\n\\nThe End.';"
+    },
+    {
+      "id": "final_story",
+      "type": "output",
+      "title": "Story",
+      "x": 1790,
+      "y": 40,
+      "breakpoint": false,
+      "inputs": [
+        "value"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_character_description_story_spines_character",
+      "from": "character_description",
+      "to": "story_spines",
+      "toHandle": "character"
+    },
+    {
+      "id": "e_story_spines_story_spine_options",
+      "from": "story_spines",
+      "to": "story_spine",
+      "toHandle": "options"
+    },
+    {
+      "id": "e_story_spine_story_points_text",
+      "from": "story_spine",
+      "to": "story_points",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_story_points_story_paragraphs_point",
+      "from": "story_points",
+      "to": "story_paragraphs",
+      "toHandle": "point"
+    },
+    {
+      "id": "e_character_description_story_paragraphs_character",
+      "from": "character_description",
+      "to": "story_paragraphs",
+      "toHandle": "character"
+    },
+    {
+      "id": "e_story_paragraphs_story_items",
+      "from": "story_paragraphs",
+      "to": "story",
+      "toHandle": "items"
+    },
+    {
+      "id": "e_story_story_ending_text",
+      "from": "story",
+      "to": "story_ending",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_story_ending_final_story_value",
+      "from": "story_ending",
+      "to": "final_story",
+      "toHandle": "value"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(transcript_1: artifact language)\n-> [model_1 extract]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph)\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph) + (initial_entities_1: selection language)*\n-> [tool_1 compose]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph)\n-> [tool_1 match]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph) + (entity_suggestions_1: selection language)*\n-> [human select]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph) + (selected_entity_1: selection language)\n-> [tool_1 modify]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (source_entity_1: selection graph)\n-> [tool_1 match]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (source_entity_1: selection graph) + (related_entities_1: selection graph)*\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph)\n-> [model_2 assign]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (recommended_classes_1: label categorical)*\n-> [human assign]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (relation_class_1: label categorical)\n-> [tool_2 generate]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (relation_class_1: label categorical) + (prompt_preview_1: artifact language)\n-> [tool_1 modify]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(knowledge_graph_1: artifact graph)\n-> [human select]\n-> (knowledge_graph_1: artifact graph) + (annotation_1: selection graph)\n-> [human modify]\n-> (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(knowledge_graph_1: artifact graph)\n-> [tool_2 select]\n-> (traversal_paths_1: selection graph)*\n-> [tool_2 generate]\n-> (single_prompts_1: artifact language)*\n-> [tool_2 compose]\n-> (prompt_dyads_1: artifact language)*\n-> [tool_2 compose]\n-> (scaffolding_prompts_1: artifact language)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

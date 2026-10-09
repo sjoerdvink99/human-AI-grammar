@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sci-fi ideation canvas with novelty and consistency generators (built from design.json)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/tropes.js && node --check server/novelty.js && node --check server/storyline.js && node --check server/consistencyFrame.js && node --check public/app.js && node --check public/canvas.js && node --check public/canvasModel.js",
+    "smoke:model": "node test/smoke-model.js"
+  }
+}

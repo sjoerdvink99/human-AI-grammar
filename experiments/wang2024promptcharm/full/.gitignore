@@ -1,0 +1,6 @@
+node_modules
+dist
+server/data/versions.json
+server/data/embeddings.json
+server/data/example-images.json
+.walkthrough

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fruit-sales",
+    "title": "Bar chart — fruit sales",
+    "hints": [
+      {
+        "channel": "x",
+        "field": "fruit"
+      },
+      {
+        "channel": "y",
+        "field": "sales"
+      }
+    ]
+  },
+  {
+    "id": "cars",
+    "title": "Scatter plot — cars",
+    "hints": [
+      {
+        "channel": "x",
+        "field": "horsepower"
+      },
+      {
+        "channel": "y",
+        "field": "mpg"
+      },
+      {
+        "channel": "color",
+        "field": "origin"
+      },
+      {
+        "channel": "size",
+        "field": "weight"
+      }
+    ]
+  },
+  {
+    "id": "temperature",
+    "title": "Line chart — monthly temperature",
+    "hints": [
+      {
+        "channel": "x",
+        "field": "month"
+      },
+      {
+        "channel": "y",
+        "field": "temperature"
+      }
+    ]
+  },
+  {
+    "id": "languages",
+    "title": "Horizontal bars — language share",
+    "hints": [
+      {
+        "channel": "y",
+        "field": "language"
+      },
+      {
+        "channel": "x",
+        "field": "share"
+      }
+    ]
+  }
+]

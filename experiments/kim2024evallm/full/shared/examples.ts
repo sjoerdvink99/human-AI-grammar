@@ -1,0 +1,38 @@
+// Example dataset so the app can be tried without preparing a file.
+export const EXAMPLE_TASK =
+  'Explain a short news-style paragraph to a curious 10-year-old in two or three sentences, keeping the key facts correct.';
+
+export const EXAMPLE_INPUTS: string[] = [
+  'Astronomers have detected water vapour in the atmosphere of a planet orbiting a red dwarf star about 110 light-years away. The planet is larger than Earth and lies within its star’s habitable zone.',
+  'A new telescope in Chile captured its first images, showing thousands of galaxies in a patch of sky smaller than the full moon.',
+  'NASA’s rover collected a rock sample that contains minerals formed in the presence of water billions of years ago.',
+  'A comet that visits the inner solar system every 71 years became visible to the naked eye this week for observers in the northern hemisphere.',
+  'Scientists announced that the ozone layer is on track to recover to 1980 levels by around 2066, thanks to a global ban on harmful chemicals.',
+  'Coral reefs off the coast of Australia experienced their fifth mass bleaching event in eight years after record ocean temperatures.',
+  'A city in the Netherlands has turned the roofs of 300 bus stops into small gardens to support bees and absorb rainwater.',
+  'Researchers found that planting trees along city streets can lower summer temperatures on nearby sidewalks by up to 5 °C.',
+  'The central bank raised its main interest rate by a quarter of a percentage point, saying prices are still rising faster than its 2% target.',
+  'A popular smartphone maker reported lower sales this quarter, blaming weaker demand in Europe and higher component costs.',
+  'Small businesses in the region received grants to help them switch to electric delivery vans.',
+  'The price of cocoa beans reached a record high after poor harvests in West Africa, which could make chocolate more expensive.',
+  'Doctors reported that a new vaccine against malaria reduced severe cases in young children by about 75 percent in a large trial.',
+  'A study of 20,000 adults found that people who walked at least 7,000 steps a day had a lower risk of heart disease.',
+  'Hospitals are testing an AI tool that reads chest X-rays and flags urgent cases so radiologists can look at them sooner.',
+  'Researchers grew a tiny model of a human kidney in the lab, which could help test new medicines without animals.',
+  'The national football team qualified for the World Cup for the first time in 36 years after a dramatic penalty shootout.',
+  'A 15-year-old skateboarder won gold at the championships, becoming the youngest champion in the event’s history.',
+  'The marathon world record was broken by 30 seconds on a cool, windless morning in Berlin.',
+  'Organisers announced that the next Olympic Games will use only renewable electricity at every venue.',
+  'Archaeologists uncovered a 2,000-year-old Roman road beneath a supermarket car park during construction work.',
+  'A museum returned a collection of ancient bronze sculptures to the country they were taken from more than a century ago.',
+  'Divers discovered a shipwreck from the 1800s in Lake Michigan that still has its masts standing upright.',
+  'Scientists decoded a burnt scroll from the ancient city of Herculaneum using X-ray scans and machine learning.',
+  'Engineers built a bridge in the Netherlands using a 3D printer that layered recycled plastic.',
+  'A startup unveiled a battery made from sodium instead of lithium, which could make electric cars cheaper.',
+  'The country’s largest offshore wind farm began supplying electricity to around one million homes.',
+  'A new law requires all new smartphones sold in the region to use the same type of charging cable.',
+  'Wildlife officials counted more than 100 wild tigers in a national park where none had been seen ten years ago.',
+  'Scientists discovered a new species of tiny frog, smaller than a fingernail, in the rainforests of Brazil.',
+  'A group of volunteers removed 25 tonnes of plastic from a beach in a single weekend clean-up.',
+  'A heatwave forced several schools to close early as temperatures passed 40 °C for three days in a row.',
+];

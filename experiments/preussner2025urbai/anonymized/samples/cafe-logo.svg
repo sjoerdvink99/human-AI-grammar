@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <rect id="background" width="400" height="400" fill="#ffffff"/>
+  <circle id="badge" cx="200" cy="180" r="120" fill="#3d5a40"/>
+  <g id="cup" fill="#f6efe2">
+    <path d="M140 150 H240 V210 Q240 250 190 250 Q140 250 140 210 Z"/>
+    <path d="M240 165 Q275 165 275 190 Q275 215 240 212" fill="none" stroke="#f6efe2" stroke-width="10"/>
+  </g>
+  <g id="steam" fill="none" stroke="#f6efe2" stroke-width="6" stroke-linecap="round">
+    <path d="M170 130 Q160 115 170 100"/>
+    <path d="M195 130 Q185 112 195 95"/>
+    <path d="M220 130 Q210 115 220 100"/>
+  </g>
+  <text id="name" x="200" y="350" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="40" fill="#3d5a40">FERN CAFÉ</text>
+</svg>

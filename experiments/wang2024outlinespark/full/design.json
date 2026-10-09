@@ -1,0 +1,68 @@
+{
+  "name": "System X",
+  "goal": "Notebook overview, outline authoring, topic recommendation, slide generation, and refinement through outlines, cell selection, and direct slide editing.",
+  "description": "tool is a JupyterLab extension that helps users create presentation slides from computational notebooks by writing outlines or selecting notebook cells. It uses an LLM to recommend outline topics, retrieve relevant cells, and convert their contents into slides that users can refine. Actors: model = large language model; tool = JupyterLab extension.",
+  "processes": [
+    {
+      "name": "Notebook overview",
+      "description": "When a notebook is opened in tool, the language model extracts up to five representative keywords from each cell. The tool displays these keywords as cards in a notebook overview, allowing the user to inspect the notebook without reading all its code.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)*\n-> [model extract]~\n-> (notebook_cells_1: artifact multimodal)* + (cell_keywords_1: artifact language)*\n-> [tool compose]\n-> (notebook_cells_1: artifact multimodal)* + (cell_keywords_1: artifact language)* + (notebook_overview_1: artifact visual)"
+    },
+    {
+      "name": "Draft presentation outline",
+      "description": "After reviewing the notebook overview, the user writes a hierarchical outline of presentation topics and subtopics in the Outline Panel. This outline specifies the intended structure and content of the presentation.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)* + (notebook_overview_1: artifact visual)\n-> [human specify]\n-> (notebook_cells_1: artifact multimodal)* + (notebook_overview_1: artifact visual) + (outline_1: artifact graph)"
+    },
+    {
+      "name": "Recommend outline topics",
+      "description": "The language model extracts candidate topics and subtopics from notebook cells. When the user requests suggestions at an outline position, the model selects up to ten relevant candidates based on the surrounding outline, and the user can insert a suggestion. This can repeat until the user is satisfied with the outline.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph)\n-> [model extract]~\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (candidate_topics_1: artifact language)*\n-> [human specify]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (candidate_topics_1: artifact language)* + (suggestion_request_1: instruction record)\n-> [model select]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (suggested_topics_1: selection language)*\n-> [human select]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (chosen_topic_1: selection language)\n-> [tool modify]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph)"
+    },
+    {
+      "name": "Generate slides from outline",
+      "description": "When the user requests slide generation, tool converts the hierarchical outline into individual items with their parent context. The language model maps each item to relevant notebook cells with relevance scores and converts the cell contents into bullet points; the tool assembles slide titles, bullet points, and available charts or tables into slides.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph)\n-> [human specify]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (slide_options_1: instruction record)\n-> [tool translate]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (slide_options_1: instruction record) + (outline_units_1: artifact record)*\n-> [model match]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (outline_units_1: artifact record)* + (cell_matches_1: selection record)* + (relevance_scores_1: evaluation numeric)*\n-> [model translate]~\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_1: selection record)* + (relevance_scores_1: evaluation numeric)* + (bullet_points_1: artifact language)*\n-> [tool compose]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_1: selection record)* + (slides_1: artifact visual)*"
+    },
+    {
+      "name": "Refine slides through cell selection",
+      "description": "After generating slides, the user can add or remove notebook cells linked to a slide through the Notebook Overview. When the user updates the slide, tool regenerates the corresponding bullet points and incorporates outputs such as charts and tables from the revised cell selection.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_1: selection record)* + (slides_1: artifact visual)*\n-> [human modify]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_2: selection record)* + (slides_1: artifact visual)*\n-> [model translate]~\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_2: selection record)* + (slides_1: artifact visual)* + (bullet_points_2: artifact language)*\n-> [tool modify]\n-> (notebook_cells_1: artifact multimodal)* + (outline_1: artifact graph) + (cell_matches_2: selection record)* + (slides_2: artifact visual)*"
+    },
+    {
+      "name": "Reorganize slides through outline",
+      "description": "After reviewing the generated slides, the user can change the order of topics and subtopics by dragging items in the Outline Panel. When the user requests an update, tool rearranges the slides to match the revised outline.",
+      "rawExpression": "(outline_1: artifact graph) + (slides_2: artifact visual)*\n-> [human modify]\n-> (outline_2: artifact graph) + (slides_2: artifact visual)*\n-> [tool modify]\n-> (outline_2: artifact graph) + (slides_3: artifact visual)*"
+    },
+    {
+      "name": "Edit slides and synchronize outline",
+      "description": "The user can directly modify slide content, titles, charts, and layout in the Slides Panel. Changes that affect slide titles or organization are synchronized with the corresponding items in the Outline Panel.",
+      "rawExpression": "(outline_2: artifact graph) + (slides_3: artifact visual)*\n-> [human modify]\n-> (outline_2: artifact graph) + (slides_4: artifact visual)*\n-> [tool modify]\n-> (outline_3: artifact graph) + (slides_4: artifact visual)*"
+    },
+    {
+      "name": "Generate slide from selected notebook cells",
+      "description": "As an alternative to outline-based initiation, the user can directly select notebook cells to create a slide. tool converts their contents into bullet points, incorporates available charts or tables, and creates a corresponding outline item and slide.",
+      "rawExpression": "(notebook_cells_1: artifact multimodal)* + (notebook_overview_1: artifact visual)\n-> [human select]\n-> (notebook_cells_1: artifact multimodal)* + (selected_cells_1: selection record)*\n-> [model translate]~\n-> (notebook_cells_1: artifact multimodal)* + (selected_cells_1: selection record)* + (bullet_points_3: artifact language)*\n-> [tool compose]\n-> (outline_item_1: artifact language) + (slide_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "notebook_cells": "the code, markdown and output cells of a computational notebook",
+    "cell_keywords": "a few representative keywords extracted from each cell",
+    "notebook_overview": "cards showing each cell's keywords as an overview of the notebook",
+    "outline": "a hierarchical outline of presentation topics and subtopics",
+    "candidate_topics": "topics and subtopics extracted from the notebook cells",
+    "suggestion_request": "the user's request for topic suggestions at an outline position",
+    "suggested_topics": "candidate topics chosen as relevant to the surrounding outline",
+    "chosen_topic": "the suggestion the user inserts into the outline",
+    "slide_options": "the user's request and settings for generating slides",
+    "outline_units": "individual outline items together with their parent context",
+    "cell_matches": "notebook cells matched to each outline item",
+    "relevance_scores": "how relevant each matched cell is to its outline item",
+    "bullet_points": "slide bullet points summarizing cell contents",
+    "slides": "the presentation slides with titles, bullets, charts and tables",
+    "selected_cells": "notebook cells the user links to or picks for a slide",
+    "outline_item": "an outline entry corresponding to a slide",
+    "slide": "a single presentation slide"
+  },
+  "references": [],
+  "images": []
+}

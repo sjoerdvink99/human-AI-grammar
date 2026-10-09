@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial)\n-> [tool_1 translate]\n-> (r1_1: artifact spatial) + (r2_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial) + (r2_1: artifact visual)\n-> [human specify]\n-> (r3_1: artifact spatial)* + (r4_1: artifact numeric) + (r5_1: artifact audio)*\n-> [tool_2 extract]\n-> (r6_1: artifact spatial)* + (r4_1: artifact numeric) + (r5_1: artifact audio)*\n-> [tool_1 assign]\n-> (r6_1: artifact spatial)* + (r7_1: label categorical)* + (r5_1: artifact audio)*\n-> [tool_3 translate]\n-> (r6_1: artifact spatial)* + (r7_1: label categorical)* + (r8_1: artifact language)*\n-> [model assign]\n-> (r6_1: artifact spatial)* + (r7_1: label categorical)* + (r8_1: artifact language)* + (r9_1: label categorical)*\n-> [tool_1 compose]\n-> (r10_1: artifact tabular)* + (r8_1: artifact language)* + (r9_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_1: artifact tabular)* + (r8_1: artifact language)* + (r9_1: label categorical)*\n-> [tool_1 select]\n-> (r10_1: artifact tabular)* + (r8_1: artifact language)* + (r9_1: label categorical)* + (r11_1: selection language)*\n-> [human assign]\n-> (r10_1: artifact tabular)* + (r8_1: artifact language)* + (r9_2: label categorical)*\n-> [tool_1 modify]\n-> (r10_2: artifact tabular)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_2: artifact tabular)*\n-> [tool_4 translate]\n-> (r12_1: artifact formal)*\n-> [tool_4 compose]\n-> (r13_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact graph)\n-> [tool_1 translate]\n-> (r14_1: artifact formal)\n-> [tool_5 execute]\n-> (r15_1: artifact spatial) + (r16_1: artifact audio)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

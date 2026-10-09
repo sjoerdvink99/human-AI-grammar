@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [human decompose]\n-> (r2_1: instruction graph)\n-> [tool_1 translate]\n-> (r2_1: instruction graph) + (r3_1: instruction language)\n-> [model generate]~\n-> (r2_1: instruction graph) + (r4_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: instruction graph) + (r4_1: artifact formal)\n-> [model decompose]~\n-> (r2_1: instruction graph) + (r4_1: artifact formal) + (r5_1: artifact record)*\n-> [tool_1 compose]\n-> (r2_2: instruction graph) + (r4_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_2: instruction graph) + (r4_1: artifact formal)\n-> [model generate]~\n-> (r2_2: instruction graph) + (r4_1: artifact formal) + (r6_1: instruction language)\n-> [human modify]\n-> (r2_3: instruction graph) + (r4_1: artifact formal)\n-> [model modify]~\n-> (r2_3: instruction graph) + (r4_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_3: instruction graph) + (r4_2: artifact formal)\n-> [model generate]~\n-> (r2_3: instruction graph) + (r4_2: artifact formal) + (r7_1: instruction language)*\n-> [human select]\n-> (r2_4: instruction graph) + (r4_2: artifact formal)\n-> [model modify]~\n-> (r2_4: instruction graph) + (r4_3: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_4: instruction graph) + (r4_3: artifact formal)\n-> [human select]\n-> (r2_4: instruction graph) + (r4_3: artifact formal) + (r8_1: selection language)\n-> [model match]\n-> (r2_4: instruction graph) + (r4_3: artifact formal) + (r9_1: selection record)*\n-> [tool_1 translate]\n-> (r10_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_4: instruction graph) + (r4_3: artifact formal)\n-> [human modify]\n-> (r2_4: instruction graph) + (r4_4: artifact formal)\n-> [tool_1 modify]\n-> (r2_5: instruction graph) + (r4_4: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_5: instruction graph) + (r4_4: artifact formal)\n-> [human modify]\n-> (r2_6: instruction graph) + (r4_4: artifact formal)\n-> [model modify]~\n-> (r2_5: instruction graph) + (r4_4: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_4: artifact formal)\n-> [tool_2 execute]\n-> (r11_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: instruction graph) + (r4_1: artifact formal) + (r2_5: instruction graph) + (r4_4: artifact formal)\n-> [tool_1 extract]\n-> (r12_1: selection record)*\n-> [tool_1 translate]\n-> (r13_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

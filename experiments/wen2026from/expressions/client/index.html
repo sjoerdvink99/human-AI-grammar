@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sanctuary</title>
+  </head>
+  <body>
+    <header class="top">
+      <span class="logo">◐ Sanctuary</span>
+      <span class="muted small">a calm place, made for you</span>
+    </header>
+    <main id="create" class="create">
+      <section id="intake" class="panel intake"></section>
+      <section id="pipeline" class="panel pipeline"></section>
+    </main>
+    <section id="sanctuary" class="sanctuary" hidden>
+      <div id="stage" class="stage"></div>
+      <div class="sanctuary-top">
+        <button id="back" type="button">← Back</button>
+        <label class="small">Ambience <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+        <span class="muted small">Drag to look around</span>
+      </div>
+      <div id="overlay" class="overlay"></div>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

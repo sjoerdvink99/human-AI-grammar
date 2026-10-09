@@ -1,0 +1,62 @@
+{
+  "name": "System X",
+  "goal": "The proposed citizen-facing workflow for identifying urban challenges, visualising and refining development ideas, and sharing and discussing proposals in a community.",
+  "description": "the system is a mobile co-creative system that guides citizens through developing visual proposals for urban spaces using generative AI, providing feedback on their ideas and enabling community discussion and collaboration. Actors: model = generative AI.",
+  "processes": [
+    {
+      "name": "Develop urban proposal",
+      "description": "The citizen begins with a photograph and the participation project's requirements. AI identifies potential challenges at the location, the citizen rates their relevance and marks an area to improve, and generative AI visualises the requested change before providing assessments and suggestions for improvement.",
+      "rawExpression": "(project_brief_1: instruction language) + (site_photo_1: artifact visual)\n-> [model extract]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenges_1: label categorical)*\n-> [human evaluate]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenges_1: label categorical)* + (challenge_ratings_1: evaluation numeric)*\n-> [human select]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenge_ratings_1: evaluation numeric)* + (edit_region_1: selection spatial)\n-> [human specify]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenge_ratings_1: evaluation numeric)* + (edit_region_1: selection spatial) + (edit_prompt_1: instruction language)\n-> [model modify]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual)\n-> [model evaluate]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)*\n-> [model generate]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*"
+    },
+    {
+      "name": "Refine urban proposal",
+      "description": "After receiving feedback about city requirements, feasibility, costs and climate impact, the citizen can continue editing the visual proposal. The proposed AI features update the image and provide new assessments and suggestions, allowing further refinement until the citizen decides to submit the idea.",
+      "rawExpression": "(project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*\n-> [human specify]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (revision_1: instruction language)\n-> [model modify]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual)\n-> [model evaluate]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual) + (feedback_indicators_2: evaluation categorical)*\n-> [model generate]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual) + (feedback_indicators_2: evaluation categorical)* + (improvement_suggestions_2: artifact language)*\n-> [human select]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*"
+    },
+    {
+      "name": "Submit urban proposal",
+      "description": "After developing a visual proposal, the citizen submits it as a contribution to the urban development participation process.",
+      "rawExpression": "(proposal_1: artifact visual)\n-> [human specify]\n-> (proposal_1: artifact visual) + (submission_1: artifact record)"
+    },
+    {
+      "name": "Explore community proposals",
+      "description": "After proposals have been submitted, the proposed AI clustering feature groups citizens' contributions by common needs, such as seating or greenery. Citizens browse these thematic groups and select another person's visual proposal to examine.",
+      "rawExpression": "(submission_1: artifact record) + (community_ideas_1: artifact visual)*\n-> [model assign]\n-> (submission_1: artifact record) + (community_ideas_1: artifact visual)* + (need_categories_1: label categorical)*\n-> [human select]\n-> (selected_idea_1: artifact visual)"
+    },
+    {
+      "name": "React to community proposal",
+      "description": "After opening another citizen's contribution, the citizen can express support using the community's like function.",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human evaluate]\n-> (selected_idea_1: artifact visual) + (reaction_1: evaluation categorical)"
+    },
+    {
+      "name": "Comment on community proposal",
+      "description": "After viewing another citizen's proposal, the citizen can contribute a written comment to share feedback and discuss the idea.",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human evaluate]\n-> (selected_idea_1: artifact visual) + (comment_1: evaluation language)"
+    },
+    {
+      "name": "Edit community proposal",
+      "description": "After viewing another citizen's visual proposal, the citizen can use the community's editing option to develop the idea further. The prototype does not specify how this editing operation is implemented.",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human modify]\n-> (selected_idea_2: artifact visual)"
+    }
+  ],
+  "representations": {
+    "project_brief": "the participation project's requirements and goals",
+    "site_photo": "a photograph of the urban location",
+    "challenges": "potential problems identified at the location",
+    "challenge_ratings": "the citizen's relevance rating for each problem",
+    "edit_region": "the area of the photo the citizen wants to change",
+    "edit_prompt": "a description of the desired change",
+    "proposal": "the photo edited to visualize the citizen's idea",
+    "feedback_indicators": "ratings for city requirements, feasibility, cost, and climate impact",
+    "improvement_suggestions": "suggestions for improving the proposal",
+    "revision": "the citizen's further change request",
+    "submission": "the proposal submitted to the participation process",
+    "community_ideas": "visual proposals submitted by other citizens",
+    "need_categories": "common-need groups that proposals are clustered into",
+    "selected_idea": "another citizen's proposal opened for viewing",
+    "reaction": "a like expressing support for a proposal",
+    "comment": "a written comment on a proposal"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(community_design_1: instruction record)\n-> [model expand]~\n-> (community_design_1: instruction record) + (personas_1: artifact language)*\n-> [tool compose]\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (post_prompts_1: instruction language)*\n-> [model generate]~\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (posts_1: artifact language)*\n-> [tool compose]\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (posts_1: artifact language)* + (reply_prompts_1: instruction language)*\n-> [model generate]~\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (posts_1: artifact language)* + (replies_1: artifact language)*\n-> [tool compose]\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (conversations_1: artifact graph)*\n-> [tool translate]\n-> (community_design_1: instruction record) + (personas_1: artifact language)* + (conversations_1: artifact graph)* + (community_view_1: artifact visual)\n-> [human modify]\n-> (community_design_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(community_design_1: instruction record) + (conversations_1: artifact graph)*\n-> [human select]\n-> (community_design_1: instruction record) + (conversation_1: artifact graph) + (utterance_1: selection language)\n-> [human specify]\n-> (community_design_1: instruction record) + (conversation_1: artifact graph) + (utterance_1: selection language) + (responder_1: instruction record)\n-> [tool compose]\n-> (conversation_1: artifact graph) + (scenario_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_1: artifact graph) + (scenario_replies_1: artifact language)*\n-> [tool compose]\n-> (whatif_conversation_1: artifact graph)\n-> [tool translate]\n-> (whatif_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(community_design_1: instruction record) + (whatif_conversation_1: artifact graph)\n-> [human select]\n-> (community_design_1: instruction record) + (whatif_conversation_1: artifact graph) + (troll_reply_1: selection language)\n-> [human specify]\n-> (community_design_1: instruction record) + (whatif_conversation_1: artifact graph) + (troll_reply_1: selection language) + (moderator_comment_1: artifact language)\n-> [tool compose]\n-> (whatif_conversation_1: artifact graph) + (moderator_comment_1: artifact language) + (moderation_prompt_1: instruction language)\n-> [model generate]~\n-> (whatif_conversation_1: artifact graph) + (moderator_comment_1: artifact language) + (troll_responses_1: artifact language)*\n-> [tool compose]\n-> (moderated_conversation_1: artifact graph)\n-> [tool translate]\n-> (moderated_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(community_design_1: instruction record) + (personas_1: artifact language)* + (community_view_1: artifact visual)\n-> [tool select]\n-> (community_design_1: instruction record) + (sampled_personas_1: artifact language)* + (community_view_1: artifact visual)\n-> [tool compose]\n-> (community_design_1: instruction record) + (sampled_personas_1: artifact language)* + (multiverse_post_prompts_1: instruction language)* + (community_view_1: artifact visual)\n-> [model generate]~\n-> (community_design_1: instruction record) + (sampled_personas_1: artifact language)* + (multiverse_posts_1: artifact language)* + (community_view_1: artifact visual)\n-> [tool compose]\n-> (community_design_1: instruction record) + (multiverse_posts_1: artifact language)* + (multiverse_reply_prompts_1: instruction language)* + (community_view_1: artifact visual)\n-> [model generate]~\n-> (community_design_1: instruction record) + (multiverse_posts_1: artifact language)* + (multiverse_replies_1: artifact language)* + (community_view_1: artifact visual)\n-> [tool compose]\n-> (multiverse_conversations_1: artifact graph)* + (community_view_1: artifact visual)\n-> [tool translate]\n-> (community_views_1: artifact visual)*\n-> [human select]\n-> (selected_community_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(community_design_1: instruction record) + (conversations_1: artifact graph)*\n-> [human select]\n-> (community_design_1: instruction record) + (conversation_2: artifact graph) + (utterance_2: selection language)\n-> [human specify]\n-> (community_design_1: instruction record) + (conversation_2: artifact graph) + (utterance_2: selection language) + (multiverse_scenario_1: instruction record)\n-> [tool compose]\n-> (conversation_2: artifact graph) + (multiverse_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_2: artifact graph) + (multiverse_replies_2: artifact language)*\n-> [tool compose]\n-> (alternative_conversations_1: artifact graph)*\n-> [tool translate]\n-> (alternative_views_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

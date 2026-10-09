@@ -1,0 +1,86 @@
+{
+  "name": "System X",
+  "goal": "Document summarization, conversational retrieval, automatic and guided thematic synthesis, app store review import, and automatic and guided pain point tracking.",
+  "description": "the system is an AI-enabled workspace that helps knowledge workers explore and synthesize unstructured documents through conversational Q&A, thematic whiteboards, and quantitative pain point tracking. Users can analyze existing data automatically or specify areas of interest, inspect supporting information, and create multiple widget outputs for comparison. Actors: model_1 = language model; model_2 = embedding model; tool_1 = vector search and data storage; tool_2 = interactive whiteboard library; tool_3 = backend for clustering and data processing; tool_4 = spreadsheet interface library; tool_5 = app store review retrieval integration.",
+  "processes": [
+    {
+      "name": "Summarize Source Pages",
+      "description": "When documents are added to a space, the system generates an AI summary for each page. Users can inspect these summaries to obtain quick overviews before exploring the original content.",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [model_1 compose]~\n-> (space_pages_1: artifact language)* + (page_summaries_1: artifact language)*"
+    },
+    {
+      "name": "Conversational Q&A",
+      "description": "The user asks a question about documents in the active space. the system retrieves the five most relevant text chunks using vector search, and model_1 generates an answer with links to the supporting sources. Previous conversation history can also inform the answer.",
+      "rawExpression": "(space_pages_1: artifact language)* + (question_1: instruction language)\n-> [model_2 translate]\n-> (space_pages_1: artifact language)* + (question_1: instruction language) + (query_vector_1: artifact numeric)\n-> [tool_1 match]\n-> (question_1: instruction language) + (retrieved_chunks_1: artifact language)*\n-> [model_1 generate]~\n-> (answer_1: artifact language) + (source_links_1: selection record)*"
+    },
+    {
+      "name": "Automatic User Insights",
+      "description": "The user runs the insights analysis without specifying focus areas. the system retrieves representative document content, uses model_1 to discover and update three main topics across pages, and generates user-specific sticky notes alongside a higher-level synthesis. The results appear on an interactive whiteboard.",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [model_2 translate]\n-> (space_pages_1: artifact language)* + (page_vectors_1: artifact numeric)*\n-> [tool_1 match]\n-> (space_pages_1: artifact language)* + (topic_chunks_1: artifact language)*\n-> [model_1 generate]~\n-> (space_pages_1: artifact language)* + (topics_1: label language)*\n-> [tool_1 match]\n-> (topics_1: label language)* + (supporting_chunks_1: artifact language)*\n-> [model_1 compose]~\n-> (sticky_notes_1: artifact language)* + (topic_summary_1: artifact language)\n-> [tool_2 translate]\n-> (insights_whiteboard_1: artifact spatial)"
+    },
+    {
+      "name": "Guided User Insights",
+      "description": "The user selects documents and specifies areas of interest for analysis. the system retrieves relevant passages, uses model_1 to synthesize user-specific insights and overarching patterns for those areas, and organizes the results into a whiteboard of grouped sticky notes.",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [human select]\n-> (space_pages_1: artifact language)* + (selected_pages_1: selection record)*\n-> [human specify]\n-> (space_pages_1: artifact language)* + (selected_pages_1: selection record)* + (focus_areas_1: instruction language)*\n-> [tool_1 match]\n-> (focus_areas_1: instruction language)* + (focused_chunks_1: artifact language)*\n-> [model_1 compose]~\n-> (sticky_notes_2: artifact language)* + (topic_summary_2: artifact language)\n-> [tool_2 translate]\n-> (insights_whiteboard_2: artifact spatial)"
+    },
+    {
+      "name": "Q&A on Generated Insights",
+      "description": "After creating an insights whiteboard, the user can ask the Q&A widget follow-up questions about the patterns and themes identified in its sticky notes. the system answers questions about this previously generated analysis.",
+      "rawExpression": "(insights_whiteboard_1: artifact spatial) + (followup_question_1: instruction language)\n-> [model_1 generate]~\n-> (followup_answer_1: artifact language)"
+    },
+    {
+      "name": "Import App Reviews",
+      "description": "When the user chooses to retrieve external feedback for pain point analysis, the system pulls reviews from an app store into the workspace, preserving rating and date information for subsequent analysis.",
+      "rawExpression": "(app_target_1: instruction language)\n-> [tool_5 execute]\n-> (dated_reviews_1: artifact record)*"
+    },
+    {
+      "name": "Automatic Pain Point Tracking",
+      "description": "The user runs the pain point tracker without supplying categories. the system divides reviews into chunks, embeds and clusters them using k-means, retrieves representative passages from each cluster, and asks model_1 to identify overarching pain points. It counts their occurrences and presents a spreadsheet with graphs of pain point trends over time.",
+      "rawExpression": "(dated_reviews_1: artifact record)*\n-> [tool_3 decompose]\n-> (review_chunks_1: artifact language)* + (review_metadata_1: artifact record)*\n-> [model_2 translate]\n-> (review_chunks_1: artifact language)* + (review_vectors_1: artifact numeric)* + (review_metadata_1: artifact record)*\n-> [tool_3 assign]\n-> (review_chunks_1: artifact language)* + (review_vectors_1: artifact numeric)* + (review_metadata_1: artifact record)* + (cluster_labels_1: label categorical)*\n-> [tool_1 match]\n-> (representative_chunks_1: artifact language)* + (cluster_labels_1: label categorical)* + (review_metadata_1: artifact record)*\n-> [model_1 generate]~\n-> (pain_points_1: label language)* + (cluster_labels_1: label categorical)* + (review_metadata_1: artifact record)*\n-> [tool_3 compose]\n-> (pain_point_counts_1: artifact tabular)\n-> [tool_4 translate]\n-> (pain_point_sheet_1: artifact tabular) + (pain_point_chart_1: artifact visual)"
+    },
+    {
+      "name": "Guided Pain Point Tracking",
+      "description": "The user specifies pain point categories or areas of interest before running the tracker. the system incorporates this guidance into its review analysis, identifies relevant issues, and produces occurrence counts and time-based graphs focused on the specified areas. Users can create additional trackers with different guidance to compare or refine analyses.",
+      "rawExpression": "(dated_reviews_1: artifact record)*\n-> [human specify]\n-> (dated_reviews_1: artifact record)* + (target_categories_1: instruction language)*\n-> [tool_3 decompose]\n-> (review_chunks_2: artifact language)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [model_2 translate]\n-> (review_chunks_2: artifact language)* + (review_vectors_2: artifact numeric)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [tool_3 assign]\n-> (review_chunks_2: artifact language)* + (review_vectors_2: artifact numeric)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)* + (cluster_labels_2: label categorical)*\n-> [tool_1 match]\n-> (representative_chunks_2: artifact language)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [model_1 compose]~\n-> (focused_pain_points_1: label language)* + (review_metadata_2: artifact record)*\n-> [tool_3 compose]\n-> (focused_counts_1: artifact tabular)\n-> [tool_4 translate]\n-> (focused_sheet_1: artifact tabular) + (focused_chart_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "space_pages": "the documents added to a workspace",
+    "page_summaries": "a generated summary for each document",
+    "question": "the user's question about the documents",
+    "query_vector": "an embedding of the question",
+    "retrieved_chunks": "the most relevant text chunks for the question",
+    "answer": "the generated answer",
+    "source_links": "links to the documents supporting the answer",
+    "page_vectors": "embeddings of document chunks",
+    "topic_chunks": "representative chunks used to discover themes",
+    "topics": "main themes found across the documents",
+    "supporting_chunks": "passages supporting each theme",
+    "sticky_notes": "short insight notes grouped by theme",
+    "topic_summary": "a higher-level synthesis across the themes",
+    "insights_whiteboard": "an interactive whiteboard of grouped insight notes",
+    "selected_pages": "documents the user selects for analysis",
+    "focus_areas": "areas of interest the user specifies",
+    "focused_chunks": "passages relevant to the focus areas",
+    "followup_question": "a question about the generated insights",
+    "followup_answer": "an answer about the generated insights",
+    "app_target": "the app whose user reviews should be imported",
+    "dated_reviews": "imported app reviews with ratings and dates",
+    "review_chunks": "reviews split into text chunks",
+    "review_metadata": "rating and date for each chunk",
+    "review_vectors": "embeddings of the review chunks",
+    "cluster_labels": "the cluster each review chunk belongs to",
+    "representative_chunks": "typical chunks from each cluster",
+    "pain_points": "overarching user pain points identified from the clusters",
+    "pain_point_counts": "occurrence counts of each pain point over time",
+    "pain_point_sheet": "a spreadsheet of pain point counts",
+    "pain_point_chart": "graphs of pain point trends over time",
+    "target_categories": "pain point categories the user specifies in advance",
+    "focused_pain_points": "issues identified within the specified categories",
+    "focused_counts": "occurrence counts for the specified categories over time",
+    "focused_sheet": "a spreadsheet of the focused counts",
+    "focused_chart": "graphs of the focused pain point trends"
+  },
+  "references": [],
+  "images": []
+}

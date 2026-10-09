@@ -1,0 +1,13 @@
+{
+  "name": "system-x-model-informed-prototyping",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Model-informed prototyping of AI-powered interfaces (implemented from design.json)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check lib/llm.js && node --check lib/models.js && node --check public/core.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

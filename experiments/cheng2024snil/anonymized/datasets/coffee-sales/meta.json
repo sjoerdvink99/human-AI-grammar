@@ -1,0 +1,14 @@
+{
+  "id": "coffee-sales",
+  "title": "Bean & Co. coffee sales 2024–2025",
+  "description": "Monthly unit sales and revenue of a fictional coffee chain, by region, product and sales channel.",
+  "source": "Synthetic data generated for this demo",
+  "columns": {
+    "month": "Calendar month (YYYY-MM)",
+    "region": "Sales region",
+    "product": "Drink",
+    "channel": "Store counter or online order",
+    "units": "Cups sold",
+    "revenue": "Revenue in EUR"
+  }
+}

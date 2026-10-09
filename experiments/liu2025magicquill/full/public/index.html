@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — stroke-based image editing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">Draw add, subtract, and color strokes. The prompt is inferred for you.</span>
+    <div class="spacer"></div>
+    <label class="btn">Upload image<input id="upload" type="file" accept="image/*" hidden /></label>
+    <button id="sample" class="btn">Load sample</button>
+    <button id="download" class="btn" disabled>Download</button>
+  </header>
+
+  <main>
+    <!-- Left: brush_strokes + edit_settings ([human specify]) -->
+    <aside id="left">
+      <section>
+        <h2>Brush</h2>
+        <div class="tools" role="radiogroup">
+          <button data-tool="add" class="tool active" title="Add: sketch the outline of something new (A)"><span class="dot add"></span>Add</button>
+          <button data-tool="subtract" class="tool" title="Subtract: paint over content to remove (S)"><span class="dot subtract"></span>Subtract</button>
+          <button data-tool="color" class="tool" title="Color: paint the colour an area should become (C)"><span class="dot" id="colorDot"></span>Color</button>
+        </div>
+        <label class="row">Colour <input id="color" type="color" value="#e63946" /></label>
+        <label class="row">Size <input id="size" type="range" min="2" max="80" value="14" /><output id="sizeOut">14</output></label>
+        <div class="row gap">
+          <button id="undoStroke" class="btn small">Undo stroke</button>
+          <button id="clearStrokes" class="btn small">Clear strokes</button>
+        </div>
+        <p class="hint" id="strokeCount">No strokes</p>
+      </section>
+
+      <section>
+        <h2>Edit settings</h2>
+        <label class="row" title="How strongly the strokes steer the result">Stroke influence <input id="strength" type="range" min="0" max="1" step="0.05" value="0.7" /><output>0.7</output></label>
+        <label class="row" title="Pixels the edit region extends beyond the strokes">Mask padding <input id="maskPadding" type="range" min="0" max="60" value="12" /><output>12</output></label>
+        <label class="row" title="Softness of the blend at the mask boundary">Feather <input id="feather" type="range" min="0" max="30" value="6" /><output>6</output></label>
+        <label class="row" title="Lower finds more edges">Edge threshold <input id="edgeThreshold" type="range" min="5" max="120" value="40" /><output>40</output></label>
+      </section>
+
+      <button id="generate" class="btn primary big" disabled>Generate</button>
+      <p class="hint" id="modeHint">Upload an image to start.</p>
+    </aside>
+
+    <!-- Centre: image_1 (artifact) with stroke overlay, or the candidate preview -->
+    <section id="stage">
+      <div id="canvasWrap" class="empty">
+        <canvas id="imageCanvas"></canvas>
+        <canvas id="strokeCanvas"></canvas>
+        <div id="dropHint">Drop an image here, or use Upload / Load sample</div>
+        <div id="busy" hidden><div class="spinner"></div><span id="busyText"></span></div>
+      </div>
+      <div id="previewBar" hidden>
+        <span id="previewLabel">Candidate</span>
+        <button id="compare" class="btn small" title="Hold to see the original">Hold to compare</button>
+        <button id="reject" class="btn small">Reject</button>
+        <button id="accept" class="btn small primary">Accept</button>
+      </div>
+    </section>
+
+    <!-- Right: pipeline inspector -->
+    <aside id="right">
+      <section>
+        <h2>Pipeline</h2>
+        <ol id="steps"></ol>
+      </section>
+
+      <section id="promptSection">
+        <h2>Editing prompt <small>(inferred by model_1, editable)</small></h2>
+        <textarea id="prompt" rows="3" placeholder="Generate first. The predicted prompt appears here." disabled></textarea>
+        <button id="refine" class="btn" disabled title="Regenerate with the revised prompt, keeping the same edge, color, and mask controls">Regenerate with this prompt</button>
+      </section>
+
+      <section>
+        <h2>Control conditions</h2>
+        <div id="conds" class="thumbs"></div>
+      </section>
+
+      <section>
+        <h2>History</h2>
+        <div id="history" class="thumbs small"></div>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

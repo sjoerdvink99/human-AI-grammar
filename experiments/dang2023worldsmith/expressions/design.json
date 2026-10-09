@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_prompt_1: instruction language)\n-> [model generate]~\n-> (tile_candidates_1: artifact visual)*\n-> [human select]\n-> (tile_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sketch_prompt_1: instruction language)\n-> [human generate]\n-> (sketch_prompt_1: instruction language) + (sketch_1: artifact visual)\n-> [model generate]~\n-> (sketch_candidates_1: artifact visual)*\n-> [human select]\n-> (sketch_tile_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tile_image_1: artifact visual) + (scene_prompt_1: instruction language)\n-> [human generate]\n-> (tile_image_1: artifact visual) + (scene_prompt_1: instruction language) + (sketch_2: artifact visual)\n-> [model modify]~\n-> (sketch_candidates_2: artifact visual)*\n-> [human select]\n-> (tile_image_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tile_image_1: artifact visual) + (scene_prompt_1: instruction language)\n-> [human specify]\n-> (tile_image_1: artifact visual) + (scene_prompt_1: instruction language) + (region_descriptions_1: instruction language)*\n-> [human select]\n-> (tile_image_1: artifact visual) + (scene_prompt_1: instruction language) + (region_descriptions_1: instruction language)* + (regions_1: selection spatial)*\n-> [tool translate]\n-> (tile_image_1: artifact visual) + (scene_prompt_1: instruction language) + (region_descriptions_1: instruction language)* + (region_masks_1: selection spatial)*\n-> [model modify]~\n-> (region_candidates_1: artifact visual)*\n-> [human select]\n-> (tile_image_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_prompt_1: instruction language) + (tile_candidates_1: artifact visual)*\n-> [tool compose]\n-> (history_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_1: artifact graph)\n-> [human select]\n-> (history_1: artifact graph) + (history_node_1: selection graph)\n-> [tool extract]\n-> (history_1: artifact graph) + (scene_prompt_1: instruction language) + (tile_image_1: artifact visual)\n-> [human modify]\n-> (history_1: artifact graph) + (scene_prompt_2: instruction language) + (tile_image_1: artifact visual)\n-> [model modify]~\n-> (history_1: artifact graph) + (alternative_candidates_1: artifact visual)*\n-> [tool expand]\n-> (history_2: artifact graph) + (alternative_candidates_1: artifact visual)*\n-> [human select]\n-> (history_2: artifact graph) + (alternative_tile_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (history_node_2: selection graph)\n-> [human specify]\n-> (history_2: artifact graph) + (asset_prompt_1: instruction language)\n-> [model generate]~\n-> (history_2: artifact graph) + (asset_candidates_1: artifact visual)*\n-> [tool expand]\n-> (history_3: artifact graph) + (asset_candidates_1: artifact visual)*\n-> [human select]\n-> (history_3: artifact graph) + (asset_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tile_image_1: artifact visual) + (asset_1: artifact visual)\n-> [human compose]\n-> (composite_canvas_1: artifact visual)\n-> [human select]\n-> (composite_canvas_1: artifact visual) + (asset_border_1: selection spatial)\n-> [human specify]\n-> (composite_canvas_1: artifact visual) + (asset_border_1: selection spatial) + (asset_blend_prompt_1: instruction language)\n-> [model modify]~\n-> (asset_blend_candidates_1: artifact visual)*\n-> [human select]\n-> (tile_image_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tile_image_1: artifact visual) + (other_tile_images_1: artifact visual)*\n-> [human compose]\n-> (image_tiles_1: artifact visual)* + (tile_layout_1: artifact spatial)\n-> [human specify]\n-> (image_tiles_1: artifact visual)* + (tile_layout_1: artifact spatial) + (blend_prompt_1: instruction language)\n-> [tool translate]\n-> (image_tiles_1: artifact visual)* + (tile_layout_1: artifact spatial) + (blend_prompt_1: instruction language) + (blend_mask_1: selection spatial)\n-> [model compose]~\n-> (world_image_1: artifact visual) + (image_tiles_1: artifact visual)* + (tile_layout_1: artifact spatial) + (blend_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(world_image_1: artifact visual) + (image_tiles_1: artifact visual)* + (tile_layout_1: artifact spatial) + (blend_prompt_1: instruction language)\n-> [human modify]\n-> (image_tiles_1: artifact visual)* + (tile_layout_2: artifact spatial) + (blend_prompt_1: instruction language)\n-> [tool translate]\n-> (image_tiles_1: artifact visual)* + (tile_layout_2: artifact spatial) + (blend_prompt_1: instruction language) + (blend_mask_2: selection spatial)\n-> [model compose]~\n-> (world_image_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — remote sensing rover</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>System X <span>remote sensing rover</span></h1>
+      <div id="status-line">
+        <span id="robot-status" class="pill">idle</span>
+        <span id="r21-badge" class="pill safe" title="r21: safety evaluation">safe</span>
+        <label>Sim speed
+          <select id="sim-speed">
+            <option value="1">×1</option>
+            <option value="2" selected>×2</option>
+            <option value="4">×4</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main>
+      <aside id="controls">
+        <section>
+          <h2>Drive <small>P1</small></h2>
+          <div class="segmented" id="r5-mode" role="radiogroup" aria-label="r5: motion mode">
+            <button data-mode="direct">Direct</button>
+            <button data-mode="planned" class="active">Planned</button>
+            <button data-mode="survey">Survey</button>
+          </div>
+          <p class="hint" id="mode-hint"></p>
+          <button id="stop-btn" class="secondary">Stop robot</button>
+          <details>
+            <summary>Last command <small>r7</small></summary>
+            <pre id="r7-view">—</pre>
+          </details>
+          <p class="message" id="drive-message"></p>
+        </section>
+
+        <section>
+          <h2>Map view <small>P3</small></h2>
+          <div class="segmented" id="r13-orientation" role="radiogroup" aria-label="r13: orientation">
+            <button data-orientation="north-up" class="active">North up</button>
+            <button data-orientation="heading-up">Heading up</button>
+          </div>
+          <label class="check"><input type="checkbox" id="show-r15" checked /> Heat map <small>r15</small></label>
+          <label class="check"><input type="checkbox" id="show-r16" checked /> Sample track <small>r16</small></label>
+          <label class="file">Base map image <small>r11</small>
+            <input type="file" id="r11-file" accept="image/*" />
+          </label>
+          <button id="r11-reset" class="link">Use default floor plan</button>
+        </section>
+
+        <section>
+          <h2>Sensor processing <small>P2 · r8</small></h2>
+          <label class="range">Gain <output id="gain-out"></output> ppm/count
+            <input type="range" id="r8-gain" min="0.1" max="1.5" step="0.05" value="0.5" />
+          </label>
+          <label class="range">Offset <output id="offset-out"></output> counts
+            <input type="range" id="r8-offset" min="0" max="200" step="1" value="100" />
+          </label>
+          <label class="range">Smoothing window <output id="window-out"></output> samples
+            <input type="range" id="r8-window" min="1" max="15" step="1" value="5" />
+          </label>
+          <label class="range">Outlier rejection z <output id="z-out"></output>
+            <input type="range" id="r8-z" min="0" max="8" step="0.5" value="3.5" />
+          </label>
+        </section>
+
+        <section>
+          <h2>Safety guard <small>P7</small></h2>
+          <label class="range">Threshold <output id="r20-out"></output> ppm <small>r20</small>
+            <input type="range" id="r20" min="20" max="200" step="5" value="90" />
+          </label>
+          <p class="hint">Two consecutive raw readings ≥ threshold → the robot aborts and backs out along its safe track.</p>
+          <ul id="safety-log"></ul>
+        </section>
+      </aside>
+
+      <section id="map-panel">
+        <div id="map-wrap">
+          <canvas id="map"></canvas>
+          <div id="retreat-banner" hidden>⚠ Danger — retreating to last safe position</div>
+        </div>
+        <div id="legend">
+          <canvas id="legend-bar" width="220" height="12"></canvas>
+          <span id="legend-min">–</span><span>ppm</span><span id="legend-max">–</span>
+          <span class="legend-peak">✕ peak</span>
+        </div>
+      </section>
+
+      <aside id="telemetry">
+        <section>
+          <h2>Camera <small>r2</small></h2>
+          <canvas id="camera" width="320" height="180"></canvas>
+          <div class="pose" id="r1-view" title="r1: pose"></div>
+        </section>
+        <section>
+          <h2>Readings</h2>
+          <table class="readings">
+            <tr><th>Raw <small>r3</small></th><td id="r3-last">–</td></tr>
+            <tr><th>Calibrated <small>r9_1</small></th><td id="r9_1-last">–</td></tr>
+            <tr><th>Filtered <small>r9_2</small></th><td id="r9_2-last">–</td></tr>
+            <tr><th>Field <small>r10</small></th><td id="r10-stats">–</td></tr>
+          </table>
+          <canvas id="spark" width="320" height="90" aria-label="Recent calibrated and filtered values"></canvas>
+          <div class="spark-legend"><span class="sw raw"></span>calibrated <span class="sw filt"></span>filtered <span class="sw thr"></span>threshold</div>
+          <button id="export-btn" class="secondary">Export samples (CSV)</button>
+        </section>
+        <section>
+          <h2>Sound &amp; haptics <small>P6</small></h2>
+          <label class="check"><input type="checkbox" id="sonify" /> Sonify current reading</label>
+          <label class="check"><input type="checkbox" id="mute" /> Mute audio (haptics only)</label>
+          <div id="haptic-indicator" title="r19: haptic actuator"><span></span></div>
+          <table class="readings small">
+            <tr><th>Mapping <small>r17</small></th><td id="r17-view">–</td></tr>
+            <tr><th>Audio <small>r18</small></th><td id="r18-view">–</td></tr>
+            <tr><th>Haptic <small>r19</small></th><td id="r19-view">–</td></tr>
+          </table>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

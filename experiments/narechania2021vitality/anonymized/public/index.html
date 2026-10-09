@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — embedding space explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>System X <span class="sub">compare two model views of a text table</span></h1>
+  <div id="dataset-info" class="muted"></div>
+</header>
+
+<!-- Process 1: load + prepare -->
+<section id="load" class="card">
+  <h2>1 · Load a table <span class="tag">r1</span></h2>
+  <div class="row">
+    <input type="file" id="file" accept=".csv,text/csv" />
+    <button id="use-sample">Use sample dataset</button>
+    <button id="run-p1" class="primary" disabled>Prepare &amp; embed</button>
+  </div>
+  <textarea id="csv" rows="4" placeholder="…or paste CSV with a header row here"></textarea>
+  <ol id="p1-steps" class="steps"></ol>
+  <div id="p1-error" class="error"></div>
+</section>
+
+<nav id="tabs" hidden>
+  <button data-tab="overview" class="active">Overview</button>
+  <button data-tab="neighbours">Neighbours</button>
+  <button data-tab="query">Query</button>
+</nav>
+
+<main id="workspace" hidden>
+  <!-- Process 2 + 5 + start of 3 -->
+  <section id="tab-overview" class="tab">
+    <form id="filter-form" class="card row">
+      <strong>Filter <span class="tag">r12</span></strong>
+      <label>text contains <input name="text" placeholder="e.g. price" /></label>
+      <label><span id="group-label">group</span> <select name="group"><option value="">(any)</option></select></label>
+      <button class="primary" type="submit">Apply</button>
+      <button type="button" id="filter-clear">Clear</button>
+      <span id="filter-status" class="muted"></span>
+    </form>
+
+    <div class="card">
+      <div class="row between">
+        <h3>Projections <span class="tag" id="vis-tag">r10</span></h3>
+        <span class="muted">drag to brush (r28) · click a point or tick a row to select seeds (r17) · hover for text</span>
+      </div>
+      <div id="scatter-overview" class="scatters"></div>
+      <div id="legend" class="legend"></div>
+    </div>
+
+    <div id="brush-panel" class="card" hidden>
+      <div class="row between">
+        <h3>Brushed rows <span class="tag">r30</span> <span id="brush-count" class="muted"></span></h3>
+        <button id="brush-clear">Clear brush</button>
+      </div>
+      <div id="brush-table"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>Group summary <span class="tag" id="summary-tag">r11</span></h3>
+        <div id="summary-table"></div>
+      </div>
+      <form id="neighbour-form" class="card">
+        <h3>Nearest neighbours <span class="tag">r18</span></h3>
+        <p class="muted">Seeds (r17): <span id="seed-list">none</span></p>
+        <label>k per space <input name="k" type="number" min="1" max="20" value="5" /></label>
+        <button class="primary" type="submit">Find neighbours in both spaces</button>
+        <button type="button" id="seed-clear">Clear seeds</button>
+        <div id="neighbour-error" class="error"></div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3>Rows <span class="tag" id="points-tag">r9</span></h3>
+      <div id="points-table"></div>
+    </div>
+  </section>
+
+  <!-- Process 3 output + process 6 -->
+  <section id="tab-neighbours" class="tab" hidden>
+    <div class="card">
+      <h3>Neighbourhoods <span class="tag">r22</span></h3>
+      <p class="muted">Seeds are ringed. Lines join each seed to its neighbours in that space. Orange = neighbour only in this space, teal = neighbour in both.</p>
+      <div id="scatter-neighbours" class="scatters"></div>
+    </div>
+    <div class="card">
+      <div class="row between">
+        <h3>Neighbour comparison <span class="tag">r21</span></h3>
+        <div class="row">
+          <button id="export-btn" class="primary" disabled>Export selected (r32 → r33)</button>
+        </div>
+      </div>
+      <div id="neighbour-table"><p class="muted">Select seeds in the Overview tab and run “Find neighbours”.</p></div>
+    </div>
+    <div id="export-panel" class="card" hidden>
+      <div class="row between"><h3>Exported records <span class="tag">r33</span></h3><a id="export-download" download="records.json">Download JSON</a></div>
+      <pre id="export-json"></pre>
+    </div>
+  </section>
+
+  <!-- Process 4 -->
+  <section id="tab-query" class="tab" hidden>
+    <form id="query-form" class="card row">
+      <strong>Query <span class="tag">r23</span></strong>
+      <input name="query" class="grow" placeholder="Describe the kind of text you are looking for…" />
+      <label>k <input name="k" type="number" min="1" max="30" value="8" /></label>
+      <button class="primary" type="submit">Search in Space A</button>
+    </form>
+    <div class="card">
+      <h3>Matches <span class="tag">r27</span></h3>
+      <div id="query-vector" class="muted"></div>
+      <div id="query-table"><p class="muted">The query is scored by model_1 on the same axes as Space A, then matched by cosine similarity.</p></div>
+      <div id="query-error" class="error"></div>
+    </div>
+  </section>
+</main>
+
+<div id="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "name": "System X",
+  "goal": "Data preparation and initial prediction, exploration of predicted gene pairs, metapath-based knowledge graph refinement and retraining, and cross-gene comparison.",
+  "description": "An interactive visual analytics system in which biologists inspect GNN predictions and interpretive paths for synthetic lethal gene pairs, refine the underlying knowledge graph with metapath strategies, and retrain the predictor. Actors: model_1 = biomedical language representation model; model_2 = graph neural network; tool_1 = data processing and model evaluation pipeline; tool_2 = interactive visual analytics interface.",
+  "processes": [
+    {
+      "name": "Prepare data and predict SL partners",
+      "description": "The system combines a synthetic lethality database, a protein knowledge graph, and public gene sequence and description data into a knowledge graph and gene features, using k-mer extraction and model_1. A model_2 is trained to score and rank synthetic lethal partners, produce interpretive paths, and report performance metrics.",
+      "rawExpression": "(sl_graph_1: artifact graph) + (protein_kg_1: artifact graph) + (gene_sequences_1: artifact formal)* + (gene_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (knowledge_graph_1: artifact graph) + (gene_sequences_1: artifact formal)* + (gene_descriptions_1: artifact language)*\n-> [tool_1 extract]\n-> (knowledge_graph_1: artifact graph) + (sequence_features_1: artifact numeric)* + (gene_descriptions_1: artifact language)*\n-> [model_1 translate]\n-> (knowledge_graph_1: artifact graph) + (sequence_features_1: artifact numeric)* + (description_features_1: artifact numeric)*\n-> [tool_1 compose]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)*\n-> [model_2 train]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric)\n-> [model_2 predict]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_1 evaluate]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)"
+    },
+    {
+      "name": "Explore predicted gene pairs",
+      "description": "After predictions are available, the biologist selects a disease, a primary gene, and a ranked partner gene. the system filters linked gene views and displays the selected pair's interpretive paths.",
+      "rawExpression": "(predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (gene_features_1: artifact numeric)*\n-> [tool_2 translate]\n-> (overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (disease_1: selection categorical) + (overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 select]\n-> (disease_overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (primary_gene_1: selection categorical) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 select]\n-> (partner_table_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (partner_gene_1: selection categorical) + (partner_table_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 translate]\n-> (selected_paths_1: artifact graph)* + (interpretation_view_1: artifact visual)"
+    },
+    {
+      "name": "Refine the knowledge graph and retrain",
+      "description": "After inspecting predictions, the biologist selects an implausible path, examines metapath statistics, and records a removal strategy and memo. The backend prunes matching knowledge-graph paths, retrains the GNN, and shows revised results for comparison; the biologist can select the retrained model and repeat until they stop refining.",
+      "rawExpression": "(knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_2 translate]\n-> (modifier_view_1: artifact visual) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [human select]\n-> (suspect_path_1: selection graph) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_2 translate]\n-> (metapath_summary_1: artifact visual) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [human specify]\n-> (metapath_strategy_1: instruction record) + (operation_note_1: evaluation language) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [tool_1 modify]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [model_2 train]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (performance_1: evaluation tabular)\n-> [model_2 predict]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (performance_1: evaluation tabular) + (performance_2: evaluation tabular)\n-> [tool_2 translate]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (model_comparison_1: artifact visual)\n-> [human select]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)"
+    },
+    {
+      "name": "Compare genes after retraining",
+      "description": "When examining the retrained model's predictions, the biologist lassos a group of similarly ranked partner genes. the system highlights their interpretive paths for comparison.",
+      "rawExpression": "(predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (gene_features_1: artifact numeric)*\n-> [tool_2 translate]\n-> (embedding_view_1: artifact visual) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)*\n-> [human select]\n-> (group_genes_1: selection categorical)* + (embedding_view_1: artifact visual) + (interpretive_paths_2: artifact graph)*\n-> [tool_2 select]\n-> (group_paths_1: artifact graph)* + (group_interpretation_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "sl_graph": "known synthetic lethal gene pairs as a graph",
+    "protein_kg": "a biomedical knowledge graph of genes, proteins and their relations",
+    "gene_sequences": "the nucleotide sequence of each gene",
+    "gene_descriptions": "textual functional descriptions of each gene",
+    "knowledge_graph": "the merged knowledge graph used for prediction",
+    "sequence_features": "k-mer frequency features from each gene sequence",
+    "description_features": "language-model embeddings of each gene description",
+    "gene_features": "combined feature vectors for each gene",
+    "trained_model": "the trained graph neural network predictor",
+    "predictions": "scored and ranked candidate synthetic lethal partners per gene",
+    "interpretive_paths": "knowledge-graph paths explaining each predicted pair",
+    "performance": "evaluation metrics of the predictor",
+    "overview": "linked views summarizing predictions across diseases and genes",
+    "disease": "the disease the biologist selects",
+    "disease_overview": "the overview filtered to the selected disease",
+    "primary_gene": "the gene whose partners the biologist explores",
+    "partner_table": "a ranked table of predicted partners for the primary gene",
+    "partner_gene": "the predicted partner the biologist selects",
+    "selected_paths": "the explanation paths for the selected gene pair",
+    "interpretation_view": "a visualization of the selected pair's explanation paths",
+    "modifier_view": "a view for inspecting and editing graph path patterns",
+    "suspect_path": "an explanation path the biologist finds implausible",
+    "metapath_summary": "statistics of path type patterns matching the suspect path",
+    "metapath_strategy": "a rule specifying which path patterns to remove",
+    "operation_note": "the biologist's memo explaining the change",
+    "model_comparison": "a comparison of predictions and metrics before and after retraining",
+    "embedding_view": "a 2D projection of genes by their learned embeddings",
+    "group_genes": "a lasso-selected group of similarly ranked partner genes",
+    "group_paths": "explanation paths of the selected gene group",
+    "group_interpretation": "a visualization comparing the group's explanation paths"
+  },
+  "references": [],
+  "images": []
+}

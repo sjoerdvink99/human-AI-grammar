@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — rule-based image labeling</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <nav id="tabs">
+      <button data-tab="setup">1 · Setup &amp; extract</button>
+      <button data-tab="label">2 · Label &amp; learn</button>
+      <button data-tab="rules">3 · Debug rules</button>
+      <button data-tab="history">4 · History</button>
+    </nav>
+    <div id="status"></div>
+  </header>
+  <div id="toast" hidden></div>
+  <main id="view"></main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

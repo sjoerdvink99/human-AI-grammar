@@ -1,0 +1,61 @@
+{
+  "name": "System X",
+  "goal": "End-to-end scholarly synthesis workflow, including collecting citation clips, generating research-thread recommendations, inspecting evidence, curating and refining an outline, and exploring additional papers.",
+  "description": "the system helps scholars synthesize research literature by expanding citation-bearing passages from papers into hierarchically organized research threads using citation-graph retrieval, clustering, and model_3 summarization. Scholars can inspect supporting evidence, import relevant threads into an editable outline, and continue exploring references. Actors: model_1 = ; model_2 = text embedding model; model_3 = large language model; tool_1 = scholarly metadata and citation graph API; tool_2 = context-sensitive citation graph ranking algorithm; tool_3 = document retrieval pipeline using an open-access paper corpus and web search; tool_4 = scientific PDF parser; tool_5 = citation-context filtering, fastcluster agglomerative clustering, hierarchy construction, and thread merging; tool_6 = interactive document reader, outline editor, and reference manager.",
+  "processes": [
+    {
+      "name": "Collect citation clips",
+      "description": "While reading a paper in the system's PDF viewer, the scholar highlights and saves passages that describe interesting research problems and cite prior work. The saved clips provide the starting points for discovering related research threads.",
+      "rawExpression": "(paper_1: artifact language)\n-> [human select]\n-> (saved_clips_1: selection language)*"
+    },
+    {
+      "name": "Generate research threads",
+      "description": "When the scholar selects saved clips in the Outline Editor, the system retrieves a two-hop citation graph around their references and ranks relevant papers using context-sensitive belief propagation. It acquires and parses the top-ranked papers, embeds and filters their citation contexts, and clusters them into a three-level hierarchy. model_3 recursively summarizes the clusters into thread labels, which are assembled with their supporting citation contexts and references into an interactive research-thread outline. The scholar can run this process again with different clips.",
+      "rawExpression": "(saved_clips_1: selection language)*\n-> [human select]\n-> (selected_clips_1: selection language)*\n-> [tool_6 extract]\n-> (selected_clips_1: selection language)* + (seed_references_1: artifact record)*\n-> [tool_1 execute]\n-> (selected_clips_1: selection language)* + (citation_graph_1: artifact graph)\n-> [model_1 translate]\n-> (selected_clips_1: selection language)* + (citation_graph_1: artifact graph) + (context_embeddings_1: artifact numeric)*\n-> [tool_2 execute]\n-> (selected_clips_1: selection language)* + (ranked_papers_1: artifact record)*\n-> [tool_3 match]\n-> (selected_clips_1: selection language)* + (source_documents_1: artifact language)*\n-> [tool_4 extract]\n-> (selected_clips_1: selection language)* + (citation_contexts_1: artifact record)*\n-> [model_2 translate]\n-> (selected_clips_1: selection language)* + (citation_contexts_1: artifact record)* + (citation_embeddings_1: artifact numeric)*\n-> [tool_5 select]\n-> (relevant_contexts_1: artifact record)* + (relevant_embeddings_1: artifact numeric)*\n-> [tool_5 compose]\n-> (thread_hierarchy_1: artifact graph)\n-> [model_3 generate]~\n-> (thread_hierarchy_1: artifact graph) + (thread_labels_1: label language)*\n-> [tool_5 compose]\n-> (thread_hierarchy_2: artifact graph)"
+    },
+    {
+      "name": "Inspect recommended threads",
+      "description": "After research threads are generated, the scholar expands individual threads to examine their supporting citation contexts, grouped by source paper. The interface exposes the underlying excerpts and reference metadata, allowing the scholar to inspect the evidence behind each recommendation.",
+      "rawExpression": "(thread_hierarchy_2: artifact graph)\n-> [human select]\n-> (thread_hierarchy_2: artifact graph) + (selected_thread_1: selection graph)\n-> [tool_6 select]\n-> (supporting_contexts_1: artifact record)*"
+    },
+    {
+      "name": "Import threads into an outline",
+      "description": "After reviewing the recommendations, the scholar selects interesting threads or individual citation-context cards and drags them into the desired positions in their personal outline. The reference manager automatically collects the cited papers and supporting contexts included in the outline.",
+      "rawExpression": "(thread_hierarchy_2: artifact graph) + (outline_1: artifact graph)\n-> [human select]\n-> (thread_hierarchy_2: artifact graph) + (outline_1: artifact graph) + (selected_nodes_1: selection graph)*\n-> [human compose]\n-> (outline_2: artifact graph)\n-> [tool_6 extract]\n-> (outline_2: artifact graph) + (references_1: artifact record)*"
+    },
+    {
+      "name": "Refine the research outline",
+      "description": "After creating an outline, the scholar can repeatedly edit thread labels, create nested threads, rearrange the hierarchy, merge threads, or remove threads and citation contexts. the system refreshes the associated reference list as the outline changes. The scholar continues refining until satisfied with the outline.",
+      "rawExpression": "(outline_2: artifact graph) + (references_1: artifact record)*\n-> [human modify]\n-> (outline_3: artifact graph)\n-> [tool_6 extract]\n-> (outline_2: artifact graph) + (references_1: artifact record)*"
+    },
+    {
+      "name": "Explore additional source papers",
+      "description": "After curating an outline, the scholar can select a paper from the automatically maintained reference list to open it in the PDF reader. They can highlight additional citation-bearing passages from that paper and use the new clips to start another research-thread generation run.",
+      "rawExpression": "(outline_2: artifact graph) + (references_1: artifact record)*\n-> [human select]\n-> (selected_reference_1: selection record)\n-> [tool_6 execute]\n-> (paper_2: artifact language)\n-> [human select]\n-> (paper_2: artifact language) + (saved_clips_2: selection language)*"
+    }
+  ],
+  "representations": {
+    "paper": "a research paper the scholar is reading",
+    "saved_clips": "highlighted passages that describe research problems and cite prior work",
+    "selected_clips": "the saved passages chosen to seed thread generation",
+    "seed_references": "the papers cited in the chosen passages",
+    "citation_graph": "a two-hop citation graph around the seed references",
+    "context_embeddings": "embeddings of the passages used to score graph nodes",
+    "ranked_papers": "papers from the graph ranked by relevance",
+    "source_documents": "full texts of the top-ranked papers",
+    "citation_contexts": "citing sentences extracted from those papers",
+    "citation_embeddings": "embeddings of the citing sentences",
+    "relevant_contexts": "citing sentences kept after relevance filtering",
+    "relevant_embeddings": "embeddings of the kept citing sentences",
+    "thread_hierarchy": "a three-level hierarchy of clustered citing sentences",
+    "thread_labels": "summary labels for each cluster in the hierarchy",
+    "selected_thread": "a research thread the scholar expands or picks",
+    "supporting_contexts": "citing sentences and references behind a thread",
+    "outline": "the scholar's editable hierarchical outline of research threads",
+    "selected_nodes": "threads or citing-sentence cards dragged into the outline",
+    "references": "the reference list of papers cited in the outline",
+    "selected_reference": "a paper from the reference list opened for reading"
+  },
+  "references": [],
+  "images": []
+}

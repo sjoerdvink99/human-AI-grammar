@@ -1,0 +1,12 @@
+{
+  "name": "system-x-nas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual analytics for human-in-the-loop one-shot evolutionary neural architecture search",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

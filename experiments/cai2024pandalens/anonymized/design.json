@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [model_7 generate]~\n-> (r2_1: instruction language)*\n-> [human specify]\n-> (r3_1: instruction language)\n-> [model_7 generate]~\n-> (r4_1: artifact categorical)*\n-> [human select]\n-> (r5_1: instruction categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: instruction language)\n-> [model_7 generate]~\n-> (r7_1: artifact language)*\n-> [human select]\n-> (r8_1: instruction categorical)\n-> [model_7 translate]~\n-> (r9_1: instruction language)\n-> [model_7 generate]~\n-> (r9_1: instruction language) + (r10_1: artifact language)*\n-> [human select]\n-> (r9_1: instruction language) + (r11_1: instruction categorical)\n-> [model_7 translate]~\n-> (r9_1: instruction language) + (r12_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact visual) + (r14_1: artifact spatial) + (r15_1: artifact audio) + (r16_1: artifact audio) + (r5_1: instruction categorical)*\n-> [model_1 extract]\n-> (r13_1: artifact visual) + (r14_1: artifact spatial) + (r15_1: artifact audio) + (r16_1: artifact audio) + (r5_1: instruction categorical)* + (r17_1: label categorical)*\n-> [model_2 assign]\n-> (r13_1: artifact visual) + (r14_1: artifact spatial) + (r15_1: artifact audio) + (r5_1: instruction categorical)* + (r17_1: label categorical)* + (r18_1: label categorical)\n-> [model_3 assign]\n-> (r13_1: artifact visual) + (r14_1: artifact spatial) + (r5_1: instruction categorical)* + (r17_1: label categorical)* + (r18_1: label categorical) + (r19_1: label categorical)*\n-> [tool_3 extract]\n-> (r13_1: artifact visual) + (r14_1: artifact spatial) + (r5_1: instruction categorical)* + (r17_1: label categorical)* + (r18_1: label categorical) + (r19_1: label categorical)* + (r20_1: label categorical)\n-> [tool_1 evaluate]\n-> (r13_1: artifact visual) + (r21_1: label categorical)\n-> [tool_1 execute]\n-> (r22_1: artifact visual) + (r23_1: instruction visual)\n-> [human specify]\n-> (r22_1: artifact visual) + (r24_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact visual)\n-> [human specify]\n-> (r13_1: artifact visual) + (r25_1: instruction categorical)\n-> [tool_1 execute]\n-> (r22_1: artifact visual) + (r23_1: instruction visual)\n-> [human specify]\n-> (r22_1: artifact visual) + (r24_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r22_1: artifact visual) + (r24_1: artifact audio) + (r15_1: artifact audio) + (r26_1: artifact spatial) + (r27_1: artifact numeric) + (r12_1: instruction language) + (r28_1: artifact record)*\n-> [model_4 translate]\n-> (r22_1: artifact visual) + (r15_1: artifact audio) + (r26_1: artifact spatial) + (r27_1: artifact numeric) + (r12_1: instruction language) + (r28_1: artifact record)* + (r29_1: artifact language)\n-> [tool_2 extract]\n-> (r22_1: artifact visual) + (r15_1: artifact audio) + (r26_1: artifact spatial) + (r27_1: artifact numeric) + (r12_1: instruction language) + (r28_1: artifact record)* + (r29_1: artifact language) + (r30_1: label record)* + (r31_1: artifact language)\n-> [model_5 generate]~\n-> (r22_1: artifact visual) + (r15_1: artifact audio) + (r26_1: artifact spatial) + (r27_1: artifact numeric) + (r12_1: instruction language) + (r28_1: artifact record)* + (r29_1: artifact language) + (r30_1: label record)* + (r31_1: artifact language) + (r32_1: artifact language)\n-> [model_3 assign]\n-> (r22_1: artifact visual) + (r26_1: artifact spatial) + (r27_1: artifact numeric) + (r12_1: instruction language) + (r28_1: artifact record)* + (r29_1: artifact language) + (r30_1: label record)* + (r31_1: artifact language) + (r32_1: artifact language) + (r33_1: label categorical)\n-> [tool_1 compose]\n-> (r34_1: artifact record) + (r22_1: artifact visual) + (r12_1: instruction language) + (r28_1: artifact record)*\n-> [model_6 generate]~\n-> (r35_1: artifact language) + (r36_1: instruction language) + (r34_1: artifact record) + (r22_1: artifact visual) + (r28_1: artifact record)*\n-> [tool_1 expand]\n-> (r28_2: artifact record)* + (r35_1: artifact language) + (r36_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r28_2: artifact record)* + (r35_1: artifact language) + (r36_1: instruction language)\n-> [human specify]\n-> (r28_2: artifact record)* + (r35_1: artifact language) + (r37_1: artifact audio)\n-> [model_4 translate]\n-> (r28_2: artifact record)* + (r35_1: artifact language) + (r38_1: artifact language)\n-> [model_6 modify]~\n-> (r28_2: artifact record)* + (r35_2: artifact language) + (r36_2: instruction language)\n-> [tool_1 modify]\n-> (r28_2: artifact record)* + (r35_1: artifact language) + (r36_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r28_2: artifact record)* + (r9_1: instruction language)\n-> [model_6 extract]~\n-> (r28_2: artifact record)* + (r9_1: instruction language) + (r39_1: artifact language)*\n-> [human select]\n-> (r28_2: artifact record)* + (r9_1: instruction language) + (r40_1: selection categorical)*\n-> [model_6 generate]~\n-> (r41_1: artifact language) + (r28_2: artifact record)* + (r40_1: selection categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r41_1: artifact language)\n-> [human specify]\n-> (r41_1: artifact language) + (r42_1: instruction audio)\n-> [model_4 translate]\n-> (r41_1: artifact language) + (r43_1: instruction language)\n-> [model_6 modify]~\n-> (r41_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r41_1: artifact language) + (r28_2: artifact record)* + (r40_1: selection categorical)*\n-> [tool_1 compose]\n-> (r44_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

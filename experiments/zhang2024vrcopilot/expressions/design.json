@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(manual_layout_1: artifact spatial)\n-> [human specify]\n-> (manual_layout_1: artifact spatial) + (object_speech_1: instruction audio) + (location_1: selection spatial)\n-> [model_1 translate]\n-> (manual_layout_1: artifact spatial) + (object_command_1: instruction language) + (location_1: selection spatial)\n-> [model_2 extract]\n-> (manual_layout_1: artifact spatial) + (object_request_1: instruction record) + (location_1: selection spatial)\n-> [model_3 generate]~\n-> (manual_layout_1: artifact spatial) + (object_candidates_1: artifact record)* + (location_1: selection spatial)\n-> [tool translate]\n-> (manual_layout_1: artifact spatial) + (furniture_options_1: artifact visual)* + (location_1: selection spatial)\n-> [human select]\n-> (manual_layout_1: artifact spatial) + (furniture_choice_1: artifact visual) + (location_1: selection spatial)\n-> [tool compose]\n-> (manual_layout_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)*\n-> [human select]\n-> (manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)* + (catalog_choice_1: artifact visual)\n-> [human compose]\n-> (manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(room_1: artifact spatial)\n-> [human specify]\n-> (room_1: artifact spatial) + (room_speech_1: instruction audio)\n-> [model_1 translate]\n-> (room_1: artifact spatial) + (room_command_1: instruction language)\n-> [model_2 extract]\n-> (room_1: artifact spatial) + (room_request_1: instruction record)\n-> [model_3 generate]~\n-> (furniture_attributes_1: artifact record)*\n-> [tool translate]\n-> (automatic_layout_1: artifact spatial)\n-> [human modify]\n-> (automatic_layout_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(room_1: artifact spatial)\n-> [human specify]\n-> (room_1: artifact spatial) + (wireframe_speech_1: instruction audio)\n-> [model_1 translate]\n-> (room_1: artifact spatial) + (wireframe_command_1: instruction language)\n-> [model_2 extract]\n-> (room_1: artifact spatial) + (wireframe_request_1: instruction record)\n-> [model_3 generate]~\n-> (wireframe_attributes_1: artifact record)*\n-> [tool translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)*\n-> [human specify]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_speech_1: instruction audio)\n-> [model_1 translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_text_1: instruction language)\n-> [model_2 extract]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_request_1: instruction record)\n-> [tool translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_wireframe_1: artifact spatial) + (drawn_type_1: label categorical)\n-> [tool compose]\n-> (wireframes_1: artifact spatial)* + (wireframe_types_1: label categorical)*\n-> [human modify]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*\n-> [human specify]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)* + (conversion_request_1: instruction categorical)\n-> [tool compose]\n-> (furniture_constraints_1: instruction record)*\n-> [model_3 generate]~\n-> (furniture_attributes_2: artifact record)*\n-> [tool translate]\n-> (scaffolded_layout_1: artifact spatial)\n-> [human modify]\n-> (scaffolded_layout_2: artifact spatial)\n-> [tool translate]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(object_request_1: instruction record)\n-> [tool translate]\n-> (confirmation_text_1: artifact language)\n-> [model_4 translate]\n-> (confirmation_audio_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(workspaces_1: artifact spatial)*\n-> [human select]\n-> (workspaces_1: artifact spatial)* + (active_workspace_1: selection categorical)\n-> [human select]\n-> (workspaces_1: artifact spatial)* + (active_workspace_1: selection categorical) + (copied_furniture_1: selection spatial)*\n-> [human compose]\n-> (workspaces_2: artifact spatial)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

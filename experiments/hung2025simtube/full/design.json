@@ -1,0 +1,51 @@
+{
+  "name": "System X",
+  "goal": "End-to-end automatic comment simulation and two interactive comment-generation modes: thread expansion and persona crafting.",
+  "description": "the system allows video creators to upload unpublished videos and receive simulated audience comments generated from audiovisual content and audience personas. Creators can explore the comments, participate in simulated discussions, and request additional feedback from personas they define. Actors: model_1 = speech recognition model; model_2 = vision-language model; model_3 = language model; model_4 = embedding model; model_5 = language model; tool_1 = video preprocessing and frame-audio alignment; tool_2 = cosine similarity retrieval; tool_3 = comment selection and thread assembly.",
+  "processes": [
+    {
+      "name": "Automatic Comment Simulation",
+      "description": "After a creator uploads a video and its metadata, model_1 transcribes the audio, model_2 captions synchronized frame panels, and model_3 produces a video summary and keywords. An embedding model supports retrieval of relevant audience personas, and model_5 uses these personas and the video information to generate primary comments and threaded replies.",
+      "rawExpression": "(video_1: artifact multimodal) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_1 decompose]\n-> (frames_1: artifact visual)* + (audio_1: artifact audio) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_1 translate]\n-> (frames_1: artifact visual)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_1 compose]\n-> (panel_dialogues_1: artifact multimodal)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_2 generate]~\n-> (captions_1: artifact language)* + (transcript_1: artifact record) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_3 generate]~\n-> (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [model_4 translate]\n-> (keyword_embedding_1: artifact numeric) + (persona_embeddings_1: artifact numeric)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_2 match]\n-> (persona_scores_1: evaluation numeric)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual) + (personas_1: artifact language)*\n-> [tool_2 select]\n-> (selected_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (primary_comments_1: artifact language)* + (selected_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 select]\n-> (primary_comments_1: artifact language)* + (selected_primary_comments_1: selection language)* + (thread_personas_1: selection language)* + (summary_1: artifact language) + (keywords_1: artifact language)* + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (primary_comments_1: artifact language)* + (thread_comments_1: artifact language)* + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 compose]\n-> (comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)"
+    },
+    {
+      "name": "Thread Expansion",
+      "description": "After simulated comments appear, the creator selects a comment and writes a reply. model_5 responds using the original commenter's persona and the video context, adding the exchange to the discussion; this can repeat until the creator stops replying.",
+      "rawExpression": "(comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human select]\n-> (comments_1: artifact graph) + (selected_comment_1: selection language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human specify]\n-> (comments_1: artifact graph) + (selected_comment_1: selection language) + (user_reply_1: instruction language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (comments_1: artifact graph) + (generated_reply_1: artifact language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [tool_3 compose]\n-> (comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)"
+    },
+    {
+      "name": "Persona Crafting",
+      "description": "From the simulated-comment page, the creator describes an audience persona whose perspective they want to explore. model_5 uses this persona and the video information to generate a new tailored comment, which is added to the displayed comments.",
+      "rawExpression": "(comments_1: artifact graph) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [human specify]\n-> (comments_1: artifact graph) + (custom_persona_1: instruction language) + (summary_1: artifact language) + (video_metadata_1: artifact record) + (thumbnail_1: artifact visual)\n-> [model_5 generate]~\n-> (comments_1: artifact graph) + (persona_comment_1: artifact language)\n-> [tool_3 compose]\n-> (comments_2: artifact graph)"
+    }
+  ],
+  "representations": {
+    "video": "the creator's unpublished video",
+    "video_metadata": "the video's title, description and other metadata",
+    "thumbnail": "the video's thumbnail image",
+    "personas": "a pool of predefined audience persona descriptions",
+    "frames": "frames sampled from the video",
+    "audio": "the video's audio track",
+    "transcript": "time-stamped transcription of the audio",
+    "panel_dialogues": "panels of frames paired with the speech spoken at that time",
+    "captions": "text descriptions of each frame panel",
+    "summary": "a summary of the whole video",
+    "keywords": "keywords describing the video's content",
+    "keyword_embedding": "a vector embedding of the video keywords",
+    "persona_embeddings": "vector embeddings of each audience persona",
+    "persona_scores": "how relevant each persona is to the video",
+    "selected_personas": "the personas most relevant to the video",
+    "primary_comments": "top-level comments written from each persona's viewpoint",
+    "selected_primary_comments": "comments chosen to receive replies",
+    "thread_personas": "personas chosen to reply in each thread",
+    "thread_comments": "replies forming discussion threads under comments",
+    "comments": "the threaded comment section shown to the creator",
+    "selected_comment": "the comment the creator chooses to reply to",
+    "user_reply": "the creator's reply to the comment",
+    "generated_reply": "the commenter persona's response to the creator",
+    "custom_persona": "an audience persona described by the creator",
+    "persona_comment": "a new comment written from the creator's persona"
+  },
+  "references": [],
+  "images": []
+}

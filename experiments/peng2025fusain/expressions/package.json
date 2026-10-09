@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/generate.js && node --check server/search.js && node --check public/js/app.js && node --check public/js/canvas.js && node --check public/js/imageops.js && node --check public/js/viewer.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_template_1: instruction language) + (input_values_1: artifact language)* + (generation_settings_1: instruction record)\n-> [human compose]\n-> (prompt_flow_1: instruction graph)\n-> [tool compose]\n-> (prompt_flow_1: instruction graph) + (prompt_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (prompt_flow_1: instruction graph) + (prompt_requests_1: instruction record)* + (response_texts_1: artifact language)*\n-> [tool compose]\n-> (prompt_flow_1: instruction graph) + (responses_1: artifact record)*\n-> [tool translate]\n-> (prompt_flow_1: instruction graph) + (responses_1: artifact record)* + (response_view_1: artifact visual)\n-> [human modify]\n-> (prompt_flow_1: instruction graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)* + (response_view_1: artifact visual)\n-> [human specify]\n-> (responses_1: artifact record)* + (inspection_settings_1: instruction record)\n-> [tool translate]\n-> (responses_1: artifact record)* + (response_view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(input_values_1: artifact language)* + (inner_templates_1: instruction language)* + (outer_template_1: instruction language) + (generation_settings_1: instruction record)\n-> [human compose]\n-> (nested_template_flow_1: instruction graph)\n-> [tool compose]\n-> (nested_template_flow_1: instruction graph) + (instantiated_inner_templates_1: instruction language)*\n-> [tool compose]\n-> (nested_prompt_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (nested_prompt_requests_1: instruction record)* + (nested_response_texts_1: artifact language)*\n-> [tool compose]\n-> (nested_responses_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_flow_1: instruction graph)\n-> [human specify]\n-> (prompt_flow_1: instruction graph) + (evaluation_rule_1: instruction record)\n-> [human compose]\n-> (evaluation_flow_1: instruction graph)\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluation_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (evaluation_flow_1: instruction graph) + (evaluation_requests_1: instruction record)* + (evaluation_response_texts_1: artifact language)*\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluation_responses_1: artifact record)*\n-> [tool evaluate]\n-> (evaluation_flow_1: instruction graph) + (evaluation_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluated_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (evaluation_flow_1: instruction graph) + (evaluated_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)* + (evaluation_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_1: instruction graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (evaluation_code_1: instruction formal)\n-> [tool execute]\n-> (responses_1: artifact record)* + (code_evaluation_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (code_evaluated_responses_1: artifact record)* + (code_evaluation_scores_1: evaluation numeric)*\n-> [tool translate]\n-> (code_evaluation_scores_1: evaluation numeric)* + (code_evaluated_responses_1: artifact record)* + (code_evaluation_plot_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(benchmark_dataset_1: artifact tabular) + (prompt_template_1: instruction language) + (generation_settings_1: instruction record)\n-> [human compose]\n-> (benchmark_flow_1: instruction graph)\n-> [tool compose]\n-> (benchmark_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (benchmark_requests_1: instruction record)* + (benchmark_response_texts_1: artifact language)*\n-> [tool compose]\n-> (benchmark_responses_1: artifact record)*\n-> [human specify]\n-> (benchmark_responses_1: artifact record)* + (ground_truth_rule_1: instruction record)\n-> [tool evaluate]\n-> (benchmark_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (benchmark_evaluated_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (benchmark_evaluated_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)* + (ground_truth_plot_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (scoring_prompt_1: instruction language) + (scorer_settings_1: instruction record)\n-> [tool compose]\n-> (responses_1: artifact record)* + (scoring_requests_1: instruction record)*\n-> [model_2 evaluate]\n-> (responses_1: artifact record)* + (llm_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (llm_scored_responses_1: artifact record)* + (llm_scores_1: evaluation numeric)*\n-> [tool translate]\n-> (llm_scored_responses_1: artifact record)* + (llm_scores_1: evaluation numeric)* + (llm_score_plot_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record)\n-> [tool compose]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extraction_requests_1: instruction record)*\n-> [model_2 extract]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extracted_values_1: artifact numeric)*\n-> [tool compose]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extracted_values_1: artifact numeric)* + (value_annotated_responses_1: artifact record)*\n-> [tool translate]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extraction_view_1: artifact visual)\n-> [human modify]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(value_annotated_responses_1: artifact record)* + (extracted_values_1: artifact numeric)*\n-> [human specify]\n-> (value_annotated_responses_1: artifact record)* + (extracted_values_1: artifact numeric)* + (value_plot_settings_1: instruction record)\n-> [tool translate]\n-> (value_plot_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(evaluation_flow_1: instruction graph) + (evaluation_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual)\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_requests_1: instruction record)* + (refinement_response_texts_1: artifact language)*\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_responses_1: artifact record)*\n-> [tool evaluate]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_responses_1: artifact record)* + (refinement_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_evaluated_responses_1: artifact record)* + (refinement_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_evaluated_responses_1: artifact record)* + (refinement_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (downstream_template_1: instruction language) + (downstream_settings_1: instruction record)\n-> [human compose]\n-> (responses_1: artifact record)* + (downstream_flow_1: instruction graph)\n-> [tool compose]\n-> (downstream_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (downstream_requests_1: instruction record)* + (downstream_response_texts_1: artifact language)*\n-> [tool compose]\n-> (downstream_responses_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (followup_template_1: instruction language) + (chat_settings_1: instruction record)\n-> [tool extract]\n-> (chat_histories_1: artifact record)* + (followup_template_1: instruction language) + (chat_settings_1: instruction record)\n-> [tool compose]\n-> (chat_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (chat_requests_1: instruction record)* + (chat_response_texts_1: artifact language)*\n-> [tool compose]\n-> (chat_responses_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(evaluated_responses_1: artifact record)* + (evaluation_plot_1: artifact visual)\n-> [tool translate]\n-> (evaluated_responses_1: artifact record)* + (evaluation_plot_1: artifact visual) + (evaluated_response_view_1: artifact visual)\n-> [human select]\n-> (selected_configuration_1: selection record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(responses_1: artifact record)*\n-> [tool translate]\n-> (exported_responses_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,9 @@
+@name funk_pocket
+@tags funk groovy syncopated danceable playful bass
+@tempo 104
+@key E
+@mode minor
+@meter 4/4
+track bass wave=triangle vel=0.75: E2:0.5 r:0.25 E2:0.25 r:0.5 G2:0.5 A2:0.5 r:0.25 A2:0.25 B2:0.5 D3:0.5 | E2:0.5 r:0.25 E2:0.25 r:0.5 G2:0.5 A2:0.5 r:0.25 A2:0.25 B2:0.5 D3:0.5 | E2:0.5 r:0.25 E2:0.25 r:0.5 G2:0.5 A2:0.5 r:0.25 A2:0.25 B2:0.5 D3:0.5 | E2:0.5 r:0.25 E2:0.25 r:0.5 G2:0.5 A2:0.5 r:0.25 A2:0.25 B2:0.5 D3:0.5 |
+track stabs wave=square vel=0.4: r:0.5 [G3,B3,D4,E4]:0.25 r:0.75 [G3,B3,D4,E4]:0.25 r:0.25 [A3,C4,E4]:0.5 r:1.5 | r:0.5 [G3,B3,D4,E4]:0.25 r:0.75 [G3,B3,D4,E4]:0.25 r:0.25 [A3,C4,E4]:0.5 r:1.5 | r:0.5 [G3,B3,D4,E4]:0.25 r:0.75 [G3,B3,D4,E4]:0.25 r:0.25 [A3,C4,E4]:0.5 r:1.5 | r:0.5 [G3,B3,D4,E4]:0.25 r:0.75 [G3,B3,D4,E4]:0.25 r:0.25 [A3,C4,E4]:0.5 r:1.5 |
+track drums wave=drums vel=0.7: k:0.5 h:0.25 h:0.25 s:0.5 h:0.5 h:0.25 k:0.25 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.25 h:0.25 s:0.5 h:0.5 h:0.25 k:0.25 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.25 h:0.25 s:0.5 h:0.5 h:0.25 k:0.25 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.25 h:0.25 s:0.5 h:0.5 h:0.25 k:0.25 k:0.5 s:0.5 h:0.5 |

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Report Studio</div>
+    <label class="ds-picker">Dataset
+      <!-- r1: selection categorical -->
+      <select id="r1"></select>
+    </label>
+    <div class="spacer"></div>
+    <label class="history">Version
+      <select id="history" disabled><option>—</option></select>
+    </label>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: dataset (r2, r3, r4, r5) and question (r6) -->
+    <aside class="pane left">
+      <section id="r4" class="card meta"></section>
+      <nav class="tabs" data-tabs="left">
+        <button data-tab="cols" class="active">Columns</button>
+        <button data-tab="rows">Rows</button>
+        <button data-tab="assets">Illustrations</button>
+      </nav>
+      <div class="tabpanes" data-tabs="left">
+        <div data-pane="cols" class="active"><div id="r3" class="tablewrap"></div></div>
+        <div data-pane="rows"><div id="r2" class="tablewrap"></div></div>
+        <div data-pane="assets"><div id="r5" class="gallery"></div></div>
+      </div>
+      <section class="ask card">
+        <label for="r6"><b>What should the report answer?</b></label>
+        <textarea id="r6" rows="4" placeholder="e.g. How did online sales develop compared to store sales, and which products drive the growth?"></textarea>
+        <div id="examples" class="examples"></div>
+        <button id="generate" class="primary">Generate report</button>
+      </section>
+    </aside>
+
+    <!-- Center: the report r24 (and later versions) -->
+    <section class="pane center">
+      <div id="progress" class="progress hidden"></div>
+      <div id="error" class="error hidden"></div>
+      <div id="report" class="report-host">
+        <div class="empty">
+          <h2>Pick a dataset, ask a question, get a report.</h2>
+          <p>The report is written and charted for you. Afterwards you can re-arrange it, rewrite any paragraph (its chart follows your text), or edit charts directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: inspector -->
+    <aside class="pane right">
+      <nav class="tabs" data-tabs="right">
+        <button data-tab="pipeline" class="active">Pipeline</button>
+        <button data-tab="overview">Overview</button>
+        <button data-tab="layout">Layout</button>
+        <button data-tab="chart">Chart</button>
+      </nav>
+      <div class="tabpanes" data-tabs="right">
+        <div data-pane="pipeline" class="active"><div id="trace" class="trace"><p class="muted">Steps of the generation run appear here.</p></div></div>
+        <div data-pane="overview">
+          <p class="muted">Dataset overview next to the report. Click a column to see where the report uses it.</p>
+          <div id="r26" class="overview-host"></div>
+          <div id="r28" class="detail"></div>
+        </div>
+        <div data-pane="layout">
+          <p class="muted">Drag blocks to reorder, toggle width and visibility, then apply.</p>
+          <ol id="r25" class="layout-list"></ol>
+          <button id="applyLayout" class="primary" disabled>Apply layout</button>
+        </div>
+        <div data-pane="chart">
+          <p class="muted">Edit a section's chart specification. Click a chart in the report to select it.</p>
+          <form id="r20" class="chart-form"></form>
+          <div id="r35" class="muted small"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

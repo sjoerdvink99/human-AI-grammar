@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prompt evaluation workbench implemented from the System X Human-AI grammar design",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:mock": "MOCK_MODEL=1 STORE_FILE=data/mock-store.json node server/index.js",
+    "check": "node --check server/index.js && for f in server/*.js public/app.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

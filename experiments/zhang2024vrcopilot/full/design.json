@@ -1,0 +1,89 @@
+{
+  "name": "System X",
+  "goal": "The three authoring modes, catalog-based placement, iterative wireframe refinement, spoken confirmations, and multi-workspace editing.",
+  "description": "A VR interior-design system for furnishing virtual rooms through speech and pointing, whole-room layout generation, or editable 2D wireframes. Users can select furniture suggestions, directly manipulate 3D objects, and move between wireframe and furnished layouts. Actors: model_1 = speech-to-text model; model_2 = language model; model_3 = autoregressive transformer for indoor scene synthesis; model_4 = text-to-speech model; tool = VR authoring application.",
+  "processes": [
+    {
+      "name": "Manual creation with voice and pointing",
+      "description": "In a partly or wholly empty room, the user speaks an object request while pointing to its location. Speech models identify the requested furniture attributes, model_3 supplies three candidate items, and the user chooses one to place; this repeats as the user adds furniture until the room is furnished.",
+      "rawExpression": "(manual_layout_1: artifact spatial)\n-> [human specify]\n-> (manual_layout_1: artifact spatial) + (object_speech_1: instruction audio) + (location_1: selection spatial)\n-> [model_1 translate]\n-> (manual_layout_1: artifact spatial) + (object_command_1: instruction language) + (location_1: selection spatial)\n-> [model_2 extract]\n-> (manual_layout_1: artifact spatial) + (object_request_1: instruction record) + (location_1: selection spatial)\n-> [model_3 generate]~\n-> (manual_layout_1: artifact spatial) + (object_candidates_1: artifact record)* + (location_1: selection spatial)\n-> [tool translate]\n-> (manual_layout_1: artifact spatial) + (furniture_options_1: artifact visual)* + (location_1: selection spatial)\n-> [human select]\n-> (manual_layout_1: artifact spatial) + (furniture_choice_1: artifact visual) + (location_1: selection spatial)\n-> [tool compose]\n-> (manual_layout_1: artifact spatial)"
+    },
+    {
+      "name": "Manual creation from the furniture catalog",
+      "description": "The user browses the wrist-mounted catalog, picks a furniture model, and positions it directly using VR controllers. They can repeat this to add further objects to the same room.",
+      "rawExpression": "(manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)*\n-> [human select]\n-> (manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)* + (catalog_choice_1: artifact visual)\n-> [human compose]\n-> (manual_layout_1: artifact spatial) + (furniture_catalog_1: artifact visual)*"
+    },
+    {
+      "name": "Automatic creation of a full-room layout",
+      "description": "The user requests a complete room design by voice. After speech interpretation, model_3 generates furniture attributes for the room, tool renders the layout, and the user can move, delete, or add objects; the user can request another generation separately.",
+      "rawExpression": "(room_1: artifact spatial)\n-> [human specify]\n-> (room_1: artifact spatial) + (room_speech_1: instruction audio)\n-> [model_1 translate]\n-> (room_1: artifact spatial) + (room_command_1: instruction language)\n-> [model_2 extract]\n-> (room_1: artifact spatial) + (room_request_1: instruction record)\n-> [model_3 generate]~\n-> (furniture_attributes_1: artifact record)*\n-> [tool translate]\n-> (automatic_layout_1: artifact spatial)\n-> [human modify]\n-> (automatic_layout_2: artifact spatial)"
+    },
+    {
+      "name": "Generate a wireframe layout",
+      "description": "The user asks by voice for a low-fidelity room layout. model_1 and model_2 interpret the request, model_3 proposes furniture placements, and tool renders them as labeled rectangles on the floor.",
+      "rawExpression": "(room_1: artifact spatial)\n-> [human specify]\n-> (room_1: artifact spatial) + (wireframe_speech_1: instruction audio)\n-> [model_1 translate]\n-> (room_1: artifact spatial) + (wireframe_command_1: instruction language)\n-> [model_2 extract]\n-> (room_1: artifact spatial) + (wireframe_request_1: instruction record)\n-> [model_3 generate]~\n-> (wireframe_attributes_1: artifact record)*\n-> [tool translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)*"
+    },
+    {
+      "name": "Draw and arrange wireframes",
+      "description": "After generated wireframes appear, the user draws another furniture area on the floor while saying its type. The system interprets the spoken label, normalizes the drawing to a labeled rectangular wireframe, and the user adjusts the wireframes' sizes and positions.",
+      "rawExpression": "(generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)*\n-> [human specify]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_speech_1: instruction audio)\n-> [model_1 translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_text_1: instruction language)\n-> [model_2 extract]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_area_1: artifact spatial) + (type_request_1: instruction record)\n-> [tool translate]\n-> (generated_wireframes_1: artifact spatial)* + (generated_types_1: label categorical)* + (drawn_wireframe_1: artifact spatial) + (drawn_type_1: label categorical)\n-> [tool compose]\n-> (wireframes_1: artifact spatial)* + (wireframe_types_1: label categorical)*\n-> [human modify]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*"
+    },
+    {
+      "name": "Convert between wireframes and furnished layouts",
+      "description": "Once the wireframes are arranged, the user converts them into full 3D furniture. model_3 supplies matching furniture items and placements, the user fine-tunes the resulting scene, and they can return to wireframes to try another arrangement until satisfied.",
+      "rawExpression": "(wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*\n-> [human specify]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)* + (conversion_request_1: instruction categorical)\n-> [tool compose]\n-> (furniture_constraints_1: instruction record)*\n-> [model_3 generate]~\n-> (furniture_attributes_2: artifact record)*\n-> [tool translate]\n-> (scaffolded_layout_1: artifact spatial)\n-> [human modify]\n-> (scaffolded_layout_2: artifact spatial)\n-> [tool translate]\n-> (wireframes_2: artifact spatial)* + (wireframe_types_1: label categorical)*"
+    },
+    {
+      "name": "Play spoken confirmation",
+      "description": "After an object request has been interpreted, tool prepares a text acknowledgment of the action and model_4 converts it to speech for the user.",
+      "rawExpression": "(object_request_1: instruction record)\n-> [tool translate]\n-> (confirmation_text_1: artifact language)\n-> [model_4 translate]\n-> (confirmation_audio_1: artifact audio)"
+    },
+    {
+      "name": "Switch workspaces and reuse furniture",
+      "description": "The user chooses among miniature room workspaces, selects objects to copy, and pastes them into the current or another workspace to explore variants.",
+      "rawExpression": "(workspaces_1: artifact spatial)*\n-> [human select]\n-> (workspaces_1: artifact spatial)* + (active_workspace_1: selection categorical)\n-> [human select]\n-> (workspaces_1: artifact spatial)* + (active_workspace_1: selection categorical) + (copied_furniture_1: selection spatial)*\n-> [human compose]\n-> (workspaces_2: artifact spatial)*"
+    }
+  ],
+  "representations": {
+    "manual_layout": "a partly or wholly empty room the user furnishes object by object",
+    "object_speech": "the user's spoken request for one piece of furniture",
+    "location": "the spot in the room the user points at",
+    "object_command": "the transcribed text of the furniture request",
+    "object_request": "structured furniture attributes parsed from the request",
+    "object_candidates": "suggested furniture items with attributes for that spot",
+    "furniture_options": "three suggested 3D furniture items shown to the user",
+    "furniture_choice": "the suggested item the user places",
+    "furniture_catalog": "a wrist-mounted catalog of 3D furniture models",
+    "catalog_choice": "the catalog item the user picks and positions",
+    "room": "the virtual room being furnished",
+    "room_speech": "the user's spoken request for a complete room design",
+    "room_command": "the transcribed text of the room request",
+    "room_request": "structured room parameters parsed from the request",
+    "furniture_attributes": "generated categories, positions, sizes and orientations of furniture",
+    "automatic_layout": "a fully furnished room generated in one go",
+    "wireframe_speech": "the user's spoken request for a low-fidelity layout",
+    "wireframe_command": "the transcribed text of the layout request",
+    "wireframe_request": "structured parameters parsed from the layout request",
+    "wireframe_attributes": "generated furniture placements for the wireframe layout",
+    "generated_wireframes": "labeled rectangles on the floor marking furniture areas",
+    "generated_types": "furniture type labels of the generated rectangles",
+    "drawn_area": "a furniture area the user draws on the floor",
+    "type_speech": "the user's spoken furniture type for the drawn area",
+    "type_text": "the transcribed furniture type",
+    "type_request": "the furniture type parsed from the speech",
+    "drawn_wireframe": "the drawing normalized to a labeled rectangle",
+    "drawn_type": "the furniture type label of the drawn rectangle",
+    "wireframes": "the arranged set of labeled floor rectangles",
+    "wireframe_types": "the type labels of all arranged rectangles",
+    "conversion_request": "the user's request to switch between wireframes and furniture",
+    "furniture_constraints": "types, positions and sizes the furniture must fit",
+    "scaffolded_layout": "3D furniture placed to match the wireframes",
+    "confirmation_text": "a short text acknowledgment of the interpreted action",
+    "confirmation_audio": "the acknowledgment spoken aloud",
+    "workspaces": "miniature rooms holding alternative layout variants",
+    "active_workspace": "the room variant the user is currently editing",
+    "copied_furniture": "furniture objects copied between workspaces"
+  },
+  "references": [],
+  "images": []
+}

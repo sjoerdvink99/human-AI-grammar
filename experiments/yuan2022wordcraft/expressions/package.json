@@ -1,0 +1,14 @@
+{
+  "name": "story-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted story editor implemented from the 'System X' Human-AI grammar design",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "MODEL_PROVIDER=mock node server.mjs",
+    "check": "node --check server.mjs && node --check lib/model.mjs && node --check lib/compose.mjs && node --check lib/operations.mjs && node --check public/app.js",
+    "test": "MODEL_PROVIDER=mock node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

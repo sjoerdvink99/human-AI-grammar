@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — writing with provenance</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">Write with an AI assistant, then see where your text came from</span>
+    <span class="spacer"></span>
+    <button id="load-example" class="ghost">Load example</button>
+    <button id="reset" class="ghost">Reset session</button>
+  </header>
+
+  <main>
+    <section class="col left">
+      <!-- r1: artifact language -->
+      <div class="card" id="doc-card">
+        <div class="card-head">
+          <h2>Document</h2>
+          <span id="doc-status" class="muted"></span>
+        </div>
+        <textarea id="doc" spellcheck="true" placeholder="Start writing here. Separate paragraphs with a blank line."></textarea>
+        <div class="card-foot">
+          <span class="muted" id="doc-meta"></span>
+          <span class="spacer"></span>
+          <!-- closes P1 [human modify]; runs [tool_1 extract] -->
+          <button id="commit" class="primary" title="Save this revision and rebuild the provenance map">Commit revision</button>
+        </div>
+      </div>
+
+      <!-- r2 / r3 -->
+      <div class="card" id="assistant-card">
+        <div class="card-head"><h2>Assistant</h2><span class="muted">model_1</span></div>
+        <!-- P1 [human specify] r2 -->
+        <textarea id="prompt" rows="3" placeholder="Ask for text, e.g. “Write an opening paragraph about urban beekeeping” (Ctrl/⌘+Enter to send)"></textarea>
+        <div class="row">
+          <button id="generate" class="primary">Generate</button>
+          <span id="gen-status" class="muted"></span>
+        </div>
+        <!-- P1 [model_1 generate]~ r3 -->
+        <div id="suggestion" class="suggestion hidden">
+          <div class="suggestion-head"><strong id="suggestion-title">Suggestion</strong><span class="spacer"></span><span class="muted" id="suggestion-alt"></span></div>
+          <div id="suggestion-text" class="suggestion-text"></div>
+          <div class="row">
+            <button id="insert">Insert at cursor</button>
+            <button id="append">Append to document</button>
+            <button id="regenerate" class="ghost">Regenerate</button>
+            <button id="discard" class="ghost danger">Discard</button>
+          </div>
+        </div>
+        <details id="rounds-wrap">
+          <summary>Assistant history (<span id="round-count">0</span>)</summary>
+          <ol id="rounds"></ol>
+        </details>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card" id="map-card">
+        <div class="card-head">
+          <h2>Provenance map</h2>
+          <span id="analysis-status" class="muted"></span>
+          <span class="spacer"></span>
+          <button id="reanalyze" class="ghost" title="Run labeling again">Re-analyze</button>
+        </div>
+        <!-- r5: instruction categorical -->
+        <div class="toolbar">
+          <span class="tb-label">Lens</span>
+          <div class="seg" id="lens"></div>
+        </div>
+        <!-- P3 / P4 / P5 modes -->
+        <div class="toolbar">
+          <span class="tb-label">Brush to</span>
+          <div class="seg" id="mode">
+            <button data-mode="prompts">Show prompts</button>
+            <button data-mode="suggestions">Show AI text</button>
+            <button data-mode="annotate">Annotate</button>
+          </div>
+          <span class="spacer"></span>
+          <button id="clear-overlay" class="ghost">Clear</button>
+        </div>
+        <div id="map-wrap">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+          <div id="map-empty" class="empty">Write something, optionally use the assistant, then press <b>Commit revision</b> to build the map.</div>
+          <form id="note-form" class="note-form hidden">
+            <textarea id="note-text" rows="3" placeholder="Note about the selected sentences…"></textarea>
+            <div class="row"><button type="submit" class="primary">Add note</button><button type="button" id="note-cancel" class="ghost">Cancel</button></div>
+          </form>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="card" id="notes-card">
+        <div class="card-head"><h2>Notes</h2><span class="muted" id="note-count"></span></div>
+        <ul id="notes"></ul>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

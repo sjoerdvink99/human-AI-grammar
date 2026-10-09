@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "Experiment construction, combinatorial prompt generation, response inspection, automated evaluation, iterative refinement, prompt and conversation chaining, model and prompt selection, and response export.",
+  "description": "A visual programming environment for constructing, executing, and evaluating LLM experiments. Users connect input, generation, evaluation, and visualization nodes to compare responses across prompt variations, models, and model settings. Actors: model_1 = text generation language model; model_2 = language model used for response scoring; tool = visual dataflow programming and execution environment.",
+  "processes": [
+    {
+      "name": "Opportunistic exploration",
+      "description": "The user constructs an experiment from prompt templates, input values, and model settings; tool instantiates the prompts and collects responses from the selected language models for side-by-side inspection. The user revises the experiment and repeats until they have sufficient insight or decide to establish a systematic evaluation.",
+      "rawExpression": "(prompt_template_1: instruction language) + (input_values_1: artifact language)* + (generation_settings_1: instruction record)\n-> [human compose]\n-> (prompt_flow_1: instruction graph)\n-> [tool compose]\n-> (prompt_flow_1: instruction graph) + (prompt_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (prompt_flow_1: instruction graph) + (prompt_requests_1: instruction record)* + (response_texts_1: artifact language)*\n-> [tool compose]\n-> (prompt_flow_1: instruction graph) + (responses_1: artifact record)*\n-> [tool translate]\n-> (prompt_flow_1: instruction graph) + (responses_1: artifact record)* + (response_view_1: artifact visual)\n-> [human modify]\n-> (prompt_flow_1: instruction graph)"
+    },
+    {
+      "name": "Interactive response inspection",
+      "description": "After collecting responses, the user chooses how to organize them by model and prompt variables, including switching between grouped-list and table layouts. tool presents the responses according to the selected configuration.",
+      "rawExpression": "(responses_1: artifact record)* + (response_view_1: artifact visual)\n-> [human specify]\n-> (responses_1: artifact record)* + (inspection_settings_1: instruction record)\n-> [tool translate]\n-> (responses_1: artifact record)* + (response_view_2: artifact visual)"
+    },
+    {
+      "name": "Nested prompt template composition",
+      "description": "When the user wants to compare combinations of prompt templates, they connect templates through TextFields nodes. tool recursively fills the nested templates, constructs the resulting prompt requests, and collects responses from the selected language models.",
+      "rawExpression": "(input_values_1: artifact language)* + (inner_templates_1: instruction language)* + (outer_template_1: instruction language) + (generation_settings_1: instruction record)\n-> [human compose]\n-> (nested_template_flow_1: instruction graph)\n-> [tool compose]\n-> (nested_template_flow_1: instruction graph) + (instantiated_inner_templates_1: instruction language)*\n-> [tool compose]\n-> (nested_prompt_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (nested_prompt_requests_1: instruction record)* + (nested_response_texts_1: artifact language)*\n-> [tool compose]\n-> (nested_responses_1: artifact record)*"
+    },
+    {
+      "name": "Limited evaluation",
+      "description": "When manual inspection becomes insufficient, the user adds an automated evaluation rule to an existing prompt experiment; tool collects language model responses, scores them according to the rule, and visualizes the results. The user revises prompts, input data, model settings, or evaluation criteria until the experiment provides sufficient evidence.",
+      "rawExpression": "(prompt_flow_1: instruction graph)\n-> [human specify]\n-> (prompt_flow_1: instruction graph) + (evaluation_rule_1: instruction record)\n-> [human compose]\n-> (evaluation_flow_1: instruction graph)\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluation_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (evaluation_flow_1: instruction graph) + (evaluation_requests_1: instruction record)* + (evaluation_response_texts_1: artifact language)*\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluation_responses_1: artifact record)*\n-> [tool evaluate]\n-> (evaluation_flow_1: instruction graph) + (evaluation_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (evaluation_flow_1: instruction graph) + (evaluated_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (evaluation_flow_1: instruction graph) + (evaluated_responses_1: artifact record)* + (evaluation_scores_1: evaluation categorical)* + (evaluation_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_1: instruction graph)"
+    },
+    {
+      "name": "Code-based response evaluation",
+      "description": "After collecting responses, the user writes a JavaScript or Python evaluation function, such as one measuring response length. tool applies the function to each response, attaches the resulting scores, and visualizes their distribution.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (evaluation_code_1: instruction formal)\n-> [tool execute]\n-> (responses_1: artifact record)* + (code_evaluation_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (code_evaluated_responses_1: artifact record)* + (code_evaluation_scores_1: evaluation numeric)*\n-> [tool translate]\n-> (code_evaluation_scores_1: evaluation numeric)* + (code_evaluated_responses_1: artifact record)* + (code_evaluation_plot_1: artifact visual)"
+    },
+    {
+      "name": "Ground truth evaluation",
+      "description": "The user imports tabular data containing test inputs and expected outputs, connects it to a prompt template, and queries selected language models. tool preserves associations between inputs and expected outputs, evaluates responses against their corresponding expected values, and visualizes the results.",
+      "rawExpression": "(benchmark_dataset_1: artifact tabular) + (prompt_template_1: instruction language) + (generation_settings_1: instruction record)\n-> [human compose]\n-> (benchmark_flow_1: instruction graph)\n-> [tool compose]\n-> (benchmark_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (benchmark_requests_1: instruction record)* + (benchmark_response_texts_1: artifact language)*\n-> [tool compose]\n-> (benchmark_responses_1: artifact record)*\n-> [human specify]\n-> (benchmark_responses_1: artifact record)* + (ground_truth_rule_1: instruction record)\n-> [tool evaluate]\n-> (benchmark_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (benchmark_evaluated_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (benchmark_evaluated_responses_1: artifact record)* + (ground_truth_scores_1: evaluation categorical)* + (ground_truth_plot_1: artifact visual)"
+    },
+    {
+      "name": "LLM-based response scoring",
+      "description": "After collecting responses, the user specifies natural-language scoring criteria and selects a scoring language model. tool constructs scoring requests, obtains scores from the scoring model, attaches them to the original responses, and visualizes the results.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (scoring_prompt_1: instruction language) + (scorer_settings_1: instruction record)\n-> [tool compose]\n-> (responses_1: artifact record)* + (scoring_requests_1: instruction record)*\n-> [model_2 evaluate]\n-> (responses_1: artifact record)* + (llm_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (llm_scored_responses_1: artifact record)* + (llm_scores_1: evaluation numeric)*\n-> [tool translate]\n-> (llm_scored_responses_1: artifact record)* + (llm_scores_1: evaluation numeric)* + (llm_score_plot_1: artifact visual)"
+    },
+    {
+      "name": "LLM-based value extraction and scorer refinement",
+      "description": "When responses contain quantities that are difficult to compare manually, the user instructs a scoring language model to extract the relevant numerical values. The user inspects the extracted values and revises the extraction prompt until the model returns values in the required format.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record)\n-> [tool compose]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extraction_requests_1: instruction record)*\n-> [model_2 extract]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extracted_values_1: artifact numeric)*\n-> [tool compose]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extracted_values_1: artifact numeric)* + (value_annotated_responses_1: artifact record)*\n-> [tool translate]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record) + (extraction_view_1: artifact visual)\n-> [human modify]\n-> (responses_1: artifact record)* + (extraction_prompt_1: instruction language) + (scorer_settings_1: instruction record)"
+    },
+    {
+      "name": "Visualization of extracted values",
+      "description": "Once the scoring language model reliably extracts numerical values, the user connects a visualization node and specifies a grouping variable. tool plots the extracted values across the selected experimental conditions.",
+      "rawExpression": "(value_annotated_responses_1: artifact record)* + (extracted_values_1: artifact numeric)*\n-> [human specify]\n-> (value_annotated_responses_1: artifact record)* + (extracted_values_1: artifact numeric)* + (value_plot_settings_1: instruction record)\n-> [tool translate]\n-> (value_plot_1: artifact visual)"
+    },
+    {
+      "name": "Iterative refinement",
+      "description": "Given an established evaluation pipeline, the user modifies or further parameterizes prompts, input data, or model settings; tool collects language model responses, evaluates them, and visualizes performance for comparison with the established experiment. The user repeats this process until the pipeline performs sufficiently well or further modifications are no longer useful.",
+      "rawExpression": "(evaluation_flow_1: instruction graph) + (evaluation_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual)\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_requests_1: instruction record)* + (refinement_response_texts_1: artifact language)*\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_responses_1: artifact record)*\n-> [tool evaluate]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_responses_1: artifact record)* + (refinement_scores_1: evaluation categorical)*\n-> [tool compose]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_evaluated_responses_1: artifact record)* + (refinement_scores_1: evaluation categorical)*\n-> [tool translate]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual) + (refinement_evaluated_responses_1: artifact record)* + (refinement_plot_1: artifact visual)\n-> [human modify]\n-> (evaluation_flow_2: instruction graph) + (evaluation_plot_1: artifact visual)"
+    },
+    {
+      "name": "Prompt chaining",
+      "description": "After an upstream generation, the user connects its outputs to variables in a downstream prompt template. tool constructs new prompt requests from the upstream responses and associated metadata, and the selected language models generate downstream responses.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (downstream_template_1: instruction language) + (downstream_settings_1: instruction record)\n-> [human compose]\n-> (responses_1: artifact record)* + (downstream_flow_1: instruction graph)\n-> [tool compose]\n-> (downstream_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (downstream_requests_1: instruction record)* + (downstream_response_texts_1: artifact language)*\n-> [tool compose]\n-> (downstream_responses_1: artifact record)*"
+    },
+    {
+      "name": "Conversation continuation",
+      "description": "After generating responses, the user connects a Chat Turn node and specifies a follow-up message template and model settings. tool constructs requests that retain the previous conversation context, and the selected chat language models produce further responses.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [human specify]\n-> (responses_1: artifact record)* + (followup_template_1: instruction language) + (chat_settings_1: instruction record)\n-> [tool extract]\n-> (chat_histories_1: artifact record)* + (followup_template_1: instruction language) + (chat_settings_1: instruction record)\n-> [tool compose]\n-> (chat_requests_1: instruction record)*\n-> [model_1 generate]~\n-> (chat_requests_1: instruction record)* + (chat_response_texts_1: artifact language)*\n-> [tool compose]\n-> (chat_responses_1: artifact record)*"
+    },
+    {
+      "name": "Model and prompt selection",
+      "description": "When the evaluation provides sufficient evidence, the user compares individual responses and aggregate evaluation plots. The user selects a model and prompt configuration according to the trade-offs relevant to their task.",
+      "rawExpression": "(evaluated_responses_1: artifact record)* + (evaluation_plot_1: artifact visual)\n-> [tool translate]\n-> (evaluated_responses_1: artifact record)* + (evaluation_plot_1: artifact visual) + (evaluated_response_view_1: artifact visual)\n-> [human select]\n-> (selected_configuration_1: selection record)"
+    },
+    {
+      "name": "Response export",
+      "description": "After collecting or processing responses, the user requests an export. tool converts the response data into a spreadsheet for subsequent processing or sharing.",
+      "rawExpression": "(responses_1: artifact record)*\n-> [tool translate]\n-> (exported_responses_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

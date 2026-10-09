@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — stroke image editor</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>System X</h1>
+      <span class="sub">Paint strokes to add or remove content; models guess, extract and repaint.</span>
+    </header>
+    <main>
+      <aside id="tools">
+        <section>
+          <h2>Image</h2>
+          <label class="btn">Upload…<input id="upload" type="file" accept="image/*" hidden /></label>
+          <button id="sample">Load sample</button>
+        </section>
+        <section>
+          <h2>Brush</h2>
+          <div class="seg" id="brush-modes">
+            <button data-mode="edge" class="on" title="Add: sketch the shape of new content">Add · sketch</button>
+            <button data-mode="color" title="Add: paint the colour of new content">Add · colour</button>
+            <button data-mode="erase" title="Subtract: paint over content to remove">Subtract</button>
+          </div>
+        </section>
+        <section id="edit-settings">
+          <h2>Edit settings</h2>
+          <label>Brush size <input id="es-size" type="range" min="1" max="60" /><output id="es-size-v"></output></label>
+          <label>Colour <input id="es-color" type="color" /></label>
+          <label>Mask shape
+            <select id="es-shape"><option value="hull">Fill strokes' outline (hull)</option><option value="strokes">Strokes only</option></select>
+          </label>
+          <label>Mask padding <input id="es-pad" type="range" min="0" max="60" /><output id="es-pad-v"></output></label>
+          <label>Strength
+            <select id="es-strength"><option value="subtle">Subtle</option><option value="balanced">Balanced</option><option value="bold">Bold</option></select>
+          </label>
+          <div class="row">
+            <button id="add-undo">Undo stroke</button><button id="add-clear">Clear</button>
+          </div>
+          <button id="run-add" class="primary">Generate addition</button>
+        </section>
+        <section id="subtract-settings" hidden>
+          <h2>Subtract settings</h2>
+          <label>Brush size <input id="ss-size" type="range" min="4" max="80" /><output id="ss-size-v"></output></label>
+          <label>Mask padding <input id="ss-pad" type="range" min="0" max="60" /><output id="ss-pad-v"></output></label>
+          <label>Fill
+            <select id="ss-fill"><option value="background">Continue background</option><option value="smooth">Smooth blend</option></select>
+          </label>
+          <div class="row">
+            <button id="sub-undo">Undo stroke</button><button id="sub-clear">Clear</button>
+          </div>
+          <button id="run-sub" class="primary">Remove content</button>
+        </section>
+      </aside>
+
+      <section id="stage">
+        <div id="canvas-wrap">
+          <canvas id="base"></canvas>
+          <canvas id="overlay"></canvas>
+          <div id="preview-badge" hidden></div>
+        </div>
+        <div id="stage-actions" hidden>
+          <button id="hold-original" title="Hold to see image_1">Hold to compare</button>
+        </div>
+        <h3>Versions <small>(click to revert)</small></h3>
+        <div id="history"></div>
+      </section>
+
+      <aside id="panel">
+        <section>
+          <h2>Pipeline</h2>
+          <ol id="steps"></ol>
+          <div id="error" hidden></div>
+        </section>
+        <section id="prompt-box">
+          <h2>Prompt</h2>
+          <textarea id="prompt" rows="2" placeholder="Guessed from your strokes after you click Generate" disabled></textarea>
+          <button id="regenerate" disabled>Regenerate with this prompt</button>
+        </section>
+        <section>
+          <h2>Candidates</h2>
+          <div id="candidates"><p class="muted">No results yet.</p></div>
+          <div class="row">
+            <button id="accept" class="primary" disabled>Accept selected</button>
+            <button id="discard" disabled>Discard all</button>
+          </div>
+        </section>
+        <section>
+          <h2>Conditions</h2>
+          <div id="conditions" class="thumbs"><p class="muted">Shown after translate.</p></div>
+        </section>
+      </aside>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

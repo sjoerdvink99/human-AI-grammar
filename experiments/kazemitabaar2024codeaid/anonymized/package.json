@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Programming help assistant implemented from design.json (Human-AI grammar)",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "MOCK_MODEL=1 node server.mjs",
+    "test": "node --test test/",
+    "check": "node --check server.mjs && node --check lib/llm.mjs && node --check lib/tools.mjs && node --check lib/processes.mjs && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

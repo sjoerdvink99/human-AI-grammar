@@ -1,0 +1,42 @@
+{
+  "name": "System X",
+  "goal": "Interactive storyline authoring, from loading a formatted story script and shaping an initial layout to generating AI-assisted alternatives, selecting a layout, and refining the final visualization. Offline reinforcement-learning training and experimental evaluation are excluded.",
+  "description": "the system is a mixed-initiative authoring tool for creating expressive storyline visualizations. Designers customize storyline layouts through direct manipulation, while a reinforcement-learning agent proposes alternative layouts that resemble their designs while preserving aesthetic quality. Actors: model = reinforcement-learning actor-critic model; tool = constraint-based storyline layout optimizer.",
+  "processes": [
+    {
+      "name": "Initialize and Shape Storyline",
+      "description": "The designer loads a formatted story script, and the storyline optimizer creates an initial layout. The designer adjusts character positions through constraint-based interactions, then selects regions and sketches paths to reshape the layout according to the intended narrative.",
+      "rawExpression": "(story_script_1: artifact record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (edit_gesture_1: instruction spatial)\n-> [tool translate]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (layout_constraint_1: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual)\n-> [human select]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual) + (region_1: selection spatial)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual) + (region_1: selection spatial) + (sketched_path_1: instruction spatial)\n-> [human modify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual)"
+    },
+    {
+      "name": "Generate AI Layout Alternatives",
+      "description": "After the designer requests AI suggestions, the reinforcement-learning agent compares the original optimized layout with the designer's layout and predicts high-level editing actions. The optimizer applies these actions to produce progressively modified layouts, which are collected as suggestions. The agent repeats this process until the configured action limit is reached, with 15 actions by default.",
+      "rawExpression": "(story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual) + (agent_trigger_1: instruction categorical)\n-> [model select]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual) + (agent_trigger_1: instruction categorical) + (layout_action_1: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)*\n-> [model select]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)* + (layout_action_2: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)*"
+    },
+    {
+      "name": "Select and Refine Storyline",
+      "description": "After the agent presents its suggestions, the designer browses the alternative layouts and chooses one to continue editing. The designer refines its geometry through constraint-based interactions, then manually enhances the visualization with line relationships, stroke styles, colors, icons, images, and text annotations.",
+      "rawExpression": "(story_script_1: artifact record) + (suggested_layouts_1: artifact visual)*\n-> [human select]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual) + (refinement_1: instruction spatial)\n-> [tool translate]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual) + (refinement_constraint_1: instruction record)\n-> [tool execute]\n-> (refined_layout_1: artifact visual)\n-> [human modify]\n-> (final_storyline_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "story_script": "a formatted script listing which characters appear together in each scene over time",
+    "initial_layout": "the storyline layout computed automatically from the script",
+    "edit_gesture": "a direct-manipulation action on character lines, such as dragging or bending",
+    "layout_constraint": "a layout constraint derived from the designer's gesture",
+    "user_layout": "the storyline layout after the designer's edits",
+    "region": "the part of the storyline the designer selects",
+    "sketched_path": "a path the designer sketches to reshape the selected lines",
+    "agent_trigger": "the designer's request for AI-generated alternatives",
+    "layout_action": "a high-level editing action predicted by the agent",
+    "candidate_layout": "the layout after applying the agent's action",
+    "suggested_layouts": "the collected alternative layouts offered to the designer",
+    "chosen_layout": "the alternative layout the designer picks",
+    "refinement": "a further manipulation the designer applies to the chosen layout",
+    "refinement_constraint": "the layout constraint derived from that manipulation",
+    "refined_layout": "the chosen layout after re-optimizing with the new constraint",
+    "final_storyline": "the finished storyline with added styles, colors, icons and annotations"
+  },
+  "references": [],
+  "images": []
+}

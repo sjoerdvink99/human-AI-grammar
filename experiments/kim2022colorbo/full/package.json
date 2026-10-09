@@ -1,0 +1,30 @@
+{
+  "name": "mandala-envisioner",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch server/index.ts\" \"vite\"",
+    "train": "tsx server/train.ts",
+    "build": "tsc && vite build",
+    "start": "vite build && tsx server/index.ts",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "concurrently": "^9.2.5",
+    "playwright": "^1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  },
+  "type": "module",
+  "private": true
+}

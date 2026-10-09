@@ -1,0 +1,75 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_fragments_1: artifact language)* + (financial_knowledge_1: artifact language)*\n-> [model_1 decompose]\n-> (semantic_chunks_1: artifact language)* + (financial_knowledge_1: artifact language)*\n-> [tool_1 match]\n-> (semantic_chunks_1: artifact language)* + (knowledge_matches_1: artifact language)*\n-> [model_1 assign]\n-> (semantic_chunks_1: artifact language)* + (attribute_labels_1: label categorical)*\n-> [model_1 compose]~\n-> (narrative_sections_1: artifact language)*\n-> [model_1 compose]~\n-> (script_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact record)\n-> [human modify]\n-> (script_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact record)\n-> [human specify]\n-> (script_1: artifact record) + (image_settings_1: instruction record)\n-> [model_1 generate]~\n-> (visual_metaphor_1: artifact language) + (script_1: artifact record) + (image_settings_1: instruction record)\n-> [model_1 expand]~\n-> (image_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (illustrations_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(illustrations_1: artifact visual)* + (image_prompts_1: instruction language)*\n-> [human select]\n-> (illustration_1: artifact visual) + (image_prompt_1: instruction language)\n-> [human modify]\n-> (image_prompt_2: instruction language)\n-> [model_2 generate]~\n-> (replacement_illustration_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact record)\n-> [human specify]\n-> (script_1: artifact record) + (time_range_1: instruction record)\n-> [tool_2 match]\n-> (chart_data_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact record) + (uploaded_table_1: artifact tabular)\n-> [human specify]\n-> (script_1: artifact record) + (uploaded_table_1: artifact tabular) + (time_range_1: instruction record)\n-> [model_1 select]\n-> (chart_data_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chart_data_1: artifact tabular) + (visual_metaphor_1: artifact language)\n-> [model_1 generate]~\n-> (vega_spec_1: artifact formal)\n-> [tool_3 evaluate]\n-> (vega_spec_1: artifact formal) + (spec_check_1: evaluation categorical)\n-> [tool_3 execute]\n-> (chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chart_data_1: artifact tabular) + (vega_spec_1: artifact formal)\n-> [human modify]\n-> (chart_data_2: artifact tabular) + (chart_settings_1: instruction record) + (vega_spec_1: artifact formal)\n-> [tool_3 execute]\n-> (chart_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(vega_spec_1: artifact formal) + (script_1: artifact record) + (financial_knowledge_1: artifact language)* + (animation_effects_1: artifact categorical)*\n-> [model_1 generate]~\n-> (animation_plans_1: artifact record)* + (vega_spec_1: artifact formal)\n-> [tool_3 translate]\n-> (scenegraph_1: artifact graph) + (animation_plans_1: artifact record)*\n-> [tool_5 match]\n-> (bound_animations_1: artifact record)*\n-> [tool_4 translate]\n-> (bound_animations_1: artifact record)* + (narration_segments_1: artifact audio)* + (word_timings_1: artifact record)*\n-> [tool_5 execute]\n-> (animated_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(animation_plans_1: artifact record)* + (animated_chart_1: artifact visual)\n-> [human modify]\n-> (animation_plans_2: artifact record)*\n-> [tool_4 translate]\n-> (animation_plans_2: artifact record)* + (narration_segments_2: artifact audio)* + (word_timings_2: artifact record)*\n-> [tool_5 execute]\n-> (animated_chart_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(illustrations_1: artifact visual)* + (script_1: artifact record)\n-> [model_3 extract]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (saliency_maps_1: artifact visual)*\n-> [tool_6 extract]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (salient_regions_1: selection spatial)*\n-> [tool_6 select]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (narrative_layouts_1: artifact spatial)*\n-> [tool_7 compose]\n-> (narrative_clips_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chart_1: artifact visual) + (animated_chart_1: artifact visual) + (bound_animations_1: artifact record)*\n-> [model_3 extract]\n-> (chart_saliency_1: artifact visual) + (animated_chart_1: artifact visual) + (bound_animations_1: artifact record)*\n-> [tool_6 select]\n-> (annotation_layouts_1: artifact spatial)* + (animated_chart_1: artifact visual)\n-> [tool_7 compose]\n-> (visualization_clips_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(narrative_clips_1: artifact visual)* + (visualization_clips_1: artifact visual)*\n-> [tool_7 compose]\n-> (data_video_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,74 @@
+{
+  "name": "System X",
+  "goal": "Corpus preparation, interactive literature exploration, semantic similarity search, visual selection, and paper export.",
+  "description": "the system is an interactive visual analytics system for exploring academic literature through keyword filtering, transformer-based semantic similarity search, and a two-dimensional visualization of document embeddings. Researchers can discover related papers using existing publications or a working title and abstract, inspect results, and save and export relevant papers. Actors: tool_1 = Python data filtering module; tool_2 = web scraping module; tool_3 = Python data cleaning module; model_1 = transformer document embedding model; model_2 = word embedding model; tool_4 = dimensionality reduction algorithm; tool_5 = web-based visual analytics interface; tool_6 = RESTful similarity search service using a document database and a vector index; tool_7 = JSON metadata export service.",
+  "processes": [
+    {
+      "name": "Prepare literature corpus",
+      "description": "The system filters records from a public bibliography database to selected publication venues, scrapes additional paper metadata, and cleans the resulting dataset. model_1 and model_2 produce document embeddings, which tool_4 projects into two dimensions for subsequent search and visualization.",
+      "rawExpression": "(dblp_records_1: artifact tabular)\n-> [tool_1 select]\n-> (venue_records_1: artifact tabular)\n-> [tool_2 extract]\n-> (augmented_records_1: artifact tabular)\n-> [tool_3 modify]\n-> (paper_corpus_1: artifact tabular)\n-> [model_1 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)*\n-> [tool_4 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*"
+    },
+    {
+      "name": "Browse and filter literature",
+      "description": "When the system loads, the system displays the paper collection, an embedding scatterplot, and summaries of keywords, authors, venues, and years. The researcher searches or filters paper attributes, and the interface updates the visible papers, scatterplot highlighting, and metadata summaries.",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_5 translate]\n-> (collection_table_1: artifact tabular) + (canvas_1: artifact visual) + (meta_view_1: artifact tabular)\n-> [human specify]\n-> (collection_table_1: artifact tabular) + (canvas_1: artifact visual) + (meta_view_1: artifact tabular) + (filters_1: instruction record)\n-> [tool_5 select]\n-> (visible_papers_1: selection record)*\n-> [tool_5 translate]\n-> (filtered_table_1: artifact tabular) + (filtered_canvas_1: artifact visual) + (filtered_meta_1: artifact tabular)"
+    },
+    {
+      "name": "Search by seed papers",
+      "description": "The researcher selects one or more known papers and configures the embedding method, search dimensionality, and number of results. The similarity service retrieves related publications using distances from the selected paper embeddings or their average, and the interface displays scored results alongside highlighted papers in the scatterplot. The researcher can run another search after changing the seed papers or settings.",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [human select]\n-> (seed_papers_1: selection record)* + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [human specify]\n-> (seed_papers_1: selection record)* + (similarity_settings_1: instruction record) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_6 match]\n-> (similar_papers_1: artifact record)* + (similarity_scores_1: evaluation numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_5 translate]\n-> (similarity_table_1: artifact tabular) + (similarity_canvas_1: artifact visual)"
+    },
+    {
+      "name": "Search by working abstract",
+      "description": "The researcher enters a work-in-progress title and abstract to search for related literature without supplying an existing paper. The system embeds the text, retrieves semantically similar publications, and displays results with similarity scores. The researcher can repeat the search with revised text.",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (working_abstract_1: instruction record)\n-> [model_1 translate]\n-> (specter_embeddings_1: artifact numeric)* + (query_embedding_1: artifact numeric)\n-> [tool_6 match]\n-> (abstract_matches_1: artifact record)* + (abstract_scores_1: evaluation numeric)*\n-> [tool_5 translate]\n-> (abstract_results_1: artifact tabular)"
+    },
+    {
+      "name": "Explore embedding visualization",
+      "description": "The researcher explores the scatterplot by clicking individual papers or using a lasso to select multiple nearby points. The interface identifies the corresponding publications and links the selection to the paper collection table, allowing the researcher to inspect or act on the selected papers.",
+      "rawExpression": "(canvas_1: artifact visual) + (collection_table_1: artifact tabular)\n-> [human select]\n-> (canvas_selection_1: selection spatial)* + (collection_table_1: artifact tabular)\n-> [tool_5 match]\n-> (selected_papers_1: selection record)* + (collection_table_1: artifact tabular)\n-> [tool_5 translate]\n-> (highlighted_collection_1: artifact tabular) + (highlighted_canvas_1: artifact visual)"
+    },
+    {
+      "name": "Save and export papers",
+      "description": "After reviewing similarity search results, the researcher saves relevant publications to the Saved Papers cart. The system collects the selected papers and exports their metadata as a JSON array. Papers can also be saved directly from the main collection and visualization.",
+      "rawExpression": "(similarity_table_1: artifact tabular)\n-> [human select]\n-> (saved_papers_1: selection record)*\n-> [tool_7 translate]\n-> (saved_papers_json_1: artifact record)*"
+    }
+  ],
+  "representations": {
+    "dblp_records": "paper records from a public computer-science bibliography database",
+    "venue_records": "the records from selected publication venues",
+    "augmented_records": "the records with extra metadata such as abstracts scraped from publishers",
+    "paper_corpus": "the cleaned collection of papers with their metadata",
+    "specter_embeddings": "document embeddings of each paper from a transformer model",
+    "glove_embeddings": "document embeddings of each paper from averaged word vectors",
+    "specter_projection": "2D positions of the transformer embeddings",
+    "glove_projection": "2D positions of the word-vector embeddings",
+    "collection_table": "the table listing all papers",
+    "canvas": "a scatterplot of the papers' 2D embedding positions",
+    "meta_view": "summaries of keywords, authors, venues and years",
+    "filters": "search terms and attribute filters the researcher sets",
+    "visible_papers": "the papers that pass the filters",
+    "filtered_table": "the paper table showing only visible papers",
+    "filtered_canvas": "the scatterplot with visible papers highlighted",
+    "filtered_meta": "the metadata summaries for the visible papers",
+    "seed_papers": "known papers the researcher picks to find similar ones",
+    "similarity_settings": "the embedding method, search dimensionality and number of results",
+    "similar_papers": "papers retrieved as closest to the seed papers",
+    "similarity_scores": "the similarity score of each retrieved paper",
+    "similarity_table": "a table of retrieved papers with their scores",
+    "similarity_canvas": "the scatterplot with retrieved papers highlighted",
+    "working_abstract": "the title and abstract of the researcher's own work in progress",
+    "query_embedding": "the embedding of the entered title and abstract",
+    "abstract_matches": "papers retrieved as closest to the entered abstract",
+    "abstract_scores": "the similarity score of each matched paper",
+    "abstract_results": "a table of papers matched to the entered abstract",
+    "canvas_selection": "points the researcher clicks or lassoes in the scatterplot",
+    "selected_papers": "the papers corresponding to the selected points",
+    "highlighted_collection": "the paper table with the selected papers highlighted",
+    "highlighted_canvas": "the scatterplot with the selected points highlighted",
+    "saved_papers": "papers the researcher saves to a list",
+    "saved_papers_json": "the saved papers' metadata exported as JSON"
+  },
+  "references": [],
+  "images": []
+}

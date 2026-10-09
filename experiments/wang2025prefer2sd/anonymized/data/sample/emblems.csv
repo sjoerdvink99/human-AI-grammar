@@ -1,0 +1,37 @@
+id,name,region,founded,population_k,image,structure
+e01,Corulia,Eastern Isles,1696,56.9,e01.png,emblem > field:green; field:green > band:horizontal:orange; band:horizontal:orange > symbol:crescent:gold
+e02,Ostostia,Lowmarsh,1192,498.2,e02.png,emblem > field:purple; field:purple > band:horizontal:white
+e03,Venvenholt,North Reach,1326,46.7,e03.png,emblem > field:red; field:red > band:cross:white; band:cross:white > symbol:star:gold
+e04,Venkelford,Lowmarsh,1205,525.5,e04.png,emblem > field:blue; field:blue > band:vertical:orange; band:vertical:orange > symbol:star:gold
+e05,Corvenia,Lowmarsh,1608,614.0,e05.png,emblem > field:blue; field:blue > band:vertical:white; band:vertical:white > symbol:diamond:black
+e06,Markeland,Lowmarsh,1815,702.9,e06.png,emblem > field:black; field:black > band:vertical:gold; band:vertical:gold > symbol:diamond:red
+e07,Lorralmere,North Reach,1220,463.2,e07.png,emblem > field:red; field:red > band:cross:black; band:cross:black > symbol:diamond:white
+e08,Belcorford,Eastern Isles,1448,627.3,e08.png,emblem > field:blue; field:blue > band:vertical:gold; band:vertical:gold > symbol:triangle:red
+e09,Corishholt,North Reach,1162,659.4,e09.png,emblem > field:purple; field:purple > band:diagonal:orange
+e10,Mararholt,Eastern Isles,1272,551.8,e10.png,emblem > field:green; field:green > band:cross:orange; band:cross:orange > symbol:circle:black
+e11,Elholholt,Highvale,1608,77.1,e11.png,emblem > field:black; field:black > symbol:star:white
+e12,Ostulmere,Highvale,1467,616.0,e12.png,emblem > field:black; field:black > band:diagonal:orange; band:diagonal:orange > symbol:circle:gold
+e13,Feneland,Lowmarsh,1112,439.0,e13.png,emblem > field:black; field:black > band:horizontal:white
+e14,Elostford,Eastern Isles,1724,511.9,e14.png,emblem > field:purple; field:purple > band:horizontal:black; band:horizontal:black > symbol:circle:gold
+e15,Ulnorholt,Highvale,1503,97.7,e15.png,emblem > field:blue; field:blue > band:cross:white; band:cross:white > symbol:triangle:black
+e16,Garraland,North Reach,1448,542.7,e16.png,emblem > field:black; field:black > symbol:star:gold
+e17,Uldunmere,North Reach,1172,787.5,e17.png,emblem > field:red; field:red > symbol:diamond:gold
+e18,Marwynmere,Highvale,1225,108.2,e18.png,emblem > field:purple; field:purple > band:diagonal:gold; band:diagonal:gold > symbol:crescent:red
+e19,Corelia,Eastern Isles,1858,242.0,e19.png,emblem > field:black; field:black > band:diagonal:gold; band:diagonal:gold > symbol:triangle:red
+e20,Marelford,North Reach,1876,477.7,e20.png,emblem > field:blue; field:blue > band:cross:white; band:cross:white > symbol:star:black
+e21,Holulford,Eastern Isles,1751,204.6,e21.png,emblem > field:red; field:red > band:vertical:black; band:vertical:black > symbol:star:white
+e22,Gartorholt,Eastern Isles,1848,30.9,e22.png,emblem > field:blue; field:blue > band:horizontal:orange; band:horizontal:orange > symbol:crescent:white
+e23,Wynmarholt,Eastern Isles,1473,77.1,e23.png,emblem > field:red; field:red > band:vertical:orange; band:vertical:orange > symbol:circle:gold
+e24,Garsevford,North Reach,1590,818.7,e24.png,emblem > field:red; field:red > band:horizontal:orange; band:horizontal:orange > symbol:star:white
+e25,Norgarholt,Lowmarsh,1544,711.3,e25.png,emblem > field:green; field:green > symbol:crescent:gold
+e26,Ralnoria,Lowmarsh,1274,893.8,e26.png,emblem > field:green; field:green > symbol:crescent:black
+e27,Wynwynholt,Eastern Isles,1259,496.1,e27.png,emblem > field:red; field:red > band:horizontal:orange; band:horizontal:orange > symbol:crescent:gold
+e28,Duntorand,Highvale,1299,744.4,e28.png,emblem > field:blue
+e29,Keltorand,Eastern Isles,1365,492.2,e29.png,emblem > field:blue; field:blue > symbol:circle:white
+e30,Ralvenford,Highvale,1613,122.0,e30.png,emblem > field:blue; field:blue > symbol:crescent:red
+e31,Wynarand,Lowmarsh,1244,428.8,e31.png,emblem > field:blue; field:blue > band:cross:white; band:cross:white > symbol:triangle:gold
+e32,Dunulia,Lowmarsh,1295,252.8,e32.png,emblem > field:red; field:red > band:cross:white; band:cross:white > symbol:circle:black
+e33,Corralmere,Lowmarsh,1809,253.1,e33.png,emblem > field:red; field:red > band:cross:orange; band:cross:orange > symbol:diamond:gold
+e34,Torishford,Lowmarsh,1558,127.7,e34.png,emblem > field:purple; field:purple > band:cross:orange; band:cross:orange > symbol:diamond:white
+e35,Holostia,Lowmarsh,1785,276.0,e35.png,emblem > field:red; field:red > band:diagonal:orange; band:diagonal:orange > symbol:circle:gold
+e36,Elraland,North Reach,1507,797.0,e36.png,emblem > field:red; field:red > band:horizontal:black; band:horizontal:black > symbol:star:white

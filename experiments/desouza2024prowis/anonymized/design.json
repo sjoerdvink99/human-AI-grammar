@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)\n-> [human specify]\n-> (r1_1: artifact visual) + (r2_1: instruction record)\n-> [human select]\n-> (r2_1: instruction record) + (r3_1: selection spatial)*\n-> [tool_1 compose]\n-> (r4_1: instruction record)\n-> [tool_1 translate]\n-> (r4_1: instruction record) + (r5_1: artifact graph)\n-> [tool_2 delegate]\n-> (r4_1: instruction record) + (r6_1: instruction record)*\n-> [tool_1 compose]\n-> (r4_1: instruction record) + (r6_1: instruction record)* + (r7_1: artifact graph)\n-> [tool_3 execute]\n-> (r4_1: instruction record) + (r7_1: artifact graph) + (r8_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact numeric)*\n-> [tool_1 extract]\n-> (r9_1: artifact tabular)\n-> [tool_1 execute]\n-> (r10_1: artifact tabular)\n-> [human specify]\n-> (r10_1: artifact tabular) + (r11_1: instruction record)\n-> [tool_1 translate]\n-> (r12_1: artifact visual)*\n-> [human select]\n-> (r12_1: artifact visual)* + (r13_1: selection numeric)\n-> [tool_1 translate]\n-> (r12_2: artifact visual)*\n-> [human select]\n-> (r12_2: artifact visual)* + (r14_1: selection spatial)\n-> [tool_1 translate]\n-> (r12_3: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact graph) + (r12_1: artifact visual)*\n-> [human select]\n-> (r7_1: artifact graph) + (r15_1: selection graph)\n-> [human specify]\n-> (r15_1: selection graph) + (r16_1: instruction categorical)\n-> [tool_2 execute]\n-> (r17_1: artifact categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact graph) + (r4_1: instruction record)\n-> [human select]\n-> (r7_1: artifact graph) + (r4_1: instruction record) + (r18_1: selection graph)\n-> [human modify]\n-> (r7_1: artifact graph) + (r4_2: instruction record)\n-> [tool_1 translate]\n-> (r7_1: artifact graph) + (r4_2: instruction record) + (r5_2: artifact graph)\n-> [tool_2 delegate]\n-> (r7_1: artifact graph) + (r4_2: instruction record) + (r6_2: instruction record)*\n-> [tool_3 execute]\n-> (r7_1: artifact graph) + (r4_2: instruction record) + (r8_2: artifact numeric)*\n-> [tool_1 modify]\n-> (r7_2: artifact graph) + (r4_2: instruction record) + (r8_2: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_2: artifact graph) + (r8_1: artifact numeric)* + (r8_2: artifact numeric)*\n-> [tool_1 extract]\n-> (r7_2: artifact graph) + (r19_1: artifact numeric)*\n-> [tool_1 translate]\n-> (r7_2: artifact graph) + (r20_1: artifact numeric)*\n-> [tool_1 translate]\n-> (r7_2: artifact graph) + (r21_1: artifact visual)\n-> [human specify]\n-> (r7_2: artifact graph) + (r21_1: artifact visual) + (r22_1: instruction categorical)\n-> [tool_1 translate]\n-> (r7_2: artifact graph) + (r21_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_2: artifact graph)\n-> [human select]\n-> (r7_2: artifact graph) + (r23_1: selection graph)*\n-> [tool_1 compose]\n-> (r24_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r24_1: artifact record) + (r8_1: artifact numeric)* + (r8_2: artifact numeric)*\n-> [tool_1 extract]\n-> (r25_1: artifact tabular)\n-> [human specify]\n-> (r25_1: artifact tabular) + (r26_1: instruction record)\n-> [tool_1 execute]\n-> (r27_1: artifact tabular)\n-> [tool_1 translate]\n-> (r28_1: artifact visual)*\n-> [human select]\n-> (r28_1: artifact visual)* + (r29_1: selection numeric)\n-> [tool_1 translate]\n-> (r28_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r25_1: artifact tabular)\n-> [human specify]\n-> (r25_1: artifact tabular) + (r30_1: instruction record)\n-> [tool_1 execute]\n-> (r31_1: artifact tabular)\n-> [tool_1 translate]\n-> (r32_1: artifact visual)*\n-> [human select]\n-> (r32_1: artifact visual)* + (r33_1: selection numeric)\n-> [tool_1 translate]\n-> (r32_2: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

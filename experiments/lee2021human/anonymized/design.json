@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r2_1: label tabular)\n-> [tool_1 extract]\n-> (r3_1: artifact tabular) + (r2_1: label tabular)\n-> [model train]\n-> (r4_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact numeric) + (r5_1: artifact formal) + (r6_1: artifact tabular) + (r7_1: artifact tabular) + (r8_1: artifact visual)\n-> [tool_1 extract]\n-> (r4_1: artifact numeric) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual)\n-> [model select]\n-> (r4_1: artifact numeric) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual) + (r11_1: selection categorical)*\n-> [model evaluate]\n-> (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual) + (r11_1: selection categorical)* + (r12_1: evaluation numeric)\n-> [tool_2 execute]\n-> (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual) + (r11_1: selection categorical)* + (r12_1: evaluation numeric) + (r13_1: evaluation numeric)\n-> [tool_3 compose]\n-> (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual) + (r11_1: selection categorical)* + (r12_1: evaluation numeric) + (r14_1: evaluation numeric)\n-> [tool_3 assign]\n-> (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r8_1: artifact visual) + (r11_1: selection categorical)* + (r12_1: evaluation numeric) + (r14_1: evaluation numeric) + (r15_1: label record)\n-> [tool_4 translate]\n-> (r16_1: artifact visual) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual)\n-> [human assign]\n-> (r16_1: artifact visual) + (r17_1: label record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact visual) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric)\n-> [human select]\n-> (r16_1: artifact visual) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric) + (r18_1: selection categorical)\n-> [human specify]\n-> (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric) + (r19_1: instruction record)\n-> [tool_2 modify]\n-> (r5_2: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric)\n-> [tool_2 execute]\n-> (r5_2: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric) + (r13_2: evaluation numeric)\n-> [tool_3 compose]\n-> (r5_2: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric) + (r14_2: evaluation numeric)\n-> [tool_3 assign]\n-> (r5_2: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric) + (r14_2: evaluation numeric) + (r15_2: label record)\n-> [tool_4 translate]\n-> (r16_1: artifact visual) + (r5_1: artifact formal) + (r9_1: artifact numeric) + (r10_1: artifact numeric) + (r12_1: evaluation numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

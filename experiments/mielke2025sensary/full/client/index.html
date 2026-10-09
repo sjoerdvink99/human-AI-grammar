@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Touchless robotic ultrasound with AR force feedback</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="app">
+    <section id="scene-wrap" aria-label="AR scene">
+      <div id="scene"></div>
+      <div id="hud">
+        <div id="hud-mode" class="pill">Pedals released — hand not coupled</div>
+        <div id="hud-status" class="pill"></div>
+      </div>
+      <div id="alert" class="alert hidden" role="alert"></div>
+      <div id="help">
+        <b>Hand:</b> move the pointer over the scene ·
+        <b>Pedals:</b> hold <kbd>Z</kbd> translate / <kbd>X</kbd> rotate ·
+        <b>Depth:</b> wheel or <kbd>R</kbd>/<kbd>F</kbd> (translate), wheel twists (rotate) ·
+        <b>Head:</b> right-drag
+      </div>
+    </section>
+
+    <aside id="side">
+      <header>
+        <h1>System X</h1>
+        <span id="conn" class="conn off">offline</span>
+      </header>
+
+      <section class="card">
+        <h2>Ultrasound <span class="muted" id="us-meta"></span></h2>
+        <canvas id="us-canvas" width="128" height="160"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Contact force</h2>
+        <div class="stats">
+          <div><span class="label">force (filtered)</span><span id="v-force2" class="big">–</span></div>
+          <div><span class="label">deviation</span><span id="v-dev" class="big">–</span></div>
+          <div><span class="label">force (raw)</span><span id="v-force1">–</span></div>
+          <div><span class="label">limit</span><span id="v-limit">–</span></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw sw-f2"></i>filtered force</span>
+          <span><i class="sw sw-f1"></i>raw estimate</span>
+          <span><i class="ln ln-target"></i>target</span>
+          <span><i class="ln ln-max"></i>max</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="force-chart"></canvas>
+          <div id="chart-tip" class="tip hidden"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Feedback settings</h2>
+        <label class="row">Target force <input id="in-target" type="range" min="2" max="25" step="0.5" value="10" /><output id="out-target">10.0 N</output></label>
+        <label class="row">Max force <input id="in-max" type="number" min="5" max="60" step="1" value="30" /> N</label>
+        <div class="row">Visual feedback
+          <div class="seg" id="seg-visual">
+            <button data-v="off">Off</button><button data-v="bar" class="on">Bar</button><button data-v="arrow">Arrow</button>
+          </div>
+        </div>
+        <label class="row">Placement
+          <select id="in-placement">
+            <option value="screen">Beside ultrasound image (screen markers)</option>
+            <option value="probe">Over the probe (robot registration)</option>
+            <option value="head">Head-anchored view</option>
+          </select>
+        </label>
+        <label class="row"><input id="in-vibro" type="checkbox" checked /> Vibrotactile feedback</label>
+        <label class="row"><input id="in-audible" type="checkbox" /> Audible monitor (drive the signal at 200 Hz instead of 19 kHz)</label>
+        <button id="btn-audio" class="wide">Enable audio output for wristband</button>
+      </section>
+
+      <section class="card">
+        <h2>Foot pedals &amp; wristband</h2>
+        <div class="pedals">
+          <button id="pedal-translate" class="pedal" title="Hold Z, or click to latch">Translate<br /><kbd>Z</kbd></button>
+          <button id="pedal-rotate" class="pedal" title="Hold X, or click to latch">Rotate<br /><kbd>X</kbd></button>
+        </div>
+        <div class="wrist">
+          <div id="wristband" class="band"><div class="motor"></div></div>
+          <div id="wrist-text" class="muted">No vibration</div>
+        </div>
+      </section>
+
+      <details class="card" id="reps">
+        <summary>Representations (live)</summary>
+        <pre id="reps-pre"></pre>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

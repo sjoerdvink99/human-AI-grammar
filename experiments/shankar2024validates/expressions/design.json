@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*\n-> [model_1 generate]~\n-> (criteria_1: instruction record)*\n-> [human modify]\n-> (criteria_2: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*\n-> [tool_1 select]\n-> (prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)* + (preliminary_pair_1: artifact record)\n-> [human evaluate]\n-> (prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)*\n-> [human specify]\n-> (criteria_2: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(criteria_2: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 select]\n-> (code_criteria_1: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [model_2 generate]~\n-> (code_criteria_1: instruction record)* + (code_assertions_1: artifact formal)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 execute]\n-> (code_assertions_1: artifact formal)* + (code_results_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(criteria_2: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 select]\n-> (llm_criteria_1: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [model_2 generate]~\n-> (llm_criteria_1: instruction record)* + (grader_prompts_1: instruction language)* + (pipeline_pairs_1: artifact record)*\n-> [model_3 evaluate]\n-> (grader_prompts_1: instruction language)* + (llm_results_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)\n-> [tool_1 select]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric) + (sampled_pair_1: artifact record)\n-> [human evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_2: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)\n-> [tool_1 evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(criteria_2: instruction record)* + (code_assertions_1: artifact formal)* + (grader_prompts_1: instruction language)* + (assertion_alignments_1: evaluation numeric) + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)*\n-> [human specify]\n-> (criteria_2: instruction record)* + (code_assertions_1: artifact formal)* + (grader_prompts_1: instruction language)* + (assertion_alignments_1: evaluation numeric) + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (false_failure_threshold_1: instruction numeric)\n-> [tool_1 select]\n-> (selected_assertions_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_assertions_1: artifact record)* + (human_grades_1: evaluation record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (selected_assertions_1: artifact record)* + (alignment_metrics_1: evaluation record) + (confusion_matrices_1: evaluation tabular)*\n-> [tool_3 translate]\n-> (selected_assertions_1: artifact record)* + (alignment_report_1: evaluation visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_assertions_1: artifact record)* + (pipeline_pairs_1: artifact record)*\n-> [human specify]\n-> (selected_assertions_1: artifact record)* + (pipeline_pairs_1: artifact record)* + (run_request_1: instruction categorical)\n-> [tool_3 execute]\n-> (pipeline_pairs_1: artifact record)* + (evaluation_results_1: evaluation tabular)\n-> [tool_3 compose]\n-> (evaluation_table_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(criteria_2: instruction record)* + (selected_assertions_1: artifact record)* + (evaluation_table_1: artifact tabular)\n-> [human modify]\n-> (criteria_3: instruction record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}
