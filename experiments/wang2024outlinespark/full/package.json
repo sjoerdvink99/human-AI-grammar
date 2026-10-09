@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Create presentation slides from computational notebooks via outlines or cell selection (Human-AI grammar design: System X).",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check server/model.js && node --check server/ops.js && node --check server/notebook.js && node --check public/app.js && node --check public/tools.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X: visual prompt chains</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header id="topbar">
+    <strong class="brand">System X</strong>
+    <select id="chain-select" title="Open chain"></select>
+    <button id="new-chain">New chain</button>
+    <button id="rename-chain">Rename</button>
+    <button id="delete-chain" class="danger">Delete</button>
+    <span id="save-status" class="muted"></span>
+    <span class="spacer"></span>
+    <span class="muted small">Drag from a node's ● output to an input port to connect · click an edge then Delete to remove it</span>
+  </header>
+  <main id="layout">
+    <aside id="left">
+      <section id="plan-panel"></section>
+      <section id="palette-panel"></section>
+    </aside>
+    <section id="center">
+      <div id="canvas-wrap"><div id="canvas"><svg id="edges"></svg><div id="nodes"></div></div></div>
+      <section id="run-panel"></section>
+    </section>
+    <aside id="right"><div id="inspector"></div></aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

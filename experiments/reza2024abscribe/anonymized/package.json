@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Writing with variation fields and reusable AI modifiers, built from a Human-AI grammar design",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/operations.js && node --check public/state.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=18" }
+}

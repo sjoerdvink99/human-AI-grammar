@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "description": "Sketch-driven documentation of findings on notebook charts (implemented from a Human-AI grammar design)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:offline": "MODEL_PROVIDER=template node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/prompts.js && for f in shared/*.js public/*.js; do node --check \"$f\" || exit 1; done"
+  }
+}

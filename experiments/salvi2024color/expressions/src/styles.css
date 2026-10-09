@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1d2430; background: #f5f6f8; }
+button, select, input { font: inherit; }
+button { border: 1px solid #c9ced8; background: #fff; border-radius: 6px; padding: 5px 11px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #8a93a6; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary, a.button { background: #2b5fd0; border-color: #2b5fd0; color: #fff; }
+a.button { padding: 5px 11px; border-radius: 6px; text-decoration: none; display: inline-block; }
+.app header { display: flex; align-items: center; gap: 20px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e1e4ea; }
+.app h1 { font-size: 17px; margin: 0; }
+nav { display: flex; gap: 4px; }
+.tab { border: none; background: transparent; border-radius: 6px; }
+.tab.on { background: #e8eefc; color: #1d4bb0; font-weight: 600; }
+.current { margin-left: auto; width: 220px; }
+.body { display: flex; align-items: stretch; }
+.settings { width: 250px; flex: none; padding: 16px; background: #fff; border-right: 1px solid #e1e4ea; min-height: calc(100vh - 53px); }
+.settings h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: #667; margin: 0 0 12px; }
+.settings label { display: block; margin-bottom: 14px; font-size: 13px; color: #445; }
+.settings label > select, .settings label > input[type=range], .settings label > input[type=number] { display: block; width: 100%; margin-top: 4px; }
+.settings .check { display: flex; gap: 6px; align-items: center; }
+.settings .row input { flex: 1; min-width: 0; }
+.seg { display: flex; margin-top: 4px; }
+.seg button { flex: 1; border-radius: 0; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button.on { background: #2b5fd0; color: #fff; border-color: #2b5fd0; }
+main { flex: 1; padding: 18px 24px; min-width: 0; }
+.view h2 { margin: 0 0 4px; font-size: 19px; }
+.view h3 { margin: 22px 0 8px; font-size: 15px; }
+.hint { color: #667; font-size: 13px; margin: 4px 0 10px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.inline { display: inline-flex; gap: 6px; align-items: center; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.error { color: #b3261e; }
+.empty { padding: 18px; border: 1px dashed #c9ced8; border-radius: 6px; color: #778; text-align: center; }
+.cmap-wrap { position: relative; }
+.cmap { width: 100%; display: block; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+.cmap.clickable { cursor: crosshair; }
+.cmap-marker { position: absolute; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #333; background: #fff; pointer-events: none; }
+.cmap-marker.active { top: auto; bottom: -8px; border-radius: 2px; transform: rotate(45deg); background: #111; }
+.pref-track { position: relative; height: 30px; margin: 6px 0 4px; background: repeating-linear-gradient(90deg, #e6e9ef 0 1px, transparent 1px 10%); border-radius: 4px; cursor: copy; touch-action: none; }
+.pref-handle { position: absolute; top: 3px; width: 18px; height: 24px; margin-left: -9px; border-radius: 4px 4px 9px 9px; border: 2px solid #fff; box-shadow: 0 0 0 1px #555; cursor: grab; }
+.pref-handle.active { box-shadow: 0 0 0 2px #111; }
+.pref-table { margin-top: 14px; border-collapse: collapse; }
+.pref-table td, .pref-table th { padding: 4px 10px; text-align: left; border-bottom: 1px solid #eceef2; }
+.pref-table tr.active { background: #eef3ff; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 12px; }
+.candidate { display: flex; flex-direction: column; gap: 6px; padding: 8px; text-align: left; font-size: 12px; color: #556; }
+.candidate.selected { border: 2px solid #2b5fd0; }
+.options { margin-top: 16px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; max-width: 520px; }
+.swatch { width: 40px; height: 40px; padding: 0; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px #c9ced8; }
+.swatch.chosen, .swatch:hover { box-shadow: 0 0 0 2px #111; }
+.pins { margin-top: 10px; font-size: 13px; color: #556; }
+.pin-chip { display: inline-flex; gap: 4px; align-items: center; margin-right: 8px; }
+.pin-chip i, i.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.curve-editor { display: flex; gap: 18px; flex-wrap: wrap; }
+.curve-editor figure { margin: 0; }
+.curve-editor svg { width: 420px; max-width: 100%; background: #fff; border: 1px solid #e1e4ea; border-radius: 6px; touch-action: none; user-select: none; }
+.curve-editor figure:last-child svg { width: 260px; }
+figcaption { font-size: 12px; color: #667; margin-top: 4px; }
+.plot-bg { fill: #fafbfc; }
+.grid { stroke: #e3e6ec; }
+.axis { stroke: #99a; }
+.tick { font-size: 10px; fill: #667; }
+.curve-line { fill: none; stroke: #333; stroke-width: 1.5; }
+.cp { stroke: #fff; stroke-width: 2; cursor: grab; filter: drop-shadow(0 0 1px #000); }
+.cp.pinned { stroke: #111; stroke-width: 2.5; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.metric { background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 10px 12px; }
+.metric-name { font-size: 12px; color: #667; }
+.metric-value { font-size: 20px; font-weight: 600; }
+.meter { height: 5px; background: #eceef2; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.meter div { height: 100%; background: #2b5fd0; }
+.charts, .previews { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; }
+.chart { margin: 0; background: #fff; border: 1px solid #e1e4ea; border-radius: 8px; padding: 8px; width: 320px; }
+.previews figure { margin: 0; }
+.field { image-rendering: pixelated; border-radius: 4px; display: block; }
+.cvd { display: grid; gap: 6px; max-width: 640px; }
+.cvd-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; font-size: 13px; }
+.export-out { margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.rgb-table { border-collapse: collapse; font-family: ui-monospace, Menlo, monospace; font-size: 12px; background: #fff; flex-basis: 100%; max-width: 360px; }
+.rgb-table td, .rgb-table th { padding: 2px 10px; border-bottom: 1px solid #eceef2; text-align: right; }
+.export-form input[type=number] { width: 70px; }

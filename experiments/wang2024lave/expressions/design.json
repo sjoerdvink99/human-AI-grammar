@@ -1,0 +1,85 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(footage_1: artifact visual)*\n-> [tool_1 extract]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)*\n-> [model_1 generate]~\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)*\n-> [model_2 generate]~\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)*\n-> [tool_1 assign]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)*\n-> [tool_1 compose]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)* + (gallery_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)*\n-> [model_4 translate]\n-> (video_embeddings_1: artifact numeric)* + (video_ids_1: artifact numeric)*\n-> [tool_2 compose]\n-> (video_vector_store_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(planning_preamble_1: instruction language) + (conversation_history_1: artifact language)\n-> [human specify]\n-> (planning_preamble_1: instruction language) + (conversation_history_1: artifact language) + (editing_command_1: instruction language)\n-> [tool_1 compose]\n-> (planning_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (editing_goal_1: instruction language) + (action_plan_1: instruction language)\n-> [human specify]\n-> (editing_goal_1: instruction language) + (action_plan_1: instruction language) + (plan_revision_1: instruction language)\n-> [tool_1 compose]\n-> (planning_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(action_plan_1: instruction language) + (conversation_history_1: artifact language)\n-> [tool_1 extract]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (next_action_1: instruction language)\n-> [human specify]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (next_action_1: instruction language) + (action_approval_1: instruction categorical)\n-> [model_3 translate]~\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (function_call_1: instruction record)\n-> [tool_1 execute]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (action_result_message_1: artifact language)\n-> [tool_1 modify]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(function_call_1: instruction record) + (visual_narrations_1: artifact language)* + (overview_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (overview_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (footage_overview_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(function_call_1: instruction record) + (visual_narrations_1: artifact language)* + (brainstorming_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (brainstorming_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (video_ideas_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(function_call_1: instruction record) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [tool_1 extract]\n-> (retrieval_query_1: instruction language) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [model_4 translate]\n-> (query_embedding_1: artifact numeric) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [tool_2 match]\n-> (ranked_videos_1: artifact record)* + (gallery_1: artifact record)\n-> [tool_1 modify]\n-> (gallery_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(gallery_1: artifact record) + (timeline_1: artifact record)\n-> [human select]\n-> (gallery_1: artifact record) + (timeline_1: artifact record) + (selected_video_ids_1: selection numeric)*\n-> [tool_1 modify]\n-> (gallery_3: artifact record) + (timeline_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(function_call_1: instruction record) + (timeline_2: artifact record) + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)* + (storyboarding_preamble_1: instruction language)\n-> [tool_1 extract]\n-> (function_call_1: instruction record) + (timeline_2: artifact record) + (timeline_narrations_1: artifact language)* + (timeline_video_ids_1: artifact numeric)* + (storyboarding_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (timeline_2: artifact record) + (storyboarding_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (timeline_2: artifact record) + (storyboard_response_1: artifact record)\n-> [tool_1 extract]\n-> (timeline_2: artifact record) + (storyboard_1: artifact language) + (storyboard_video_order_1: artifact numeric)*\n-> [tool_1 modify]\n-> (timeline_3: artifact record) + (storyboard_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_3: artifact record)\n-> [human modify]\n-> (timeline_4: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_3: artifact record) + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language)\n-> [human select]\n-> (timeline_3: artifact record) + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language) + (selected_clip_id_1: selection numeric)\n-> [tool_1 extract]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (clip_frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language)\n-> [human specify]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (clip_frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language) + (trimming_command_1: instruction language)\n-> [tool_1 compose]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trimming_prompt_1: instruction language)\n-> [model_2 extract]~\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trimming_response_1: artifact record)\n-> [tool_1 extract]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric) + (trimming_rationale_1: evaluation language)\n-> [tool_1 modify]\n-> (timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric) + (trimming_rationale_1: evaluation language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric)\n-> [human select]\n-> (timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_2: selection numeric)\n-> [tool_1 modify]\n-> (timeline_6: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_2: selection numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_2: artifact record)\n-> [human select]\n-> (timeline_2: artifact record) + (removed_video_ids_1: selection numeric)*\n-> [tool_1 modify]\n-> (timeline_7: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_7: artifact record) + (timeline_2: artifact record)\n-> [human specify]\n-> (timeline_7: artifact record) + (timeline_2: artifact record) + (undo_command_1: instruction categorical)\n-> [tool_1 modify]\n-> (timeline_8: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(timeline_6: artifact record) + (footage_1: artifact visual)*\n-> [human specify]\n-> (timeline_6: artifact record) + (footage_1: artifact visual)* + (preview_command_1: instruction categorical)\n-> [tool_3 execute]\n-> (edited_video_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

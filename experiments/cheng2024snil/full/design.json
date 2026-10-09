@@ -1,0 +1,79 @@
+{
+  "name": "System X",
+  "goal": "Game data collection, automatic article generation, and the interactive data and story editing workflows.",
+  "description": "the system creates episode-based basketball news from a selected game and a user-provided insight, combining structured narratives, statistical charts, generated text, and video clips. Its editor supports evidence inspection and customization of storyline order, episode descriptions, and charts. Actors: model_1 = pre-trained transformer-based language model for named entity recognition; model_2 = text classification model; model_3 = large language model; tool_1 = NBA.com data retrieval client; tool_2 = open information extraction and constituency parsing; tool_3 = optical character recognition tool; tool_4 = data retrieval, event-video alignment, and narrative-template module; tool_5 = rule-based data-fact interpretation, chart rendering, and story editing module.",
+  "processes": [
+    {
+      "name": "Collect game data",
+      "description": "After a basketball match is selected, the data collector retrieves its box scores, play-by-play records, metadata, and video highlights from NBA sources.",
+      "rawExpression": "(game_id_1: selection categorical)\n-> [tool_1 execute]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)*"
+    },
+    {
+      "name": "Generate sports news",
+      "description": "Once game data is available, the user enters an insight. NLP models identify its entities, relations, topic and analysis task; the system retrieves supporting evidence, assembles an episode outline, uses model_3 for episode descriptions and narrative text, and generates charts and a news story with aligned video clips.",
+      "rawExpression": "(box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)*\n-> [human specify]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language)\n-> [model_1 extract]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language) + (entities_1: artifact record)\n-> [tool_2 decompose]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language) + (entities_1: artifact record) + (propositions_1: artifact record)*\n-> [model_2 assign]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (propositions_1: artifact record)* + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_4 extract]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_3 extract]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical) + (clip_times_1: artifact record)*\n-> [tool_4 match]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (aligned_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_4 select]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (aligned_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical) + (story_template_1: artifact record)\n-> [tool_4 compose]\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (episode_outlines_1: artifact record)* + (event_sequences_1: artifact tabular)*\n-> [model_3 generate]~\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)*\n-> [tool_5 extract]\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)*\n-> [tool_5 execute]\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)*\n-> [model_3 generate]~\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)* + (episode_texts_1: artifact language)*\n-> [tool_5 compose]\n-> (news_1: artifact multimodal) + (episodes_1: artifact record)* + (episode_descriptions_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)* + (episode_texts_1: artifact language)*"
+    },
+    {
+      "name": "Inspect game evidence",
+      "description": "In the story editor, game progress is displayed as an interactive gameflow; hovering over an event reveals the underlying play-by-play details.",
+      "rawExpression": "(news_1: artifact multimodal) + (events_1: artifact tabular)\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (events_1: artifact tabular) + (gameflow_1: artifact visual)\n-> [human select]\n-> (news_1: artifact multimodal) + (events_1: artifact tabular) + (gameflow_1: artifact visual) + (event_selection_1: selection categorical)\n-> [tool_5 extract]\n-> (gameflow_1: artifact visual) + (event_detail_1: artifact record)"
+    },
+    {
+      "name": "Edit storyline",
+      "description": "After news is generated, the user adds, removes, or rearranges the episode thumbnails to change the narrative structure, and the story view reflects that arrangement.",
+      "rawExpression": "(news_1: artifact multimodal) + (episodes_1: artifact record)*\n-> [human modify]\n-> (news_1: artifact multimodal) + (episodes_2: artifact record)*\n-> [tool_5 compose]\n-> (reordered_news_1: artifact multimodal)"
+    },
+    {
+      "name": "Revise an episode description",
+      "description": "After generation, the user changes an episode description; the system derives updated data facts and charts and uses model_3 to update the explanatory text shown in the story.",
+      "rawExpression": "(news_1: artifact multimodal) + (episode_descriptions_1: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular)\n-> [human modify]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular)\n-> [tool_5 extract]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular) + (revised_data_facts_1: artifact record)*\n-> [tool_5 execute]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (revised_data_facts_1: artifact record)* + (revised_chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (revised_chart_tables_1: artifact tabular)* + (revised_charts_1: artifact visual)*\n-> [model_3 generate]~\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (revised_charts_1: artifact visual)* + (revised_episode_texts_1: artifact language)*\n-> [tool_5 compose]\n-> (episode_revised_news_1: artifact multimodal)"
+    },
+    {
+      "name": "Customize charts",
+      "description": "In the episode editor, the user changes chart types or data-fact settings through the controls; the system recalculates the associated table and redraws the chart in the news.",
+      "rawExpression": "(news_1: artifact multimodal) + (data_facts_1: artifact record)* + (charts_1: artifact visual)* + (selected_stats_1: artifact tabular)\n-> [human modify]\n-> (news_1: artifact multimodal) + (selected_stats_1: artifact tabular) + (data_facts_2: artifact record)* + (chart_settings_1: instruction record)\n-> [tool_5 execute]\n-> (news_1: artifact multimodal) + (data_facts_2: artifact record)* + (chart_settings_1: instruction record) + (custom_chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (custom_chart_tables_1: artifact tabular)* + (chart_settings_1: instruction record) + (custom_charts_1: artifact visual)*\n-> [tool_5 compose]\n-> (chart_customized_news_1: artifact multimodal)"
+    }
+  ],
+  "representations": {
+    "game_id": "the basketball game the user selects",
+    "box_scores": "per-player and per-team statistics for the game",
+    "events": "play-by-play event records of the game",
+    "metadata": "game details such as teams, date and final score",
+    "video_clips": "highlight video clips from the game",
+    "insight": "the user's typed insight about the game to build a story around",
+    "entities": "players, teams and other named entities found in the insight",
+    "propositions": "relation triples extracted from the insight",
+    "topic": "the classified topic of the insight",
+    "task": "the classified analysis task of the insight",
+    "selected_stats": "statistics retrieved as evidence for the insight",
+    "selected_events": "play-by-play events retrieved as evidence",
+    "clip_times": "game times read from highlight clips for alignment",
+    "aligned_clips": "highlight clips matched to the relevant events",
+    "story_template": "a narrative template chosen for the insight's topic and task",
+    "episode_outlines": "an ordered outline of story episodes",
+    "event_sequences": "the events belonging to each episode",
+    "episode_descriptions": "short descriptions of what each episode covers",
+    "episode_titles": "titles for each episode",
+    "data_facts": "statistical facts derived for each episode",
+    "chart_tables": "data tables backing each episode's chart",
+    "charts": "rendered statistical charts for the episodes",
+    "episode_texts": "generated narrative text for each episode",
+    "news": "the assembled news story with text, charts and clips",
+    "episodes": "the episode thumbnails shown in the story editor",
+    "gameflow": "an interactive timeline of the game's score progression",
+    "event_selection": "the event the user hovers over in the timeline",
+    "event_detail": "the play-by-play details of the hovered event",
+    "reordered_news": "the news story after the user rearranges episodes",
+    "revised_data_facts": "data facts recomputed from an edited episode description",
+    "revised_chart_tables": "chart tables recomputed after a description edit",
+    "revised_charts": "charts redrawn after a description edit",
+    "revised_episode_texts": "episode text regenerated after a description edit",
+    "episode_revised_news": "the news story after an episode description edit",
+    "chart_settings": "the user's chosen chart type and data-fact settings",
+    "custom_chart_tables": "chart tables recalculated from the user's settings",
+    "custom_charts": "charts redrawn from the user's settings",
+    "chart_customized_news": "the news story after chart customization"
+  },
+  "references": [],
+  "images": []
+}

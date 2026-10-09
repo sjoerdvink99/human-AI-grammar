@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — student page</title>
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    body { padding: 20px; max-width: 760px; margin: auto; }
+    .card { margin-bottom: 14px; }
+    textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 13px; min-height: 140px; }
+    input, select { font: inherit; padding: 4px 6px; }
+  </style>
+</head>
+<body>
+  <h2>Student page <span class="muted small">— sends live code submissions and chat messages into the class (input source)</span></h2>
+  <div class="card">
+    <label>I am <select id="student"></select></label>
+  </div>
+  <div class="card">
+    <h3>Chat with your group</h3>
+    <div id="chat" class="msgs" style="max-height:200px"></div>
+    <form id="chat-form" style="display:flex;gap:6px;margin-top:6px"><input id="text" style="flex:1" placeholder="Message your group…"><button class="primary">Send</button></form>
+  </div>
+  <div class="card">
+    <h3>Submit code</h3>
+    <select id="exercise"></select> <span id="ex-prompt" class="small muted"></span>
+    <textarea id="code"></textarea>
+    <button id="submit" class="primary">Submit</button> <span id="result" class="small"></span>
+  </div>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let state;
+const post = (body) => fetch('/api/events', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(async (r) => { if (!r.ok) throw new Error((await r.json()).error); });
+const first = await (await fetch('/api/state')).json();
+$('#student').innerHTML = first.meta.groups.map((g) => `<optgroup label="${g.name}">${g.students.map((s) => `<option value="${s}">${first.meta.students[s].name}</option>`).join('')}</optgroup>`).join('');
+$('#exercise').innerHTML = first.meta.exercises.map((e) => `<option value="${e.id}">${e.title}</option>`).join('');
+const setPrompt = () => { const e = first.meta.exercises.find((x) => x.id === $('#exercise').value); $('#ex-prompt').textContent = e.prompt; if (!$('#code').value.trim()) $('#code').value = `function ${e.fn}() {\n  \n}`; };
+$('#exercise').onchange = () => { $('#code').value = ''; setPrompt(); };
+setPrompt();
+function render() {
+  if (!state) return;
+  const sid = $('#student').value, gid = state.meta.students[sid].groupId;
+  $('#chat').innerHTML = state.chat_messages.filter((m) => m.groupId === gid).map((m) => `<div class="msg"><span class="who">${esc(state.meta.students[m.studentId].name)}:</span> ${esc(m.text)}</div>`).join('');
+  $('#chat').scrollTop = 1e9;
+  const subs = state.code_submissions.filter((s) => s.studentId === sid);
+  const last = subs[subs.length - 1];
+  const r = last && state.test_results.find((x) => x.submissionId === last.id);
+  $('#result').innerHTML = r ? `Last submission (${esc(r.exerciseId)}): <b>${r.passed}/${r.total}</b> tests passed ${r.failures.map((f) => `<div class="err">✗ ${esc(f.test)} — ${esc(f.error)}</div>`).join('')}` : '';
+}
+new EventSource('/api/stream').addEventListener('state', (e) => { state = JSON.parse(e.data); render(); });
+$('#student').onchange = render;
+$('#chat-form').onsubmit = async (e) => { e.preventDefault(); const text = $('#text').value; if (!text.trim()) return; await post({ type: 'chat', studentId: $('#student').value, text }); $('#text').value = ''; };
+$('#submit').onclick = async () => { try { await post({ type: 'submission', studentId: $('#student').value, exerciseId: $('#exercise').value, code: $('#code').value }); } catch (err) { alert(err.message); } };
+</script>
+</body>
+</html>

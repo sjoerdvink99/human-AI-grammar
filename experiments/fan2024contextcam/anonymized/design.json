@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [tool_1 extract]\n-> (r1_1: instruction language) + (r2_1: artifact record)\n-> [model_1 assign]\n-> (r1_1: instruction language) + (r2_1: artifact record) + (r3_1: label numeric) + (r4_1: label numeric)\n-> [model_1 select]\n-> (r5_1: selection record) + (r6_1: selection record)\n-> [model_2 generate]~\n-> (r7_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact language)*\n-> [human select]\n-> (r8_1: selection language)\n-> [model_2 expand]~\n-> (r9_1: artifact language)\n-> [model_3 expand]~\n-> (r10_1: artifact language)\n-> [human specify]\n-> (r10_1: artifact language) + (r11_1: instruction language)\n-> [model_4 translate]~\n-> (r12_1: instruction language) + (r13_1: instruction language)\n-> [model_6 generate]~\n-> (r14_1: artifact visual)\n-> [model_8 translate]~\n-> (r14_1: artifact visual) + (r15_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual)\n-> [human specify]\n-> (r14_1: artifact visual) + (r16_1: instruction language)\n-> [model_3 expand]~\n-> (r14_1: artifact visual) + (r17_1: artifact language)\n-> [model_4 select]\n-> (r14_1: artifact visual) + (r17_1: artifact language) + (r18_1: selection categorical)\n-> [model_4 translate]~\n-> (r14_1: artifact visual) + (r18_1: selection categorical) + (r19_1: instruction language)\n-> [model_7 modify]~\n-> (r14_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual) + (r15_1: artifact language)\n-> [human specify]\n-> (r14_1: artifact visual) + (r15_1: artifact language) + (r20_1: instruction language)\n-> [model_3 generate]~\n-> (r21_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r22_1: artifact visual) + (r23_1: instruction language)\n-> [tool_1 extract]\n-> (r22_1: artifact visual) + (r23_1: instruction language) + (r2_2: artifact record)\n-> [model_8 translate]~\n-> (r22_1: artifact visual) + (r24_1: artifact language) + (r23_1: instruction language) + (r2_2: artifact record)\n-> [model_1 assign]\n-> (r22_1: artifact visual) + (r24_1: artifact language) + (r3_2: label numeric) + (r4_2: label numeric) + (r2_2: artifact record)\n-> [model_1 select]\n-> (r22_1: artifact visual) + (r24_1: artifact language) + (r5_2: selection record)\n-> [model_2 generate]~\n-> (r22_1: artifact visual) + (r25_1: artifact language)*\n-> [human select]\n-> (r22_1: artifact visual) + (r26_1: selection language)\n-> [model_3 expand]~\n-> (r22_1: artifact visual) + (r27_1: artifact language)\n-> [model_4 select]\n-> (r22_1: artifact visual) + (r27_1: artifact language) + (r28_1: selection categorical)\n-> [model_4 translate]~\n-> (r22_1: artifact visual) + (r28_1: selection categorical) + (r29_1: instruction language)\n-> [model_7 modify]~\n-> (r30_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r31_1: artifact language)\n-> [model_5 extract]~\n-> (r32_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r32_1: artifact record) + (r33_1: instruction language)\n-> [tool_1 extract]\n-> (r32_1: artifact record) + (r33_1: instruction language) + (r34_1: artifact record)\n-> [model_1 select]\n-> (r32_1: artifact record) + (r35_1: selection record)\n-> [model_2 generate]~\n-> (r32_1: artifact record) + (r36_1: artifact language)*\n-> [human select]\n-> (r32_1: artifact record) + (r37_1: selection language)\n-> [model_3 expand]~\n-> (r38_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

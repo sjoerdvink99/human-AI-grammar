@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact categorical)*\n-> [human assign]\n-> (r2_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: label record)*\n-> [human specify]\n-> (r2_1: label record)* + (r3_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact audio)*\n-> [tool_1 extract]\n-> (r5_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact tabular)\n-> [tool_2 extract]\n-> (r7_1: artifact tabular)\n-> [tool_2 translate]\n-> (r8_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact tabular) + (r5_1: artifact tabular) + (r9_1: artifact visual)\n-> [tool_2 compose]\n-> (r10_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact tabular) + (r5_1: artifact tabular)\n-> [tool_2 extract]\n-> (r11_1: artifact tabular)\n-> [tool_2 translate]\n-> (r12_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact audio)*\n-> [model_1 translate]\n-> (r13_1: artifact language)*\n-> [model_2 assign]\n-> (r13_1: artifact language)* + (r14_1: label categorical)*\n-> [tool_2 extract]\n-> (r15_1: artifact tabular)\n-> [tool_2 translate]\n-> (r16_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact visual) + (r10_1: artifact visual) + (r12_1: artifact visual) + (r16_1: artifact visual) + (r2_1: label record)* + (r17_1: artifact visual)\n-> [human select]\n-> (r8_1: artifact visual) + (r10_1: artifact visual) + (r12_1: artifact visual) + (r16_1: artifact visual) + (r17_1: artifact visual) + (r18_1: selection record)\n-> [tool_2 select]\n-> (r8_2: artifact visual) + (r10_2: artifact visual) + (r12_2: artifact visual) + (r16_2: artifact visual) + (r19_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact visual) + (r10_1: artifact visual) + (r12_1: artifact visual) + (r16_1: artifact visual)\n-> [human select]\n-> (r20_1: selection record)*\n-> [tool_2 execute]\n-> (r21_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_2: artifact visual) + (r10_2: artifact visual) + (r12_2: artifact visual) + (r16_2: artifact visual)\n-> [human select]\n-> (r22_1: selection record)*\n-> [tool_2 execute]\n-> (r23_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r19_1: artifact visual)\n-> [human select]\n-> (r24_1: selection record) + (r19_1: artifact visual)\n-> [tool_2 execute]\n-> (r25_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

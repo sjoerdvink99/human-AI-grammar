@@ -1,0 +1,14 @@
+{
+  "id": "bike-share",
+  "title": "City bike-share rides 2025",
+  "description": "Monthly rides per docking station, split into weekdays and weekends, with average trip duration and share of rides by members.",
+  "source": "Synthetic data generated for this demo",
+  "columns": {
+    "station": "Docking station",
+    "month": "Calendar month (YYYY-MM)",
+    "day_type": "Weekday or weekend",
+    "rides": "Number of rides started",
+    "avg_minutes": "Average ride length in minutes",
+    "member_share": "Share of rides by subscription members (0–1)"
+  }
+}

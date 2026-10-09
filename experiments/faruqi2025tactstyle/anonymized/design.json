@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact formal) + (r2_1: artifact visual)* + (r3_1: artifact visual)*\n-> [model train]\n-> (r4_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact spatial) + (r4_1: artifact numeric)\n-> [tool_1 modify]\n-> (r5_1: artifact spatial) + (r6_1: artifact spatial) + (r4_1: artifact numeric)\n-> [tool_2 expand]\n-> (r5_1: artifact spatial) + (r7_1: artifact spatial) + (r4_1: artifact numeric)\n-> [human specify]\n-> (r5_1: artifact spatial) + (r7_1: artifact spatial) + (r8_1: instruction visual) + (r9_1: instruction numeric) + (r4_1: artifact numeric)\n-> [tool_3 modify]\n-> (r5_1: artifact spatial) + (r10_1: artifact spatial) + (r8_1: instruction visual) + (r9_1: instruction numeric) + (r4_1: artifact numeric)\n-> [model generate]~\n-> (r5_1: artifact spatial) + (r10_1: artifact spatial) + (r11_1: artifact visual) + (r9_1: instruction numeric)\n-> [tool_1 modify]\n-> (r5_1: artifact spatial) + (r12_1: artifact spatial)\n-> [tool_1 translate]\n-> (r12_1: artifact spatial) + (r13_1: artifact visual)\n-> [tool_1 execute]\n-> (r14_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact spatial) + (r4_1: artifact numeric)\n-> [tool_3 decompose]\n-> (r7_1: artifact spatial) + (r15_1: selection spatial)* + (r4_1: artifact numeric)\n-> [human select]\n-> (r7_1: artifact spatial) + (r15_1: selection spatial)* + (r16_1: selection spatial) + (r4_1: artifact numeric)\n-> [human specify]\n-> (r7_1: artifact spatial) + (r15_1: selection spatial)* + (r16_1: selection spatial) + (r17_1: instruction visual) + (r18_1: instruction numeric) + (r4_1: artifact numeric)\n-> [tool_3 modify]\n-> (r19_1: artifact spatial) + (r15_1: selection spatial)* + (r16_1: selection spatial) + (r17_1: instruction visual) + (r18_1: instruction numeric) + (r4_1: artifact numeric)\n-> [model generate]~\n-> (r19_1: artifact spatial) + (r15_1: selection spatial)* + (r16_1: selection spatial) + (r20_1: artifact visual) + (r18_1: instruction numeric)\n-> [tool_1 modify]\n-> (r7_1: artifact spatial) + (r15_1: selection spatial)* + (r4_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact spatial) + (r15_1: selection spatial)*\n-> [tool_1 translate]\n-> (r7_1: artifact spatial) + (r21_1: artifact visual)\n-> [tool_1 execute]\n-> (r22_1: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

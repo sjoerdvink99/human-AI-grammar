@@ -1,0 +1,105 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(article_1: artifact language)\n-> [model_1 generate]~\n-> (article_1: artifact language) + (keywords_1: artifact language)* + (tones_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keywords_1: artifact language)*\n-> [human select]\n-> (keywords_1: artifact language)* + (keyword_1: selection language)\n-> [model_1 expand]~\n-> (keywords_1: artifact language)* + (keyword_1: selection language) + (keyword_icons_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tones_1: artifact language)*\n-> [human select]\n-> (tones_1: artifact language)* + (tone_1: selection language)\n-> [model_1 expand]~\n-> (tones_1: artifact language)* + (tone_1: selection language) + (tone_icons_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keywords_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_keywords_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (keyword_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (keyword_prompts_1: instruction language)* + (keyword_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tones_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_tones_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (tone_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (tone_prompts_1: instruction language)* + (tone_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keyword_icons_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_keyword_icons_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (keyword_icon_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (keyword_icon_prompts_1: instruction language)* + (keyword_icon_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tone_icons_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_tone_icons_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (tone_icon_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (tone_icon_prompts_1: instruction language)* + (tone_icon_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_catalog_1: artifact language)*\n-> [tool_1 compose]\n-> (style_catalog_1: artifact language)* + (style_description_prompts_1: instruction language)*\n-> [model_1 generate]~\n-> (style_catalog_1: artifact language)* + (style_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (style_knowledge_base_1: artifact record)*\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_query_1: instruction language)\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_query_embedding_1: artifact numeric)\n-> [tool_2 match]\n-> (style_recommendations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (subject_palette_1: artifact language)*\n-> [human select]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_subject_1: selection language)\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_subject_1: selection language) + (subject_embedding_1: artifact numeric)\n-> [tool_2 match]\n-> (style_subject_1: selection language) + (subject_style_recommendations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_subject_1: selection language) + (subject_style_recommendations_1: artifact record)*\n-> [human select]\n-> (style_subject_1: selection language) + (selected_subject_styles_1: selection language)*\n-> [tool_1 compose]\n-> (subject_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (subject_style_prompts_1: instruction language)* + (subject_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subject_palette_1: artifact language)* + (style_recommendations_1: artifact record)*\n-> [human select]\n-> (searched_style_subject_1: selection language) + (selected_searched_styles_1: selection language)*\n-> [tool_1 compose]\n-> (searched_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (searched_style_prompts_1: instruction language)* + (searched_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subject_palette_1: artifact language)* + (default_explorer_styles_1: artifact language)*\n-> [human select]\n-> (default_style_subject_1: selection language) + (selected_explorer_styles_1: selection language)*\n-> [tool_1 compose]\n-> (default_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (default_style_prompts_1: instruction language)* + (default_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(default_generation_styles_1: instruction language)*\n-> [human specify]\n-> (custom_subject_1: instruction language) + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (custom_subject_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (custom_subject_prompts_1: instruction language)* + (custom_subject_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(custom_prompt_1: instruction language)\n-> [model_3 generate]~\n-> (custom_prompt_1: instruction language) + (custom_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(headline_1: artifact language)\n-> [model_3 generate]~\n-> (headline_1: artifact language) + (headline_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_keywords_1: selection language)* + (selected_tones_1: selection language)* + (selected_keyword_icons_1: selection language)* + (selected_tone_icons_1: selection language)*\n-> [tool_1 compose]\n-> (subject_palette_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keyword_prompts_1: instruction language)* + (keyword_images_1: artifact visual)* + (tone_prompts_1: instruction language)* + (tone_images_1: artifact visual)* + (keyword_icon_prompts_1: instruction language)* + (keyword_icon_images_1: artifact visual)* + (tone_icon_prompts_1: instruction language)* + (tone_icon_images_1: artifact visual)* + (subject_style_prompts_1: instruction language)* + (subject_style_images_1: artifact visual)* + (searched_style_prompts_1: instruction language)* + (searched_style_images_1: artifact visual)* + (default_style_prompts_1: instruction language)* + (default_style_images_1: artifact visual)* + (custom_subject_prompts_1: instruction language)* + (custom_subject_images_1: artifact visual)* + (custom_prompt_1: instruction language) + (custom_image_1: artifact visual) + (headline_1: artifact language) + (headline_image_1: artifact visual)\n-> [tool_1 compose]\n-> (gallery_1: artifact record)*\n-> [tool_1 translate]\n-> (gallery_1: artifact record)* + (gallery_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(gallery_1: artifact record)* + (gallery_view_1: artifact visual)\n-> [human select]\n-> (gallery_1: artifact record)* + (discarded_images_1: selection visual)*\n-> [tool_1 modify]\n-> (gallery_2: artifact record)*\n-> [tool_1 translate]\n-> (gallery_2: artifact record)* + (gallery_view_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

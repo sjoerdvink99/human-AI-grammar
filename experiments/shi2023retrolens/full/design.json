@@ -1,0 +1,58 @@
+{
+  "name": "System X",
+  "goal": "Interactive retrosynthetic route construction, allocation of deconstruction tasks between chemists and AI, exploration of AI-generated alternatives, and AI-assisted revision of problematic routes.",
+  "description": "the system helps chemists construct multi-step retrosynthetic routes by combining manual molecule deconstruction with AI-generated routes. It also identifies and ranks possible revisions to problematic routes according to criteria selected by chemists. Actors: model = AI-powered retrosynthetic route planning model; tool_1 = purchasable molecule database; tool_2 = cheminformatics toolkit; tool_3 = rule-based task allocation and revision recommendation algorithms.",
+  "processes": [
+    {
+      "name": "Assess molecule and allocate deconstruction",
+      "description": "When a molecule is submitted, the system checks whether it is commercially or readily available using tool_1. Molecules already available need no further deconstruction; for the others, tool_2 measures the largest ring, and the system determines whether model can handle the molecule using a threshold of 12 atoms.",
+      "rawExpression": "(product_1: artifact formal)\n-> [tool_1 match]\n-> (product_1: artifact formal) + (availability_1: label categorical)\n-> [tool_2 extract]\n-> (product_1: artifact formal) + (availability_1: label categorical) + (largest_ring_1: artifact numeric)\n-> [tool_3 assign]\n-> (product_1: artifact formal) + (availability_1: label categorical) + (largest_ring_1: artifact numeric) + (ai_eligibility_1: label categorical)"
+    },
+    {
+      "name": "Generate AI-assisted retrosynthetic route",
+      "description": "For an eligible molecule, model predicts alternative retrosynthetic routes using the chemist's constraints and returns confidence values. the system displays the highest-confidence route within the existing retrosynthetic tree, allowing the chemist to inspect the proposed continuation.",
+      "rawExpression": "(route_1: artifact graph) + (product_1: artifact formal) + (ai_eligibility_1: label categorical) + (route_constraints_1: instruction record)\n-> [model generate]~\n-> (route_1: artifact graph) + (route_constraints_1: instruction record) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*\n-> [tool_3 select]\n-> (route_2: artifact graph) + (route_constraints_1: instruction record) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "Manually deconstruct molecule",
+      "description": "When a molecule is too complex for AI or the chemist chooses not to use AI-generated routes, the chemist edits its reaction and draws the corresponding reactants in the chemical structure editor. the system incorporates this manual deconstruction into the retrosynthetic tree, replacing any downstream steps under the edited molecule.",
+      "rawExpression": "(route_1: artifact graph) + (product_1: artifact formal) + (ai_eligibility_1: label categorical)\n-> [human decompose]\n-> (manual_route_1: artifact graph) + (reactants_1: artifact formal)*"
+    },
+    {
+      "name": "Explore alternative AI-generated routes",
+      "description": "After the system displays an AI-generated route, the chemist can open a sidebar containing alternative routes and their confidence values. Selecting an alternative replaces the currently displayed AI-generated branch in the retrosynthetic tree.",
+      "rawExpression": "(route_2: artifact graph) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*\n-> [human select]\n-> (route_3: artifact graph) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "AI-assisted revision of retrosynthetic routes",
+      "description": "When the chemist identifies problematic molecules in a constructed route, they mark those molecules and specify criteria and weights for choosing revisions. the system backtracks through manual deconstruction steps, identifies possible revisions, combines candidates that address multiple problems, and ranks the resulting plans using weighted scores. The chemist selects a suggested plan and manually revises the route, repeating the process until a satisfactory retrosynthetic route is obtained.",
+      "rawExpression": "(route_2: artifact graph)\n-> [human select]\n-> (route_2: artifact graph) + (problematic_molecules_1: selection formal)*\n-> [human specify]\n-> (route_2: artifact graph) + (problematic_molecules_1: selection formal)* + (ranking_preferences_1: instruction record)\n-> [tool_3 extract]\n-> (route_2: artifact graph) + (ranking_preferences_1: instruction record) + (candidate_steps_1: selection graph)*\n-> [tool_3 compose]\n-> (route_2: artifact graph) + (ranking_preferences_1: instruction record) + (candidate_plans_1: selection graph)*\n-> [tool_3 evaluate]\n-> (route_2: artifact graph) + (candidate_plans_1: selection graph)* + (plan_scores_1: evaluation numeric)*\n-> [tool_3 rank]\n-> (route_2: artifact graph) + (ranked_plans_1: selection graph)* + (plan_scores_1: evaluation numeric)*\n-> [human select]\n-> (route_2: artifact graph) + (chosen_revision_1: selection graph)\n-> [human modify]\n-> (route_2: artifact graph)"
+    },
+    {
+      "name": "Reconfigure retrosynthetic constraints",
+      "description": "At any point during route construction, the chemist can open the constraint settings and change the requirements used to guide AI-generated retrosynthetic routes.",
+      "rawExpression": "(route_2: artifact graph) + (route_constraints_1: instruction record)\n-> [human modify]\n-> (route_2: artifact graph) + (route_constraints_2: instruction record)"
+    }
+  ],
+  "representations": {
+    "product": "the target molecule to deconstruct into available starting materials",
+    "availability": "whether a molecule is commercially or readily available",
+    "largest_ring": "the size of the molecule's largest ring",
+    "ai_eligibility": "whether the molecule is simple enough for the AI planner",
+    "route": "the multi-step retrosynthetic tree built so far",
+    "route_constraints": "chemist-set requirements guiding AI route planning",
+    "ai_routes": "alternative retrosynthetic routes predicted by the AI",
+    "route_confidences": "confidence values of the predicted routes",
+    "manual_route": "a deconstruction step the chemist enters by hand",
+    "reactants": "reactant structures the chemist draws for a reaction",
+    "problematic_molecules": "molecules in the route the chemist marks as problematic",
+    "ranking_preferences": "criteria and weights for choosing revisions",
+    "candidate_steps": "earlier manual steps that could be revised",
+    "candidate_plans": "combinations of revisions addressing the marked problems",
+    "plan_scores": "weighted scores of the revision plans",
+    "ranked_plans": "revision plans ordered by score",
+    "chosen_revision": "the revision plan the chemist picks"
+  },
+  "references": [],
+  "images": []
+}

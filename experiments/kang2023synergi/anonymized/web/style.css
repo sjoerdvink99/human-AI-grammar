@@ -1,0 +1,75 @@
+:root { --ink: #1f2328; --muted: #6a737d; --line: #e3e6ea; --bg: #f7f7f5; --card: #fff; --accent: #2f6f9f; --mark: #ffe58a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif; color: var(--ink); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+header { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); background: var(--card); }
+header h1 { font-size: 17px; margin: 0; }
+header h1 span { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 8px; }
+.error { background: #fdecea; color: #a12622; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+main { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(420px, 1.5fr) minmax(360px, 1.2fr); gap: 12px; padding: 12px; height: calc(100vh - 50px); }
+.col { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow: auto; }
+h2 { font-size: 18px; margin: 8px 0; }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+h3 small, h4 small { text-transform: none; letter-spacing: 0; font-weight: 400; margin-left: 6px; }
+button { font: inherit; font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #b9c0c8; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.active { background: #e8f0f7; border-color: var(--accent); }
+button.link { border: none; color: var(--muted); background: none; }
+input, select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.lib { display: flex; gap: 6px; } .lib select { flex: 1; min-width: 0; }
+.reader { position: relative; }
+.doc-text { position: relative; line-height: 1.65; font-size: 15px; font-family: Georgia, 'Times New Roman', serif; }
+.doc-text mark { background: var(--mark); border-radius: 2px; }
+.hl-btn { position: absolute; transform: translateX(-50%); background: var(--ink); color: #fff; border: none; font-family: -apple-system, sans-serif; z-index: 2; }
+.hint { color: var(--muted); font-size: 12px; margin: 6px 0; }
+.empty { color: var(--muted); padding: 40px 20px; text-align: center; }
+.highlights .hl { display: flex; gap: 8px; align-items: flex-start; padding: 6px; border-radius: 6px; font-size: 13px; margin-bottom: 4px; border: 1px solid transparent; }
+.highlights .hl.on { background: #fffbea; border-color: #f2e3a6; }
+.hl-text { flex: 1; } .hl-text em { display: block; color: var(--muted); font-size: 11px; font-style: normal; margin-top: 2px; }
+.hl .x { border: none; padding: 0 4px; color: var(--muted); background: none; }
+.highlights .primary { width: 100%; margin-top: 8px; }
+.rounds { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.rounds button { font-size: 12px; padding: 3px 8px; max-width: 180px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.toolbar .hint { flex: 1; }
+.progress { list-style: none; padding: 0; margin: 20px 0; font-size: 13px; }
+.progress li { padding: 4px 0 4px 24px; color: #aab; position: relative; }
+.progress li::before { content: '○'; position: absolute; left: 4px; }
+.progress li.done { color: var(--ink); } .progress li.done::before { content: '✓'; color: #3c8d5a; }
+.progress li.now { color: var(--accent); font-weight: 600; } .progress li.now::before { content: '◐'; animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.graph { width: 100%; background: #fbfbfa; border: 1px solid var(--line); border-radius: 8px; user-select: none; }
+.graph .edge { stroke: #c8ccd2; }
+.graph .edge.hot { stroke: #555; }
+.graph .node { cursor: pointer; }
+.graph .node text { font-size: 11px; fill: var(--ink); pointer-events: none; }
+.graph .node.focused circle:first-child { stroke-width: 3; }
+.graph .node.picked circle:first-child { stroke: #000; stroke-width: 2.5; stroke-dasharray: 3 2; }
+.graph .on-board { fill: none; stroke: #3c8d5a; stroke-width: 1.5; }
+.cluster-label { font-size: 13px; font-weight: 700; text-anchor: middle; }
+.evidence blockquote { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--accent); background: #f6f9fc; font-size: 13px; }
+.evidence cite { display: block; color: var(--muted); font-size: 11px; font-style: normal; margin-top: 3px; }
+.trace { margin-top: 14px; font-size: 13px; } .trace summary { cursor: pointer; color: var(--muted); }
+.trace h4 { margin: 12px 0 4px; font-size: 12px; } .trace h4 small { color: var(--muted); }
+.bars { list-style: none; padding: 0; margin: 0; }
+.bars li { display: grid; grid-template-columns: 170px 1fr 36px; gap: 6px; align-items: center; font-size: 12px; }
+.bars .lbl { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar { display: block; height: 7px; background: #eef0f2; border-radius: 4px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.num { color: var(--muted); text-align: right; }
+.board .ver { font-size: 12px; color: var(--muted); }
+.board-svg .board-node { cursor: grab; }
+.board-node rect { fill: #fff; stroke-width: 1.5; }
+.board-node.sel rect { fill: #e8f0f7; stroke-width: 2.5; }
+.board-node text { font-size: 12px; pointer-events: none; }
+.board-edge { cursor: pointer; }
+.board-edge .hit { stroke: transparent; stroke-width: 12; }
+.board-edge .edge { stroke: #9aa3ad; stroke-width: 1.5; }
+.board-edge .edge.sel { stroke: #c2603a; stroke-width: 3; }
+.placeholder { fill: var(--muted); font-size: 13px; }
+.sel-tools { background: #f6f9fc; padding: 6px; border-radius: 6px; }
+.board-docs .doc-rec { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+.doc-rec.current { border-color: var(--accent); }
+.doc-rec strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.doc-rec small { color: var(--muted); font-size: 11px; display: block; margin-top: 4px; }

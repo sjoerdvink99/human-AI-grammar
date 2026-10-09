@@ -1,0 +1,54 @@
+{
+  "name": "System X",
+  "goal": "End-to-end authoring workflow covering knowledge extraction, human-AI graph annotation, annotation revision, and knowledge-graph-based scaffolding prompt generation.",
+  "description": "tool_2 generates diverse multi-turn educational scaffolding prompts by traversing knowledge graphs constructed from lecture transcripts. Its companion interface, tool_1, helps lecture designers construct and refine these graphs through AI recommendations, interactive annotation, and previews of generated prompts. Actors: model_1 = entity and relation extraction model; model_2 = language model adapted for relation classification through p-tuning; tool_1 = web-based knowledge graph annotation interface; tool_2 = knowledge graph traversal and scaffolding prompt generation framework.",
+  "processes": [
+    {
+      "name": "Initialize Knowledge Graph",
+      "description": "Given a lecture transcript, a model_1 extraction model identifies candidate knowledge entities and relations. The lecture designer highlights five initial knowledge entities in the transcript, and tool_1 adds them as nodes to a knowledge graph.",
+      "rawExpression": "(transcript_1: artifact language)\n-> [model_1 extract]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph)\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph) + (initial_entities_1: selection language)*\n-> [tool_1 compose]\n-> (transcript_1: artifact language) + (candidate_entities_1: artifact language)* + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "Expand Entity Annotations",
+      "description": "After the designer annotates five initial entities, tool_1 recommends additional entities that appear in the same sentences as annotated entities. The designer selects recommended entities to add to the graph, and recommendations are updated as more entities are annotated. This repeats until the designer finishes annotating entities.",
+      "rawExpression": "(candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph)\n-> [tool_1 match]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph) + (entity_suggestions_1: selection language)*\n-> [human select]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph) + (selected_entity_1: selection language)\n-> [tool_1 modify]\n-> (candidate_entities_1: artifact language)* + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "Annotate Knowledge Relations",
+      "description": "When the designer selects an entity, tool_1 recommends other entities that may be related to it. After the designer connects two entities, a model_2-based classifier recommends three relation classes. The designer chooses a class, sees an example of a prompt generated from that relation, and confirms the annotation. This repeats as the designer adds relations to the graph.",
+      "rawExpression": "(transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (source_entity_1: selection graph)\n-> [tool_1 match]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (source_entity_1: selection graph) + (related_entities_1: selection graph)*\n-> [human select]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph)\n-> [model_2 assign]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (recommended_classes_1: label categorical)*\n-> [human assign]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (relation_class_1: label categorical)\n-> [tool_2 generate]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph) + (entity_pair_1: selection graph) + (relation_class_1: label categorical) + (prompt_preview_1: artifact language)\n-> [tool_1 modify]\n-> (transcript_1: artifact language) + (candidate_relations_1: artifact graph) + (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "Revise Graph Annotations",
+      "description": "The designer selects an existing entity or relation in the transcript or graph visualization and edits or removes it. The designer can repeat these changes until the knowledge graph is ready for prompt generation.",
+      "rawExpression": "(knowledge_graph_1: artifact graph)\n-> [human select]\n-> (knowledge_graph_1: artifact graph) + (annotation_1: selection graph)\n-> [human modify]\n-> (knowledge_graph_1: artifact graph)"
+    },
+    {
+      "name": "Generate Scaffolding Prompts",
+      "description": "Once the knowledge graph is constructed, tool_2 traverses its entities and relations using superordinate, correlative, derivative, and combinatorial learning patterns. It generates single prompts from knowledge triplets, combines them into coherent dyads, and constructs diverse multi-turn scaffolding prompts by varying which knowledge elements are provided or elicited.",
+      "rawExpression": "(knowledge_graph_1: artifact graph)\n-> [tool_2 select]\n-> (traversal_paths_1: selection graph)*\n-> [tool_2 generate]\n-> (single_prompts_1: artifact language)*\n-> [tool_2 compose]\n-> (prompt_dyads_1: artifact language)*\n-> [tool_2 compose]\n-> (scaffolding_prompts_1: artifact language)*"
+    }
+  ],
+  "representations": {
+    "transcript": "the text transcript of a lecture",
+    "candidate_entities": "knowledge concepts automatically extracted from the transcript",
+    "candidate_relations": "automatically extracted relations between the candidate concepts",
+    "initial_entities": "the first few concepts the designer highlights in the transcript",
+    "knowledge_graph": "a graph of lecture concepts linked by typed relations",
+    "entity_suggestions": "recommended concepts appearing in the same sentences as annotated ones",
+    "selected_entity": "a recommended concept the designer adds to the graph",
+    "source_entity": "the concept the designer clicks on",
+    "related_entities": "other concepts suggested as possibly related to the clicked one",
+    "entity_pair": "two concepts the designer connects",
+    "recommended_classes": "the top suggested relation types for the connected pair",
+    "relation_class": "the relation type the designer chooses",
+    "prompt_preview": "an example question generated from the new relation",
+    "annotation": "an existing concept or relation the designer selects to edit",
+    "traversal_paths": "paths through the graph following learning patterns",
+    "single_prompts": "individual questions generated from knowledge triplets",
+    "prompt_dyads": "pairs of related questions combined into a sequence",
+    "scaffolding_prompts": "multi-turn question sequences that guide a learner step by step"
+  },
+  "references": [],
+  "images": []
+}

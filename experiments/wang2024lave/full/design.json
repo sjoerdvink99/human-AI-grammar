@@ -1,0 +1,85 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow covering footage preprocessing, semantic indexing, agent planning and sequential execution, the four agent-accessible editing functions, independent LLM-assisted clip trimming, manual editing, and video synthesis.",
+  "description": "A video editing system that generates textual descriptions of existing footage and uses a conversational plan-and-execute agent to assist with conceptualization, retrieval, and clip sequencing. Users approve individual agent actions and can manually edit or refine the resulting video timeline, with additional language-based assistance for trimming individual clips. Actors: model_1 = vision-language model; model_2 = large language model; model_3 = language model fine-tuned for function calling; model_4 = text embedding model; tool_1 = video editing application; tool_2 = vector store database; tool_3 = video processing and synthesis tool.",
+  "processes": [
+    {
+      "name": "Generate Visual Narrations",
+      "description": "When footage is preprocessed, tool_1 samples one frame per second, uses the model_1 vision-language model to caption individual frames, and uses model_2 to produce semantic titles and summaries. The system assigns video IDs and constructs a language-augmented gallery displaying titles and durations, with summaries available on hover.",
+      "rawExpression": "(footage_1: artifact visual)*\n-> [tool_1 extract]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)*\n-> [model_1 generate]~\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)*\n-> [model_2 generate]~\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)*\n-> [tool_1 assign]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)*\n-> [tool_1 compose]\n-> (footage_1: artifact visual)* + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)* + (gallery_1: artifact record)"
+    },
+    {
+      "name": "Construct Semantic Video Index",
+      "description": "After visual narrations are generated, model_4 model encodes the title and summary of each video into a 1536-dimensional embedding. tool_1 stores these embeddings in tool_2 to support subsequent language-based video retrieval.",
+      "rawExpression": "(visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)*\n-> [model_4 translate]\n-> (video_embeddings_1: artifact numeric)* + (video_ids_1: artifact numeric)*\n-> [tool_2 compose]\n-> (video_vector_store_1: artifact record)"
+    },
+    {
+      "name": "Plan Editing Actions",
+      "description": "When the user enters an editing command, tool_1 combines it with the planning instructions and recent conversation history, and model_2 identifies the editing goal and proposes a sequence of actions with accompanying context. The user can request revisions, repeating planning until the proposed plan is accepted or abandoned.",
+      "rawExpression": "(planning_preamble_1: instruction language) + (conversation_history_1: artifact language)\n-> [human specify]\n-> (planning_preamble_1: instruction language) + (conversation_history_1: artifact language) + (editing_command_1: instruction language)\n-> [tool_1 compose]\n-> (planning_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (editing_goal_1: instruction language) + (action_plan_1: instruction language)\n-> [human specify]\n-> (editing_goal_1: instruction language) + (action_plan_1: instruction language) + (plan_revision_1: instruction language)\n-> [tool_1 compose]\n-> (planning_prompt_1: instruction language)"
+    },
+    {
+      "name": "Approve and Execute Planned Actions",
+      "description": "Once a plan has been proposed, the user approves its actions individually, and the function-calling model_2 checkpoint translates each approved action and its context into a Python function call that tool_1 executes. After viewing the result and the next proposed action, the user can continue, revise, or cancel the remaining plan; execution repeats until all actions are completed or the current plan is discontinued.",
+      "rawExpression": "(action_plan_1: instruction language) + (conversation_history_1: artifact language)\n-> [tool_1 extract]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (next_action_1: instruction language)\n-> [human specify]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (next_action_1: instruction language) + (action_approval_1: instruction categorical)\n-> [model_3 translate]~\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (function_call_1: instruction record)\n-> [tool_1 execute]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language) + (action_result_message_1: artifact language)\n-> [tool_1 modify]\n-> (action_plan_1: instruction language) + (conversation_history_1: artifact language)"
+    },
+    {
+      "name": "Overview Footage",
+      "description": "When the approved agent action requests a footage overview, tool_1 constructs a prompt containing the overview instructions and the visual narrations of all gallery videos. model_2 produces a textual overview grouping videos by common themes or topics and listing the corresponding video titles in the agent chat.",
+      "rawExpression": "(function_call_1: instruction record) + (visual_narrations_1: artifact language)* + (overview_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (overview_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (footage_overview_1: artifact language)"
+    },
+    {
+      "name": "Brainstorm Video Ideas",
+      "description": "When the approved agent action requests brainstorming, tool_1 combines its brainstorming instructions, the visual narrations of all gallery videos, and optional creative guidance supplied through the action arguments. model_2 proposes multiple video concepts, identifying which footage to use and why, and presents them in the agent chat.",
+      "rawExpression": "(function_call_1: instruction record) + (visual_narrations_1: artifact language)* + (brainstorming_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (brainstorming_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (video_ideas_1: artifact language)*"
+    },
+    {
+      "name": "Retrieve Relevant Videos",
+      "description": "When the approved agent action requests video retrieval, tool_1 obtains the language query from the function arguments and encodes it using the same model_4 model used to index the footage. The system ranks videos by cosine distance to the query embedding and updates the gallery to display videos in relevance order.",
+      "rawExpression": "(function_call_1: instruction record) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [tool_1 extract]\n-> (retrieval_query_1: instruction language) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [model_4 translate]\n-> (query_embedding_1: artifact numeric) + (video_vector_store_1: artifact record) + (gallery_1: artifact record)\n-> [tool_2 match]\n-> (ranked_videos_1: artifact record)* + (gallery_1: artifact record)\n-> [tool_1 modify]\n-> (gallery_2: artifact record)"
+    },
+    {
+      "name": "Select and Add Gallery Videos",
+      "description": "While browsing the original or retrieval-ranked gallery, the user selects one or more videos, optionally selecting all available videos, and requests that they be added to the editing timeline. tool_1 adds the selected footage and visually distinguishes videos already included in the timeline.",
+      "rawExpression": "(gallery_1: artifact record) + (timeline_1: artifact record)\n-> [human select]\n-> (gallery_1: artifact record) + (timeline_1: artifact record) + (selected_video_ids_1: selection numeric)*\n-> [tool_1 modify]\n-> (gallery_3: artifact record) + (timeline_2: artifact record)"
+    },
+    {
+      "name": "Generate and Apply Storyboard",
+      "description": "When the approved agent action requests storyboarding, tool_1 constructs a prompt using the visual narrations of the timeline videos and optional narrative guidance; without guidance, model_2 devises its own narrative. model_2 returns a JSON object containing scene descriptions and an ordered sequence of video IDs, which tool_1 uses to reorder the timeline and display the storyboard in the agent chat.",
+      "rawExpression": "(function_call_1: instruction record) + (timeline_2: artifact record) + (visual_narrations_1: artifact language)* + (video_ids_1: artifact numeric)* + (storyboarding_preamble_1: instruction language)\n-> [tool_1 extract]\n-> (function_call_1: instruction record) + (timeline_2: artifact record) + (timeline_narrations_1: artifact language)* + (timeline_video_ids_1: artifact numeric)* + (storyboarding_preamble_1: instruction language)\n-> [tool_1 compose]\n-> (timeline_2: artifact record) + (storyboarding_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (timeline_2: artifact record) + (storyboard_response_1: artifact record)\n-> [tool_1 extract]\n-> (timeline_2: artifact record) + (storyboard_1: artifact language) + (storyboard_video_order_1: artifact numeric)*\n-> [tool_1 modify]\n-> (timeline_3: artifact record) + (storyboard_1: artifact language)"
+    },
+    {
+      "name": "Manually Sequence Clips",
+      "description": "When the user wants to establish or refine the ordering of timeline clips, including an ordering previously generated by model_2, they drag and drop clips directly on the timeline. This changes the sequence without requiring another agent action.",
+      "rawExpression": "(timeline_3: artifact record)\n-> [human modify]\n-> (timeline_4: artifact record)"
+    },
+    {
+      "name": "Trim Clip with Language",
+      "description": "When the user double-clicks a timeline clip, tool_1 opens a trimming window containing frames sampled at one-second intervals, and the user enters a free-form trimming command. model_2 processes the command and corresponding timestamped frame captions, returning start and end frame IDs with a rationale, which tool_1 applies to the clip and displays in the trimming window.",
+      "rawExpression": "(timeline_3: artifact record) + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language)\n-> [human select]\n-> (timeline_3: artifact record) + (sampled_frames_1: artifact visual)* + (frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language) + (selected_clip_id_1: selection numeric)\n-> [tool_1 extract]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (clip_frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language)\n-> [human specify]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (clip_frame_captions_1: artifact language)* + (trimming_preamble_1: instruction language) + (trimming_command_1: instruction language)\n-> [tool_1 compose]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trimming_prompt_1: instruction language)\n-> [model_2 extract]~\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trimming_response_1: artifact record)\n-> [tool_1 extract]\n-> (timeline_3: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric) + (trimming_rationale_1: evaluation language)\n-> [tool_1 modify]\n-> (timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric) + (trimming_rationale_1: evaluation language)"
+    },
+    {
+      "name": "Manually Trim or Refine Clip",
+      "description": "When the user wants to trim a clip manually or correct an LLM-generated trim, they click the frame thumbnails that should define the start and end of the retained segment. tool_1 updates the clip boundaries and dims the excluded frames.",
+      "rawExpression": "(timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_1: selection numeric)\n-> [human select]\n-> (timeline_5: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_2: selection numeric)\n-> [tool_1 modify]\n-> (timeline_6: artifact record) + (selected_clip_id_1: selection numeric) + (clip_frames_1: artifact visual)* + (trim_bounds_2: selection numeric)"
+    },
+    {
+      "name": "Remove Timeline Clips",
+      "description": "When the user wants to exclude footage from the edited video, they select timeline clips and delete them, or use Clear All to remove the entire sequence. tool_1 updates the timeline to exclude the removed footage.",
+      "rawExpression": "(timeline_2: artifact record)\n-> [human select]\n-> (timeline_2: artifact record) + (removed_video_ids_1: selection numeric)*\n-> [tool_1 modify]\n-> (timeline_7: artifact record)"
+    },
+    {
+      "name": "Undo Timeline Edit",
+      "description": "After making an editing operation, the user can request that it be undone. tool_1 restores the preceding timeline configuration, including reversing a clip removal in the represented path.",
+      "rawExpression": "(timeline_7: artifact record) + (timeline_2: artifact record)\n-> [human specify]\n-> (timeline_7: artifact record) + (timeline_2: artifact record) + (undo_command_1: instruction categorical)\n-> [tool_1 modify]\n-> (timeline_8: artifact record)"
+    },
+    {
+      "name": "Synthesize and Preview Edited Video",
+      "description": "When the user requests playback of the current timeline, tool_1 uses tool_3 to synthesize the combined video according to the selected clips, their ordering, and their trimming boundaries. The resulting video is presented to the user for review.",
+      "rawExpression": "(timeline_6: artifact record) + (footage_1: artifact visual)*\n-> [human specify]\n-> (timeline_6: artifact record) + (footage_1: artifact visual)* + (preview_command_1: instruction categorical)\n-> [tool_3 execute]\n-> (edited_video_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(game_id_1: selection categorical)\n-> [tool_1 execute]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)*\n-> [human specify]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language)\n-> [model_1 extract]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language) + (entities_1: artifact record)\n-> [tool_2 decompose]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (insight_1: instruction language) + (entities_1: artifact record) + (propositions_1: artifact record)*\n-> [model_2 assign]\n-> (box_scores_1: artifact tabular) + (events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (propositions_1: artifact record)* + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_4 extract]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_3 extract]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (video_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical) + (clip_times_1: artifact record)*\n-> [tool_4 match]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (aligned_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical)\n-> [tool_4 select]\n-> (selected_stats_1: artifact tabular) + (selected_events_1: artifact tabular) + (metadata_1: artifact record) + (aligned_clips_1: artifact visual)* + (entities_1: artifact record) + (topic_1: label categorical) + (task_1: label categorical) + (story_template_1: artifact record)\n-> [tool_4 compose]\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (episode_outlines_1: artifact record)* + (event_sequences_1: artifact tabular)*\n-> [model_3 generate]~\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)*\n-> [tool_5 extract]\n-> (selected_stats_1: artifact tabular) + (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)*\n-> [tool_5 execute]\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)*\n-> [model_3 generate]~\n-> (aligned_clips_1: artifact visual)* + (event_sequences_1: artifact tabular)* + (episode_descriptions_1: artifact language)* + (episode_titles_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)* + (episode_texts_1: artifact language)*\n-> [tool_5 compose]\n-> (news_1: artifact multimodal) + (episodes_1: artifact record)* + (episode_descriptions_1: artifact language)* + (data_facts_1: artifact record)* + (chart_tables_1: artifact tabular)* + (charts_1: artifact visual)* + (episode_texts_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(news_1: artifact multimodal) + (events_1: artifact tabular)\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (events_1: artifact tabular) + (gameflow_1: artifact visual)\n-> [human select]\n-> (news_1: artifact multimodal) + (events_1: artifact tabular) + (gameflow_1: artifact visual) + (event_selection_1: selection categorical)\n-> [tool_5 extract]\n-> (gameflow_1: artifact visual) + (event_detail_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(news_1: artifact multimodal) + (episodes_1: artifact record)*\n-> [human modify]\n-> (news_1: artifact multimodal) + (episodes_2: artifact record)*\n-> [tool_5 compose]\n-> (reordered_news_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(news_1: artifact multimodal) + (episode_descriptions_1: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular)\n-> [human modify]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular)\n-> [tool_5 extract]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (selected_stats_1: artifact tabular) + (revised_data_facts_1: artifact record)*\n-> [tool_5 execute]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (event_sequences_1: artifact tabular)* + (revised_data_facts_1: artifact record)* + (revised_chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (revised_chart_tables_1: artifact tabular)* + (revised_charts_1: artifact visual)*\n-> [model_3 generate]~\n-> (news_1: artifact multimodal) + (episode_descriptions_2: artifact language)* + (revised_charts_1: artifact visual)* + (revised_episode_texts_1: artifact language)*\n-> [tool_5 compose]\n-> (episode_revised_news_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(news_1: artifact multimodal) + (data_facts_1: artifact record)* + (charts_1: artifact visual)* + (selected_stats_1: artifact tabular)\n-> [human modify]\n-> (news_1: artifact multimodal) + (selected_stats_1: artifact tabular) + (data_facts_2: artifact record)* + (chart_settings_1: instruction record)\n-> [tool_5 execute]\n-> (news_1: artifact multimodal) + (data_facts_2: artifact record)* + (chart_settings_1: instruction record) + (custom_chart_tables_1: artifact tabular)*\n-> [tool_5 translate]\n-> (news_1: artifact multimodal) + (custom_chart_tables_1: artifact tabular)* + (chart_settings_1: instruction record) + (custom_charts_1: artifact visual)*\n-> [tool_5 compose]\n-> (chart_customized_news_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,85 @@
+name,c1,c2,c3,c4,c5
+sunset dunes,#264653,#2a9d8f,#e9c46a,#f4a261,#e76f51
+ocean breeze,#03045e,#0077b6,#00b4d8,#90e0ef,#caf0f8
+forest floor,#283618,#606c38,#fefae0,#dda15e,#bc6c25
+berry patch,#590d22,#800f2f,#a4133c,#ff4d6d,#ffccd5
+desert bloom,#ffcdb2,#ffb4a2,#e5989b,#b5838d,#6d6875
+lagoon,#05668d,#028090,#00a896,#02c39a,#f0f3bd
+autumn walk,#582f0e,#7f4f24,#936639,#a68a64,#b6ad90
+citrus,#f9dc5c,#fae588,#fcefb4,#f8961e,#f3722c
+royal,#10002b,#3c096c,#7b2cbf,#c77dff,#e0aaff
+meadow,#386641,#6a994e,#a7c957,#f2e8cf,#bc4749
+candy,#cdb4db,#ffc8dd,#ffafcc,#bde0fe,#a2d2ff
+earth tones,#3d405b,#81b29a,#f2cc8f,#e07a5f,#f4f1de
+midnight,#0d1b2a,#1b263b,#415a77,#778da9,#e0e1dd
+coral reef,#ff7f50,#ff6f59,#254441,#43aa8b,#b2b09b
+lavender field,#e6e6fa,#b8a1d9,#8e7cc3,#5b4b8a,#f6d6ad
+spice market,#6a040f,#9d0208,#d00000,#dc2f02,#ffba08
+tea garden,#ccd5ae,#e9edc9,#fefae0,#faedcd,#d4a373
+arctic,#edf6f9,#83c5be,#006d77,#ffddd2,#e29578
+peacock,#003049,#0b6e4f,#08a045,#f77f00,#fcbf49
+rose gold,#b76e79,#e8c4c4,#f2e1d9,#a26769,#582c4d
+jungle,#004b23,#006400,#38b000,#70e000,#ccff33
+volcano,#03071e,#370617,#6a040f,#e85d04,#faa307
+sky and sand,#8ecae6,#219ebc,#023047,#ffb703,#fb8500
+plum and gold,#4a1942,#893168,#c75b7a,#f2a541,#f6e27f
+mint chocolate,#3e2723,#6d4c41,#a5d6a7,#e8f5e9,#81c784
+nordic,#2e3440,#4c566a,#88c0d0,#d8dee9,#bf616a
+retro diner,#ef476f,#ffd166,#06d6a0,#118ab2,#073b4c
+moss and stone,#4a5759,#b0c4b1,#dedbd2,#f7e1d7,#edafb8
+tropical,#ff595e,#ffca3a,#8ac926,#1982c4,#6a4c93
+dusty rose,#f4acb7,#ffcad4,#ffe5d9,#d8e2dc,#9d8189
+harvest,#780116,#f7b538,#db7c26,#d8572a,#c32f27
+glacier,#caf0f8,#ade8f4,#48cae4,#0096c7,#023e8a
+olive grove,#3a5a40,#588157,#a3b18a,#dad7cd,#344e41
+neon night,#f72585,#7209b7,#3a0ca3,#4361ee,#4cc9f0
+terracotta,#9c6644,#b08968,#ddb892,#e6ccb2,#ede0d4
+seaside,#00afb9,#0081a7,#fdfcdc,#fed9b7,#f07167
+cherry blossom,#ffe5ec,#ffc2d1,#ffb3c6,#ff8fab,#fb6f92
+pine and snow,#1b4332,#2d6a4f,#52b788,#b7e4c7,#f8f9fa
+saffron,#ff9f1c,#ffbf69,#ffffff,#cbf3f0,#2ec4b6
+storm,#22223b,#4a4e69,#9a8c98,#c9ada7,#f2e9e4
+honey,#ffb703,#fd9e02,#fb8500,#8ecae6,#023047
+mediterranean,#1d3557,#457b9d,#a8dadc,#f1faee,#e63946
+violet dusk,#231942,#5e548e,#9f86c0,#be95c4,#e0b1cb
+pastel garden,#fbf8cc,#fde4cf,#ffcfd2,#f1c0e8,#cfbaf0
+sage,#cad2c5,#84a98c,#52796f,#354f52,#2f3e46
+fire opal,#ff4800,#ff5400,#ff6000,#ff6d00,#ff9e00
+indigo dye,#03045e,#023e8a,#0077b6,#f8f9fa,#e9ecef
+bohemian,#d62828,#f77f00,#fcbf49,#eae2b7,#003049
+wildflower,#f15bb5,#fee440,#00bbf9,#00f5d4,#9b5de5
+bark and leaf,#432818,#99582a,#bb9457,#ffe6a7,#6f1d1b
+coastal,#edede9,#d6ccc2,#f5ebe0,#e3d5ca,#d5bdaf
+emerald city,#04471c,#058c42,#16db65,#0d2818,#020202
+twilight,#2b2d42,#8d99ae,#edf2f4,#ef233c,#d90429
+apricot,#ffe8d6,#ddbea9,#cb997e,#b7b7a4,#a5a58d
+blue hour,#0b132b,#1c2541,#3a506b,#5bc0be,#6fffe9
+paprika,#540b0e,#9e2a2b,#e09f3e,#fff3b0,#335c67
+cottage,#f6bd60,#f7ede2,#f5cac3,#84a59d,#f28482
+kingfisher,#05445e,#189ab4,#75e6da,#d4f1f4,#ff9b54
+grape harvest,#2d0320,#541744,#8b2f6b,#c06c84,#f8b195
+lichen,#606c38,#283618,#fefae0,#dda15e,#a3b18a
+flamingo,#ff006e,#fb5607,#ffbe0b,#8338ec,#3a86ff
+sandstone,#e9d8a6,#ee9b00,#ca6702,#bb3e03,#ae2012
+deep sea,#001219,#005f73,#0a9396,#94d2bd,#e9d8a6
+blush,#fec5bb,#fcd5ce,#fae1dd,#f8edeb,#e8e8e4
+copper,#7f5539,#9c6644,#b08968,#e6ccb2,#2d6a4f
+lemonade,#fff75e,#fff056,#ffe94e,#ffe246,#ff9e1b
+iris,#3d348b,#7678ed,#f7b801,#f18701,#f35b04
+smoke,#212529,#495057,#adb5bd,#dee2e6,#f8f9fa
+rainforest,#132a13,#31572c,#4f772d,#90a955,#ecf39e
+tangerine sky,#ff7b00,#ff8800,#ff9500,#4ea8de,#5390d9
+porcelain,#14213d,#fca311,#e5e5e5,#ffffff,#000000
+orchid,#7400b8,#6930c3,#5e60ce,#56cfe1,#80ffdb
+cinnamon,#f4e4c1,#e4a672,#b86f52,#78464b,#2a2a3a
+reed,#d8f3dc,#b7e4c7,#95d5b2,#74c69d,#40916c
+carnival,#e63946,#f4a261,#2a9d8f,#264653,#e9c46a
+heather,#9d4edd,#c77dff,#e0aaff,#5a189a,#240046
+oyster,#e0e1dd,#c5c3c6,#46494c,#4c5c68,#1985a1
+pomegranate,#641220,#85182a,#a71e34,#c71f37,#e01e37
+seafoam,#e0fbfc,#c2dfe3,#9db4c0,#5c6b73,#253237
+marigold,#f94144,#f3722c,#f8961e,#f9c74f,#90be6d
+turquoise temple,#1a535c,#4ecdc4,#f7fff7,#ff6b6b,#ffe66d
+cocoa,#ede0d4,#e6ccb2,#ddb892,#7f5539,#3e2723
+peach orchard,#f08080,#f4978e,#f8ad9d,#fbc4ab,#ffdab9
+alpine,#2c6e49,#4c956c,#fefee3,#ffc9b9,#d68c45

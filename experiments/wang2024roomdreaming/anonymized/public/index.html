@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — structure-preserving image variations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">Upload a reference, describe a redesign, iterate on variations that keep its structure.</span>
+    <span id="status" class="status"></span>
+  </header>
+
+  <main>
+    <!-- r1 + r2 + r3 -->
+    <section id="reference" class="panel">
+      <h2>1 · Reference &amp; structure</h2>
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+        <span id="dropText">Drop or choose a reference image</span>
+      </label>
+      <div id="refView" class="ref-view" hidden>
+        <img id="refImg" alt="reference image" />
+        <svg id="overlay" viewBox="0 0 1 1" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="toggles" id="overlayToggles" hidden>
+        <label><input type="checkbox" id="showLayout" checked /> Object layout <small>(model_1)</small></label>
+        <label><input type="checkbox" id="showRegions" checked /> Regions <small>(model_2)</small></label>
+        <label><input type="checkbox" id="showImage" checked /> Photo</label>
+      </div>
+      <ul id="structureList" class="structure-list"></ul>
+      <button id="retryExtract" hidden>Retry extraction</button>
+    </section>
+
+    <!-- r4 + r5 + r6 -->
+    <section id="instructions" class="panel">
+      <h2>2 · Instructions</h2>
+      <label class="field">Design brief
+        <textarea id="brief" rows="4" placeholder="e.g. Turn this living room into a cosy Scandinavian cabin at dusk"></textarea>
+      </label>
+      <fieldset class="settings">
+        <legend>Settings</legend>
+        <label>Variations
+          <select id="variations"><option>1</option><option>2</option><option selected>3</option><option>4</option></select>
+        </label>
+        <label>Structure
+          <span class="seg" id="structureStrength">
+            <button type="button" data-v="loose">Loose</button><button type="button" data-v="balanced" class="on">Balanced</button><button type="button" data-v="strict">Strict</button>
+          </span>
+        </label>
+        <label>Style <input id="style" placeholder="e.g. watercolor, flat vector" /></label>
+        <label>Palette <input id="palette" placeholder="e.g. warm earth tones" /></label>
+        <label>Mood <input id="mood" placeholder="e.g. calm, dramatic" /></label>
+      </fieldset>
+      <div class="field">Keywords
+        <div id="keywords" class="chips"></div>
+        <form id="kwForm" class="kw-form"><input id="kwInput" placeholder="add keyword + Enter" /></form>
+      </div>
+      <button id="generate" class="primary" disabled>Generate</button>
+      <p class="hint" id="genHint">Upload a reference image first.</p>
+    </section>
+
+    <!-- r7 / r8 / r9 / r10 -->
+    <section id="results" class="panel wide">
+      <h2>3 · Variations <span id="roundLabel" class="muted"></span></h2>
+      <div id="gallery" class="gallery"><p class="muted">Generated variations appear here.</p></div>
+      <div id="selectionPanel" class="selection" hidden></div>
+      <h3>Earlier rounds</h3>
+      <div id="history" class="history"><p class="muted">None yet.</p></div>
+    </section>
+  </main>
+
+  <dialog id="zoom"><img id="zoomImg" alt="" /><form method="dialog"><button>Close</button></form></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

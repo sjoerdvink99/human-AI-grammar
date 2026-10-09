@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_images_1: artifact visual)*\n-> [model_1 extract]\n-> (object_crops_1: artifact visual)*\n-> [model_2 assign]\n-> (object_crops_1: artifact visual)* + (recognition_labels_1: label categorical)*\n-> [tool_2 select]\n-> (unknown_images_1: artifact visual)*\n-> [model_2 translate]\n-> (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_1 assign]\n-> (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)* + (cluster_memberships_1: label categorical)*\n-> [tool_1 translate]\n-> (unknown_images_1: artifact visual)* + (cluster_overview_1: artifact visual)\n-> [human select]\n-> (unknown_images_1: artifact visual)* + (cluster_overview_1: artifact visual) + (lasso_region_1: selection spatial)\n-> [tool_2 select]\n-> (selected_cluster_images_1: artifact visual)*\n-> [human assign]\n-> (selected_cluster_images_1: artifact visual)* + (class_name_1: label language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_2 select]\n-> (sampled_images_1: artifact visual)* + (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [human select]\n-> (seed_image_1: selection visual) + (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (related_images_1: artifact visual)*\n-> [human assign]\n-> (related_images_1: artifact visual)* + (class_name_1: label language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(class_name_1: label language)\n-> [tool_2 compose]\n-> (phrase_prompt_1: instruction language)\n-> [model_3 generate]~\n-> (raw_phrases_1: artifact language)\n-> [tool_2 decompose]\n-> (feature_phrases_1: artifact language)*\n-> [human select]\n-> (selected_phrases_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(class_name_1: label language) + (unknown_images_1: artifact visual)*\n-> [model_2 evaluate]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)* + (similarity_distribution_1: artifact visual)\n-> [human specify]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)* + (filter_ranges_1: instruction record)\n-> [tool_2 select]\n-> (simple_candidates_1: artifact visual)* + (hard_candidates_1: artifact visual)*\n-> [human select]\n-> (curated_simple_1: selection visual)* + (hard_candidates_1: artifact visual)*\n-> [human select]\n-> (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(class_name_1: label language) + (selected_phrases_1: selection language)* + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [model_2 translate]\n-> (class_name_1: label language) + (phrase_embeddings_1: artifact numeric)* + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [tool_3 compose]\n-> (class_name_1: label language) + (text_prompt_init_1: artifact numeric) + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [tool_3 expand]\n-> (class_name_1: label language) + (text_prompt_init_1: artifact numeric) + (training_crops_1: artifact visual)* + (training_targets_1: label numeric)* + (curated_hard_1: selection visual)*\n-> [tool_3 train]\n-> (tuned_text_prompts_1: artifact numeric) + (tuned_visual_prompts_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tuned_text_prompts_1: artifact numeric) + (tuned_visual_prompts_1: artifact numeric)\n-> [tool_3 evaluate]\n-> (performance_metrics_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (performance_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

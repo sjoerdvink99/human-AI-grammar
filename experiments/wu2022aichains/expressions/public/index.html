@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — chain workbench</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <header>
+    <h1>System X <span>chain workbench</span></h1>
+    <nav id="tabs">
+      <button data-tab="review" class="active">Peer review</button>
+      <button data-tab="flashcards">Flashcards</button>
+      <button data-tab="metaphors">Metaphors</button>
+      <button data-tab="vis">Vis debugger</button>
+      <button data-tab="text">Text entry</button>
+    </nav>
+  </header>
+
+  <!-- Processes 1–4 -->
+  <main id="review" class="tab active">
+    <section class="panel chain-panel">
+      <h2>Review chain <small id="chain-version"></small></h2>
+      <svg id="chain-svg" viewBox="0 0 640 120" role="img" aria-label="Review chain graph"></svg>
+      <div id="chain-editor" class="hidden">
+        <label>Step label <input id="node-label" /></label>
+        <label>Step prompt <textarea id="node-prompt" rows="4"></textarea></label>
+        <div class="row">
+          <button id="chain-save" class="primary">Save as new chain version</button>
+          <button id="chain-cancel">Close</button>
+        </div>
+      </div>
+      <div class="row small">
+        <label>Version <select id="chain-versions"></select></label>
+        <button id="chain-revert">Use this version</button>
+      </div>
+      <p class="hint">Click a step to edit its prompt. Steps 1–3 below use the current chain version.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1 · Original feedback</h2>
+      <textarea id="original-feedback" rows="6" placeholder="Paste peer feedback here…"></textarea>
+      <div class="row">
+        <button id="run-chain" class="primary">Run whole chain</button>
+        <button id="btn-extract">Identify problems</button>
+        <button id="btn-suggest" disabled>Ideate suggestions</button>
+        <button id="btn-compose" disabled>Compose review</button>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="panel">
+        <h2>Problems</h2>
+        <ol id="problems" class="items"></ol>
+      </section>
+      <section class="panel">
+        <h2>Suggestions <small>editable</small></h2>
+        <div id="suggestions"></div>
+        <div class="row">
+          <button id="btn-recompose" disabled>Recompose with my edits</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Friendly reviews</h2>
+      <div id="reviews" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Ideate with your own prompt</h2>
+      <textarea id="ideation-prompt" rows="2"></textarea>
+      <div class="row">
+        <button id="btn-ideate" disabled>Generate prompted suggestions</button>
+        <button id="btn-compose-prompted" disabled>Compose review from these</button>
+      </div>
+      <div id="prompted-suggestions"></div>
+      <div id="reviews-from-prompt" class="cards"></div>
+    </section>
+  </main>
+
+  <!-- Process 5 -->
+  <main id="flashcards" class="tab">
+    <section class="panel">
+      <h2>City</h2>
+      <div class="row">
+        <input id="city" placeholder="e.g. Paris" value="Paris" />
+        <button id="fc-run" class="primary">Run all</button>
+        <button id="fc-interactions">Interaction types</button>
+        <button id="fc-examples" disabled>English examples</button>
+        <button id="fc-translate" disabled>Translate to French</button>
+      </div>
+    </section>
+    <section class="panel"><h2>Interaction types</h2><ul id="fc-types" class="chips"></ul></section>
+    <section class="panel"><h2>Flashcards</h2><div id="fc-cards" class="flashcards"></div></section>
+  </main>
+
+  <!-- Process 6 -->
+  <main id="metaphors" class="tab">
+    <section class="panel">
+      <h2>Concept</h2>
+      <div class="row">
+        <input id="concept" placeholder="e.g. Machine learning" value="Machine learning" />
+        <button id="mt-run" class="primary">Run all</button>
+        <button id="mt-traits">Traits</button>
+        <button id="mt-metaphors" disabled>Metaphors</button>
+      </div>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>Traits</h2><ol id="mt-trait-list" class="items"></ol></section>
+      <section class="panel"><h2>Metaphors</h2><div id="mt-list" class="cards"></div></section>
+    </div>
+  </main>
+
+  <!-- Process 7 -->
+  <main id="vis" class="tab">
+    <div class="grid2">
+      <section class="panel">
+        <h2>Vega-Lite spec <small id="spec-status"></small></h2>
+        <textarea id="vl-spec" rows="16" class="code" spellcheck="false"></textarea>
+      </section>
+      <section class="panel">
+        <h2>Visualization constraints <small>one per line</small></h2>
+        <textarea id="vl-constraints" rows="16"></textarea>
+      </section>
+    </div>
+    <section class="panel">
+      <div class="row">
+        <button id="vl-run" class="primary">Debug visualization</button>
+        <button id="vl-describe">Describe</button>
+        <button id="vl-extract" disabled>Find relevant constraints</button>
+        <button id="vl-evaluate" disabled>Validate</button>
+        <button id="vl-fix" disabled>Fix spec</button>
+      </div>
+      <div class="grid2">
+        <div><h3>Description</h3><p id="vl-description" class="out"></p></div>
+        <div><h3>Relevant constraints</h3><ul id="vl-relevant" class="items"></ul></div>
+      </div>
+      <h3>Validation</h3>
+      <p id="vl-validation" class="out evaluation"></p>
+    </section>
+    <div class="grid2">
+      <section class="panel"><h2>Before <small>spec v1</small></h2><div id="vl-view-1" class="vlview"></div></section>
+      <section class="panel"><h2>After <small>spec v2</small></h2><div id="vl-view-2" class="vlview"></div>
+        <pre id="vl-spec-2" class="code out"></pre>
+        <button id="vl-adopt" disabled>Use revised spec as input</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Processes 8–9 -->
+  <main id="text" class="tab">
+    <section class="panel">
+      <h2>Entered text</h2>
+      <textarea id="entered-text" rows="3" placeholder="Type shorthand (e.g. “cn u pck me up 5pm”) or the start of a sentence…"></textarea>
+      <div class="row">
+        <button id="tx-expand" class="primary">Expand shorthand</button>
+        <button id="tx-complete" class="primary">Complete sentence</button>
+        <span id="tx-label" class="label-chip hidden"></span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 id="tx-options-title">Options</h2>
+      <div id="tx-options" class="options"></div>
+    </section>
+    <section class="panel">
+      <h2>Result</h2>
+      <p id="tx-result" class="out"></p>
+      <div class="row"><button id="tx-edit" disabled>Edit this text</button></div>
+      <h3>History</h3>
+      <ol id="tx-history" class="items small"></ol>
+    </section>
+  </main>
+
+  <div id="toast" class="hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

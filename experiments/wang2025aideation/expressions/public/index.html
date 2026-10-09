@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Idea Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Idea Studio</h1>
+    <span class="sub">generate, pick and develop visual ideas</span>
+    <button id="reset" class="ghost" title="Clear the session">New session</button>
+  </header>
+  <main>
+    <!-- Start: design_instruction + input_image + creative_scores (processes 1 & 2) -->
+    <section id="start" class="panel">
+      <h2>Start</h2>
+      <label for="design-instruction">Design instruction</label>
+      <textarea id="design-instruction" rows="5" placeholder="e.g. A poster for a midnight food market by the river"></textarea>
+
+      <label>Input image <span class="muted">(optional)</span></label>
+      <div id="input-image-box" class="dropzone">
+        <input type="file" id="input-image" accept="image/png,image/jpeg,image/gif,image/webp" />
+        <div id="input-image-preview" class="muted">Drop or choose an image to start from</div>
+      </div>
+
+      <div class="scores-head">
+        <label>Creative scores</label>
+        <button id="add-score" class="ghost small" title="Add a candidate">+ add</button>
+      </div>
+      <p class="hint">One idea per score. 1 = conventional · 10 = radical. Used by every generation step.</p>
+      <ol id="scores"></ol>
+
+      <button id="generate" class="primary">Generate ideas</button>
+      <button id="generate-from-image" class="primary alt" disabled>Generate from image</button>
+    </section>
+
+    <!-- Candidate batches: every (… descriptions)* + (… keywords)* + (… images)* -->
+    <section id="batches" class="panel">
+      <h2>Candidates</h2>
+      <div id="batch-list"><p class="muted empty">Generated ideas will appear here. Click one to make it the current idea.</p></div>
+    </section>
+
+    <!-- Current idea: idea_1 + idea_description_1 + keywords_1* (processes 3–7) -->
+    <section id="current" class="panel">
+      <h2>Current idea</h2>
+      <div id="current-empty" class="muted empty">Select a candidate to develop it.</div>
+      <div id="current-body" hidden>
+        <img id="current-image" alt="current idea" />
+        <p id="current-description"></p>
+        <div class="section-label">Keywords <span class="muted">— click one to find reference images</span></div>
+        <div id="current-keywords" class="chips"></div>
+
+        <div id="references" hidden>
+          <div class="section-label">References for “<span id="search-keyword"></span>” <span class="muted">— click one to blend it into the idea</span></div>
+          <div id="reference-grid" class="ref-grid"></div>
+        </div>
+
+        <form id="refine-form" class="subform">
+          <label for="refinement-instruction">Refine</label>
+          <textarea id="refinement-instruction" rows="2" placeholder="e.g. make it warmer and move the boat to the left"></textarea>
+          <button class="primary small">Refine idea</button>
+        </form>
+
+        <form id="next-form" class="subform">
+          <label for="next-scene-instruction">Next scene</label>
+          <textarea id="next-scene-instruction" rows="2" placeholder="e.g. the lanterns lift off into the sky"></textarea>
+          <button class="primary small">Generate next scene</button>
+        </form>
+
+        <div class="section-label">Idea history</div>
+        <div id="history" class="history"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(advisor_prompt_1: instruction language)\n-> [model generate]~\n-> (intake_question_1: instruction language)\n-> [human specify]\n-> (activity_context_1: artifact language)\n-> [model generate]~\n-> (activity_context_1: artifact language) + (followup_question_1: instruction language)\n-> [human specify]\n-> (activity_context_1: artifact language)\n-> [model compose]~\n-> (activity_summary_1: artifact language)\n-> [model generate]~\n-> (activity_options_1: artifact language)*\n-> [human select]\n-> (preferred_option_1: selection language)\n-> [human specify]\n-> (preferred_option_1: selection language) + (preference_reason_1: artifact language)\n-> [model generate]~\n-> (counterproposal_1: artifact language)\n-> [human specify]\n-> (counterproposal_1: artifact language) + (negotiation_response_1: artifact language)\n-> [model modify]~\n-> (counterproposal_1: artifact language)\n-> [human select]\n-> (agreed_option_1: selection language)\n-> [model compose]~\n-> (final_decision_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

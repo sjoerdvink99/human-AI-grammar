@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(corpus_1: artifact tabular)\n-> [human compose]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (embedding_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (document_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (document_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)* + (question_1: instruction language) + (retrieval_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)* + (question_1: instruction language) + (question_embedding_1: artifact numeric) + (retrieval_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (question_embedding_1: artifact numeric) + (aligned_document_embeddings_1: artifact numeric)* + (retrieval_settings_1: instruction record)\n-> [tool_2 match]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)* + (retrieval_table_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(corpus_1: artifact tabular) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)* + (threshold_chart_1: artifact visual)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (relevance_scores_1: evaluation numeric)* + (threshold_chart_1: artifact visual) + (retrieval_threshold_1: instruction numeric)\n-> [tool_1 select]\n-> (retrieved_documents_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(corpus_1: artifact tabular) + (pipeline_1: instruction graph)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (keyword_1: instruction language)\n-> [tool_1 match]\n-> (keyword_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (keyword_documents_1: artifact language)* + (keyword_results_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(retrieved_documents_1: artifact language)*\n-> [human specify]\n-> (retrieved_documents_1: artifact language)* + (category_question_1: instruction language) + (category_settings_1: instruction record)\n-> [model_2 extract]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (category_settings_1: instruction record)\n-> [model_2 translate]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (answer_embeddings_1: artifact numeric)* + (category_settings_1: instruction record)\n-> [tool_3 assign]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (category_memberships_1: label categorical)*\n-> [tool_1 extract]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (category_names_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)*\n-> [human select]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (chosen_categories_1: selection categorical)*\n-> [tool_1 select]\n-> (category_documents_1: artifact language)*\n-> [human specify]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language)\n-> [model_1 translate]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language) + (next_question_embedding_1: artifact numeric)\n-> [model_1 translate]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language) + (next_question_embedding_1: artifact numeric) + (next_aligned_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (refined_documents_1: artifact language)* + (next_question_1: instruction language)\n-> [model_2 extract]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)*\n-> [model_2 translate]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)* + (next_answer_embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)* + (nested_category_memberships_1: label categorical)*\n-> [tool_1 extract]\n-> (refined_documents_1: artifact language)* + (nested_category_memberships_1: label categorical)* + (nested_category_names_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)*\n-> [tool_4 translate]\n-> (corpus_1: artifact tabular) + (map_layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (scatterplot_1: artifact visual)\n-> [human select]\n-> (corpus_1: artifact tabular) + (scatterplot_1: artifact visual) + (lasso_1: selection spatial)\n-> [tool_1 select]\n-> (selected_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (selected_documents_1: artifact language)* + (document_table_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (nested_category_memberships_1: label categorical)*\n-> [human specify]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (nested_category_memberships_1: label categorical)* + (flow_extent_1: instruction record)\n-> [tool_1 compose]\n-> (category_flow_1: artifact graph)\n-> [tool_1 translate]\n-> (category_flow_1: artifact graph) + (flow_diagram_1: artifact visual)\n-> [human select]\n-> (category_flow_1: artifact graph) + (flow_diagram_1: artifact visual) + (flow_selection_1: selection spatial)\n-> [tool_1 select]\n-> (flow_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (flow_documents_1: artifact language)* + (exported_documents_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(pipeline_1: instruction graph)\n-> [human specify]\n-> (pipeline_1: instruction graph) + (save_request_1: instruction categorical)\n-> [tool_1 translate]\n-> (saved_pipeline_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(saved_pipeline_1: artifact record)\n-> [human specify]\n-> (saved_pipeline_1: artifact record) + (load_request_1: instruction categorical)\n-> [tool_1 translate]\n-> (pipeline_1: instruction graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

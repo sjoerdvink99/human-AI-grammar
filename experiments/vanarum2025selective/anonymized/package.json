@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Guided co-writing studio implementing design.json (System X)",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "MODEL_PROVIDER=mock node server.mjs",
+    "check": "node --check server.mjs && node --check src/model.mjs && node --check src/operations.mjs && node --check public/app.js",
+    "test": "MODEL_PROVIDER=mock node --test test/"
+  }
+}

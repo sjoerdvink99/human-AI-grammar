@@ -1,0 +1,28 @@
+{
+  "name": "System X",
+  "goal": "The iterative active-learning, annotation, and classifier fine-tuning workflow.",
+  "description": "An interactive system for correcting biased attention in pretrained image classifiers. It selects informative images using active learning, displays their attention maps, lets users indicate where the classifier should or should not focus through clicks, and fine-tunes the classifier using this guidance. Actors: model_1 = deep neural network image classifier; model_2 = probabilistic model; tool_1 = feature visualization method; tool_2 = active-learning selection and attention-guidance computation pipeline.",
+  "processes": [
+    {
+      "name": "Active attention guidance",
+      "description": "Starting with a pretrained image classifier and a dataset, the user configures the annotation and fine-tuning settings. tool_1 computes attention maps, and a model_2 scores their distributions to select informative images. The user reviews the selected images and clicks regions where the classifier should focus or avoid focusing. The system converts negative clicks into regions, computes an attention-guidance loss, and fine-tunes the classifier after the user confirms. New candidates are selected using the updated classifier, and the process repeats until the user is satisfied with its attention.",
+      "rawExpression": "(dataset_1: artifact tabular) + (classifier_1: artifact numeric)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record)\n-> [tool_1 translate]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (attention_maps_1: artifact visual)*\n-> [model_2 train]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (attention_maps_1: artifact visual)* + (mixture_1: artifact numeric)\n-> [model_2 evaluate]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (attention_maps_1: artifact visual)* + (scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (candidate_views_1: artifact visual)*\n-> [human select]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (candidate_views_1: artifact visual)* + (positive_points_1: selection spatial)* + (negative_points_1: selection spatial)*\n-> [tool_2 extract]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (candidate_views_1: artifact visual)* + (positive_points_1: selection spatial)* + (negative_regions_1: selection spatial)*\n-> [tool_2 evaluate]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (loss_1: evaluation numeric)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record) + (loss_1: evaluation numeric) + (fine_tune_request_1: instruction categorical)\n-> [model_1 train]\n-> (dataset_1: artifact tabular) + (classifier_1: artifact numeric) + (settings_1: instruction record)"
+    }
+  ],
+  "representations": {
+    "dataset": "the image dataset the classifier is fine-tuned on",
+    "classifier": "the pretrained image classifier being corrected",
+    "settings": "annotation and fine-tuning settings such as batch size",
+    "attention_maps": "heat maps of where the classifier attends in each image",
+    "mixture": "a probabilistic model fitted to attention distributions",
+    "scores": "informativeness scores used to pick images to annotate",
+    "candidate_views": "selected images shown with their attention maps",
+    "positive_points": "clicks where the classifier should focus",
+    "negative_points": "clicks where the classifier should not focus",
+    "negative_regions": "regions derived from the negative clicks",
+    "loss": "the attention-guidance loss computed from the clicks",
+    "fine_tune_request": "the user's confirmation to fine-tune the classifier"
+  },
+  "references": [],
+  "images": []
+}

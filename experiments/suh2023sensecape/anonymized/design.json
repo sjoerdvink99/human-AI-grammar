@@ -1,0 +1,120 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact graph)\n-> [human specify]\n-> (r1_1: artifact graph) + (r2_1: artifact language)\n-> [tool modify]\n-> (r1_2: artifact graph) + (r2_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph)\n-> [human select]\n-> (r1_2: artifact graph) + (r3_1: selection categorical)\n-> [tool extract]\n-> (r1_2: artifact graph) + (r4_1: instruction language)\n-> [model_1 generate]~\n-> (r1_2: artifact graph) + (r5_1: artifact language)\n-> [tool modify]\n-> (r1_3: artifact graph) + (r5_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph)\n-> [human select]\n-> (r1_2: artifact graph) + (r6_1: selection categorical)\n-> [tool compose]\n-> (r1_2: artifact graph) + (r7_1: instruction language)\n-> [model_1 generate]~\n-> (r1_2: artifact graph) + (r8_1: artifact language)\n-> [tool modify]\n-> (r1_4: artifact graph) + (r8_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph)\n-> [human select]\n-> (r1_2: artifact graph) + (r9_1: selection categorical)\n-> [tool compose]\n-> (r1_2: artifact graph) + (r10_1: instruction language)\n-> [model_2 generate]~\n-> (r1_2: artifact graph) + (r11_1: artifact language)*\n-> [tool modify]\n-> (r1_5: artifact graph) + (r11_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph)\n-> [human select]\n-> (r1_2: artifact graph) + (r12_1: selection categorical)\n-> [tool compose]\n-> (r1_2: artifact graph) + (r13_1: instruction language)\n-> [model_2 generate]~\n-> (r1_2: artifact graph) + (r14_1: artifact language)*\n-> [tool modify]\n-> (r1_6: artifact graph) + (r14_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact graph) + (r5_1: artifact language)\n-> [human specify]\n-> (r1_3: artifact graph) + (r5_1: artifact language) + (r15_1: instruction language)\n-> [model_1 generate]~\n-> (r1_3: artifact graph) + (r5_1: artifact language) + (r16_1: artifact language)\n-> [tool modify]\n-> (r1_3: artifact graph) + (r5_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact language)\n-> [tool compose]\n-> (r5_1: artifact language) + (r17_1: instruction language)*\n-> [model_2 generate]~\n-> (r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)*\n-> [human specify]\n-> (r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)* + (r21_1: instruction numeric)\n-> [tool select]\n-> (r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)* + (r22_1: selection categorical)\n-> [tool extract]\n-> (r23_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)*\n-> [human select]\n-> (r5_1: artifact language) + (r18_1: artifact language)* + (r19_1: artifact language) + (r20_1: artifact language)* + (r24_1: selection categorical)\n-> [tool extract]\n-> (r23_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact graph) + (r5_1: artifact language)\n-> [human select]\n-> (r1_3: artifact graph) + (r5_1: artifact language) + (r25_1: selection spatial)\n-> [tool extract]\n-> (r1_3: artifact graph) + (r5_1: artifact language) + (r26_1: artifact language)\n-> [tool modify]\n-> (r1_7: artifact graph) + (r26_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_7: artifact graph) + (r26_1: artifact language)\n-> [human select]\n-> (r1_7: artifact graph) + (r26_1: artifact language) + (r27_1: selection categorical)\n-> [tool compose]\n-> (r1_7: artifact graph) + (r28_1: instruction language)\n-> [model_1 generate]~\n-> (r1_7: artifact graph) + (r29_1: artifact language)\n-> [tool modify]\n-> (r1_8: artifact graph) + (r29_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_7: artifact graph) + (r30_1: artifact spatial)\n-> [human modify]\n-> (r1_7: artifact graph) + (r30_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_7: artifact graph)\n-> [human modify]\n-> (r1_9: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact graph)\n-> [tool extract]\n-> (r1_3: artifact graph) + (r31_1: artifact language)*\n-> [model_2 generate]~\n-> (r1_3: artifact graph) + (r32_1: label language)\n-> [tool assign]\n-> (r1_10: artifact graph) + (r32_1: label language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_7: artifact graph) + (r33_1: artifact graph)\n-> [human select]\n-> (r1_7: artifact graph) + (r33_1: artifact graph) + (r34_1: selection categorical)\n-> [tool extract]\n-> (r1_7: artifact graph) + (r33_1: artifact graph) + (r35_1: artifact language)\n-> [tool modify]\n-> (r1_11: artifact graph) + (r33_2: artifact graph) + (r36_1: artifact graph) + (r35_1: artifact language)\n-> [tool compose]\n-> (r1_11: artifact graph) + (r33_2: artifact graph) + (r36_1: artifact graph) + (r37_1: instruction language)\n-> [model_2 generate]~\n-> (r1_11: artifact graph) + (r33_2: artifact graph) + (r36_1: artifact graph) + (r38_1: artifact language)*\n-> [tool modify]\n-> (r1_11: artifact graph) + (r33_2: artifact graph) + (r36_2: artifact graph) + (r38_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_2: artifact graph)\n-> [human select]\n-> (r33_2: artifact graph) + (r39_1: selection categorical)\n-> [human specify]\n-> (r33_2: artifact graph) + (r39_1: selection categorical) + (r40_1: instruction language)\n-> [tool modify]\n-> (r33_3: artifact graph) + (r41_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_2: artifact graph)\n-> [human select]\n-> (r33_2: artifact graph) + (r42_1: selection categorical)\n-> [tool compose]\n-> (r33_2: artifact graph) + (r42_1: selection categorical) + (r43_1: instruction language)\n-> [model_2 generate]~\n-> (r33_2: artifact graph) + (r42_1: selection categorical) + (r44_1: artifact language)\n-> [tool modify]\n-> (r33_4: artifact graph) + (r45_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_2: artifact graph)\n-> [human specify]\n-> (r33_2: artifact graph) + (r46_1: instruction language)\n-> [tool modify]\n-> (r33_5: artifact graph) + (r47_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_2: artifact graph)\n-> [human specify]\n-> (r33_2: artifact graph) + (r48_1: instruction language)\n-> [tool modify]\n-> (r33_6: artifact graph) + (r49_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_6: artifact graph)\n-> [human specify]\n-> (r33_6: artifact graph) + (r50_1: instruction language)\n-> [tool modify]\n-> (r33_7: artifact graph) + (r51_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_11: artifact graph) + (r36_2: artifact graph)\n-> [human select]\n-> (r1_11: artifact graph) + (r36_2: artifact graph) + (r52_1: selection spatial)\n-> [tool extract]\n-> (r1_11: artifact graph) + (r36_2: artifact graph) + (r53_1: artifact graph)\n-> [human specify]\n-> (r1_11: artifact graph) + (r36_2: artifact graph) + (r53_1: artifact graph) + (r54_1: instruction spatial)\n-> [tool compose]\n-> (r1_11: artifact graph) + (r36_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r33_2: artifact graph)\n-> [human select]\n-> (r33_2: artifact graph) + (r55_1: selection categorical)\n-> [tool modify]\n-> (r33_8: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

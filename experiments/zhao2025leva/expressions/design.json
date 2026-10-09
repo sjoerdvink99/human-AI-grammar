@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(system_spec_1: artifact record)\n-> [model generate]~\n-> (tour_steps_1: artifact record)*\n-> [human select]\n-> (tour_steps_1: artifact record)* + (tour_start_1: selection categorical)\n-> [tool_3 execute]\n-> (tutorial_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record) + (current_selection_1: selection record)\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record)\n-> [model select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (function_calls_1: artifact record)*\n-> [tool_2 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (computed_insights_1: artifact record)*\n-> [model evaluate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (assessed_insights_1: evaluation record)*\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record) + (current_selection_2: selection record)\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record)\n-> [model select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (insight_types_1: selection record)*\n-> [model generate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (proposed_questions_1: artifact language)* + (insight_types_1: selection record)*\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (chosen_question_1: selection language)\n-> [model generate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (text_insights_1: artifact record)*\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(system_spec_1: artifact record) + (data_1: artifact tabular) + (views_1: artifact visual)*\n-> [human specify]\n-> (system_spec_1: artifact record) + (data_1: artifact tabular) + (views_1: artifact visual)* + (question_1: instruction language)\n-> [model generate]~\n-> (views_1: artifact visual)* + (answer_1: artifact language) + (source_locations_1: selection record)*\n-> [tool_1 execute]\n-> (answer_1: artifact language) + (highlighted_views_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_1: artifact record)\n-> [tool_1 translate]\n-> (history_1: artifact record) + (interaction_stream_1: artifact visual)\n-> [human select]\n-> (history_1: artifact record) + (interaction_stream_1: artifact visual) + (selected_path_1: selection record)\n-> [tool_1 extract]\n-> (selected_history_1: artifact record) + (screenshots_1: artifact visual)*\n-> [model generate]~\n-> (report_draft_1: artifact language) + (screenshots_1: artifact visual)*\n-> [model translate]~\n-> (report_latex_1: artifact formal) + (screenshots_1: artifact visual)*\n-> [tool_1 execute]\n-> (report_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

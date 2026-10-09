@@ -1,0 +1,7 @@
+customer_id,full_name,country,segment
+C01,"Ada Lovelace",UK,enterprise
+C02,"Grace Hopper",USA,smb
+C03,"Alan Turing",UK,smb
+C04,"Katherine Johnson",USA,enterprise
+C05,"Edsger Dijkstra",Netherlands,
+C06,"Barbara Liskov",USA,smb

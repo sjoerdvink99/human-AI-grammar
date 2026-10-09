@@ -1,0 +1,10 @@
+torch>=2.2
+numpy
+scipy
+scikit-learn
+umap-learn>=0.6
+fastapi
+uvicorn
+pillow
+pytest
+httpx

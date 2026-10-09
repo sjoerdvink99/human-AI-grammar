@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact multimodal)\n-> [human compose]\n-> (canvas_2: artifact multimodal)\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact multimodal)\n-> [human select]\n-> (canvas_3: artifact multimodal) + (source_selection_1: selection spatial)\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (source_selection_1: selection spatial) + (style_choice_1: instruction categorical)\n-> [tool compose]\n-> (generation_request_1: instruction record)\n-> [model_1 generate]~\n-> (generated_sketch_1: artifact visual)\n-> [tool compose]\n-> (sketch_canvas_1: artifact multimodal) + (generated_sketch_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (semantic_path_1: instruction spatial)\n-> [tool extract]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (semantic_path_1: instruction spatial) + (tag_weights_1: artifact numeric)*\n-> [tool compose]\n-> (canvas_3: artifact multimodal) + (semantic_path_1: instruction spatial) + (stroke_prompts_1: instruction language)*\n-> [model_1 generate]~\n-> (canvas_3: artifact multimodal) + (semantic_path_1: instruction spatial) + (semantic_sketches_1: artifact visual)*\n-> [tool compose]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (transform_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (transform_selection_1: selection spatial) + (transform_path_1: instruction spatial)\n-> [tool compose]\n-> (semantic_canvas_1: artifact multimodal) + (transform_path_1: instruction spatial) + (transform_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (transform_path_1: instruction spatial) + (transformed_sketches_1: artifact visual)*\n-> [tool compose]\n-> (transformed_canvas_1: artifact multimodal) + (transformed_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (variation_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (variation_selection_1: selection spatial) + (variation_path_1: instruction spatial)\n-> [tool translate]\n-> (semantic_canvas_1: artifact multimodal) + (variation_path_1: instruction spatial) + (variation_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (variation_path_1: instruction spatial) + (variation_sketches_1: artifact visual)*\n-> [tool compose]\n-> (variation_canvas_1: artifact multimodal) + (variation_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (style_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (style_selection_1: selection spatial) + (style_path_1: instruction spatial)\n-> [tool translate]\n-> (semantic_canvas_1: artifact multimodal) + (style_path_1: instruction spatial) + (style_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (style_path_1: instruction spatial) + (style_sketches_1: artifact visual)*\n-> [tool compose]\n-> (style_canvas_1: artifact multimodal) + (style_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (stamp_position_1: instruction spatial)\n-> [tool compose]\n-> (canvas_3: artifact multimodal) + (stamp_position_1: instruction spatial) + (stamp_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_3: artifact multimodal) + (stamp_position_1: instruction spatial) + (stamp_image_1: artifact visual)\n-> [tool compose]\n-> (stamp_canvas_1: artifact multimodal) + (stamp_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human select]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (lens_region_1: selection spatial)\n-> [tool compose]\n-> (lens_request_1: instruction record)\n-> [model_1 modify]~\n-> (lens_image_1: artifact visual)\n-> [tool compose]\n-> (lens_canvas_1: artifact multimodal) + (lens_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (source_parts_1: selection spatial)*\n-> [human compose]\n-> (composite_1: artifact visual)\n-> [tool compose]\n-> (composite_1: artifact visual) + (remix_request_1: instruction record)\n-> [model_1 modify]~\n-> (remixed_sketch_1: artifact visual)\n-> [tool compose]\n-> (remixed_canvas_1: artifact multimodal) + (remixed_sketch_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(generated_sketch_1: artifact visual)\n-> [human modify]\n-> (generated_sketch_2: artifact visual)\n-> [tool compose]\n-> (redraw_request_1: instruction record)\n-> [model_1 modify]~\n-> (generated_sketch_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal)\n-> [tool extract]\n-> (semantic_canvas_1: artifact multimodal) + (history_data_1: artifact record)\n-> [tool translate]\n-> (history_data_1: artifact record) + (timeline_1: artifact visual)\n-> [human select]\n-> (history_data_1: artifact record) + (moment_1: selection numeric)\n-> [tool compose]\n-> (branch_canvas_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal)\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (focused_item_1: selection spatial)\n-> [tool extract]\n-> (semantic_canvas_1: artifact multimodal) + (focused_item_1: selection spatial) + (provenance_links_1: artifact graph)\n-> [tool translate]\n-> (provenance_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [model_2 expand]~\n-> (augmented_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(generated_sketch_1: artifact visual)\n-> [model_3 extract]\n-> (sketch_analysis_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

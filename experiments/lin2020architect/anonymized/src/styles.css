@@ -1,0 +1,64 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f6f4f0; color: #222; font-size: 14px; }
+button { font: inherit; padding: 6px 12px; border: 1px solid #ccc; border-radius: 6px; background: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: #1d6fd6; color: #fff; border-color: #1d6fd6; }
+button.danger { color: #c0392b; border-color: #e3b1ab; }
+.app header { display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e3ded5; }
+header h1 { font-size: 18px; margin: 0 16px 0 0; }
+header h1 span { font-weight: 400; color: #888; }
+header nav button { border: none; background: none; padding: 8px 14px; border-radius: 6px; }
+header nav button.on { background: #eef3fb; color: #1d6fd6; font-weight: 600; }
+.spacer { flex: 1; }
+main { padding: 18px 20px; }
+.planner, .walk, .composer { display: flex; gap: 20px; align-items: flex-start; }
+aside { width: 360px; display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.composer section { flex: 1; }
+.panel { background: #fff; border: 1px solid #e3ded5; border-radius: 10px; padding: 12px 14px; }
+.panel h2, .toolbar h2 { font-size: 14px; margin: 0 0 8px; }
+.panel h2 small { color: #888; font-weight: 400; margin-left: 6px; }
+.toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; min-height: 32px; }
+.toolbar h2 { margin: 0; }
+.hint, .muted, .dims { color: #777; font-size: 12px; }
+.plan { position: relative; box-shadow: 0 2px 12px #0002; }
+.plan canvas { position: absolute; inset: 0; }
+.plan canvas:last-of-type { cursor: crosshair; }
+.compass { position: absolute; right: -28px; top: 0; font-size: 11px; color: #888; }
+.label-chip { background: #f3f0ff; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.label-chip strong { text-transform: capitalize; font-size: 16px; }
+.label-chip p { margin: 4px 0 0; color: #555; font-size: 12px; }
+.label-chip.stale { opacity: .7; }
+.warn { color: #b26b00 !important; }
+.error { color: #c0392b; font-size: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 360px; overflow: auto; }
+.gallery.big { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); max-height: calc(100vh - 140px); }
+.card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; }
+.card img { width: 100%; height: 64px; object-fit: contain; }
+.card span { font-size: 11px; text-align: center; }
+.card small { font-size: 10px; color: #888; }
+.card.on { border-color: #1d6fd6; box-shadow: 0 0 0 2px #1d6fd633; }
+.card.nofit { opacity: .55; }
+.badge { position: absolute; top: 4px; right: 6px; background: #1d6fd6; color: #fff; border-radius: 9px; font-size: 10px; padding: 1px 6px; }
+.fields { display: flex; gap: 8px; margin-bottom: 8px; }
+.fields label { display: flex; flex-direction: column; font-size: 11px; color: #666; }
+.fields input { width: 90px; padding: 4px; }
+.row { display: flex; gap: 6px; }
+.spinner { width: 18px; height: 18px; border: 3px solid #ddd; border-top-color: #1d6fd6; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; margin-left: 10px; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.view3d { position: relative; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 12px #0002; }
+.view3d canvas { position: absolute; inset: 0; }
+.view3d canvas:last-of-type { cursor: crosshair; }
+.view3d canvas.busy { cursor: progress; }
+.status { position: absolute; left: 12px; top: 12px; background: #000a; color: #fff; padding: 6px 10px; border-radius: 6px; }
+.minimap { position: relative; }
+.minimap img, .minimap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+.log { font-size: 12px; padding-left: 18px; max-height: 200px; overflow: auto; }
+.picks { list-style: none; padding: 0; margin: 0; max-height: 260px; overflow: auto; }
+.picks li { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 12px; }
+.picks img { width: 32px; height: 24px; object-fit: contain; }
+.picks span { flex: 1; }
+.picks .x { padding: 0 7px; }
+textarea { width: 100%; font: inherit; padding: 6px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 8px; }
+.preview { width: 100%; border-radius: 6px; margin-bottom: 6px; }
+.notes { font-size: 12px; color: #555; padding-left: 18px; }

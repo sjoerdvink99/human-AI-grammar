@@ -1,0 +1,71 @@
+{
+  "name": "System X",
+  "goal": "Database preparation, example-based query construction, graph retrieval and node alignment, visual result inspection, constraint-based filtering, and approximate pattern search.",
+  "description": "tool is an interactive visual analytics system for searching graph databases using subgraph patterns selected from example graphs. It uses graph neural networks to retrieve matching graphs and identify corresponding nodes, allowing users to inspect, compare, and refine the results visually. Actors: model_1 = graph neural network for subgraph matching using a GraphSAGE backbone; model_2 = graph neural network for node alignment using a GraphSAGE backbone and cross-graph attention; tool = client-server graph processing and visual analytics software.",
+  "processes": [
+    {
+      "name": "Prepare graph database",
+      "description": "Before interactive searching, tool uses the graph neural networks underlying model_1 and model_2 to precompute embeddings for the database graphs. It also prepares a visual overview of graph statistics and structural similarities to support browsing and example selection.",
+      "rawExpression": "(graph_database_1: artifact graph)*\n-> [model_1 translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)*\n-> [tool translate]\n-> (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)* + (database_overview_1: artifact visual)"
+    },
+    {
+      "name": "Construct example-based query",
+      "description": "The user explores the database overview and selects a graph to work with. They brush a region of the graph to select nodes, and tool extracts the corresponding subgraph, including its topology and node attributes, as a search pattern.",
+      "rawExpression": "(graph_database_1: artifact graph)* + (database_overview_1: artifact visual)\n-> [human select]\n-> (source_graph_1: artifact graph)\n-> [human select]\n-> (source_graph_1: artifact graph) + (query_region_1: selection spatial)\n-> [tool extract]\n-> (query_graph_1: instruction graph)"
+    },
+    {
+      "name": "Retrieve and visualize matching graphs",
+      "description": "When the user submits a graph pattern, model_1 searches the database using learned graph representations to retrieve graphs predicted to contain it. model_2 calculates node correspondence scores, tool resolves conflicting assignments, and the interface displays matching graphs with highlighted nodes and visual summaries of their distribution.",
+      "rawExpression": "(query_graph_1: instruction graph) + (graph_database_1: artifact graph)* + (match_embeddings_1: artifact numeric)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_2 match]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (alignment_scores_1: artifact tabular)\n-> [tool assign]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular) + (results_view_1: artifact visual) + (result_distribution_1: artifact visual)"
+    },
+    {
+      "name": "Inspect and compare a match",
+      "description": "After the matching results appear, the user selects a returned graph for closer inspection. tool displays the query and selected graph side by side, highlighting corresponding nodes so the user can verify and interpret the match.",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (node_correspondences_1: artifact tabular) + (results_view_1: artifact visual)\n-> [human select]\n-> (query_graph_1: instruction graph) + (selected_match_1: artifact graph) + (node_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (comparison_view_1: artifact visual)"
+    },
+    {
+      "name": "Refine results with constraints",
+      "description": "After inspecting the results, the user specifies additional constraints, such as required node attributes or graph categories. tool filters the returned matches against these constraints and updates the displayed results.",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (results_view_1: artifact visual)\n-> [human specify]\n-> (attribute_constraints_1: instruction record) + (matching_graphs_1: artifact graph)*\n-> [tool select]\n-> (filtered_matches_1: artifact graph)*\n-> [tool translate]\n-> (filtered_results_view_1: artifact visual)"
+    },
+    {
+      "name": "Retrieve approximate pattern matches",
+      "description": "When the user enables approximate search, tool removes a low-degree node and its edges from the query pattern, then uses model_1 to retrieve additional matching graphs. It repeatedly removes another low-degree node and accumulates new matches until the configured maximum number of steps is reached or the perturbed query becomes disconnected.",
+      "rawExpression": "(query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (query_graph_1: instruction graph) + (matching_graphs_1: artifact graph)* + (approximate_mode_1: instruction categorical) + (match_embeddings_1: artifact numeric)*\n-> [tool modify]\n-> (perturbed_query_1: instruction graph) + (matching_graphs_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (perturbed_query_1: instruction graph) + (matching_graphs_1: artifact graph)* + (additional_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool compose]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool modify]\n-> (perturbed_query_2: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [model_1 match]\n-> (perturbed_query_2: instruction graph) + (approximate_matches_1: artifact graph)* + (new_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*\n-> [tool compose]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (match_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Visualize approximate search results",
+      "description": "After approximate retrieval finishes, model_2 computes node correspondences for the retrieved graphs using the query patterns. tool resolves the predicted assignments and displays the additional matches for visual exploration.",
+      "rawExpression": "(perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (alignment_embeddings_1: artifact numeric)*\n-> [model_2 match]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (approximate_alignment_scores_1: artifact tabular)\n-> [tool assign]\n-> (perturbed_query_1: instruction graph) + (approximate_matches_1: artifact graph)* + (approximate_correspondences_1: artifact tabular)\n-> [tool translate]\n-> (approximate_results_view_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "graph_database": "the collection of graphs to search",
+    "match_embeddings": "precomputed vectors of each graph's neighborhoods used for subgraph matching",
+    "alignment_embeddings": "precomputed node vectors used to align nodes across graphs",
+    "database_overview": "a visual summary of graph statistics and structural similarity",
+    "source_graph": "the example graph the user picks to build a query from",
+    "query_region": "the nodes the user brushes in the example graph",
+    "query_graph": "the subgraph pattern to search for, with topology and node attributes",
+    "matching_graphs": "database graphs predicted to contain the query pattern",
+    "alignment_scores": "predicted correspondence scores between query nodes and nodes of each match",
+    "node_correspondences": "the resolved one-to-one mapping from query nodes to matched nodes",
+    "results_view": "the matching graphs shown with corresponding nodes highlighted",
+    "result_distribution": "charts summarizing how the matches are distributed",
+    "selected_match": "the returned graph the user picks to inspect",
+    "comparison_view": "the query and selected match shown side by side",
+    "attribute_constraints": "required node attributes or graph categories",
+    "filtered_matches": "the matches that satisfy the constraints",
+    "filtered_results_view": "the updated display of filtered matches",
+    "approximate_mode": "the setting that turns on approximate search",
+    "perturbed_query": "the query pattern with a low-degree node removed",
+    "additional_matches": "graphs retrieved with the perturbed query",
+    "approximate_matches": "the accumulated matches from all perturbed queries",
+    "new_matches": "graphs newly retrieved at a further perturbation step",
+    "approximate_alignment_scores": "node correspondence scores for the approximate matches",
+    "approximate_correspondences": "resolved node mappings for the approximate matches",
+    "approximate_results_view": "the display of approximate matches"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate, explore, cluster, combine and export model-sampled melodies (implemented from design.json)",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check public/app.js && node --check public/explorer.js && node --check public/views.js && node --check public/shared/music.js"
+  },
+  "engines": { "node": ">=20" }
+}

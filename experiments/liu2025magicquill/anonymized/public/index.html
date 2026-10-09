@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — point-and-edit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <nav class="modes" role="tablist">
+      <button data-mode="edit" class="active" title="Processes 1 and 2">Edit with prompt</button>
+      <button data-mode="remove" title="Process 3">Remove object</button>
+    </nav>
+    <div class="spacer"></div>
+    <label class="btn">Load image<input id="file" type="file" accept="image/*" hidden /></label>
+    <button id="sample" class="btn">Sample image</button>
+  </header>
+
+  <main>
+    <!-- left: [human specify] — r2/r10 points are placed on the canvas, r3/r11 in this form -->
+    <aside class="left">
+      <section>
+        <h2>1 · Mark the object</h2>
+        <p class="hint">Click on the object to <b class="pos">include</b> it. Shift-click (or right-click) to mark a part to <b class="neg">exclude</b>.</p>
+        <div class="row"><span id="pointCount">0 points</span><button id="clearPoints" class="link">Clear</button></div>
+      </section>
+
+      <form id="editForm" class="request">
+        <h2>2 · Edit request</h2>
+        <label>Action
+          <div class="seg" id="actionSeg">
+            <button type="button" data-action="replace" class="active">Replace</button>
+            <button type="button" data-action="restyle">Restyle</button>
+            <button type="button" data-action="recolor">Recolor</button>
+          </div>
+        </label>
+        <label>Change to
+          <input id="change" type="text" maxlength="200" placeholder="e.g. a blue ceramic vase" />
+        </label>
+        <label>Mask growth <output id="dilOut">8 px</output>
+          <input id="dilation" type="range" min="0" max="40" value="8" />
+        </label>
+        <button id="runEdit" class="primary" type="submit">Generate edit</button>
+      </form>
+
+      <form id="removeForm" class="request" hidden>
+        <h2>2 · Removal request</h2>
+        <label>Background hint <small>(optional)</small>
+          <input id="bgHint" type="text" maxlength="200" placeholder="e.g. grass, brick wall" />
+        </label>
+        <label>Mask growth <output id="dilOut2">10 px</output>
+          <input id="dilation2" type="range" min="0" max="40" value="10" />
+        </label>
+        <button id="runRemove" class="primary" type="submit">Remove object</button>
+      </form>
+      <p id="error" class="error" hidden></p>
+    </aside>
+
+    <section class="center">
+      <div class="stage" id="stage">
+        <canvas id="imageCanvas"></canvas>
+        <canvas id="overlay"></canvas>
+        <div class="empty" id="empty">Load an image or use the sample to start.</div>
+      </div>
+      <div class="viewopts">
+        <label><input type="checkbox" id="showMask" checked /> show mask</label>
+        <label><input type="checkbox" id="showBox" checked /> show region</label>
+        <span id="dims"></span>
+      </div>
+    </section>
+
+    <aside class="right">
+      <section>
+        <h2>Pipeline</h2>
+        <ol id="steps" class="steps"></ol>
+      </section>
+
+      <!-- r4: instruction language; editable → process 2 -->
+      <section id="promptBox" hidden>
+        <h2>Edit prompt <small id="promptVer"></small></h2>
+        <textarea id="prompt" rows="6"></textarea>
+        <div class="row">
+          <button id="repaintEdited" class="btn">Repaint with edited prompt</button>
+          <button id="resetPrompt" class="link">Restore generated</button>
+        </div>
+      </section>
+
+      <!-- r1_1 + r1_2 / r9* / r15: [human select] -->
+      <section id="compareBox" hidden>
+        <h2>Compare &amp; keep</h2>
+        <div id="candidates" class="candidates"></div>
+        <button id="repaintAgain" class="link">Repaint again (same inputs)</button>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    <h2>Versions</h2>
+    <div id="history" class="history"></div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

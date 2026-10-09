@@ -1,0 +1,90 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_1: artifact language)\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language)\n-> [tool compose]\n-> (text_1: artifact language) + (argument_1: selection language) + (aspect_prompt_1: instruction language)\n-> [model generate]~\n-> (text_1: artifact language) + (argument_1: selection language) + (aspects_1: artifact language)*\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)*\n-> [tool compose]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (discussion_prompts_1: instruction language)*\n-> [model generate]~\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (discussion_points_1: artifact language)*\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (selected_discussion_points_1: selection language)*\n-> [tool compose]\n-> (text_1: artifact language) + (outline_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_1: artifact language) + (outline_1: artifact graph)\n-> [human modify]\n-> (text_2: artifact language) + (outline_1: artifact graph)\n-> [human select]\n-> (text_2: artifact language) + (outline_1: artifact graph) + (user_goal_1: selection language)\n-> [tool compose]\n-> (text_2: artifact language) + (outline_2: artifact graph)\n-> [human modify]\n-> (text_2: artifact language) + (outline_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph)\n-> [human modify]\n-> (outline_4: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_blocks_1: artifact language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human modify]\n-> (outline_5: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_5: artifact graph) + (revised_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_5: artifact graph) + (revised_draft_blocks_1: artifact language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (elaboration_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (elaboration_aspects_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (elaboration_discussion_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (elaboration_discussion_points_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (selected_elaboration_points_1: selection language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (counterargument_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (counterarguments_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (selected_counterarguments_1: selection language)*\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_1: artifact language) + (counterargument_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_6: artifact graph) + (draft_1: artifact language) + (counterargument_drafts_1: artifact language)*\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language)\n-> [tool compose]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_prompt_1: instruction language)\n-> [model evaluate]~\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (logical_fallacies_1: evaluation language)*\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (selected_fallacies_1: selection language)*\n-> [tool compose]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_revision_prompt_1: instruction language)\n-> [model modify]~\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_revisions_1: artifact language)*\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (selected_fallacy_revision_1: selection language)\n-> [tool modify]\n-> (draft_3: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (evidence_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (evidence_suggestions_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (selected_evidence_1: selection language)*\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_1: artifact language) + (evidence_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_7: artifact graph) + (draft_1: artifact language) + (evidence_drafts_1: artifact language)*\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_4: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (parent_focus_1: selection language)\n-> [human modify]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (parent_focus_1: selection language)\n-> [tool extract]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)*\n-> [human select]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record)\n-> [tool compose]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependency_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (replacement_topics_1: artifact language)*\n-> [human select]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (replacement_topic_1: selection language)\n-> [tool modify]\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record)\n-> [tool compose]\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependency_draft_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependent_draft_1: artifact language)\n-> [tool modify]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (direct_edit_focus_1: selection language)\n-> [human modify]\n-> (draft_5: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (alternative_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (alternative_drafts_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (selected_alternative_1: selection language)\n-> [tool modify]\n-> (outline_1: artifact graph) + (draft_6: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language)\n-> [tool extract]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)\n-> [human specify]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language) + (refinement_instruction_1: instruction language)\n-> [tool compose]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language) + (refinement_prompt_1: instruction language)\n-> [model modify]~\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (accepted_refinement_1: selection language)\n-> [tool modify]\n-> (draft_7: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (text_focus_1: selection language)\n-> [tool match]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (text_focus_1: selection language) + (corresponding_node_1: selection record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (outline_focus_1: selection record)\n-> [tool match]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (outline_focus_1: selection record) + (corresponding_text_1: selection language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

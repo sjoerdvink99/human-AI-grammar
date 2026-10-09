@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — Plan Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Plan Studio <small>System X</small></h1>
+  <div class="header-actions">
+    <button id="saveSession" class="ghost">Save session</button>
+    <label class="ghost button">Load session<input type="file" id="loadSession" accept="application/json" hidden></label>
+  </div>
+</header>
+
+<main>
+  <!-- LEFT: r1 brief, r2 mood board, r12 idea, r14 program -->
+  <section class="col" id="left">
+    <div class="card">
+      <h2>Design brief <span class="tag" id="briefVersion">r1_1</span></h2>
+      <form id="briefForm" class="grid-form">
+        <label class="wide">Title<input name="title"></label>
+        <label>Occupants<input name="occupants" type="number" min="1" max="20"></label>
+        <label>Style<input name="style" placeholder="e.g. warm minimal"></label>
+        <label>Site width (m)<input name="siteWidth" type="number" min="5" max="100" step="0.5"></label>
+        <label>Site depth (m)<input name="siteDepth" type="number" min="5" max="100" step="0.5"></label>
+        <label class="wide">Rooms (comma separated)<input name="rooms"></label>
+        <label class="wide">Budget<input name="budget"></label>
+        <label class="wide">Notes<textarea name="notes" rows="2"></textarea></label>
+      </form>
+      <div class="actions">
+        <button id="expandBrief" title="P1 · [model_6 expand]">Expand brief ✨</button>
+        <button id="moodBoard" title="P2 · [model_7 generate]">Mood board ✨</button>
+      </div>
+      <div id="briefProposal" class="proposal" hidden></div>
+    </div>
+
+    <div class="card" id="moodCard" hidden>
+      <h2>Mood board <span class="tag">r2*</span></h2>
+      <div id="moodGallery" class="gallery"></div>
+    </div>
+
+    <div class="card">
+      <h2>Idea → program</h2>
+      <label>Your idea <span class="tag">r12</span>
+        <textarea id="idea" rows="3" placeholder="e.g. A calm home for a couple who cook a lot and host friends, with a garden view from every room"></textarea>
+      </label>
+      <div class="actions"><button id="writeProgram" title="P5 · [tool compose] → [model_6 generate]">Write program ✨</button></div>
+      <div id="programBox" hidden>
+        <h3>Spatial program <span class="tag" id="programVersion">r14_1</span></h3>
+        <div id="program" class="prose"></div>
+        <div class="actions">
+          <button id="planFromProgram" title="P6 · translate → match → compose → assign → zone → furnish → compose">Plan from program ✨</button>
+          <button id="sketchForProgram" title="P7 · draw a footprint, then zone and furnish it from the program" disabled>Sketch footprint for program</button>
+        </div>
+        <div id="matchesBox" hidden>
+          <h3>Matched precedents <span class="tag">r16*</span></h3>
+          <ul id="matches" class="matches"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRE: canvas (r3 footprint, r8 plan) -->
+  <section class="col" id="centre">
+    <div class="card canvas-card">
+      <div class="toolbar">
+        <div class="seg">
+          <button data-mode="draw" class="mode">✏️ Draw footprint</button>
+          <button data-mode="edit" class="mode">✋ Edit plan</button>
+        </div>
+        <button id="clearFootprint" class="ghost">Clear sketch</button>
+        <span class="spacer"></span>
+        <button id="genFromBrief" title="P3 · [model_1 extract] → [model_2 assign] → [model_3 generate] → [model_4 generate] → [tool compose]">Plan from brief + sketch ✨</button>
+        <button id="genFromProgramSketch" title="P7" disabled>Plan from program + sketch ✨</button>
+      </div>
+      <div id="hint" class="hint"></div>
+      <div id="canvasWrap"><svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div class="versions"><span>Plans:</span><div id="planVersions"></div></div>
+    </div>
+    <div class="card">
+      <h2>Pipeline</h2>
+      <ol id="pipeline" class="pipeline"><li class="muted">No steps run yet.</li></ol>
+    </div>
+  </section>
+
+  <!-- RIGHT: r4 features, r5 typology, r9 targets, r11 description, r20 report -->
+  <section class="col" id="right">
+    <div class="card">
+      <h2>Analysis</h2>
+      <div id="typology" class="typology muted">No typology yet</div>
+      <div id="features" class="features"></div>
+      <div id="targets" class="targets"></div>
+    </div>
+    <div class="card">
+      <h2>Description <span class="tag" id="descVersion">—</span></h2>
+      <div class="actions">
+        <button id="describe" title="P4 · extract → assign → translate → compose → [model_6 generate]">Describe plan ✨</button>
+        <button id="regenerate" title="P10 · discard the description, then rerun the description pipeline" disabled>Discard &amp; regenerate ✨</button>
+      </div>
+      <textarea id="description" rows="14" placeholder="Generate a description of the current plan, then edit it freely." disabled></textarea>
+      <div class="row-between">
+        <small id="descStatus" class="muted"></small>
+        <select id="descHistory" hidden></select>
+      </div>
+      <div class="actions"><button id="exportReport" title="P11 · [tool execute]" disabled>Export report ⬇</button></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "name": "System X",
+  "goal": "Template network configuration and training, evolutionary candidate search, visual inspection and steering, template modification, and final architecture selection.",
+  "description": "tool is a visual analytics system for human-in-the-loop one-shot neural architecture search. Users design and train a template neural network, inspect candidate architectures and their performance, and steer an evolutionary search by restricting the search space or editing network components. Actors: tool = visual analytics system with one-shot evolutionary neural architecture search.",
+  "processes": [
+    {
+      "name": "Configure and train template network",
+      "description": "The user chooses a dataset, loads a corresponding template neural network, and edits its cells, nodes, or operations in the network editor view. tool trains the template with shared parameters and displays training loss, allowing the user to decide when to stop training.",
+      "rawExpression": "(datasets_1: artifact tabular)*\n-> [human select]\n-> (dataset_1: artifact tabular)\n-> [tool select]\n-> (dataset_1: artifact tabular) + (template_1: artifact graph)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph)\n-> [tool train]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (training_loss_1: evaluation numeric)"
+    },
+    {
+      "name": "Evolutionary architecture search",
+      "description": "After template training, tool samples candidate networks using masks over the shared-weight template and evaluates their validation accuracy. It updates path fitness scores, retains strong candidates, and produces new candidates through parent selection, crossover, and mutation. These iterations repeat until the user pauses or stops the search.",
+      "rawExpression": "(dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric)\n-> [tool generate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (candidate_masks_1: artifact numeric)*\n-> [tool translate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)*\n-> [tool evaluate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)*\n-> [tool evaluate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)* + (path_fitness_1: evaluation numeric)*\n-> [tool select]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (parents_1: selection graph)* + (path_fitness_1: evaluation numeric)*\n-> [tool compose]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (child_masks_1: artifact numeric)*\n-> [tool modify]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (child_masks_2: artifact numeric)*\n-> [tool translate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (offspring_1: artifact graph)*\n-> [tool compose]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)*"
+    },
+    {
+      "name": "Visualize and inspect candidate architectures",
+      "description": "tool samples architectures from the template, computes their graph edit distances, and projects them into a two-dimensional search-space scatterplot using t-SNE. Evaluated candidates are colored by accuracy. When the user hovers over a candidate, the corresponding network components are highlighted in the network editor view.",
+      "rawExpression": "(template_2: artifact graph) + (validation_scores_1: evaluation numeric)*\n-> [tool generate]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)*\n-> [tool match]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)* + (distance_matrix_1: artifact tabular)\n-> [tool translate]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)* + (search_positions_1: artifact spatial)\n-> [tool compose]\n-> (template_2: artifact graph) + (sampled_architectures_1: artifact graph)* + (search_view_1: artifact visual)\n-> [human select]\n-> (template_2: artifact graph) + (search_view_1: artifact visual) + (focused_candidate_1: selection graph)\n-> [tool translate]\n-> (search_view_1: artifact visual) + (template_overlay_1: artifact visual)"
+    },
+    {
+      "name": "Steer search through spatial selection",
+      "description": "After inspecting the search-space visualization, the user selects a region containing architectures of interest. tool restricts subsequent candidate sampling to that region, allowing the user to investigate a particular architectural subspace through further search iterations.",
+      "rawExpression": "(search_view_1: artifact visual) + (sampled_architectures_1: artifact graph)*\n-> [human select]\n-> (search_view_1: artifact visual) + (sampled_architectures_1: artifact graph)* + (search_region_1: selection spatial)\n-> [tool select]\n-> (search_region_1: selection spatial) + (region_candidates_1: selection graph)*\n-> [tool generate]\n-> (search_region_1: selection spatial) + (region_candidates_1: selection graph)* + (candidate_masks_2: artifact numeric)*\n-> [tool translate]\n-> (focused_candidates_1: artifact graph)*"
+    },
+    {
+      "name": "Edit template using search feedback",
+      "description": "During the search, tool displays the fitness and occurrence frequency of operation paths in the template. The user inspects these scores, identifies components to change, and adds, removes, or fixes nodes and operations in the network editor view to alter the subsequent search space.",
+      "rawExpression": "(template_2: artifact graph) + (population_1: artifact graph)* + (path_fitness_1: evaluation numeric)*\n-> [tool extract]\n-> (template_2: artifact graph) + (path_fitness_1: evaluation numeric)* + (path_frequency_1: artifact numeric)\n-> [human select]\n-> (template_2: artifact graph) + (path_fitness_1: evaluation numeric)* + (path_frequency_1: artifact numeric) + (selected_paths_1: selection graph)*\n-> [human modify]\n-> (template_3: artifact graph)"
+    },
+    {
+      "name": "Select final neural network",
+      "description": "When the user decides that sufficient search iterations have been completed, they stop the search. tool selects a high-validation-accuracy candidate from the evaluated population as the final neural network architecture, which can then be evaluated.",
+      "rawExpression": "(population_1: artifact graph)* + (validation_scores_1: evaluation numeric)*\n-> [human specify]\n-> (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)* + (search_stop_1: instruction categorical)\n-> [tool select]\n-> (final_architecture_1: artifact graph)\n-> [tool evaluate]\n-> (final_architecture_1: artifact graph) + (final_accuracy_1: evaluation numeric)"
+    }
+  ],
+  "representations": {
+    "datasets": "the available training datasets",
+    "dataset": "the dataset the user chooses to search an architecture for",
+    "template": "a template network of cells, nodes and candidate operations",
+    "weights": "shared parameters trained once for the whole template",
+    "training_loss": "the template's loss over training time",
+    "candidate_masks": "binary masks choosing one sub-network of the template",
+    "population": "the current set of candidate networks",
+    "validation_scores": "the validation accuracy of each candidate network",
+    "path_fitness": "a score for each operation path based on candidates using it",
+    "elite_candidates": "the best candidates kept for the next generation",
+    "parents": "candidates chosen to produce offspring",
+    "child_masks": "masks made by combining parent masks, then mutated",
+    "offspring": "new candidate networks built from the child masks",
+    "sampled_architectures": "architectures sampled from the template for the overview",
+    "distance_matrix": "pairwise graph edit distances between sampled architectures",
+    "search_positions": "2D positions of the architectures from dimensionality reduction",
+    "search_view": "a scatterplot of the search space colored by accuracy",
+    "focused_candidate": "the candidate the user hovers over",
+    "template_overlay": "the template with the hovered candidate's components highlighted",
+    "search_region": "the area of the scatterplot the user selects",
+    "region_candidates": "architectures lying in the selected area",
+    "focused_candidates": "new candidates sampled only from the selected area",
+    "path_frequency": "how often each operation path occurs in the population",
+    "selected_paths": "operation paths the user picks to change",
+    "search_stop": "the user's command to stop searching",
+    "final_architecture": "the best-scoring network chosen as the result",
+    "final_accuracy": "the evaluated accuracy of the final network"
+  },
+  "references": [],
+  "images": []
+}

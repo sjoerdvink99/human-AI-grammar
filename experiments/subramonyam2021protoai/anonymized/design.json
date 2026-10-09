@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact record)* + (r2_1: artifact tabular)\n-> [human select]\n-> (r3_1: selection categorical) + (r2_1: artifact tabular)\n-> [human specify]\n-> (r3_1: selection categorical) + (r2_1: artifact tabular) + (r4_1: instruction record)\n-> [model evaluate]\n-> (r5_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact tabular)\n-> [human select]\n-> (r5_1: artifact tabular) + (r6_1: selection record)\n-> [human compose]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact tabular) + (r7_1: artifact spatial)\n-> [tool translate]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial) + (r8_1: artifact visual)*\n-> [tool assign]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial) + (r8_1: artifact visual)* + (r9_1: label tabular)\n-> [human evaluate]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial) + (r10_1: evaluation language)\n-> [human specify]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial) + (r11_1: instruction record)\n-> [tool execute]\n-> (r5_2: artifact tabular) + (r7_1: artifact spatial) + (r11_1: instruction record)\n-> [human modify]\n-> (r5_1: artifact tabular) + (r7_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact tabular)\n-> [human specify]\n-> (r2_1: artifact tabular) + (r12_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

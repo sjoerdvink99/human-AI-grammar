@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — explore, search, label</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X</h1>
+    <div id="dataset"></div>
+    <div id="job"></div>
+  </header>
+  <main>
+    <section id="left">
+      <div class="card" id="map-card"></div>
+      <div class="card" id="table-card"></div>
+    </section>
+    <section id="right">
+      <nav id="tabs">
+        <button data-tab="search">2 · Similarity search</button>
+        <button data-tab="label">3 · Assisted labeling</button>
+      </nav>
+      <div id="panel"></div>
+    </section>
+  </main>
+  <div id="tooltip" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

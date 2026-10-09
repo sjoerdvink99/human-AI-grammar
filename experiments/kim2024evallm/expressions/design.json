@@ -1,0 +1,85 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)*\n-> [human specify]\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record)\n-> [tool_1 compose]\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record) + (generation_prompts_1: instruction record)*\n-> [model_1 generate]~\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record) + (outputs_1: artifact language)*\n-> [tool_1 compose]\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record) + (outputs_1: artifact language)* + (evaluation_prompts_1: instruction record)*\n-> [model_2 evaluate]~\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record) + (outputs_1: artifact language)* + (evaluations_1: evaluation record)*\n-> [tool_1 evaluate]\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record) + (outputs_1: artifact language)* + (evaluations_1: evaluation record)* + (comparisons_1: evaluation record)* + (performance_overview_1: evaluation numeric)*\n-> [human modify]\n-> (task_1: instruction language) + (sampled_inputs_1: artifact language)* + (criteria_1: instruction record)* + (prompt_templates_1: instruction record)* + (evaluation_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_inputs_1: artifact language)*\n-> [human select]\n-> (sampled_inputs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_inputs_1: artifact language)*\n-> [model_3 translate]\n-> (dataset_inputs_1: artifact language)* + (input_embeddings_1: artifact numeric)*\n-> [tool_2 assign]\n-> (dataset_inputs_1: artifact language)* + (input_embeddings_1: artifact numeric)* + (input_clusters_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_inputs_1: artifact language)* + (input_clusters_1: label categorical)*\n-> [tool_1 select]\n-> (sampled_inputs_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language)\n-> [human specify]\n-> (task_1: instruction language) + (criteria_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (dictionary_criteria_1: instruction record)*\n-> [human select]\n-> (task_1: instruction language) + (selected_dictionary_criteria_1: instruction record)*\n-> [human modify]\n-> (task_1: instruction language) + (criteria_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (criteria_1: instruction record)*\n-> [tool_1 compose]\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (review_prompts_1: instruction record)*\n-> [model_2 generate]~\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (revision_suggestions_1: instruction record)*\n-> [human select]\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (selected_revisions_1: instruction record)*\n-> [human modify]\n-> (task_1: instruction language) + (criteria_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outputs_1: artifact language)* + (evaluations_1: evaluation record)* + (comparisons_1: evaluation record)*\n-> [human select]\n-> (outputs_1: artifact language)* + (selected_evaluation_1: evaluation record)\n-> [tool_1 extract]\n-> (outputs_1: artifact language)* + (selected_evaluation_1: evaluation record) + (evaluation_explanation_1: evaluation language) + (evaluation_scores_1: evaluation numeric)* + (evidence_fragments_1: selection language)*\n-> [tool_1 translate]\n-> (evaluation_explanation_1: evaluation language) + (evaluation_scores_1: evaluation numeric)* + (highlighted_outputs_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (sampled_inputs_1: artifact language)* + (outputs_1: artifact language)* + (criteria_1: instruction record)*\n-> [human select]\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (validation_samples_1: artifact record)*\n-> [human evaluate]\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (validation_samples_1: artifact record)* + (ground_truth_judgments_1: evaluation categorical)*\n-> [tool_1 compose]\n-> (validation_samples_1: artifact record)* + (ground_truth_judgments_1: evaluation categorical)* + (validation_prompts_1: instruction record)*\n-> [model_2 evaluate]~\n-> (validation_samples_1: artifact record)* + (ground_truth_judgments_1: evaluation categorical)* + (validation_evaluations_1: evaluation record)*\n-> [tool_1 evaluate]\n-> (validation_accuracy_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (prompt_templates_1: instruction record)* + (criteria_1: instruction record)* + (dataset_inputs_1: artifact language)* + (input_clusters_1: label categorical)*\n-> [human specify]\n-> (task_1: instruction language) + (prompt_templates_1: instruction record)* + (criteria_1: instruction record)* + (dataset_inputs_1: artifact language)* + (input_clusters_1: label categorical)* + (experiment_settings_1: instruction record)\n-> [tool_1 select]\n-> (task_1: instruction language) + (prompt_templates_1: instruction record)* + (criteria_1: instruction record)* + (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)*\n-> [tool_1 compose]\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)* + (experiment_generation_prompts_1: instruction record)*\n-> [model_1 generate]~\n-> (task_1: instruction language) + (criteria_1: instruction record)* + (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)*\n-> [tool_1 compose]\n-> (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluation_prompts_1: instruction record)*\n-> [model_2 evaluate]~\n-> (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluation_prompts_1: instruction record)* + (experiment_evaluations_1: evaluation record)*\n-> [tool_1 evaluate]\n-> (experiment_settings_1: instruction record) + (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluation_prompts_1: instruction record)* + (experiment_evaluations_1: evaluation record)* + (experiment_comparisons_1: evaluation record)* + (experiment_performance_1: evaluation numeric)* + (test_retest_reliability_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (experiment_comparisons_1: evaluation record)* + (experiment_performance_1: evaluation numeric)* + (test_retest_reliability_1: evaluation numeric)* + (experiment_overview_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(experiment_settings_1: instruction record) + (experiment_evaluation_prompts_1: instruction record)* + (experiment_evaluations_1: evaluation record)*\n-> [model_4 evaluate]~\n-> (experiment_evaluations_1: evaluation record)* + (alternative_evaluations_1: evaluation record)*\n-> [tool_1 evaluate]\n-> (experiment_evaluations_1: evaluation record)* + (alternative_evaluations_1: evaluation record)* + (inter_rater_comparisons_1: evaluation record)* + (inter_rater_reliability_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (inter_rater_comparisons_1: evaluation record)* + (inter_rater_reliability_1: evaluation numeric)* + (inter_rater_overview_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluations_1: evaluation record)* + (experiment_comparisons_1: evaluation record)* + (experiment_overview_1: artifact visual)\n-> [human select]\n-> (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluations_1: evaluation record)* + (experiment_comparisons_1: evaluation record)* + (experiment_filter_1: selection record)\n-> [tool_1 select]\n-> (filtered_experiment_samples_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluations_1: evaluation record)* + (alternative_evaluations_1: evaluation record)* + (inter_rater_comparisons_1: evaluation record)* + (inter_rater_overview_1: artifact visual)\n-> [human select]\n-> (experiment_inputs_1: artifact language)* + (experiment_outputs_1: artifact language)* + (experiment_evaluations_1: evaluation record)* + (alternative_evaluations_1: evaluation record)* + (inter_rater_comparisons_1: evaluation record)* + (agreement_filter_1: selection record)\n-> [tool_1 select]\n-> (filtered_agreement_samples_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_templates_1: instruction record)* + (criteria_1: instruction record)* + (comparisons_1: evaluation record)*\n-> [tool_1 compose]\n-> (evaluation_sessions_1: artifact record)*\n-> [tool_1 translate]\n-> (evaluation_sessions_1: artifact record)* + (evaluation_history_1: artifact visual)\n-> [human select]\n-> (evaluation_sessions_1: artifact record)* + (historical_item_1: selection record)\n-> [tool_1 extract]\n-> (historical_definition_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language) + (uploaded_inputs_1: artifact language)* + (uploaded_outputs_1: artifact language)* + (criteria_1: instruction record)*\n-> [tool_1 compose]\n-> (uploaded_inputs_1: artifact language)* + (uploaded_outputs_1: artifact language)* + (uploaded_evaluation_prompts_1: instruction record)*\n-> [model_2 evaluate]~\n-> (uploaded_inputs_1: artifact language)* + (uploaded_outputs_1: artifact language)* + (uploaded_evaluations_1: evaluation record)*\n-> [tool_1 evaluate]\n-> (uploaded_evaluations_1: evaluation record)* + (uploaded_comparisons_1: evaluation record)* + (uploaded_performance_1: evaluation numeric)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

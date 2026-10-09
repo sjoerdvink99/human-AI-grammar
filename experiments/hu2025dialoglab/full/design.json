@@ -1,0 +1,89 @@
+{
+  "name": "System X",
+  "goal": "Designer-facing workflow covering scene and conversation authoring, real-time simulation with real or simulated human participants, verification, and iterative refinement.",
+  "description": "the system is a visual toolkit for designing, simulating, and verifying multi-party conversations involving humans and AI agents. Designers configure conversational scenes, participant behaviors, and dialogue flows, test scripted and spontaneous interactions, and inspect conversation analytics to refine their designs. Actors: model = language model; tool_1 = visual conversation editor and prompt composer; tool_2 = rule-based multi-agent conversation orchestrator; tool_3 = speech synthesis APIs; tool_4 = conversation analytics and visualization tool.",
+  "processes": [
+    {
+      "name": "Author scenes and conversation flow",
+      "description": "The creator selects avatars and shared content, arranges participants into scenes and parties, and configures personas and turn-taking rules. They connect scenes as conversation snippets, specify dialogue settings, and the system automatically composes conversation prompts from these configurations.",
+      "rawExpression": "(available_avatars_1: artifact visual)* + (available_content_1: artifact visual)*\n-> [human select]\n-> (selected_avatars_1: selection visual)* + (selected_content_1: selection visual)*\n-> [human compose]\n-> (scene_1: artifact spatial)\n-> [human specify]\n-> (scene_1: artifact spatial) + (agent_settings_1: instruction record)* + (party_settings_1: instruction record)*\n-> [human modify]\n-> (scene_2: artifact spatial) + (agent_settings_1: instruction record)* + (party_settings_1: instruction record)*\n-> [human compose]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph)\n-> [human specify]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph) + (snippet_settings_1: instruction record)*\n-> [tool_1 compose]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph) + (snippet_settings_1: instruction record)* + (conversation_prompts_1: instruction language)*\n-> [tool_1 compose]\n-> (conversation_design_1: artifact record)"
+    },
+    {
+      "name": "Simulate group dialogue",
+      "description": "When the creator previews an authored conversation, the conversation manager schedules speaking turns and assembles contextual prompts from agent personas, dialogue history, and interaction rules. The language model generates each agent's response, speech synthesis produces audio, and the conversation continues until the configured snippets finish or testing stops.",
+      "rawExpression": "(conversation_design_1: artifact record)\n-> [tool_2 execute]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (turn_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (agent_message_1: artifact language)\n-> [tool_3 translate]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (agent_message_1: artifact language) + (speech_1: artifact audio)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "Participate as the real human",
+      "description": "During a real-human preview, the creator plays the human participant by entering a response when that participant's turn approaches. the system inserts the message into the ongoing conversation, and the creator can contribute again at subsequent human turns until the preview ends.",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (human_message_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "Human-controlled agent intervention",
+      "description": "While testing in a human-controlled mode, the creator chooses an intervention intent such as a topic shift or question, reviews AI-generated candidate messages, and approves one for insertion. The selected message triggers an impromptu phase in which the simulated human agent influences the conversation for multiple turns before the scripted flow resumes.",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (intervention_intent_1: instruction categorical)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (intervention_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (candidate_messages_1: artifact language)*\n-> [human select]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (chosen_message_1: selection language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record) + (impromptu_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record) + (impromptu_reply_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record)"
+    },
+    {
+      "name": "Autonomous human-agent intervention",
+      "description": "In an autonomous mode, the creator configures the simulated human agent to introduce spontaneous contributions according to fixed or random rules. The system selects intervention types, generates contextual messages, and inserts them without further human approval, repeating as configured until the simulation ends.",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record)\n-> [tool_2 select]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (intervention_type_1: selection categorical)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (autonomous_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (autonomous_message_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record)"
+    },
+    {
+      "name": "Verify conversation",
+      "description": "After testing, the creator loads one or more recorded conversations into the tool_4. the system identifies conversational events, computes metrics such as participation balance, speaking time, sentiment, and topic coherence, and visualizes the results alongside an interactive timeline and transcript for review and comparison.",
+      "rawExpression": "(transcript_1: artifact language) + (saved_runs_1: artifact language)*\n-> [human select]\n-> (selected_runs_1: selection language)*\n-> [tool_4 extract]\n-> (selected_runs_1: selection language)* + (events_1: label record)*\n-> [tool_4 evaluate]\n-> (selected_runs_1: selection language)* + (events_1: label record)* + (metrics_1: evaluation record)\n-> [tool_4 translate]\n-> (selected_runs_1: selection language)* + (metrics_1: evaluation record) + (dashboard_1: artifact visual)"
+    },
+    {
+      "name": "Query conversation analytics",
+      "description": "From the tool_4, the creator asks a natural-language question about the selected conversations. The language model returns an answer summarizing relevant conversational patterns or insights.",
+      "rawExpression": "(selected_runs_1: selection language)* + (metrics_1: evaluation record)\n-> [human specify]\n-> (selected_runs_1: selection language)* + (metrics_1: evaluation record) + (analysis_question_1: instruction language)\n-> [model generate]~\n-> (analysis_answer_1: artifact language)"
+    },
+    {
+      "name": "Revise and retest",
+      "description": "After inspecting a conversation's behavior and verification results, the creator revises the authored scenes, agent behaviors, or snippet logic. They repeat simulation and verification until satisfied with the resulting multi-party conversation.",
+      "rawExpression": "(conversation_design_1: artifact record)\n-> [tool_2 execute]\n-> (conversation_design_1: artifact record) + (test_transcript_1: artifact language)\n-> [tool_4 evaluate]\n-> (conversation_design_1: artifact record) + (test_transcript_1: artifact language) + (review_metrics_1: evaluation record)\n-> [tool_4 translate]\n-> (conversation_design_1: artifact record) + (review_dashboard_1: artifact visual)\n-> [human modify]\n-> (conversation_design_1: artifact record)"
+    }
+  ],
+  "representations": {
+    "available_avatars": "the library of avatars that can represent participants",
+    "available_content": "shared content such as slides or images that can be placed in a scene",
+    "selected_avatars": "the avatars the designer picks for participants",
+    "selected_content": "the shared content the designer picks for the scene",
+    "scene": "a conversational scene with placed participants and content",
+    "agent_settings": "persona and behaviour settings for each participant",
+    "party_settings": "groupings of participants and their turn-taking rules",
+    "scenes": "all scenes of the conversation design",
+    "snippet_flow": "a graph connecting conversation segments in order",
+    "snippet_settings": "topic, length and style settings for each conversation segment",
+    "conversation_prompts": "prompts composed from scene, persona and segment settings",
+    "conversation_design": "the complete authored multi-party conversation design",
+    "transcript": "the running record of the conversation so far",
+    "turn_prompt": "the prompt for the participant whose turn it is",
+    "agent_message": "the generated utterance of an AI participant",
+    "speech": "synthesized audio of an AI participant's utterance",
+    "human_message": "the designer's typed utterance as the human participant",
+    "intervention_intent": "the kind of interjection chosen, such as a topic shift or question",
+    "intervention_prompt": "a prompt for generating candidate interjections",
+    "candidate_messages": "generated candidate interjections for the simulated human",
+    "chosen_message": "the interjection the designer approves",
+    "impromptu_context": "state for an unscripted phase triggered by the interjection",
+    "impromptu_prompt": "a prompt for an AI participant's reply during the unscripted phase",
+    "impromptu_reply": "an AI participant's reply during the unscripted phase",
+    "autonomy_rules": "fixed or random rules for when the simulated human interjects",
+    "intervention_type": "the kind of interjection picked automatically",
+    "autonomous_prompt": "a prompt for generating an automatic interjection",
+    "autonomous_message": "an interjection generated and inserted automatically",
+    "saved_runs": "previously recorded conversation transcripts",
+    "selected_runs": "the recorded conversations chosen for review",
+    "events": "detected conversational events such as interruptions or topic shifts",
+    "metrics": "participation balance, speaking time, sentiment and coherence measures",
+    "dashboard": "charts, a timeline and the transcript for reviewing conversations",
+    "analysis_question": "the designer's question about the recorded conversations",
+    "analysis_answer": "a generated answer summarizing conversational patterns",
+    "test_transcript": "the transcript from a retest of the revised design",
+    "review_metrics": "metrics computed for the retest",
+    "review_dashboard": "the dashboard view of the retest results"
+  },
+  "references": [],
+  "images": []
+}

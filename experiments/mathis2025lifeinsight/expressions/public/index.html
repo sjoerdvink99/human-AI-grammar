@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — ask about what you see</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <p class="sub">Point the camera, hold <kbd>Ask</kbd> (or <kbd>Space</kbd>), speak your question, release.</p>
+  </header>
+
+  <main>
+    <section class="view" aria-label="Snapshot">
+      <div class="frame">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="snapshot" alt="Current snapshot" hidden />
+        <div id="placeholder" class="placeholder">No camera yet. Start the camera or upload a picture.</div>
+      </div>
+      <div class="row">
+        <button id="cameraBtn" type="button">Start camera</button>
+        <button id="captureBtn" type="button" disabled>Capture snapshot</button>
+        <label class="button">Upload picture<input id="fileInput" type="file" accept="image/*" hidden /></label>
+        <button id="liveBtn" type="button" hidden>Back to live</button>
+      </div>
+      <p id="snapInfo" class="muted"></p>
+
+      <div class="ask">
+        <button id="askBtn" type="button" class="ask-btn" aria-describedby="askHelp">Hold to ask</button>
+        <p id="askHelp" class="muted">Speech is transcribed in your browser.</p>
+        <form id="typedForm" class="typed" hidden>
+          <input id="typedInput" type="text" placeholder="Speech input unavailable — type your question" />
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="side">
+      <div class="status" id="status" role="status" aria-live="polite">Ready.</div>
+
+      <article class="current" aria-live="polite">
+        <h2>Question</h2>
+        <p id="question" class="question muted">—</p>
+        <h2>Answer</h2>
+        <p id="answer" class="answer muted">—</p>
+        <div class="row">
+          <button id="replayBtn" type="button" disabled>Replay answer</button>
+          <button id="stopBtn" type="button" disabled>Stop speaking</button>
+          <button id="regenBtn" type="button" disabled>Answer again</button>
+        </div>
+      </article>
+
+      <details>
+        <summary>System prompt</summary>
+        <textarea id="systemPrompt" rows="9" spellcheck="false"></textarea>
+        <div class="row"><button id="resetPrompt" type="button">Reset to default</button></div>
+      </details>
+
+      <h2>History</h2>
+      <ol id="history" class="history" reversed></ol>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

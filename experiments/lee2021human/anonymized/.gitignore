@@ -1,0 +1,7 @@
+node_modules
+dist
+data/tmp
+data/weights.json
+data/human_labels.json
+data/sessions
+data/datasets/upload-*

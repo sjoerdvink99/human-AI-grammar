@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)\n-> [tool_1 extract]\n-> (r1_1: artifact multimodal) + (r2_1: artifact audio)\n-> [model_1 decompose]\n-> (r1_1: artifact multimodal) + (r3_1: artifact audio) + (r4_1: artifact audio)\n-> [tool_1 extract]\n-> (r1_1: artifact multimodal) + (r3_1: artifact audio) + (r4_1: artifact audio) + (r5_1: selection spatial)*\n-> [model_2 extract]\n-> (r1_1: artifact multimodal) + (r3_1: artifact audio) + (r4_1: artifact audio) + (r5_1: selection spatial)* + (r6_1: artifact numeric)*\n-> [tool_1 translate]\n-> (r1_1: artifact multimodal) + (r3_1: artifact audio) + (r4_1: artifact audio) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*\n-> [tool_2 compose]\n-> (r8_1: artifact multimodal) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact multimodal) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*\n-> [human modify]\n-> (r8_2: artifact multimodal) + (r5_2: selection spatial)* + (r7_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact multimodal) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*\n-> [human select]\n-> (r9_1: selection spatial) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*\n-> [tool_1 match]\n-> (r9_1: selection spatial) + (r10_1: selection spatial)*\n-> [tool_2 translate]\n-> (r10_1: selection spatial)* + (r11_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact multimodal) + (r5_1: selection spatial)* + (r7_1: artifact numeric)*\n-> [human select]\n-> (r8_1: artifact multimodal) + (r12_1: selection spatial) + (r7_1: artifact numeric)*\n-> [tool_1 select]\n-> (r8_1: artifact multimodal) + (r12_1: selection spatial) + (r13_1: artifact numeric)*\n-> [tool_2 execute]\n-> (r14_1: artifact multimodal) + (r13_1: artifact numeric)*\n-> [human generate]\n-> (r15_1: artifact audio) + (r13_1: artifact numeric)*\n-> [tool_2 execute]\n-> (r16_1: artifact audio) + (r13_1: artifact numeric)*\n-> [model_2 extract]\n-> (r16_1: artifact audio) + (r13_1: artifact numeric)* + (r17_1: artifact numeric)*\n-> [tool_1 translate]\n-> (r16_1: artifact audio) + (r13_1: artifact numeric)* + (r18_1: artifact numeric)*\n-> [tool_1 evaluate]\n-> (r16_1: artifact audio) + (r13_1: artifact numeric)* + (r18_1: artifact numeric)* + (r19_1: evaluation numeric) + (r20_1: evaluation spatial)*\n-> [tool_2 compose]\n-> (r21_1: artifact multimodal) + (r19_1: evaluation numeric) + (r20_1: evaluation spatial)*\n-> [tool_1 assign]\n-> (r21_1: artifact multimodal) + (r19_1: evaluation numeric) + (r22_1: label categorical)*\n-> [tool_2 translate]\n-> (r21_1: artifact multimodal) + (r19_1: evaluation numeric) + (r22_1: label categorical)* + (r23_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r21_1: artifact multimodal) + (r19_1: evaluation numeric) + (r22_1: label categorical)* + (r23_1: artifact visual)\n-> [human modify]\n-> (r21_1: artifact multimodal) + (r19_2: evaluation numeric) + (r22_1: label categorical)* + (r23_1: artifact visual)\n-> [tool_1 assign]\n-> (r21_1: artifact multimodal) + (r19_2: evaluation numeric) + (r22_2: label categorical)*\n-> [tool_2 translate]\n-> (r21_1: artifact multimodal) + (r19_2: evaluation numeric) + (r22_2: label categorical)* + (r23_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

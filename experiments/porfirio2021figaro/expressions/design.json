@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (layout_1: artifact spatial) + (projected_layout_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(layout_1: artifact spatial) + (projected_layout_1: artifact visual)\n-> [human specify]\n-> (figurine_motions_1: artifact spatial)* + (joystick_signals_1: artifact numeric) + (utterances_1: artifact audio)*\n-> [tool_2 extract]\n-> (tracked_motions_1: artifact spatial)* + (joystick_signals_1: artifact numeric) + (utterances_1: artifact audio)*\n-> [tool_1 assign]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (utterances_1: artifact audio)*\n-> [tool_3 translate]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (transcripts_1: artifact language)*\n-> [model assign]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*\n-> [tool_1 select]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)* + (undefined_utterances_1: selection language)*\n-> [human assign]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_2: label categorical)*\n-> [tool_1 modify]\n-> (scene_recordings_2: artifact tabular)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_recordings_2: artifact tabular)*\n-> [tool_4 translate]\n-> (execution_traces_1: artifact formal)*\n-> [tool_4 compose]\n-> (interaction_program_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(interaction_program_1: artifact graph)\n-> [tool_1 translate]\n-> (compiled_program_1: artifact formal)\n-> [tool_5 execute]\n-> (robot_motions_1: artifact spatial) + (robot_utterances_1: artifact audio)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — function-preserving mesh stylization</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js",
+                   "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>System X <span>function-preserving mesh stylization</span></h1>
+    <div id="status" class="status">Load an OBJ to begin.</div>
+  </header>
+
+  <main>
+    <!-- LEFT: pipeline -->
+    <section class="panel" id="pipeline">
+      <h2>1 · Mesh</h2>
+      <div class="field">
+        <label>Sample</label>
+        <select id="sampleSelect"><option value="">— choose a sample —</option></select>
+      </div>
+      <div class="field">
+        <label>…or upload OBJ</label>
+        <input type="file" id="fileInput" accept=".obj" />
+      </div>
+      <div class="field row">
+        <label>Up axis</label>
+        <div class="seg-toggle" id="upAxis">
+          <button data-v="y" class="on">Y</button><button data-v="z">Z</button>
+        </div>
+      </div>
+      <button id="startBtn" class="primary" disabled>Start processing</button>
+      <div id="meshInfo" class="muted small"></div>
+
+      <h2>2 · Segmentation &amp; classification</h2>
+      <ol id="steps" class="steps">
+        <li data-step="standardize"><b>Standardize resolution</b><span class="actor">tool_1 modify</span><div class="out"></div></li>
+        <li data-step="extract"><b>Estimate segment count</b><span class="actor">tool_2 extract</span><div class="out"></div></li>
+        <li data-step="decompose"><b>Partition mesh</b><span class="actor">tool_2 decompose</span><div class="out"></div></li>
+        <li data-step="match"><b>Match labeled examples</b><span class="actor">tool_2 match</span><div class="out"></div></li>
+        <li data-step="assign"><b>Classify segments</b><span class="actor">tool_2 assign</span><div class="out"></div></li>
+      </ol>
+
+      <div id="granularity" class="card" hidden>
+        <h3>Segmentation granularity</h3>
+        <p class="muted small">Segments too coarse or too fine? Change the count and re-segment.
+          Your label corrections will be replaced by freshly computed labels.</p>
+        <div class="row">
+          <button id="countMinus" class="icon">−</button>
+          <input type="number" id="segCount" min="2" max="15" value="4" />
+          <button id="countPlus" class="icon">+</button>
+          <button id="resegBtn">Re-segment</button>
+        </div>
+        <div id="countHistory" class="muted small"></div>
+      </div>
+
+      <details class="card">
+        <summary>Labeled example library</summary>
+        <div id="examples" class="small"></div>
+      </details>
+    </section>
+
+    <!-- CENTER: main view -->
+    <section class="viewer-wrap">
+      <div class="viewer-bar">
+        <div class="seg-toggle" id="colorMode">
+          <button data-v="labels" class="on">Color by label</button><button data-v="segments">Color by segment</button>
+        </div>
+        <div class="legend"><i class="sw f"></i>functional <i class="sw a"></i>aesthetic <i class="sw sel"></i>selected</div>
+      </div>
+      <div id="viewer" class="viewer"><div class="placeholder">No mesh loaded</div></div>
+      <div class="muted small hint">Drag to orbit · scroll to zoom · click a segment to inspect it · <kbd>F</kbd>/<kbd>A</kbd> set its label</div>
+    </section>
+
+    <!-- RIGHT: labels + prompt -->
+    <section class="panel" id="review">
+      <h2>3 · Review functionality</h2>
+      <div id="labelSource" class="muted small"></div>
+      <div id="segmentList" class="seg-list"><div class="muted small">Segments appear after processing.</div></div>
+      <div id="segmentDetail" class="card" hidden></div>
+
+      <h2>4 · Style</h2>
+      <textarea id="stylePrompt" rows="3" placeholder="Describe the look, e.g. “weathered stone with moss”" disabled></textarea>
+      <div id="suggestions" class="chips">
+        <button>carved marble with fluted columns</button><button>dragon scales in emerald green</button>
+        <button>knitted wool sweater</button><button>coral reef, organic and porous</button>
+      </div>
+      <button id="stylizeBtn" class="primary" disabled>Stylize aesthetic regions</button>
+      <div id="stylizeState" class="small"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM: comparison -->
+  <section id="comparisonSection" class="comparison" hidden>
+    <div class="comp-head">
+      <h2>5 · Compare</h2>
+      <div id="rounds" class="chips"></div>
+      <div class="grow"></div>
+      <button id="snapshotBtn">Save comparison PNG</button>
+      <a id="downloadBtn" class="button">Download stylized OBJ</a>
+      <a id="downloadOrigBtn" class="button ghost">Download original OBJ</a>
+    </div>
+    <div class="comp-body">
+      <div class="comp-view">
+        <div class="comp-labels"><span>Original (mesh_2)</span><span>Stylized (mesh_3)</span></div>
+        <div id="compViewer" class="viewer comp"></div>
+      </div>
+      <div class="comp-info" id="compInfo"></div>
+    </div>
+  </section>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

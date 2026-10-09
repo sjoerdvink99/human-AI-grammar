@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — causal bias workbench</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">System X <span>causal bias workbench</span></div>
+    <div class="dataset">
+      <span id="dataset-label">No dataset loaded</span>
+      <label class="btn">Upload CSV<input id="file" type="file" accept=".csv,.tsv,.txt" hidden /></label>
+      <button id="sample" class="btn">Load sample data</button>
+    </div>
+  </header>
+
+  <nav id="steps"></nav>
+
+  <main>
+    <section id="graph-pane">
+      <div id="graph-toolbar"></div>
+      <svg id="graph" tabindex="0"></svg>
+      <div id="graph-legend">
+        <span><i class="sw pos"></i>positive weight</span>
+        <span><i class="sw neg"></i>negative weight</span>
+        <span><i class="sw und"></i>undirected</span>
+        <span><i class="sw cut"></i>removed (debias)</span>
+        <span><b class="role sensitive">●</b> sensitive</span>
+        <span><b class="role target">●</b> target</span>
+      </div>
+    </section>
+    <section id="panel"></section>
+  </main>
+
+  <section id="table-pane">
+    <div class="table-head">
+      <strong id="table-title">Data</strong>
+      <div id="table-toggle"></div>
+    </div>
+    <div id="table-wrap"></div>
+  </section>
+
+  <div id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

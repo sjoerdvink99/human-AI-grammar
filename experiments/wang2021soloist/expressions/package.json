@@ -1,0 +1,12 @@
+{
+  "name": "system-x",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:web": "npm --prefix web install",
+    "build": "npm --prefix web run build",
+    "test": "npm --prefix web test",
+    "start": "node server/server.mjs",
+    "dev": "node server/server.mjs & npm --prefix web run dev"
+  }
+}

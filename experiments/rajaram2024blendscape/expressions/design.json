@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_feeds_1: artifact visual)*\n-> [tool_1 extract]\n-> (participants_1: artifact visual)* + (video_backgrounds_1: artifact visual)*\n-> [model_2 modify]~\n-> (participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)*\n-> [human specify]\n-> (participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (composition_settings_1: instruction record) + (video_layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (composition_settings_1: instruction record) + (video_layout_1: artifact spatial)\n-> [model_1 expand]~\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (video_layout_1: artifact spatial) + (prompt_details_1: artifact record)\n-> [tool_1 compose]\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (video_layout_1: artifact spatial) + (generation_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_1: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_1: artifact visual)\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_1: artifact visual) + (scene_history_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(uploaded_environment_1: artifact visual) + (participants_1: artifact visual)*\n-> [human specify]\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (meeting_activity_2: instruction language) + (meeting_theme_2: instruction language) + (composition_settings_2: instruction record) + (video_layout_2: artifact spatial)\n-> [model_1 expand]~\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (meeting_activity_2: instruction language) + (meeting_theme_2: instruction language) + (composition_settings_2: instruction record) + (video_layout_2: artifact spatial) + (prompt_details_2: artifact record)\n-> [tool_1 compose]\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (image_prompt_1: instruction language) + (composition_settings_2: instruction record)\n-> [model_3 modify]~\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial)\n-> [model_5 extract]\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (prior_foreground_objects_1: artifact visual)*\n-> [tool_1 compose]\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (uploaded_scene_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [human specify]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_instruction_1: instruction language) + (restyle_settings_1: instruction record)\n-> [model_1 expand]~\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_instruction_1: instruction language) + (restyle_settings_1: instruction record) + (prompt_details_3: artifact record)\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_settings_1: instruction record) + (restyle_prompt_1: instruction language)\n-> [model_3 modify]~\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_2: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [human select]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (edit_region_1: selection spatial)\n-> [human specify]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (edit_region_1: selection spatial) + (edit_instruction_1: instruction language)\n-> [model_4 modify]~\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [human modify]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 modify]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_3: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_3: artifact spatial) + (blended_scene_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_history_1: artifact record)*\n-> [human select]\n-> (saved_design_1: artifact record)\n-> [tool_1 extract]\n-> (recalled_environment_1: artifact visual) + (recalled_layout_1: artifact spatial)\n-> [tool_1 compose]\n-> (recalled_environment_1: artifact visual) + (recalled_layout_1: artifact spatial) + (recalled_scene_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

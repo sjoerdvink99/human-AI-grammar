@@ -1,0 +1,14 @@
+{
+  "id": "city-air",
+  "title": "Air quality in six European cities, 2025",
+  "description": "Monthly mean PM2.5 and NO2 concentrations (µg/m³), mean temperature (°C) and number of rainy days.",
+  "source": "Synthetic data generated for this demo",
+  "columns": {
+    "city": "City",
+    "month": "Calendar month (YYYY-MM)",
+    "pm25": "Mean PM2.5 µg/m³ (WHO annual guideline 5)",
+    "no2": "Mean NO2 µg/m³ (WHO annual guideline 10)",
+    "temperature": "Mean temperature °C",
+    "rainy_days": "Days with rain"
+  }
+}

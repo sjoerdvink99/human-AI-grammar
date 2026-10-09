@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial) + (r2_1: artifact visual) + (r3_1: artifact numeric)\n-> [human specify]\n-> (r1_1: artifact spatial) + (r2_1: artifact visual) + (r4_1: instruction spatial) + (r5_1: instruction categorical)\n-> [tool_1 translate]\n-> (r6_1: artifact spatial)\n-> [tool_1 translate]\n-> (r7_1: instruction record)\n-> [tool_3 execute]\n-> (r1_1: artifact spatial) + (r2_1: artifact visual) + (r3_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_1: artifact numeric) + (r8_1: instruction numeric)\n-> [tool_3 translate]\n-> (r9_1: artifact numeric) + (r8_1: instruction numeric)\n-> [tool_2 modify]\n-> (r9_2: artifact numeric) + (r8_1: instruction numeric)\n-> [tool_2 translate]\n-> (r9_2: artifact numeric) + (r10_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial) + (r11_1: artifact visual) + (r12_1: artifact spatial) + (r13_1: instruction categorical)\n-> [tool_1 translate]\n-> (r14_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_2: artifact numeric) + (r10_1: artifact numeric) + (r14_1: artifact spatial)\n-> [tool_1 translate]\n-> (r15_1: artifact visual) + (r14_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_2: artifact numeric) + (r10_1: artifact numeric) + (r14_1: artifact spatial)\n-> [tool_1 translate]\n-> (r16_1: artifact visual) + (r14_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_2: artifact numeric) + (r10_1: artifact numeric)\n-> [tool_2 translate]\n-> (r17_1: instruction record)\n-> [tool_2 translate]\n-> (r18_1: instruction audio)\n-> [tool_4 execute]\n-> (r19_1: artifact haptic)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact numeric) + (r20_1: instruction numeric) + (r1_1: artifact spatial)\n-> [tool_3 evaluate]\n-> (r21_1: evaluation categorical) + (r1_1: artifact spatial)\n-> [tool_3 execute]\n-> (r1_2: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

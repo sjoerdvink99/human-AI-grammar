@@ -1,0 +1,9 @@
+# Short, soft, marimba-like pluck with a woody decay
+patch "Soft Pluck"
+osc1 wave=triangle octave=0 level=0.8
+osc2 wave=sine octave=1 level=0.3
+filter type=lowpass cutoff=1500 resonance=0.1 envamount=0.4 keytrack=0.6
+fenv attack=0.001 decay=0.2 sustain=0 release=0.2
+amp attack=0.002 decay=0.45 sustain=0 release=0.3
+fx reverb=0.2
+note pitch=60 length=0.5

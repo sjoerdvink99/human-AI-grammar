@@ -1,0 +1,10 @@
+# Sci-fi laser zap: fast downward pitch and filter sweep, short and aggressive
+patch "Laser Zap"
+osc1 wave=square octave=1 level=0.7
+osc2 wave=saw octave=0 detune=20 level=0.4
+filter type=lowpass cutoff=600 resonance=0.7 envamount=0.9 keytrack=0.3
+fenv attack=0.001 decay=0.25 sustain=0 release=0.1
+amp attack=0.001 decay=0.3 sustain=0 release=0.1
+lfo target=pitch wave=square rate=14 depth=0.3
+fx drive=0.3 delay=0.3 delaytime=0.15
+note pitch=72 length=0.4

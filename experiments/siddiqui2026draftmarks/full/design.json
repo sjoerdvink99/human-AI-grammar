@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "Capturing AI-assisted writing and revision history, generating stakeholder-specific process visualizations, exploring underlying writing traces, and annotating authorial rationale.",
+  "description": "the system captures the history of human-AI collaborative writing and transforms it into interactive visual marks embedded in the final document. The marks reveal AI contributions, prompts, revisions, and discarded suggestions, with different levels of detail for teachers, academic reviewers, and general readers. Actors: model_1 = language model; model_2 = language model; tool_1 = Lexical-based editor history and provenance tracker; tool_2 = trace aggregation and annotation tool; tool_3 = interactive text visualization renderer.",
+  "processes": [
+    {
+      "name": "Capture co-writing history",
+      "description": "During writing, the author prompts an AI writing assistant such as model_1 and incorporates or revises generated text in the document. The tool_1 tracks these interactions, preserving prompts, AI outputs, authorship, and revisions in version-controlled editor states. Further prompting and editing can be captured in the same way.",
+      "rawExpression": "(draft_1: artifact language)\n-> [human specify]\n-> (draft_1: artifact language) + (prompt_1: instruction language)\n-> [model_1 generate]~\n-> (draft_1: artifact language) + (prompt_1: instruction language) + (ai_output_1: artifact language)\n-> [human modify]\n-> (draft_2: artifact language) + (prompt_1: instruction language) + (ai_output_1: artifact language)\n-> [tool_1 extract]\n-> (draft_2: artifact language) + (editor_history_1: artifact graph)"
+    },
+    {
+      "name": "Generate stakeholder-specific process visualization",
+      "description": "When a teacher, academic reviewer, or general reader opens the completed document, the controller selects relevant traces from the writing history according to that audience's needs. It classifies AI feedback when applicable, assigns visual marks such as masking tape, smudges, eraser crumbs, and residual glue, and assembles a nested Process Schema that the viewer renders over the document.",
+      "rawExpression": "(draft_2: artifact language) + (editor_history_1: artifact graph) + (reader_role_1: instruction categorical)\n-> [tool_2 select]\n-> (draft_2: artifact language) + (reader_role_1: instruction categorical) + (relevant_traces_1: artifact graph)\n-> [model_2 assign]\n-> (draft_2: artifact language) + (reader_role_1: instruction categorical) + (relevant_traces_1: artifact graph) + (feedback_labels_1: label categorical)*\n-> [tool_2 assign]\n-> (draft_2: artifact language) + (relevant_traces_1: artifact graph) + (encoding_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (draft_2: artifact language) + (process_schema_1: artifact graph)\n-> [tool_3 translate]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual)"
+    },
+    {
+      "name": "Reveal writing prompts",
+      "description": "While reading the annotated document, the reader clicks an eraser crumb beside an AI-generated passage. the system retrieves the associated writing prompt and temporarily displays it as ghost text within the document.",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (prompt_mark_1: selection spatial)\n-> [tool_3 extract]\n-> (annotated_document_1: artifact visual) + (prompt_1: instruction language)\n-> [tool_3 translate]\n-> (annotated_document_2: artifact visual)"
+    },
+    {
+      "name": "Reveal previous AI generations",
+      "description": "When the reader clicks stacked masking tape or residual glue, the system retrieves the earlier or discarded AI-generated text associated with that passage. The viewer temporarily exposes this content so the reader can inspect what the writer replaced or rejected.",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (revision_mark_1: selection spatial)\n-> [tool_3 extract]\n-> (annotated_document_1: artifact visual) + (ai_output_1: artifact language)\n-> [tool_3 translate]\n-> (annotated_document_3: artifact visual)"
+    },
+    {
+      "name": "Annotate writing rationale",
+      "description": "Using the rationale annotation extension, the writer clicks a process mark in the document preview and adds an explanation of the corresponding writing decision. the system attaches the annotation to that interaction and makes it visible to readers as blue ghost text alongside the original prompt.",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (annotation_target_1: selection spatial)\n-> [human generate]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (annotation_target_1: selection spatial) + (rationale_1: artifact language)\n-> [tool_2 modify]\n-> (process_schema_2: artifact graph) + (annotated_document_1: artifact visual)\n-> [tool_3 translate]\n-> (annotated_document_4: artifact visual)"
+    }
+  ],
+  "representations": {
+    "draft": "the document being written",
+    "prompt": "what the author asks the AI assistant",
+    "ai_output": "the assistant's generated text",
+    "editor_history": "every edit, prompt and AI output with authorship, as versions",
+    "reader_role": "teacher, academic reviewer or general reader",
+    "relevant_traces": "the parts of the history this reader needs",
+    "feedback_labels": "the kind of AI feedback, where it applies",
+    "encoding_labels": "which visual mark each trace gets",
+    "process_schema": "a nested description of all marks to draw",
+    "annotated_document": "the final document with the marks drawn over it",
+    "prompt_mark": "a mark the reader clicks to see the prompt",
+    "revision_mark": "a mark the reader clicks to see earlier or discarded AI text",
+    "annotation_target": "the mark the writer explains",
+    "rationale": "the writer's explanation"
+  },
+  "references": [],
+  "images": []
+}

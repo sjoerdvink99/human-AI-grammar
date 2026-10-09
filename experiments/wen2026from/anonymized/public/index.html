@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scene Song Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Scene Song Studio</h1>
+    <p>Describe a scene. Answer three questions. Get a picture with its own theme tune, then hum along.</p>
+  </header>
+  <main>
+    <section id="conversation" class="panel">
+      <h2>1 · Your idea</h2>
+      <form id="idea-form">
+        <label for="r1">What scene do you imagine? <span class="tag">r1</span></label>
+        <textarea id="r1" rows="3" placeholder="e.g. a sleepy lighthouse keeper feeding seagulls during a storm" required></textarea>
+        <button type="submit" id="start-btn">Start</button>
+      </form>
+      <ol id="qa-list"></ol>
+      <div id="build-row" hidden>
+        <button id="build-btn" class="primary">Build my scene</button>
+      </div>
+    </section>
+
+    <section id="pipeline" class="panel" hidden>
+      <h2>2 · Making the scene</h2>
+      <ol id="steps"></ol>
+    </section>
+
+    <section id="studio" class="panel" hidden>
+      <h2>3 · Scene card &amp; duet studio</h2>
+      <div id="card"></div>
+      <div class="studio-controls">
+        <p>Hum or sing a tune. It will be replayed on the scene's instrument over the theme. <span class="tag">r17 → r18</span></p>
+        <button id="rec-btn" class="primary">● Record</button>
+        <span id="rec-status"></span>
+      </div>
+      <ol id="takes" reversed></ol>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "id": "d1",
+   "title": "Heat pumps in cold climates",
+   "text": "Field trials in northern regions show that modern air-source heat pumps keep working efficiently well below freezing. Households that replaced oil furnaces cut heating energy use by roughly half.\n\nInstallers report that the main barriers are upfront cost and a shortage of trained technicians, not technical performance."
+  },
+  {
+   "id": "d2",
+   "title": "Rooftop solar and grid stability",
+   "text": "As rooftop solar spreads, distribution grids see midday voltage peaks and steep evening ramps. Utilities are experimenting with smart inverters that absorb reactive power.\n\nBattery storage paired with solar can shift generation into the evening and reduce stress on transformers."
+  },
+  {
+   "id": "d3",
+   "title": "Offshore wind supply chains",
+   "text": "Offshore wind projects depend on a handful of specialised installation vessels and port facilities. Delays in turbine deliveries have pushed several projects back by years.\n\nGovernments are offering contracts-for-difference with indexation to cope with rising steel and interest costs."
+  },
+  {
+   "id": "d4",
+   "title": "Community energy cooperatives",
+   "text": "Energy cooperatives let residents jointly own wind turbines or solar parks. Members receive dividends and often discounted electricity.\n\nStudies find cooperatives increase local acceptance of renewable projects compared with developer-owned schemes."
+  },
+  {
+   "id": "d5",
+   "title": "Sleep and adolescent mental health",
+   "text": "A longitudinal study of 4,000 teenagers links shorter sleep on school nights to higher rates of anxiety and depressive symptoms a year later.\n\nLater school start times were associated with longer sleep and modest improvements in mood."
+  },
+  {
+   "id": "d6",
+   "title": "Screen time and attention",
+   "text": "Researchers tracked smartphone use among university students and found that frequent notifications fragment attention during study sessions.\n\nTurning off non-essential notifications improved self-reported focus, though objective test scores changed little."
+  },
+  {
+   "id": "d7",
+   "title": "Exercise as treatment for depression",
+   "text": "A meta-analysis of randomised trials concludes that structured exercise reduces depressive symptoms with effect sizes comparable to psychotherapy.\n\nWalking, running and strength training all helped, and supervised group sessions had the lowest dropout rates."
+  },
+  {
+   "id": "d8",
+   "title": "Loneliness among older adults",
+   "text": "Loneliness in older adults is associated with higher risk of cardiovascular disease and cognitive decline.\n\nBefriending programmes and shared community activities reduced loneliness scores, especially for people living alone."
+  },
+  {
+   "id": "d9",
+   "title": "Bike lanes and retail",
+   "text": "Merchants often fear that replacing parking with protected bike lanes will hurt sales. Data from several cities show that retail spending on corridors with new bike lanes stayed level or rose.\n\nCyclists visit shops more often and spend similar amounts per month as drivers."
+  },
+  {
+   "id": "d10",
+   "title": "Congestion pricing results",
+   "text": "After a city introduced a congestion charge for the central district, traffic volumes fell by about 20 percent and bus travel times improved.\n\nRevenue was reinvested in public transport, and public support for the charge grew after the first year."
+  },
+  {
+   "id": "d11",
+   "title": "Electric buses in municipal fleets",
+   "text": "Transit agencies adopting electric buses report lower maintenance and fuel costs, but need depot charging infrastructure and grid upgrades.\n\nCold weather reduces range, so agencies plan routes with buffers or opportunistic charging at terminals."
+  },
+  {
+   "id": "d12",
+   "title": "Fifteen-minute neighbourhoods",
+   "text": "The fifteen-minute city concept aims to put daily needs within a short walk or bike ride. Planners use zoning changes to allow shops and services in residential areas.\n\nCritics worry about gentrification and argue that jobs remain concentrated in a few districts."
+  },
+  {
+   "id": "d13",
+   "title": "Large language models in classrooms",
+   "text": "Teachers piloting AI writing assistants report that students use them for brainstorming and feedback, but also to complete assignments without understanding.\n\nSchools are shifting toward in-class writing and oral defence of written work."
+  },
+  {
+   "id": "d14",
+   "title": "Bias in hiring algorithms",
+   "text": "Audits of automated resume screening tools found that models trained on historical hiring data penalised applicants from under-represented groups.\n\nRegulators now require bias audits and notice to candidates when automated tools are used."
+  },
+  {
+   "id": "d15",
+   "title": "AI for medical imaging",
+   "text": "Deep learning models can detect certain cancers in mammograms with accuracy similar to radiologists. In prospective deployment, AI as a second reader reduced workload without missing more cancers.\n\nPerformance dropped when models were applied to images from different scanner vendors."
+  },
+  {
+   "id": "d16",
+   "title": "Energy use of data centres",
+   "text": "Training and serving large AI models increases electricity demand from data centres. Operators are signing long-term contracts for wind and solar power.\n\nSome regions have paused new data-centre connections because the local grid lacks capacity."
+  }
+ ]
+}

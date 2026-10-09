@@ -1,0 +1,90 @@
+{
+  "name": "System X",
+  "goal": "End-to-end writing planning, argumentation support, draft prototyping, and revision.",
+  "description": "An AI-assisted argumentative writing system that supports hierarchical goal recommendation, argument organization through synchronized visual and textual editors, and iterative draft prototyping. Actors: model = large language model; tool = interactive writing application with a rich-text editor, visual outline editor, and prompt construction backend.",
+  "processes": [
+    {
+      "name": "Hierarchical writing goal recommendation",
+      "description": "The writer selects an argument in the text editor, and model recommends high-level aspects followed by discussion points for the selected aspects. The writer chooses discussion points to incorporate into the visual outline.",
+      "rawExpression": "(text_1: artifact language)\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language)\n-> [tool compose]\n-> (text_1: artifact language) + (argument_1: selection language) + (aspect_prompt_1: instruction language)\n-> [model generate]~\n-> (text_1: artifact language) + (argument_1: selection language) + (aspects_1: artifact language)*\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)*\n-> [tool compose]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (discussion_prompts_1: instruction language)*\n-> [model generate]~\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (discussion_points_1: artifact language)*\n-> [human select]\n-> (text_1: artifact language) + (argument_1: selection language) + (selected_aspects_1: selection language)* + (selected_discussion_points_1: selection language)*\n-> [tool compose]\n-> (text_1: artifact language) + (outline_1: artifact graph)"
+    },
+    {
+      "name": "Add user-defined writing goal",
+      "description": "The writer selects a self-authored goal in the text editor and adds it to the visual outline. The writer positions and connects the new node within the existing argumentation structure.",
+      "rawExpression": "(text_1: artifact language) + (outline_1: artifact graph)\n-> [human modify]\n-> (text_2: artifact language) + (outline_1: artifact graph)\n-> [human select]\n-> (text_2: artifact language) + (outline_1: artifact graph) + (user_goal_1: selection language)\n-> [tool compose]\n-> (text_2: artifact language) + (outline_2: artifact graph)\n-> [human modify]\n-> (text_2: artifact language) + (outline_3: artifact graph)"
+    },
+    {
+      "name": "Visual outline editing",
+      "description": "The writer directly modifies the argumentation outline by adding or removing nodes, editing goal descriptions, rearranging nodes, or changing their relationships.",
+      "rawExpression": "(outline_1: artifact graph)\n-> [human modify]\n-> (outline_4: artifact graph)"
+    },
+    {
+      "name": "Rapid draft prototyping",
+      "description": "When the writer requests draft generation, tool constructs component-specific prompts from the visual outline, including parent-node content where applicable. model generates prototype text for the writing components, which tool assembles in the text editor; generation is triggered immediately after outline edits or manually in Lazy mode.",
+      "rawExpression": "(outline_1: artifact graph)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_blocks_1: artifact language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "Iterative outline revision through draft prototyping",
+      "description": "After reviewing a generated prototype, the writer revises the visual outline. tool constructs updated prompts, model generates new component drafts, and tool updates the text editor; this repeats until the writer is satisfied with the writing plan.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human modify]\n-> (outline_5: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_5: artifact graph) + (revised_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_5: artifact graph) + (revised_draft_blocks_1: artifact language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "Recursive writing goal elaboration",
+      "description": "After creating an outline and generating a prototype, the writer selects an existing writing goal for further elaboration. model recommends aspects and discussion points, which the writer selects and adds to the outline; this repeats while the writer wishes to elaborate additional goals.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (elaboration_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (elaboration_aspects_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (elaboration_discussion_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (elaboration_discussion_points_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (goal_focus_1: selection language) + (selected_elaboration_aspects_1: selection language)* + (selected_elaboration_points_1: selection language)*\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language)"
+    },
+    {
+      "name": "Counterargument recommendation",
+      "description": "The writer selects a draft component and requests counterarguments through Argumentative Sparks. model proposes counterarguments, the writer selects those to include in the visual outline, and the model generates corresponding prototype paragraphs.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (counterargument_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (counterarguments_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (counterargument_focus_1: selection language) + (selected_counterarguments_1: selection language)*\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_1: artifact language) + (counterargument_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_6: artifact graph) + (draft_1: artifact language) + (counterargument_drafts_1: artifact language)*\n-> [tool compose]\n-> (outline_6: artifact graph) + (draft_2: artifact language)"
+    },
+    {
+      "name": "Logical fallacy identification and revision",
+      "description": "The writer selects a draft component and requests logical weaknesses through Argumentative Sparks. model identifies potential fallacies and explains their applicability, then generates revision options addressing the weaknesses selected by the writer, who chooses a replacement.",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language)\n-> [tool compose]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_prompt_1: instruction language)\n-> [model evaluate]~\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (logical_fallacies_1: evaluation language)*\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (selected_fallacies_1: selection language)*\n-> [tool compose]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_revision_prompt_1: instruction language)\n-> [model modify]~\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (fallacy_revisions_1: artifact language)*\n-> [human select]\n-> (draft_1: artifact language) + (fallacy_focus_1: selection language) + (selected_fallacy_revision_1: selection language)\n-> [tool modify]\n-> (draft_3: artifact language)"
+    },
+    {
+      "name": "Supporting evidence recommendation",
+      "description": "The writer selects a draft component and requests supporting evidence through Argumentative Sparks. model recommends evidence types using ethos, pathos, logos, and examples; the writer selects suggestions to include in the outline, and the model generates corresponding prototype paragraphs.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (evidence_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (evidence_suggestions_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (evidence_focus_1: selection language) + (selected_evidence_1: selection language)*\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_1: artifact language)\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_1: artifact language) + (evidence_draft_prompts_1: instruction language)*\n-> [model generate]~\n-> (outline_7: artifact graph) + (draft_1: artifact language) + (evidence_drafts_1: artifact language)*\n-> [tool compose]\n-> (outline_7: artifact graph) + (draft_4: artifact language)"
+    },
+    {
+      "name": "Dependent writing component revision",
+      "description": "After the writer changes a node, tool identifies dependent writing components that may require revision. model recommends replacement topics for each affected component, the writer selects a topic, and the model generates an updated draft; this repeats until the writer has addressed the affected descendants.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (parent_focus_1: selection language)\n-> [human modify]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (parent_focus_1: selection language)\n-> [tool extract]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)*\n-> [human select]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record)\n-> [tool compose]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependency_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (replacement_topics_1: artifact language)*\n-> [human select]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (replacement_topic_1: selection language)\n-> [tool modify]\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record)\n-> [tool compose]\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependency_draft_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_9: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)* + (dependent_node_1: selection record) + (dependent_draft_1: artifact language)\n-> [tool modify]\n-> (outline_8: artifact graph) + (draft_1: artifact language) + (dependent_nodes_1: selection record)*"
+    },
+    {
+      "name": "Direct draft editing",
+      "description": "After a prototype has been generated, the writer selects a text block and manually revises its content using the Direct Edit option.",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (direct_edit_focus_1: selection language)\n-> [human modify]\n-> (draft_5: artifact language)"
+    },
+    {
+      "name": "Alternative draft generation",
+      "description": "The writer selects a draft component and requests alternatives using the See Alternative option. model generates alternative versions, and the writer chooses one to replace the existing component.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language)\n-> [tool compose]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (alternative_prompt_1: instruction language)\n-> [model generate]~\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (alternative_drafts_1: artifact language)*\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (alternative_focus_1: selection language) + (selected_alternative_1: selection language)\n-> [tool modify]\n-> (outline_1: artifact graph) + (draft_6: artifact language)"
+    },
+    {
+      "name": "Conversational draft refinement",
+      "description": "The writer selects a draft component and supplies natural-language revision instructions through the Refine With Instruction interface. model revises the selected component in a conversational interaction that repeats until the writer is satisfied.",
+      "rawExpression": "(draft_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language)\n-> [tool extract]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)\n-> [human specify]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language) + (refinement_instruction_1: instruction language)\n-> [tool compose]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language) + (refinement_prompt_1: instruction language)\n-> [model modify]~\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)"
+    },
+    {
+      "name": "Apply conversational refinement",
+      "description": "After conversational refinement, the writer accepts the revised component and tool replaces the corresponding text block in the draft.",
+      "rawExpression": "(draft_1: artifact language) + (refinement_focus_1: selection language) + (refinement_block_1: artifact language)\n-> [human select]\n-> (draft_1: artifact language) + (refinement_focus_1: selection language) + (accepted_refinement_1: selection language)\n-> [tool modify]\n-> (draft_7: artifact language)"
+    },
+    {
+      "name": "Text-to-outline selection synchronization",
+      "description": "When the writer selects a text component in the editor, tool identifies and highlights its corresponding node in the visual outline.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (text_focus_1: selection language)\n-> [tool match]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (text_focus_1: selection language) + (corresponding_node_1: selection record)"
+    },
+    {
+      "name": "Outline-to-text selection synchronization",
+      "description": "When the writer selects a node in the visual outline, tool identifies and highlights its corresponding text component in the editor.",
+      "rawExpression": "(outline_1: artifact graph) + (draft_1: artifact language)\n-> [human select]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (outline_focus_1: selection record)\n-> [tool match]\n-> (outline_1: artifact graph) + (draft_1: artifact language) + (outline_focus_1: selection record) + (corresponding_text_1: selection language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

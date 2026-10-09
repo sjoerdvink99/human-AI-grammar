@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_context_1: instruction record)\n-> [model_2 generate]~\n-> (project_context_1: instruction record) + (context_suggestions_1: artifact language)*\n-> [human modify]\n-> (project_context_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_context_1: instruction record) + (design_guidance_1: instruction language)\n-> [tool_1 compose]\n-> (draft_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record) + (project_context_1: instruction record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (reword_target_1: selection record)\n-> [model_2 generate]~\n-> (questionnaire_1: artifact record) + (rewordings_1: artifact language)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_rewording_1: selection language)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record) + (project_context_1: instruction record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (custom_reword_target_1: selection record)\n-> [human specify]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (custom_reword_target_1: selection record) + (reword_request_1: instruction language)\n-> [model_2 generate]~\n-> (questionnaire_1: artifact record) + (custom_rewordings_1: artifact language)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_custom_rewording_1: selection language)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (check_target_1: selection record)\n-> [model_2 evaluate]~\n-> (questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (raw_rationales_1: evaluation language)*\n-> [model_2 modify]~\n-> (questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (rationales_1: evaluation language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (rationales_1: evaluation language)*\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record) + (rationales_1: evaluation language)* + (check_rewordings_1: artifact record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_check_rewording_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record)\n-> [model_1 generate]~\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)*\n-> [model_1 assign]\n-> (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [tool_2 translate]\n-> (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)* + (topic_distribution_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(questionnaire_1: artifact record) + (topics_1: label language)*\n-> [human modify]\n-> (questionnaire_1: artifact record) + (topics_2: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [human select]\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topic_assignments_1: label record)* + (addition_topic_1: selection language)\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record) + (addition_suggestions_1: artifact record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_addition_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [human select]\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topic_assignments_1: label record)* + (deletion_topic_1: selection language)\n-> [model_1 evaluate]~\n-> (questionnaire_1: artifact record) + (deletion_suggestions_1: evaluation record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_deletion_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

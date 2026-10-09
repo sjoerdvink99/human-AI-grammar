@@ -1,0 +1,69 @@
+{
+  "name": "System X",
+  "goal": "PDF preparation, pen annotation, purpose inference and confirmation, feedback propagation, review, replies, and navigation.",
+  "description": "tool lets reviewers mark essays with a digital pen and uses an AI agent to infer the purpose of their annotations. After the reviewer confirms or corrects a purpose, a second agent generates related feedback elsewhere in the document for the reviewer to verify. Actors: model_1 = language model; model_2 = language model; tool = web application.",
+  "processes": [
+    {
+      "name": "Prepare and annotate a document",
+      "description": "When an essay PDF is opened, the application renders its pages and extracts aligned word positions. The reviewer draws pen marks, which the application groups into annotation clusters using spatial and temporal proximity.",
+      "rawExpression": "(document_1: artifact language)\n-> [tool translate]\n-> (page_images_1: artifact visual)* + (document_text_1: artifact language) + (word_positions_1: artifact record)*\n-> [human generate]\n-> (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (pen_strokes_1: artifact spatial)*\n-> [tool compose]\n-> (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_clusters_1: artifact spatial)*"
+    },
+    {
+      "name": "Infer and confirm an annotation purpose",
+      "description": "When the reviewer taps a pen annotation, the application classifies its strokes, extracts nearby text and two image views, and retrieves relevant annotation history. model_1 proposes four purposes; the reviewer chooses one or types their own, which is saved for future inferences.",
+      "rawExpression": "(annotation_clusters_1: artifact spatial)* + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [human select]\n-> (selected_annotation_1: selection spatial) + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [tool assign]\n-> (selected_annotation_1: selection spatial) + (stroke_types_1: label categorical)* + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [tool extract]\n-> (annotation_images_1: artifact visual)* + (annotated_text_1: artifact language) + (stroke_types_1: label categorical)* + (annotation_history_1: artifact language)*\n-> [tool match]\n-> (annotation_images_1: artifact visual)* + (annotated_text_1: artifact language) + (stroke_types_1: label categorical)* + (history_matches_1: artifact language)* + (annotation_history_1: artifact language)*\n-> [model_1 generate]~\n-> (purpose_options_1: artifact language)* + (annotation_history_1: artifact language)*\n-> [human specify]\n-> (confirmed_purpose_1: instruction language) + (annotation_history_1: artifact language)*\n-> [tool modify]\n-> (confirmed_purpose_1: instruction language) + (annotation_history_2: artifact language)*"
+    },
+    {
+      "name": "Generate and locate related feedback",
+      "description": "After a purpose is confirmed, model_2 scans the essay and proposes matching sentences, optional target words, and feedback. The application uses exact and fuzzy matching to locate those passages and displays yellow highlights linked to the generated comments.",
+      "rawExpression": "(document_text_1: artifact language) + (word_positions_1: artifact record)* + (page_images_1: artifact visual)* + (confirmed_purpose_1: instruction language)\n-> [model_2 generate]~\n-> (suggested_annotations_1: artifact record)* + (document_text_1: artifact language) + (word_positions_1: artifact record)* + (page_images_1: artifact visual)*\n-> [tool match]\n-> (located_annotations_1: artifact record)* + (page_images_1: artifact visual)*\n-> [tool translate]\n-> (located_annotations_1: artifact record)* + (highlights_1: artifact visual)* + (page_images_1: artifact visual)*"
+    },
+    {
+      "name": "Verify generated annotations",
+      "description": "After feedback appears, the reviewer taps a highlighted passage to read the corresponding comment and rates it accept, helpful, or reject. The application recolors accepted or helpful highlights and removes rejected annotations.",
+      "rawExpression": "(located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool extract]\n-> (feedback_text_1: artifact language) + (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human evaluate]\n-> (rating_1: evaluation categorical) + (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool modify]\n-> (reviewed_annotations_1: artifact record)* + (highlights_2: artifact visual)*"
+    },
+    {
+      "name": "Reply to generated feedback",
+      "description": "When reviewing an AI annotation, the reviewer can open its feedback tooltip and write a follow-up comment. The application attaches that reply to the feedback thread.",
+      "rawExpression": "(located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (reply_target_1: selection spatial) + (located_annotations_1: artifact record)*\n-> [tool extract]\n-> (reply_target_1: selection spatial) + (feedback_for_reply_1: artifact language)\n-> [human specify]\n-> (feedback_for_reply_1: artifact language) + (reply_1: artifact language)\n-> [tool compose]\n-> (feedback_thread_1: artifact record)"
+    },
+    {
+      "name": "Navigate annotations and assistant markers",
+      "description": "While reviewing the document, the user can use the specialized scrollbar to find manual annotations, assistant markers, and rated AI highlights. Selecting a location brings the associated part of the document into view.",
+      "rawExpression": "(annotation_clusters_1: artifact spatial)* + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool translate]\n-> (scrollbar_1: artifact visual) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (navigation_target_1: selection spatial) + (located_annotations_1: artifact record)*\n-> [tool translate]\n-> (focused_page_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "document": "an essay as a PDF",
+    "page_images": "the rendered pages",
+    "document_text": "the essay text",
+    "word_positions": "where each word sits on the page",
+    "pen_strokes": "the reviewer's pen marks",
+    "annotation_clusters": "strokes grouped into annotations by place and time",
+    "annotation_history": "earlier annotations and their confirmed purposes",
+    "selected_annotation": "the annotation the reviewer taps",
+    "stroke_types": "the kind of each mark, such as underline, circle or margin note",
+    "annotation_images": "two images of the annotation, close up and in context",
+    "annotated_text": "the text near the annotation",
+    "history_matches": "similar past annotations",
+    "purpose_options": "four possible purposes of the annotation",
+    "confirmed_purpose": "the purpose the reviewer chooses or writes",
+    "suggested_annotations": "sentences elsewhere in the essay that deserve the same feedback, with the feedback",
+    "located_annotations": "those sentences found on the page",
+    "highlights": "highlights over those passages",
+    "feedback_target": "the highlight the reviewer taps",
+    "feedback_text": "its comment",
+    "rating": "accept, helpful or reject",
+    "reviewed_annotations": "the annotations after rating",
+    "reply_target": "the comment the reviewer replies to",
+    "feedback_for_reply": "that comment",
+    "reply": "the reviewer's reply",
+    "feedback_thread": "the comment with its replies",
+    "scrollbar": "a scrollbar marking annotations and highlights",
+    "navigation_target": "the marker the user clicks",
+    "focused_page": "the document scrolled to that place"
+  },
+  "references": [],
+  "images": []
+}

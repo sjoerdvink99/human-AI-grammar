@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Text to Infographic</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span>text → infographic</span></div>
+    <div class="actions">
+      <button id="btn-example" class="ghost">Load example</button>
+      <button id="btn-export-project" class="ghost">Save project</button>
+      <label class="ghost button">Open project<input id="file-import" type="file" accept="application/json" hidden /></label>
+      <button id="btn-reset" class="ghost danger">New project</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="stepper" class="stepper"></nav>
+    <main id="stage" class="stage"></main>
+  </div>
+  <div id="busy" class="busy" hidden><div class="busy-card"><div class="spinner"></div><div id="busy-msg"></div><div id="busy-time" class="muted"></div></div></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

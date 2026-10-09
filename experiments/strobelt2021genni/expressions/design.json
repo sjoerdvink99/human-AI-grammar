@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human select]\n-> (dataset_1: artifact tabular) + (input_1: artifact record)\n-> [model_1 generate]~\n-> (dataset_1: artifact tabular) + (input_1: artifact record) + (generated_text_1: artifact language) + (generated_states_1: label categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(input_1: artifact record)\n-> [human specify]\n-> (input_1: artifact record) + (manual_text_1: artifact language)\n-> [model_2 assign]\n-> (input_1: artifact record) + (manual_text_1: artifact language) + (inferred_states_1: label categorical)\n-> [human select]\n-> (input_1: artifact record) + (manual_text_1: artifact language) + (inferred_states_1: label categorical) + (selected_example_1: selection categorical)\n-> [tool compose]\n-> (constraint_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(constraint_graph_1: artifact graph) + (input_1: artifact record) + (generated_text_1: artifact language) + (generated_states_1: label categorical)\n-> [tool extract]\n-> (constraint_graph_1: artifact graph) + (input_1: artifact record) + (beam_tree_1: artifact graph)\n-> [human select]\n-> (constraint_graph_1: artifact graph) + (input_1: artifact record) + (beam_tree_1: artifact graph) + (beam_path_1: selection graph)\n-> [model_1 generate]~\n-> (constraint_graph_1: artifact graph) + (alternative_text_1: artifact language) + (alternative_states_1: label categorical)\n-> [human select]\n-> (constraint_graph_1: artifact graph) + (alternative_text_1: artifact language) + (alternative_states_1: label categorical) + (selected_alternative_1: selection categorical)\n-> [tool compose]\n-> (constraint_graph_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(constraint_graph_2: artifact graph)\n-> [human modify]\n-> (constraint_graph_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (constraint_graph_3: artifact graph)\n-> [tool select]\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph) + (forecast_inputs_1: artifact record)*\n-> [model_1 generate]~\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph) + (forecast_inputs_1: artifact record)* + (forecast_texts_1: artifact language)* + (forecast_states_1: label categorical)*\n-> [human modify]\n-> (dataset_1: artifact tabular) + (constraint_graph_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(constraint_graph_3: artifact graph)\n-> [human specify]\n-> (constraint_graph_3: artifact graph) + (field_ranges_1: instruction record)\n-> [tool execute]\n-> (constraint_graph_3: artifact graph) + (range_inputs_1: artifact record)*\n-> [model_1 generate]~\n-> (range_inputs_1: artifact record)* + (range_texts_1: artifact language)* + (range_states_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(constraint_graph_3: artifact graph)\n-> [tool translate]\n-> (controlled_code_1: artifact formal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

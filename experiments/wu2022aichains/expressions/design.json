@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(review_chain_1: artifact graph) + (original_feedback_1: artifact language)\n-> [model extract]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)*\n-> [model generate]~\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_1: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (friendly_review_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_1: artifact language)*\n-> [human modify]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_2: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (friendly_review_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(review_chain_1: artifact graph) + (problems_1: artifact language)* + (ideation_prompt_1: instruction language)\n-> [human modify]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (ideation_prompt_2: instruction language)\n-> [model generate]~\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (prompted_suggestions_1: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (review_from_prompt_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(review_chain_1: artifact graph)\n-> [human modify]\n-> (review_chain_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(city_1: instruction language)\n-> [model generate]~\n-> (city_1: instruction language) + (interaction_types_1: artifact language)*\n-> [model generate]~\n-> (english_examples_1: artifact language)*\n-> [model translate]~\n-> (english_examples_1: artifact language)* + (french_examples_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(concept_1: instruction language)\n-> [model generate]~\n-> (traits_1: artifact language)*\n-> [model generate]~\n-> (metaphors_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(vegalite_spec_1: artifact formal) + (visualization_constraints_1: instruction language)*\n-> [model translate]\n-> (vegalite_spec_1: artifact formal) + (visualization_description_1: artifact language) + (visualization_constraints_1: instruction language)*\n-> [model extract]\n-> (vegalite_spec_1: artifact formal) + (visualization_description_1: artifact language) + (relevant_constraints_1: instruction language)*\n-> [model evaluate]~\n-> (vegalite_spec_1: artifact formal) + (validation_1: evaluation language)\n-> [model modify]~\n-> (vegalite_spec_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(entered_text_1: artifact language)\n-> [model assign]\n-> (entered_text_1: artifact language) + (shorthand_type_1: label categorical)\n-> [model expand]~\n-> (expansion_options_1: artifact language)*\n-> [human select]\n-> (expanded_text_1: artifact language)\n-> [human modify]\n-> (entered_text_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(entered_text_1: artifact language)\n-> [model assign]\n-> (entered_text_1: artifact language) + (phrase_type_1: label categorical)\n-> [model generate]~\n-> (completions_1: artifact language)*\n-> [human select]\n-> (completed_sentence_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

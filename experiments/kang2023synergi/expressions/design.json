@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paper_1: artifact language)\n-> [human select]\n-> (saved_clips_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(saved_clips_1: selection language)*\n-> [human select]\n-> (selected_clips_1: selection language)*\n-> [tool_6 extract]\n-> (selected_clips_1: selection language)* + (seed_references_1: artifact record)*\n-> [tool_1 execute]\n-> (selected_clips_1: selection language)* + (citation_graph_1: artifact graph)\n-> [model_1 translate]\n-> (selected_clips_1: selection language)* + (citation_graph_1: artifact graph) + (context_embeddings_1: artifact numeric)*\n-> [tool_2 execute]\n-> (selected_clips_1: selection language)* + (ranked_papers_1: artifact record)*\n-> [tool_3 match]\n-> (selected_clips_1: selection language)* + (source_documents_1: artifact language)*\n-> [tool_4 extract]\n-> (selected_clips_1: selection language)* + (citation_contexts_1: artifact record)*\n-> [model_2 translate]\n-> (selected_clips_1: selection language)* + (citation_contexts_1: artifact record)* + (citation_embeddings_1: artifact numeric)*\n-> [tool_5 select]\n-> (relevant_contexts_1: artifact record)* + (relevant_embeddings_1: artifact numeric)*\n-> [tool_5 compose]\n-> (thread_hierarchy_1: artifact graph)\n-> [model_3 generate]~\n-> (thread_hierarchy_1: artifact graph) + (thread_labels_1: label language)*\n-> [tool_5 compose]\n-> (thread_hierarchy_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(thread_hierarchy_2: artifact graph)\n-> [human select]\n-> (thread_hierarchy_2: artifact graph) + (selected_thread_1: selection graph)\n-> [tool_6 select]\n-> (supporting_contexts_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(thread_hierarchy_2: artifact graph) + (outline_1: artifact graph)\n-> [human select]\n-> (thread_hierarchy_2: artifact graph) + (outline_1: artifact graph) + (selected_nodes_1: selection graph)*\n-> [human compose]\n-> (outline_2: artifact graph)\n-> [tool_6 extract]\n-> (outline_2: artifact graph) + (references_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_2: artifact graph) + (references_1: artifact record)*\n-> [human modify]\n-> (outline_3: artifact graph)\n-> [tool_6 extract]\n-> (outline_2: artifact graph) + (references_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(outline_2: artifact graph) + (references_1: artifact record)*\n-> [human select]\n-> (selected_reference_1: selection record)\n-> [tool_6 execute]\n-> (paper_2: artifact language)\n-> [human select]\n-> (paper_2: artifact language) + (saved_clips_2: selection language)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

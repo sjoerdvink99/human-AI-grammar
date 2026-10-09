@@ -1,0 +1,9 @@
+@name pop_ballad
+@tags pop ballad warm emotional romantic piano
+@tempo 72
+@key C
+@mode major
+@meter 4/4
+track piano wave=triangle vel=0.6: [C4,E4,G4]:4 | [G3,B3,D4]:4 | [A3,C4,E4]:4 | [F3,A3,C4]:4 |
+track melody wave=sine vel=0.75: E5:1 D5:1 C5:1 D5:1 | D5:2 B4:1 G4:1 | C5:1.5 E5:0.5 A5:1 G5:1 | F5:2 E5:1 C5:1 |
+track bass wave=sine vel=0.7: C2:2 C3:2 | G1:2 G2:2 | A1:2 A2:2 | F1:2 F2:2 |

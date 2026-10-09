@@ -1,0 +1,41 @@
+{
+  "name": "System X",
+  "goal": "Initial automated restoration, iterative human-guided refinement through painting or mask editing, and export of the restored image.",
+  "description": "An interactive image restoration system that combines model with human guidance. Users can paint corrections onto intermediate restorations, edit damage masks, and control subsequent training iterations to progressively restore damaged images. Actors: model = convolutional generator network; tool = HTML/JavaScript image editing interface.",
+  "processes": [
+    {
+      "name": "Initial restoration",
+      "description": "Given a damaged image and its damage mask, model trains a convolutional generator on the image and produces an initial restoration. The restored image is then presented to the user for further refinement.",
+      "rawExpression": "(damaged_image_1: artifact visual) + (mask_1: selection spatial)\n-> [model train]\n-> (damaged_image_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "Painting-guided refinement",
+      "description": "After receiving an intermediate restoration, the user paints corrections or missing details onto a separate layer and specifies how many additional model iterations to run. The interface combines the painting with the current image, and the generator continues training to produce an updated restoration. This cycle repeats until the user is satisfied.",
+      "rawExpression": "(restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [human generate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_layer_1: artifact visual)\n-> [human specify]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_layer_1: artifact visual) + (paint_iterations_1: instruction numeric)\n-> [tool compose]\n-> (painted_image_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric) + (paint_iterations_1: instruction numeric)\n-> [model train]\n-> (painted_image_1: artifact visual) + (mask_1: selection spatial) + (generator_2: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "Mask-guided refinement",
+      "description": "While viewing an intermediate restoration, the user edits the damage mask to include or exclude regions from reconstruction and chooses the number of additional training iterations. model continues training using the updated mask and produces another restoration. The user can repeat this adjustment until satisfied.",
+      "rawExpression": "(restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)\n-> [human modify]\n-> (restoration_1: artifact visual) + (mask_2: selection spatial) + (generator_1: artifact numeric)\n-> [human specify]\n-> (restoration_1: artifact visual) + (mask_2: selection spatial) + (generator_1: artifact numeric) + (mask_iterations_1: instruction numeric)\n-> [model train]\n-> (mask_2: selection spatial) + (generator_2: artifact numeric)\n-> [model translate]\n-> (restoration_1: artifact visual) + (mask_1: selection spatial) + (generator_1: artifact numeric)"
+    },
+    {
+      "name": "Export restoration",
+      "description": "When the user is satisfied with the restored image, they use the interface's export function to download the result.",
+      "rawExpression": "(restoration_1: artifact visual)\n-> [human select]\n-> (restoration_1: artifact visual) + (export_choice_1: instruction categorical)\n-> [tool execute]\n-> (exported_image_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "damaged_image": "the damaged photo or painting to restore",
+    "mask": "a mask marking the damaged regions to reconstruct",
+    "generator": "the weights of a generator network fitted to this one image",
+    "restoration": "the current restored image produced by the generator",
+    "paint_layer": "a separate layer of corrections the user paints",
+    "paint_iterations": "how many more training iterations to run after painting",
+    "painted_image": "the current restoration combined with the painted corrections",
+    "mask_iterations": "how many more training iterations to run after editing the mask",
+    "export_choice": "the user's request to export the result",
+    "exported_image": "the downloaded restored image"
+  },
+  "references": [],
+  "images": []
+}

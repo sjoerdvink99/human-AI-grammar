@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_instruction_1: instruction language)\n-> [model generate]~\n-> (text_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_1: artifact language)\n-> [human select]\n-> (text_1: artifact language) + (span_1: selection language)\n-> [human specify]\n-> (text_1: artifact language) + (span_1: selection language) + (local_instruction_1: instruction language)\n-> [tool compose]\n-> (text_1: artifact language) + (localized_prompt_1: instruction language)\n-> [model modify]~\n-> (text_1: artifact language) + (replacement_1: artifact language)\n-> [tool compose]\n-> (text_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_2: artifact language)\n-> [human specify]\n-> (text_2: artifact language) + (reference_instruction_1: instruction language)\n-> [human select]\n-> (text_2: artifact language) + (reference_instruction_1: instruction language) + (referents_1: selection language)*\n-> [tool compose]\n-> (text_2: artifact language) + (referential_prompt_1: instruction language)\n-> [model modify]~\n-> (text_3: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_3: artifact language)\n-> [human specify]\n-> (text_3: artifact language) + (global_instruction_1: instruction language)\n-> [model modify]~\n-> (text_4: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_4: artifact language)\n-> [tool modify]\n-> (text_5: artifact language)\n-> [tool modify]\n-> (text_6: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_instruction_1: instruction language)\n-> [model generate]~\n-> (svg_1: artifact formal)\n-> [tool modify]\n-> (svg_2: artifact formal)\n-> [tool translate]\n-> (svg_2: artifact formal) + (drawing_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(svg_2: artifact formal) + (drawing_1: artifact visual)\n-> [human select]\n-> (svg_2: artifact formal) + (drawing_1: artifact visual) + (shapes_1: selection spatial)*\n-> [human specify]\n-> (svg_2: artifact formal) + (shapes_1: selection spatial)* + (image_edit_instruction_1: instruction language)\n-> [tool compose]\n-> (svg_2: artifact formal) + (image_edit_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_3: artifact formal)\n-> [tool translate]\n-> (svg_3: artifact formal) + (drawing_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(svg_3: artifact formal) + (drawing_2: artifact visual)\n-> [human specify]\n-> (svg_3: artifact formal) + (drawing_2: artifact visual) + (draw_instruction_1: instruction language)\n-> [human select]\n-> (svg_3: artifact formal) + (draw_instruction_1: instruction language) + (locations_1: selection spatial)*\n-> [tool compose]\n-> (svg_3: artifact formal) + (draw_instruction_1: instruction language) + (svg_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_4: artifact formal) + (draw_instruction_1: instruction language)\n-> [tool translate]\n-> (svg_4: artifact formal) + (drawing_3: artifact visual) + (draw_instruction_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(svg_4: artifact formal) + (drawing_3: artifact visual) + (draw_instruction_1: instruction language)\n-> [tool translate]\n-> (svg_4: artifact formal) + (drawing_3: artifact visual) + (command_1: instruction language)\n-> [human select]\n-> (svg_4: artifact formal) + (command_1: instruction language) + (locations_2: selection spatial)*\n-> [tool compose]\n-> (svg_4: artifact formal) + (command_1: instruction language) + (reused_prompt_1: instruction language)\n-> [model modify]~\n-> (svg_5: artifact formal) + (command_1: instruction language)\n-> [tool translate]\n-> (svg_5: artifact formal) + (drawing_4: artifact visual) + (command_1: instruction language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

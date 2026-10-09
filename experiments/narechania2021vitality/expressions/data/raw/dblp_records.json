@@ -1,0 +1,2182 @@
+[
+ {
+  "key": "synthetic/ieee/0",
+  "title": "A Design Study of Spatial Aggregation with Mobility Traces",
+  "authors": [
+   "Yara Tanaka",
+   "Kaveh Okafor",
+   "Tomas Nakamura",
+   "Ben Dubois",
+   "Wei Wang"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2000"
+ },
+ {
+  "key": "synthetic/ieee/1",
+  "title": "FlowExplorer: Interactive Answer Explanation of Natural Language Queries",
+  "authors": [
+   "Lena Tanaka",
+   "Tomas Park"
+  ],
+  "year": 2016,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2001"
+ },
+ {
+  "key": "synthetic/chi/2",
+  "title": "Session Summarization for analytic provenance",
+  "authors": [
+   "Sara Ito",
+   "Elif Gupta",
+   "Ana Gupta",
+   "Hiro Vogel"
+  ],
+  "year": 2011,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2002"
+ },
+ {
+  "key": "synthetic/ieee/3",
+  "title": "Evaluating Multiscale Aggregation for Event Sequences: A Controlled Study",
+  "authors": [
+   "Wei Silva",
+   "Jon Quinn"
+  ],
+  "year": 2011,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2003"
+ },
+ {
+  "key": "synthetic/chi/4",
+  "title": "A Survey of Topic Summarization and Topic Models",
+  "authors": [
+   "Sara Quinn",
+   "Tomas Jensen",
+   "Dana Costa",
+   "Lena Okafor",
+   "Yara Jensen"
+  ],
+  "year": 2012,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2004"
+ },
+ {
+  "key": "synthetic/ieee/5",
+  "title": "FlowVis: Interactive Topic Summarization of News Archives",
+  "authors": [
+   "Tomas Wang",
+   "Elif Hansen",
+   "Lena Gupta"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2005"
+ },
+ {
+  "key": "synthetic/ieee/5-dup",
+  "title": "FlowVis: Interactive Topic Summarization of News Archives",
+  "authors": [
+   "Tomas Wang",
+   "Elif Hansen",
+   "Lena Gupta"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2005"
+ },
+ {
+  "key": "synthetic/ieee/6",
+  "title": "A Survey of Map-Based Linking and Urban Sensor Data",
+  "authors": [
+   "Wei Fischer",
+   "Wei Wang",
+   "Mei Wang"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2006"
+ },
+ {
+  "key": "synthetic/comput./7",
+  "title": "TraceExplorer: Interactive Answer Explanation of Conversational Analysis",
+  "authors": [
+   "Ben Hansen",
+   "Kaveh Rossi",
+   "Yara Arendt",
+   "Mei Gupta"
+  ],
+  "year": 2014,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2007"
+ },
+ {
+  "key": "synthetic/bioinformatics/8",
+  "title": "A Survey of Answer Explanation and Data Questions",
+  "authors": [
+   "Noah Silva",
+   "Ben Moreau",
+   "Noah Fischer",
+   "Ravi Arendt",
+   "Wei Kim"
+  ],
+  "year": 2016,
+  "venue": "Bioinformatics",
+  "doi": "10.9999/synthetic.2008"
+ },
+ {
+  "key": "synthetic/ieee/9",
+  "title": "Evaluating Edge Bundling for Large Networks: A Controlled Study",
+  "authors": [
+   "Mei Jensen",
+   "Yara Park",
+   "Noah Ito"
+  ],
+  "year": 2011,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2009"
+ },
+ {
+  "key": "synthetic/ieee/10",
+  "title": "A Survey of Alt-Text Generation and Charts For Accessibility",
+  "authors": [
+   "Chen Hansen",
+   "Jon Rossi"
+  ],
+  "year": 2013,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2010"
+ },
+ {
+  "key": "synthetic/chi/11",
+  "title": "A Design Study of Gene Expression Views with Clinical Cohorts",
+  "authors": [
+   "Sara Zhou",
+   "Sara Vogel",
+   "Dana Nakamura"
+  ],
+  "year": 2019,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2011"
+ },
+ {
+  "key": "synthetic/chi/12",
+  "title": "A Design Study of Distortion Visualization with Embedding Projections",
+  "authors": [
+   "Kaveh Nakamura",
+   "Wei Dubois"
+  ],
+  "year": 2018,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2012"
+ },
+ {
+  "key": "synthetic/ieee/13",
+  "title": "A Survey of Situated Visualization and Immersive Analytics",
+  "authors": [
+   "Wei Okafor",
+   "Mei Vogel",
+   "Ravi Rossi",
+   "Jon Silva"
+  ],
+  "year": 2021,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2013"
+ },
+ {
+  "key": "synthetic/ieee/14",
+  "title": "Flow Mapping for choropleth maps",
+  "authors": [
+   "Sara Zhou",
+   "Ines Jensen"
+  ],
+  "year": 2012,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2014"
+ },
+ {
+  "key": "synthetic/ieee/15",
+  "title": "Evaluating Flow Mapping for Mobility Traces: A Controlled Study",
+  "authors": [
+   "Ravi Bauer",
+   "Tomas Eriksen",
+   "Grace Hansen",
+   "Wei Silva",
+   "Kaveh Bauer"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2015"
+ },
+ {
+  "key": "synthetic/ieee/16",
+  "title": "Edge Bundling for multivariate networks",
+  "authors": [
+   "Ben Silva",
+   "Dana Fischer",
+   "Ravi Eriksen",
+   "Ines Zhou"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2016"
+ },
+ {
+  "key": "synthetic/neurips/17",
+  "title": "Evaluating Situated Visualization for Large Wall Displays: A Controlled Study",
+  "authors": [
+   "Mei Gupta",
+   "Wei Wang",
+   "Olga Okafor",
+   "Yara Hansen",
+   "Elif Rossi"
+  ],
+  "year": 2013,
+  "venue": "NeurIPS",
+  "doi": "10.9999/synthetic.2017"
+ },
+ {
+  "key": "synthetic/ieee/18",
+  "title": "A Survey of Gene Expression Views and Medical Images",
+  "authors": [
+   "Ines Laurent",
+   "Felix Fischer"
+  ],
+  "year": 2019,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2018"
+ },
+ {
+  "key": "synthetic/ieee/19",
+  "title": "Evaluating Quantile Dotplots for Error Estimates: A Controlled Study",
+  "authors": [
+   "Noah Dubois",
+   "Lena Eriksen",
+   "Kaveh Gupta"
+  ],
+  "year": 2017,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2019"
+ },
+ {
+  "key": "synthetic/ieee/20",
+  "title": "AtlasExplorer: Interactive Error Analysis of Training Data",
+  "authors": [
+   "Mei Fischer",
+   "Mei Hansen",
+   "Yara Hansen",
+   "Chen Quinn",
+   "Sara Zhou"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2020"
+ },
+ {
+  "key": "synthetic/ieee/21",
+  "title": "AtlasExplorer: Interactive Model Explanation of Training Data",
+  "authors": [
+   "Ben Quinn",
+   "Elif Silva"
+  ],
+  "year": 2017,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2021"
+ },
+ {
+  "key": "synthetic/ieee/22",
+  "title": "LensVis: Interactive Query Disambiguation of Chart Questions",
+  "authors": [
+   "Elif Wang",
+   "Grace Hansen",
+   "Grace Vogel",
+   "Sara Gupta",
+   "Olga Ito"
+  ],
+  "year": 2022,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2022"
+ },
+ {
+  "key": "synthetic/ieee/23",
+  "title": "TraceView: Interactive Alt-Text Generation of Blind And Low-Vision Users",
+  "authors": [
+   "Grace Zhou",
+   "Hiro Nakamura",
+   "Chen Bauer",
+   "Sara Costa",
+   "Uma Quinn"
+  ],
+  "year": 2016,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2023"
+ },
+ {
+  "key": "synthetic/ieee/24",
+  "title": "Spatial Navigation for virtual reality",
+  "authors": [
+   "Uma Bauer",
+   "Yara Quinn"
+  ],
+  "year": 2017,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2024"
+ },
+ {
+  "key": "synthetic/chi/25",
+  "title": "A Survey of Perceptual Modeling and Chart Reading",
+  "authors": [
+   "Uma Wang",
+   "Grace Bauer",
+   "Kaveh Tanaka",
+   "Uma Okafor"
+  ],
+  "year": 2012,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2025"
+ },
+ {
+  "key": "synthetic/neurips/26",
+  "title": "A Survey of Annotation Design and News Graphics",
+  "authors": [
+   "Dana Tanaka",
+   "Kaveh Hansen",
+   "Ines Ito"
+  ],
+  "year": 2019,
+  "venue": "NeurIPS",
+  "doi": "10.9999/synthetic.2026"
+ },
+ {
+  "key": "synthetic/chi/27",
+  "title": "A Design Study of Language-Driven Chart Generation with Conversational Analysis",
+  "authors": [
+   "Dana Park",
+   "Uma Okafor",
+   "Ines Nakamura",
+   "Ines Rossi",
+   "Lena Fischer"
+  ],
+  "year": 2012,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2027"
+ },
+ {
+  "key": "synthetic/ieee/28",
+  "title": "Volume Rendering for clinical cohorts",
+  "authors": [
+   "Uma Fischer",
+   "Chen Quinn"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2028"
+ },
+ {
+  "key": "synthetic/ieee/29",
+  "title": "A Survey of Collaboration Awareness and Shared Dashboards",
+  "authors": [
+   "Noah Vogel",
+   "Yara Jensen",
+   "Lena Costa",
+   "Jon Fischer"
+  ],
+  "year": 2014,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2029"
+ },
+ {
+  "key": "synthetic/comput./30",
+  "title": "AtlasView: Interactive Situated Visualization of Augmented Reality",
+  "authors": [
+   "Elif Wang",
+   "Tomas Hansen",
+   "Uma Rossi",
+   "Ravi Laurent"
+  ],
+  "year": 2015,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2030"
+ },
+ {
+  "key": "synthetic/ieee/31",
+  "title": "A Survey of Session Summarization and Interaction Logs",
+  "authors": [
+   "Dana Kim",
+   "Mei Laurent",
+   "Ravi Laurent"
+  ],
+  "year": 2020,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2031"
+ },
+ {
+  "key": "synthetic/ieee/32",
+  "title": "Evaluating Spatial Navigation for Augmented Reality: A Controlled Study",
+  "authors": [
+   "Noah Moreau",
+   "Ana Dubois",
+   "Ravi Fischer",
+   "Grace Eriksen",
+   "Grace Bauer"
+  ],
+  "year": 2015,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2032"
+ },
+ {
+  "key": "synthetic/ieee/33",
+  "title": "A Design Study of Keyboard Navigation with Charts For Accessibility",
+  "authors": [
+   "Tomas Quinn",
+   "Yara Okafor",
+   "Hiro Moreau"
+  ],
+  "year": 2017,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2033"
+ },
+ {
+  "key": "synthetic/ieee/34",
+  "title": "A Survey of Query Disambiguation and Chart Questions",
+  "authors": [
+   "Noah Hansen",
+   "Elif Moreau",
+   "Wei Quinn",
+   "Yara Quinn"
+  ],
+  "year": 2022,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2034"
+ },
+ {
+  "key": "synthetic/sigmod/35",
+  "title": "FlowBoard: Interactive Quantile Dotplots of Probabilistic Predictions",
+  "authors": [
+   "Ana Tanaka",
+   "Grace Nakamura",
+   "Kaveh Quinn",
+   "Ines Bauer",
+   "Elif Bauer"
+  ],
+  "year": 2021,
+  "venue": "SIGMOD Conference",
+  "doi": "10.9999/synthetic.2035"
+ },
+ {
+  "key": "synthetic/ieee/36",
+  "title": "Temporal Alignment for streaming data",
+  "authors": [
+   "Noah Moreau",
+   "Jon Gupta",
+   "Hiro Wang",
+   "Grace Eriksen",
+   "Uma Dubois"
+  ],
+  "year": 2012,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2036"
+ },
+ {
+  "key": "synthetic/comput./37",
+  "title": "Spatial Aggregation for urban sensor data",
+  "authors": [
+   "Jon Rossi",
+   "Chen Quinn",
+   "Felix Kim",
+   "Dana Costa",
+   "Uma Dubois"
+  ],
+  "year": 2019,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2037"
+ },
+ {
+  "key": "synthetic/ieee/38",
+  "title": "A Survey of Volume Rendering and Genomic Data",
+  "authors": [
+   "Chen Fischer",
+   "Uma Wang",
+   "Hiro Jensen"
+  ],
+  "year": 2012,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2038"
+ },
+ {
+  "key": "synthetic/ieee/39",
+  "title": "A Survey of Provenance Tracking and Collaborative Analysis",
+  "authors": [
+   "Olga Dubois",
+   "Lena Nakamura"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2039"
+ },
+ {
+  "key": "synthetic/ieee/40",
+  "title": "WeaveVis: Interactive Topic Summarization of Word Embeddings",
+  "authors": [
+   "Hiro Zhou",
+   "Grace Costa",
+   "Yara Fischer",
+   "Kaveh Dubois"
+  ],
+  "year": 2020,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2040"
+ },
+ {
+  "key": "synthetic/ieee/41",
+  "title": "A Design Study of Perceptual Modeling with Visual Attention",
+  "authors": [
+   "Ben Wang",
+   "Dana Vogel"
+  ],
+  "year": 2011,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2041"
+ },
+ {
+  "key": "synthetic/ieee/42",
+  "title": "A Design Study of Keyboard Navigation with Blind And Low-Vision Users",
+  "authors": [
+   "Ana Rossi",
+   "Grace Rossi"
+  ],
+  "year": 2018,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2042"
+ },
+ {
+  "key": "synthetic/ieee/42-dup",
+  "title": "A Design Study of Keyboard Navigation with Blind And Low-Vision Users",
+  "authors": [
+   "Ana Rossi",
+   "Grace Rossi"
+  ],
+  "year": 2018,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2042"
+ },
+ {
+  "key": "synthetic/ieee/43",
+  "title": "Evaluating Pattern Search for Time Series: A Controlled Study",
+  "authors": [
+   "Sara Dubois",
+   "Yara Wang",
+   "Uma Tanaka"
+  ],
+  "year": 2019,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2043"
+ },
+ {
+  "key": "synthetic/neurips/44",
+  "title": "Evaluating Cluster Labeling for High-Dimensional Data: A Controlled Study",
+  "authors": [
+   "Yara Moreau",
+   "Dana Costa",
+   "Tomas Quinn",
+   "Ana Jensen"
+  ],
+  "year": 2012,
+  "venue": "NeurIPS",
+  "doi": "10.9999/synthetic.2044"
+ },
+ {
+  "key": "synthetic/ieee/45",
+  "title": "A Design Study of Language-Driven Chart Generation with Data Questions",
+  "authors": [
+   "Felix Laurent",
+   "Jon Wang",
+   "Uma Vogel"
+  ],
+  "year": 2010,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2045"
+ },
+ {
+  "key": "synthetic/ieee/46",
+  "title": "Evaluating Error Analysis for Training Data: A Controlled Study",
+  "authors": [
+   "Dana Arendt",
+   "Wei Moreau",
+   "Noah Hansen",
+   "Mei Kim"
+  ],
+  "year": 2020,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2046"
+ },
+ {
+  "key": "synthetic/ieee/47",
+  "title": "A Survey of Semantic Zooming and Document Collections",
+  "authors": [
+   "Grace Okafor",
+   "Chen Jensen",
+   "Mei Jensen"
+  ],
+  "year": 2021,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2047"
+ },
+ {
+  "key": "synthetic/ieee/48",
+  "title": "FlowExplorer: Interactive Cluster Labeling of Cluster Structures",
+  "authors": [
+   "Olga Fischer",
+   "Noah Moreau"
+  ],
+  "year": 2020,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2048"
+ },
+ {
+  "key": "synthetic/ieee/49",
+  "title": "PrismVis: Interactive Temporal Alignment of Time Series",
+  "authors": [
+   "Noah Wang",
+   "Uma Arendt",
+   "Noah Jensen",
+   "Felix Bauer"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2049"
+ },
+ {
+  "key": "synthetic/ieee/50",
+  "title": "A Design Study of Flow Mapping with Mobility Traces",
+  "authors": [
+   "Mei Tanaka",
+   "Noah Kim",
+   "Kaveh Costa",
+   "Ravi Dubois",
+   "Yara Zhou"
+  ],
+  "year": 2014,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2050"
+ },
+ {
+  "key": "synthetic/chi/51",
+  "title": "A Design Study of Quantile Dotplots with Error Estimates",
+  "authors": [
+   "Sara Ito",
+   "Lena Vogel",
+   "Jon Zhou",
+   "Felix Laurent",
+   "Kaveh Rossi"
+  ],
+  "year": 2018,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2051"
+ },
+ {
+  "key": "synthetic/comput./52",
+  "title": "Spatial Aggregation for urban sensor data",
+  "authors": [
+   "Uma Hansen",
+   "Mei Silva",
+   "Tomas Dubois",
+   "Lena Vogel",
+   "Priya Silva"
+  ],
+  "year": 2012,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2052"
+ },
+ {
+  "key": "synthetic/icse/53",
+  "title": "Model Explanation for classifier behaviour",
+  "authors": [
+   "Priya Laurent",
+   "Hiro Laurent"
+  ],
+  "year": 2014,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2053"
+ },
+ {
+  "key": "synthetic/ieee/54",
+  "title": "A Survey of Keyword Extraction Views and News Archives",
+  "authors": [
+   "Ravi Eriksen",
+   "Ana Park",
+   "Olga Vogel",
+   "Lena Moreau",
+   "Noah Moreau"
+  ],
+  "year": 2012,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2054"
+ },
+ {
+  "key": "synthetic/ieee/55",
+  "title": "Distortion Visualization for high-dimensional data",
+  "authors": [
+   "Chen Nakamura",
+   "Sara Zhou",
+   "Chen Kim",
+   "Tomas Park"
+  ],
+  "year": 2018,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2055"
+ },
+ {
+  "key": "synthetic/comput./56",
+  "title": "Quantile Dotplots for error estimates",
+  "authors": [
+   "Ana Park",
+   "Dana Tanaka",
+   "Dana Kim",
+   "Lena Moreau",
+   "Kaveh Park"
+  ],
+  "year": 2010,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2056"
+ },
+ {
+  "key": "synthetic/ieee/57",
+  "title": "A Design Study of Session Summarization with Shared Dashboards",
+  "authors": [
+   "Hiro Kim",
+   "Elif Ito"
+  ],
+  "year": 2020,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2057"
+ },
+ {
+  "key": "synthetic/comput./58",
+  "title": "Evaluating Distortion Visualization for Embedding Projections: A Controlled Study",
+  "authors": [
+   "Priya Gupta",
+   "Jon Fischer",
+   "Noah Wang",
+   "Ana Tanaka",
+   "Ben Moreau"
+  ],
+  "year": 2021,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2058"
+ },
+ {
+  "key": "synthetic/ieee/59",
+  "title": "A Survey of Spatial Navigation and Immersive Analytics",
+  "authors": [
+   "Olga Bauer",
+   "Wei Vogel",
+   "Priya Okafor"
+  ],
+  "year": 2015,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2059"
+ },
+ {
+  "key": "synthetic/comput./60",
+  "title": "PrismBoard: Interactive Multiscale Aggregation of Streaming Data",
+  "authors": [
+   "Hiro Hansen",
+   "Lena Costa",
+   "Grace Eriksen"
+  ],
+  "year": 2010,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2060"
+ },
+ {
+  "key": "synthetic/comput./61",
+  "title": "PrismExplorer: Interactive Perceptual Modeling of Chart Reading",
+  "authors": [
+   "Hiro Bauer",
+   "Ana Rossi",
+   "Elif Zhou"
+  ],
+  "year": 2021,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2061"
+ },
+ {
+  "key": "synthetic/icse/62",
+  "title": "Query Disambiguation for conversational analysis",
+  "authors": [
+   "Dana Vogel",
+   "Ben Arendt",
+   "Sara Nakamura"
+  ],
+  "year": 2017,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2062"
+ },
+ {
+  "key": "synthetic/comput./63",
+  "title": "A Survey of Cluster Labeling and Cluster Structures",
+  "authors": [
+   "Chen Gupta",
+   "Tomas Nakamura"
+  ],
+  "year": 2014,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2063"
+ },
+ {
+  "key": "synthetic/ieee/64",
+  "title": "A Survey of Provenance Tracking and Analytic Provenance",
+  "authors": [
+   "Felix Kim",
+   "Ravi Laurent",
+   "Ravi Wang",
+   "Felix Eriksen"
+  ],
+  "year": 2016,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2064"
+ },
+ {
+  "key": "synthetic/ieee/65",
+  "title": "Evaluating Volume Rendering for Medical Images: A Controlled Study",
+  "authors": [
+   "Jon Bauer",
+   "Ben Ito",
+   "Chen Okafor"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2065"
+ },
+ {
+  "key": "synthetic/chi/66",
+  "title": "TraceView: Interactive Flow Mapping of Mobility Traces",
+  "authors": [
+   "Chen Rossi",
+   "Ines Okafor"
+  ],
+  "year": 2014,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2066"
+ },
+ {
+  "key": "synthetic/ieee/67",
+  "title": "PrismVis: Interactive Annotation Design of News Graphics",
+  "authors": [
+   "Priya Quinn",
+   "Wei Nakamura",
+   "Jon Okafor",
+   "Chen Rossi"
+  ],
+  "year": 2011,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2067"
+ },
+ {
+  "key": "synthetic/ieee/68",
+  "title": "A Design Study of Sonification with Screen Reader Access",
+  "authors": [
+   "Mei Zhou",
+   "Ana Silva",
+   "Priya Vogel"
+  ],
+  "year": 2018,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2068"
+ },
+ {
+  "key": "synthetic/comput./69",
+  "title": "A Design Study of Pattern Search with Streaming Data",
+  "authors": [
+   "Ben Wang",
+   "Hiro Zhou",
+   "Yara Eriksen"
+  ],
+  "year": 2012,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2069"
+ },
+ {
+  "key": "synthetic/ieee/70",
+  "title": "A Survey of Query Disambiguation and Conversational Analysis",
+  "authors": [
+   "Dana Ito",
+   "Lena Moreau"
+  ],
+  "year": 2022,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2070"
+ },
+ {
+  "key": "synthetic/icse/71",
+  "title": "A Survey of Annotation Design and Infographics",
+  "authors": [
+   "Grace Tanaka",
+   "Mei Wang"
+  ],
+  "year": 2014,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2071"
+ },
+ {
+  "key": "synthetic/ieee/72",
+  "title": "A Survey of Cohort Comparison and Genomic Data",
+  "authors": [
+   "Tomas Quinn",
+   "Wei Laurent",
+   "Dana Quinn"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2072"
+ },
+ {
+  "key": "synthetic/ieee/73",
+  "title": "Evaluating Edge Bundling for Multivariate Networks: A Controlled Study",
+  "authors": [
+   "Kaveh Ito",
+   "Grace Kim",
+   "Olga Wang"
+  ],
+  "year": 2013,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2073"
+ },
+ {
+  "key": "synthetic/ieee/74",
+  "title": "ScopeView: Interactive Cohort Comparison of Genomic Data",
+  "authors": [
+   "Chen Okafor",
+   "Ravi Okafor",
+   "Jon Nakamura",
+   "Noah Ito",
+   "Grace Vogel"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2074"
+ },
+ {
+  "key": "synthetic/comput./75",
+  "title": "LensBoard: Interactive Feature Attribution Views of Training Data",
+  "authors": [
+   "Kaveh Park",
+   "Jon Wang",
+   "Elif Rossi",
+   "Priya Hansen"
+  ],
+  "year": 2015,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2075"
+ },
+ {
+  "key": "synthetic/ieee/76",
+  "title": "A Survey of Cluster Labeling and Point Clouds",
+  "authors": [
+   "Grace Nakamura",
+   "Olga Gupta",
+   "Kaveh Kim",
+   "Tomas Vogel",
+   "Sara Zhou"
+  ],
+  "year": 2012,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2076"
+ },
+ {
+  "key": "synthetic/ieee/77",
+  "title": "PrismVis: Interactive Temporal Alignment of Event Sequences",
+  "authors": [
+   "Tomas Park",
+   "Noah Eriksen",
+   "Ben Hansen"
+  ],
+  "year": 2016,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2077"
+ },
+ {
+  "key": "synthetic/ieee/78",
+  "title": "A Survey of Embodied Interaction and Large Wall Displays",
+  "authors": [
+   "Ravi Silva",
+   "Hiro Gupta",
+   "Ana Fischer",
+   "Dana Quinn",
+   "Mei Jensen"
+  ],
+  "year": 2019,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2078"
+ },
+ {
+  "key": "synthetic/ieee/79",
+  "title": "PrismView: Interactive Situated Visualization of Large Wall Displays",
+  "authors": [
+   "Uma Fischer",
+   "Priya Okafor"
+  ],
+  "year": 2022,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2079"
+ },
+ {
+  "key": "synthetic/ieee/79-dup",
+  "title": "PrismView: Interactive Situated Visualization of Large Wall Displays",
+  "authors": [
+   "Uma Fischer",
+   "Priya Okafor"
+  ],
+  "year": 2022,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2079"
+ },
+ {
+  "key": "synthetic/icse/80",
+  "title": "Evaluating Model Explanation for Deep Neural Networks: A Controlled Study",
+  "authors": [
+   "Olga Fischer",
+   "Sara Ito"
+  ],
+  "year": 2011,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2080"
+ },
+ {
+  "key": "synthetic/ieee/81",
+  "title": "A Survey of Session Summarization and Interaction Logs",
+  "authors": [
+   "Felix Quinn",
+   "Chen Eriksen",
+   "Ben Arendt",
+   "Sara Eriksen"
+  ],
+  "year": 2018,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2081"
+ },
+ {
+  "key": "synthetic/ieee/82",
+  "title": "Cohort Comparison for patient records",
+  "authors": [
+   "Ravi Eriksen",
+   "Jon Tanaka",
+   "Ines Laurent",
+   "Uma Bauer",
+   "Kaveh Quinn"
+  ],
+  "year": 2019,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2082"
+ },
+ {
+  "key": "synthetic/ieee/83",
+  "title": "Evaluating Session Summarization for Collaborative Analysis: A Controlled Study",
+  "authors": [
+   "Olga Okafor",
+   "Ines Laurent",
+   "Olga Silva",
+   "Ben Rossi"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2083"
+ },
+ {
+  "key": "synthetic/ieee/84",
+  "title": "A Survey of Keyword Extraction Views and Document Collections",
+  "authors": [
+   "Lena Tanaka",
+   "Priya Tanaka",
+   "Felix Fischer",
+   "Ben Arendt"
+  ],
+  "year": 2010,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2084"
+ },
+ {
+  "key": "synthetic/chi/85",
+  "title": "A Survey of Collaboration Awareness and Analytic Provenance",
+  "authors": [
+   "Grace Rossi",
+   "Mei Zhou",
+   "Ravi Arendt",
+   "Yara Nakamura",
+   "Olga Eriksen"
+  ],
+  "year": 2014,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2085"
+ },
+ {
+  "key": "synthetic/chi/86",
+  "title": "A Survey of Temporal Alignment and Temporal Patterns",
+  "authors": [
+   "Kaveh Rossi",
+   "Ana Laurent"
+  ],
+  "year": 2018,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2086"
+ },
+ {
+  "key": "synthetic/ieee/87",
+  "title": "PrismExplorer: Interactive Keyboard Navigation of Blind And Low-Vision Users",
+  "authors": [
+   "Elif Fischer",
+   "Kaveh Fischer"
+  ],
+  "year": 2017,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2087"
+ },
+ {
+  "key": "synthetic/comput./88",
+  "title": "Keyboard Navigation for screen reader access",
+  "authors": [
+   "Ravi Quinn",
+   "Ravi Park",
+   "Felix Eriksen",
+   "Kaveh Fischer",
+   "Hiro Moreau"
+  ],
+  "year": 2018,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2088"
+ },
+ {
+  "key": "synthetic/neurips/89",
+  "title": "TraceBoard: Interactive Language-Driven Chart Generation of Natural Language Queries",
+  "authors": [
+   "Kaveh Costa",
+   "Uma Park",
+   "Felix Ito",
+   "Ines Kim",
+   "Lena Bauer"
+  ],
+  "year": 2016,
+  "venue": "NeurIPS",
+  "doi": "10.9999/synthetic.2089"
+ },
+ {
+  "key": "synthetic/chi/90",
+  "title": "A Design Study of Topic Summarization with Word Embeddings",
+  "authors": [
+   "Mei Okafor",
+   "Lena Arendt",
+   "Elif Moreau",
+   "Olga Jensen"
+  ],
+  "year": 2022,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2090"
+ },
+ {
+  "key": "synthetic/chi/91",
+  "title": "Language-Driven Chart Generation for data questions",
+  "authors": [
+   "Dana Okafor",
+   "Chen Nakamura",
+   "Ines Jensen"
+  ],
+  "year": 2017,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2091"
+ },
+ {
+  "key": "synthetic/ieee/92",
+  "title": "A Survey of Cluster Labeling and Point Clouds",
+  "authors": [
+   "Noah Quinn",
+   "Olga Zhou",
+   "Felix Silva",
+   "Ravi Costa",
+   "Kaveh Zhou"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2092"
+ },
+ {
+  "key": "synthetic/ieee/93",
+  "title": "FlowVis: Interactive Keyword Extraction Views of Document Collections",
+  "authors": [
+   "Felix Costa",
+   "Elif Bauer",
+   "Dana Bauer",
+   "Dana Costa",
+   "Lena Gupta"
+  ],
+  "year": 2011,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2093"
+ },
+ {
+  "key": "synthetic/ieee/94",
+  "title": "Temporal Alignment for temporal patterns",
+  "authors": [
+   "Chen Nakamura",
+   "Wei Hansen",
+   "Grace Kim",
+   "Noah Tanaka"
+  ],
+  "year": 2017,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2094"
+ },
+ {
+  "key": "synthetic/chi/95",
+  "title": "Keyboard Navigation for screen reader access",
+  "authors": [
+   "Chen Tanaka",
+   "Olga Eriksen",
+   "Ana Laurent",
+   "Tomas Jensen"
+  ],
+  "year": 2020,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2095"
+ },
+ {
+  "key": "synthetic/ieee/96",
+  "title": "Feature Attribution Views for deep neural networks",
+  "authors": [
+   "Yara Laurent",
+   "Dana Park",
+   "Tomas Arendt",
+   "Ines Hansen",
+   "Priya Ito"
+  ],
+  "year": 2014,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2096"
+ },
+ {
+  "key": "synthetic/chi/97",
+  "title": "ScopeVis: Interactive Storytelling Templates of Infographics",
+  "authors": [
+   "Tomas Quinn",
+   "Priya Gupta",
+   "Ben Zhou"
+  ],
+  "year": 2019,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2097"
+ },
+ {
+  "key": "synthetic/bioinformatics/98",
+  "title": "A Design Study of Gene Expression Views with Medical Images",
+  "authors": [
+   "Sara Kim",
+   "Kaveh Fischer"
+  ],
+  "year": 2021,
+  "venue": "Bioinformatics",
+  "doi": "10.9999/synthetic.2098"
+ },
+ {
+  "key": "synthetic/ieee/99",
+  "title": "A Design Study of Embodied Interaction with Virtual Reality",
+  "authors": [
+   "Priya Arendt",
+   "Kaveh Fischer",
+   "Uma Nakamura",
+   "Priya Costa",
+   "Lena Arendt"
+  ],
+  "year": 2018,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2099"
+ },
+ {
+  "key": "synthetic/ieee/100",
+  "title": "Keyboard Navigation for blind and low-vision users",
+  "authors": [
+   "Priya Ito",
+   "Lena Zhou"
+  ],
+  "year": 2010,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2100"
+ },
+ {
+  "key": "synthetic/chi/101",
+  "title": "Evaluating Quantile Dotplots for Probabilistic Predictions: A Controlled Study",
+  "authors": [
+   "Dana Quinn",
+   "Lena Wang",
+   "Uma Nakamura"
+  ],
+  "year": 2022,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2101"
+ },
+ {
+  "key": "synthetic/ieee/102",
+  "title": "Motif Simplification for dynamic graphs",
+  "authors": [
+   "Mei Eriksen",
+   "Kaveh Arendt"
+  ],
+  "year": 2019,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2102"
+ },
+ {
+  "key": "synthetic/ieee/103",
+  "title": "Evaluating Map-Based Linking for Geographic Data: A Controlled Study",
+  "authors": [
+   "Chen Fischer",
+   "Noah Bauer",
+   "Yara Park",
+   "Dana Gupta"
+  ],
+  "year": 2022,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2103"
+ },
+ {
+  "key": "synthetic/ieee/104",
+  "title": "A Design Study of Motif Simplification with Node-Link Diagrams",
+  "authors": [
+   "Jon Quinn",
+   "Ines Jensen",
+   "Wei Vogel"
+  ],
+  "year": 2019,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2104"
+ },
+ {
+  "key": "synthetic/comput./105",
+  "title": "A Design Study of Keyword Extraction Views with News Archives",
+  "authors": [
+   "Noah Kim",
+   "Elif Park"
+  ],
+  "year": 2014,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2105"
+ },
+ {
+  "key": "synthetic/chi/106",
+  "title": "Evaluating Situated Visualization for Immersive Analytics: A Controlled Study",
+  "authors": [
+   "Noah Costa",
+   "Sara Quinn",
+   "Dana Park",
+   "Sara Nakamura",
+   "Ines Eriksen"
+  ],
+  "year": 2015,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2106"
+ },
+ {
+  "key": "synthetic/icse/107",
+  "title": "FlowView: Interactive Cohort Comparison of Genomic Data",
+  "authors": [
+   "Grace Silva",
+   "Kaveh Costa",
+   "Tomas Eriksen"
+  ],
+  "year": 2012,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2107"
+ },
+ {
+  "key": "synthetic/chi/108",
+  "title": "A Survey of Flow Mapping and Geographic Data",
+  "authors": [
+   "Felix Quinn",
+   "Wei Zhou"
+  ],
+  "year": 2020,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2108"
+ },
+ {
+  "key": "synthetic/ieee/109",
+  "title": "A Design Study of Gene Expression Views with Medical Images",
+  "authors": [
+   "Dana Quinn",
+   "Ravi Ito",
+   "Yara Jensen",
+   "Sara Eriksen"
+  ],
+  "year": 2015,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2109"
+ },
+ {
+  "key": "synthetic/comput./110",
+  "title": "A Survey of Gene Expression Views and Medical Images",
+  "authors": [
+   "Dana Moreau",
+   "Felix Jensen"
+  ],
+  "year": 2016,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2110"
+ },
+ {
+  "key": "synthetic/ieee/111",
+  "title": "FlowView: Interactive Model Explanation of Classifier Behaviour",
+  "authors": [
+   "Wei Tanaka",
+   "Uma Quinn",
+   "Yara Ito",
+   "Mei Moreau"
+  ],
+  "year": 2010,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2111"
+ },
+ {
+  "key": "synthetic/chi/112",
+  "title": "Cluster Labeling for point clouds",
+  "authors": [
+   "Olga Laurent",
+   "Yara Park",
+   "Olga Moreau",
+   "Ben Hansen"
+  ],
+  "year": 2011,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2112"
+ },
+ {
+  "key": "synthetic/comput./113",
+  "title": "Spatial Navigation for virtual reality",
+  "authors": [
+   "Ravi Ito",
+   "Yara Bauer",
+   "Ben Ito",
+   "Ana Quinn"
+  ],
+  "year": 2020,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2113"
+ },
+ {
+  "key": "synthetic/ieee/114",
+  "title": "Layout Optimization for large networks",
+  "authors": [
+   "Ines Eriksen",
+   "Olga Jensen"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2114"
+ },
+ {
+  "key": "synthetic/ieee/115",
+  "title": "Evaluating Keyword Extraction Views for Topic Models: A Controlled Study",
+  "authors": [
+   "Kaveh Gupta",
+   "Ben Vogel",
+   "Grace Okafor",
+   "Ana Quinn",
+   "Dana Okafor"
+  ],
+  "year": 2016,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2115"
+ },
+ {
+  "key": "synthetic/icse/116",
+  "title": "Provenance Tracking for interaction logs",
+  "authors": [
+   "Kaveh Kim",
+   "Ines Zhou",
+   "Tomas Wang",
+   "Yara Dubois"
+  ],
+  "year": 2020,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2116"
+ },
+ {
+  "key": "synthetic/icse/116-dup",
+  "title": "Provenance Tracking for interaction logs",
+  "authors": [
+   "Kaveh Kim",
+   "Ines Zhou",
+   "Tomas Wang",
+   "Yara Dubois"
+  ],
+  "year": 2020,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2116"
+ },
+ {
+  "key": "synthetic/ieee/117",
+  "title": "Evaluating Temporal Alignment for Event Sequences: A Controlled Study",
+  "authors": [
+   "Tomas Wang",
+   "Priya Okafor",
+   "Hiro Gupta",
+   "Yara Tanaka",
+   "Priya Vogel"
+  ],
+  "year": 2016,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2117"
+ },
+ {
+  "key": "synthetic/ieee/118",
+  "title": "Spatial Navigation for immersive analytics",
+  "authors": [
+   "Chen Moreau",
+   "Elif Silva",
+   "Elif Quinn",
+   "Felix Wang",
+   "Yara Arendt"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2118"
+ },
+ {
+  "key": "synthetic/ieee/119",
+  "title": "Evaluating Flow Mapping for Geographic Data: A Controlled Study",
+  "authors": [
+   "Wei Laurent",
+   "Elif Nakamura",
+   "Wei Tanaka"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2119"
+ },
+ {
+  "key": "synthetic/ieee/120",
+  "title": "A Design Study of Gene Expression Views with Medical Images",
+  "authors": [
+   "Noah Ito",
+   "Kaveh Wang",
+   "Ana Tanaka",
+   "Tomas Costa"
+  ],
+  "year": 2013,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2120"
+ },
+ {
+  "key": "synthetic/ieee/121",
+  "title": "ScopeExplorer: Interactive Cluster Labeling of Embedding Projections",
+  "authors": [
+   "Chen Gupta",
+   "Hiro Wang",
+   "Sara Arendt",
+   "Elif Arendt",
+   "Noah Quinn"
+  ],
+  "year": 2013,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2121"
+ },
+ {
+  "key": "synthetic/ieee/122",
+  "title": "A Survey of Multiscale Aggregation and Streaming Data",
+  "authors": [
+   "Ravi Bauer",
+   "Tomas Nakamura"
+  ],
+  "year": 2018,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2122"
+ },
+ {
+  "key": "synthetic/chi/123",
+  "title": "A Design Study of Semantic Zooming with Topic Models",
+  "authors": [
+   "Tomas Costa",
+   "Elif Silva",
+   "Ravi Nakamura"
+  ],
+  "year": 2011,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2123"
+ },
+ {
+  "key": "synthetic/ieee/124",
+  "title": "Evaluating Alt-Text Generation for Blind And Low-Vision Users: A Controlled Study",
+  "authors": [
+   "Olga Moreau",
+   "Olga Wang",
+   "Felix Zhou",
+   "Priya Okafor"
+  ],
+  "year": 2021,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2124"
+ },
+ {
+  "key": "synthetic/icse/125",
+  "title": "FlowVis: Interactive Temporal Alignment of Time Series",
+  "authors": [
+   "Jon Moreau",
+   "Grace Fischer"
+  ],
+  "year": 2019,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2125"
+ },
+ {
+  "key": "synthetic/ieee/126",
+  "title": "Evaluating Language-Driven Chart Generation for Natural Language Queries: A Controlled Study",
+  "authors": [
+   "Ines Quinn",
+   "Wei Costa",
+   "Priya Tanaka",
+   "Felix Dubois",
+   "Grace Nakamura"
+  ],
+  "year": 2016,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2126"
+ },
+ {
+  "key": "synthetic/comput./127",
+  "title": "A Design Study of Error Analysis with Model Predictions",
+  "authors": [
+   "Felix Park",
+   "Jon Dubois"
+  ],
+  "year": 2017,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2127"
+ },
+ {
+  "key": "synthetic/ieee/128",
+  "title": "Evaluating Collaboration Awareness for Interaction Logs: A Controlled Study",
+  "authors": [
+   "Uma Silva",
+   "Chen Park"
+  ],
+  "year": 2019,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2128"
+ },
+ {
+  "key": "synthetic/ieee/129",
+  "title": "Evaluating Encoding Ranking for Visual Attention: A Controlled Study",
+  "authors": [
+   "Grace Silva",
+   "Kaveh Kim"
+  ],
+  "year": 2021,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2129"
+ },
+ {
+  "key": "synthetic/ieee/130",
+  "title": "Pattern Search for streaming data",
+  "authors": [
+   "Grace Silva",
+   "Jon Quinn",
+   "Priya Silva",
+   "Olga Zhou"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2130"
+ },
+ {
+  "key": "synthetic/ieee/131",
+  "title": "A Design Study of Motif Simplification with Large Networks",
+  "authors": [
+   "Wei Okafor",
+   "Mei Okafor",
+   "Mei Jensen",
+   "Mei Laurent",
+   "Ines Bauer"
+  ],
+  "year": 2015,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2131"
+ },
+ {
+  "key": "synthetic/ieee/132",
+  "title": "Evaluating Model Explanation for Model Predictions: A Controlled Study",
+  "authors": [
+   "Felix Fischer",
+   "Noah Laurent",
+   "Ines Zhou",
+   "Mei Kim"
+  ],
+  "year": 2018,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2132"
+ },
+ {
+  "key": "synthetic/ieee/133",
+  "title": "Temporal Alignment for streaming data",
+  "authors": [
+   "Kaveh Costa",
+   "Elif Quinn",
+   "Ines Gupta"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2133"
+ },
+ {
+  "key": "synthetic/neurips/134",
+  "title": "PrismBoard: Interactive Map-Based Linking of Choropleth Maps",
+  "authors": [
+   "Yara Gupta",
+   "Kaveh Dubois",
+   "Uma Costa",
+   "Tomas Silva",
+   "Mei Rossi"
+  ],
+  "year": 2010,
+  "venue": "NeurIPS",
+  "doi": "10.9999/synthetic.2134"
+ },
+ {
+  "key": "synthetic/ieee/135",
+  "title": "Evaluating Query Disambiguation for Chart Questions: A Controlled Study",
+  "authors": [
+   "Wei Nakamura",
+   "Yara Laurent",
+   "Uma Silva",
+   "Ben Tanaka"
+  ],
+  "year": 2018,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2135"
+ },
+ {
+  "key": "synthetic/ieee/136",
+  "title": "TraceVis: Interactive Session Summarization of Analytic Provenance",
+  "authors": [
+   "Ben Costa",
+   "Noah Nakamura",
+   "Ines Bauer"
+  ],
+  "year": 2021,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2136"
+ },
+ {
+  "key": "synthetic/ieee/137",
+  "title": "AtlasBoard: Interactive Alt-Text Generation of Blind And Low-Vision Users",
+  "authors": [
+   "Felix Bauer",
+   "Chen Bauer",
+   "Olga Costa",
+   "Mei Moreau",
+   "Ines Gupta"
+  ],
+  "year": 2011,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2137"
+ },
+ {
+  "key": "synthetic/comput./138",
+  "title": "A Survey of Embodied Interaction and Large Wall Displays",
+  "authors": [
+   "Noah Zhou",
+   "Olga Quinn",
+   "Elif Rossi",
+   "Lena Wang",
+   "Ben Park"
+  ],
+  "year": 2010,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2138"
+ },
+ {
+  "key": "synthetic/ieee/139",
+  "title": "A Design Study of Multiscale Aggregation with Temporal Patterns",
+  "authors": [
+   "Tomas Jensen",
+   "Olga Kim"
+  ],
+  "year": 2013,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2139"
+ },
+ {
+  "key": "synthetic/chi/140",
+  "title": "Uncertainty Encodings for probabilistic predictions",
+  "authors": [
+   "Uma Park",
+   "Priya Laurent",
+   "Noah Tanaka",
+   "Dana Arendt"
+  ],
+  "year": 2015,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2140"
+ },
+ {
+  "key": "synthetic/ieee/141",
+  "title": "A Survey of Situated Visualization and Virtual Reality",
+  "authors": [
+   "Lena Moreau",
+   "Priya Gupta"
+  ],
+  "year": 2020,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2141"
+ },
+ {
+  "key": "synthetic/chi/142",
+  "title": "Evaluating Error Analysis for Classifier Behaviour: A Controlled Study",
+  "authors": [
+   "Tomas Quinn",
+   "Hiro Kim"
+  ],
+  "year": 2016,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2142"
+ },
+ {
+  "key": "synthetic/icse/143",
+  "title": "A Design Study of Annotation Design with News Graphics",
+  "authors": [
+   "Uma Costa",
+   "Olga Jensen",
+   "Felix Okafor",
+   "Ben Costa",
+   "Chen Rossi"
+  ],
+  "year": 2017,
+  "venue": "ICSE",
+  "doi": "10.9999/synthetic.2143"
+ },
+ {
+  "key": "synthetic/comput./144",
+  "title": "A Survey of Language-Driven Chart Generation and Conversational Analysis",
+  "authors": [
+   "Elif Costa",
+   "Mei Okafor",
+   "Lena Ito"
+  ],
+  "year": 2011,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2144"
+ },
+ {
+  "key": "synthetic/chi/145",
+  "title": "A Survey of Keyword Extraction Views and Document Collections",
+  "authors": [
+   "Ben Bauer",
+   "Ines Tanaka",
+   "Wei Nakamura",
+   "Wei Costa"
+  ],
+  "year": 2011,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2145"
+ },
+ {
+  "key": "synthetic/ieee/146",
+  "title": "A Design Study of Keyboard Navigation with Screen Reader Access",
+  "authors": [
+   "Noah Wang",
+   "Grace Wang",
+   "Tomas Silva",
+   "Jon Arendt"
+  ],
+  "year": 2021,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2146"
+ },
+ {
+  "key": "synthetic/comput./147",
+  "title": "A Design Study of Multiscale Aggregation with Streaming Data",
+  "authors": [
+   "Uma Kim",
+   "Ines Costa"
+  ],
+  "year": 2012,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2147"
+ },
+ {
+  "key": "synthetic/comput./148",
+  "title": "Evaluating Sequencing for News Graphics: A Controlled Study",
+  "authors": [
+   "Jon Hansen",
+   "Dana Dubois"
+  ],
+  "year": 2011,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2148"
+ },
+ {
+  "key": "synthetic/ieee/149",
+  "title": "TraceView: Interactive Map-Based Linking of Choropleth Maps",
+  "authors": [
+   "Felix Dubois",
+   "Ana Hansen"
+  ],
+  "year": 2016,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2149"
+ },
+ {
+  "key": "synthetic/chi/150",
+  "title": "A Survey of Cluster Labeling and Point Clouds",
+  "authors": [
+   "Felix Jensen",
+   "Priya Ito",
+   "Olga Ito"
+  ],
+  "year": 2011,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2150"
+ },
+ {
+  "key": "synthetic/ieee/151",
+  "title": "AtlasExplorer: Interactive Provenance Tracking of Shared Dashboards",
+  "authors": [
+   "Ana Laurent",
+   "Jon Laurent",
+   "Dana Quinn",
+   "Ines Silva"
+  ],
+  "year": 2019,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2151"
+ },
+ {
+  "key": "synthetic/bioinformatics/152",
+  "title": "Spatial Aggregation for urban sensor data",
+  "authors": [
+   "Ben Dubois",
+   "Mei Bauer",
+   "Uma Arendt",
+   "Ines Zhou"
+  ],
+  "year": 2011,
+  "venue": "Bioinformatics",
+  "doi": "10.9999/synthetic.2152"
+ },
+ {
+  "key": "synthetic/ieee/153",
+  "title": "Evaluating Keyword Extraction Views for Topic Models: A Controlled Study",
+  "authors": [
+   "Jon Quinn",
+   "Hiro Park"
+  ],
+  "year": 2018,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2153"
+ },
+ {
+  "key": "synthetic/ieee/153-dup",
+  "title": "Evaluating Keyword Extraction Views for Topic Models: A Controlled Study",
+  "authors": [
+   "Jon Quinn",
+   "Hiro Park"
+  ],
+  "year": 2018,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2153"
+ },
+ {
+  "key": "synthetic/ieee/154",
+  "title": "A Design Study of Situated Visualization with Large Wall Displays",
+  "authors": [
+   "Jon Dubois",
+   "Tomas Dubois",
+   "Ana Costa",
+   "Yara Gupta"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2154"
+ },
+ {
+  "key": "synthetic/ieee/155",
+  "title": "Sonification for screen reader access",
+  "authors": [
+   "Ines Laurent",
+   "Kaveh Bauer"
+  ],
+  "year": 2016,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2155"
+ },
+ {
+  "key": "synthetic/ieee/156",
+  "title": "A Survey of Perceptual Modeling and Chart Reading",
+  "authors": [
+   "Ines Tanaka",
+   "Ines Laurent",
+   "Lena Gupta"
+  ],
+  "year": 2021,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2156"
+ },
+ {
+  "key": "synthetic/comput./157",
+  "title": "A Survey of Collaboration Awareness and Shared Dashboards",
+  "authors": [
+   "Kaveh Park",
+   "Noah Kim"
+  ],
+  "year": 2017,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2157"
+ },
+ {
+  "key": "synthetic/ieee/158",
+  "title": "A Design Study of Layout Optimization with Node-Link Diagrams",
+  "authors": [
+   "Lena Vogel",
+   "Ana Tanaka"
+  ],
+  "year": 2010,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2158"
+ },
+ {
+  "key": "synthetic/ieee/159",
+  "title": "WeaveView: Interactive Uncertainty Encodings of Uncertain Data",
+  "authors": [
+   "Chen Okafor",
+   "Elif Eriksen",
+   "Uma Arendt"
+  ],
+  "year": 2016,
+  "venue": "IEEE PacificVis",
+  "doi": "10.9999/synthetic.2159"
+ },
+ {
+  "key": "synthetic/ieee/160",
+  "title": "A Survey of Semantic Zooming and Document Collections",
+  "authors": [
+   "Wei Moreau",
+   "Ines Laurent"
+  ],
+  "year": 2013,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2160"
+ },
+ {
+  "key": "synthetic/bioinformatics/161",
+  "title": "ScopeExplorer: Interactive Perceptual Modeling of Visual Attention",
+  "authors": [
+   "Elif Nakamura",
+   "Tomas Moreau",
+   "Felix Arendt",
+   "Hiro Hansen"
+  ],
+  "year": 2022,
+  "venue": "Bioinformatics",
+  "doi": "10.9999/synthetic.2161"
+ },
+ {
+  "key": "synthetic/comput./162",
+  "title": "Evaluating Layout Optimization for Large Networks: A Controlled Study",
+  "authors": [
+   "Noah Wang",
+   "Elif Vogel"
+  ],
+  "year": 2012,
+  "venue": "Comput. Graph. Forum",
+  "doi": "10.9999/synthetic.2162"
+ },
+ {
+  "key": "synthetic/ieee/163",
+  "title": "A Design Study of Query Disambiguation with Data Questions",
+  "authors": [
+   "Lena Eriksen",
+   "Grace Hansen",
+   "Ines Park",
+   "Wei Costa"
+  ],
+  "year": 2011,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2163"
+ },
+ {
+  "key": "synthetic/ieee/164",
+  "title": "A Design Study of Storytelling Templates with News Graphics",
+  "authors": [
+   "Ana Wang",
+   "Hiro Ito",
+   "Kaveh Fischer",
+   "Dana Laurent"
+  ],
+  "year": 2015,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2164"
+ },
+ {
+  "key": "synthetic/ieee/165",
+  "title": "A Design Study of Keyword Extraction Views with Document Collections",
+  "authors": [
+   "Uma Park",
+   "Olga Bauer",
+   "Ines Vogel",
+   "Jon Ito"
+  ],
+  "year": 2012,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2165"
+ },
+ {
+  "key": "synthetic/chi/166",
+  "title": "A Survey of Keyword Extraction Views and Document Collections",
+  "authors": [
+   "Dana Gupta",
+   "Olga Nakamura",
+   "Uma Laurent",
+   "Sara Bauer"
+  ],
+  "year": 2020,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2166"
+ },
+ {
+  "key": "synthetic/ieee/167",
+  "title": "A Survey of Query Disambiguation and Conversational Analysis",
+  "authors": [
+   "Ana Eriksen",
+   "Jon Wang",
+   "Noah Costa",
+   "Uma Hansen",
+   "Mei Tanaka"
+  ],
+  "year": 2014,
+  "venue": "IEEE VIS (Short Papers)",
+  "doi": "10.9999/synthetic.2167"
+ },
+ {
+  "key": "synthetic/ieee/168",
+  "title": "Flow Mapping for geographic data",
+  "authors": [
+   "Noah Jensen",
+   "Tomas Laurent",
+   "Yara Gupta",
+   "Mei Rossi",
+   "Ben Nakamura"
+  ],
+  "year": 2020,
+  "venue": "IEEE Trans. Vis. Comput. Graph.",
+  "doi": "10.9999/synthetic.2168"
+ },
+ {
+  "key": "synthetic/chi/169",
+  "title": "PrismBoard: Interactive Motif Simplification of Multivariate Networks",
+  "authors": [
+   "Olga Wang",
+   "Felix Arendt"
+  ],
+  "year": 2010,
+  "venue": "CHI",
+  "doi": "10.9999/synthetic.2169"
+ }
+]

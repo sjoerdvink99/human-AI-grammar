@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web workbench for defining, testing and refining LLM-as-a-judge criteria (direct assessment and pairwise comparison).",
+  "scripts": {
+    "start": "node server/server.js",
+    "demo": "SYSTEMX_FAKE_MODEL=1 node server/server.js",
+    "check": "node --check server/server.js && node --check server/direct.js && node --check server/pairwise.js && node --check public/app.js && python3 -m py_compile toolkit/systemx_eval.py",
+    "test": "node --test test/ && python3 -m unittest discover -s test -p 'test_*.py'"
+  },
+  "engines": { "node": ">=20" }
+}

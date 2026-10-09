@@ -1,0 +1,51 @@
+{
+  "name": "System X",
+  "goal": "Physical prototyping, image-based concept generation, local image refinement, and physical prototype iteration.",
+  "description": "the system combines tangible physical prototypes with generative image models to help designers explore industrial product concepts. Designers communicate shapes and component requirements through physical materials and spoken or written instructions, generate alternative designs, and refine selected images through localized editing. Actors: model_1 = image-to-image diffusion model; model_2 = diffusion-based image inpainting model; model_3 = diffusion-based image editing model; tool_1 = camera; tool_2 = voice input interface; tool_3 = HSV color segmentation, morphological dilation, and prompt preparation.",
+  "processes": [
+    {
+      "name": "Generate design schemes",
+      "description": "The designer builds a physical prototype, photographs it, speaks design requirements linked to colored parts, and can select a style preset. model_1 generates an initial image, and model_2 inpaints the designated regions under varying control weights to present candidate schemes from which the designer chooses one.",
+      "rawExpression": "(materials_1: artifact spatial)*\n-> [human compose]\n-> (physical_model_1: artifact spatial)\n-> [tool_1 translate]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual)\n-> [human specify]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (spoken_requirements_1: instruction audio)\n-> [tool_2 translate]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (requirements_1: instruction language)\n-> [human select]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (requirements_1: instruction language) + (style_1: selection categorical)\n-> [tool_3 extract]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (global_prompt_1: instruction language) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (style_1: selection categorical)\n-> [tool_3 compose]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (styled_prompt_1: instruction language) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (control_weights_1: instruction numeric)\n-> [model_1 generate]~\n-> (physical_model_1: artifact spatial) + (initial_scheme_1: artifact visual) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (control_weights_1: instruction numeric)\n-> [model_2 modify]~\n-> (physical_model_1: artifact spatial) + (candidate_schemes_1: artifact visual)*\n-> [human select]\n-> (physical_model_1: artifact spatial) + (scheme_1: artifact visual)"
+    },
+    {
+      "name": "Regenerate a local region",
+      "description": "After selecting a generated scheme, the designer brushes over an area and describes the desired change. model_2 regenerates the masked region while retaining the surrounding design.",
+      "rawExpression": "(scheme_1: artifact visual)\n-> [human select]\n-> (scheme_1: artifact visual) + (masked_region_1: selection spatial)\n-> [human specify]\n-> (scheme_1: artifact visual) + (masked_region_1: selection spatial) + (local_edit_1: instruction language)\n-> [model_2 modify]~\n-> (regenerated_scheme_1: artifact visual)"
+    },
+    {
+      "name": "Adjust design details",
+      "description": "After selecting a generated scheme, the designer places anchor points and movement arrows to specify how a component should change in shape, size, or position. model_3 applies these point-based adjustments to the image.",
+      "rawExpression": "(scheme_1: artifact visual)\n-> [human select]\n-> (scheme_1: artifact visual) + (anchors_1: selection spatial)*\n-> [human specify]\n-> (scheme_1: artifact visual) + (anchors_1: selection spatial)* + (displacements_1: instruction spatial)*\n-> [model_3 modify]~\n-> (adjusted_scheme_1: artifact visual)"
+    },
+    {
+      "name": "Iterate the physical prototype",
+      "description": "After examining a generated design, the designer modifies or extends the physical prototype using tangible materials. The revised prototype is photographed to provide input for another round of design generation.",
+      "rawExpression": "(physical_model_1: artifact spatial) + (scheme_1: artifact visual)\n-> [human modify]\n-> (physical_model_2: artifact spatial) + (scheme_1: artifact visual)\n-> [tool_1 translate]\n-> (physical_model_2: artifact spatial) + (captured_image_2: artifact visual)"
+    }
+  ],
+  "representations": {
+    "materials": "tangible craft materials for building a physical model",
+    "physical_model": "the physical prototype of a product with colored parts",
+    "captured_image": "a photograph of the physical prototype",
+    "spoken_requirements": "the designer's spoken design requirements",
+    "requirements": "the design requirements as text, linked to colored parts",
+    "style": "a preset design style the designer can choose",
+    "global_prompt": "a text prompt describing the whole product",
+    "local_prompts": "text prompts describing individual colored parts",
+    "color_masks": "image regions of each colored part found by color segmentation",
+    "styled_prompt": "the global prompt combined with the chosen style",
+    "control_weights": "different conditioning strengths used to vary the candidates",
+    "initial_scheme": "an initial generated image of the product concept",
+    "candidate_schemes": "alternative generated product concept images",
+    "scheme": "the product concept image the designer picks",
+    "masked_region": "an area the designer brushes over to change",
+    "local_edit": "a text description of the desired change in that area",
+    "regenerated_scheme": "the concept image with the masked area regenerated",
+    "anchors": "points the designer places on parts to move",
+    "displacements": "arrows giving where each anchor point should move",
+    "adjusted_scheme": "the concept image with the point-based shape edits applied"
+  },
+  "references": [],
+  "images": []
+}

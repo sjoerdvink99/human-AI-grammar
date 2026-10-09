@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(modified_vae_1: artifact formal) + (training_images_1: artifact visual)* + (reference_heightfields_1: artifact visual)*\n-> [model train]\n-> (vae_weights_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_1 modify]\n-> (mesh_1: artifact spatial) + (normalized_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_2 expand]\n-> (mesh_1: artifact spatial) + (prepared_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [human specify]\n-> (mesh_1: artifact spatial) + (prepared_mesh_1: artifact spatial) + (texture_prompt_1: instruction visual) + (magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [tool_3 modify]\n-> (mesh_1: artifact spatial) + (colored_mesh_1: artifact spatial) + (texture_prompt_1: instruction visual) + (magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [model generate]~\n-> (mesh_1: artifact spatial) + (colored_mesh_1: artifact spatial) + (heightfield_1: artifact visual) + (magnification_1: instruction numeric)\n-> [tool_1 modify]\n-> (mesh_1: artifact spatial) + (stylized_mesh_1: artifact spatial)\n-> [tool_1 translate]\n-> (stylized_mesh_1: artifact spatial) + (comparison_preview_1: artifact visual)\n-> [tool_1 execute]\n-> (exported_mesh_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prepared_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_3 decompose]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (vae_weights_1: artifact numeric)\n-> [human select]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (vae_weights_1: artifact numeric)\n-> [human specify]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_prompt_1: instruction visual) + (segment_magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [tool_3 modify]\n-> (segment_colored_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_prompt_1: instruction visual) + (segment_magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [model generate]~\n-> (segment_colored_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_heightfield_1: artifact visual) + (segment_magnification_1: instruction numeric)\n-> [tool_1 modify]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (vae_weights_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)*\n-> [tool_1 translate]\n-> (prepared_mesh_1: artifact spatial) + (segment_preview_1: artifact visual)\n-> [tool_1 execute]\n-> (exported_segment_mesh_1: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

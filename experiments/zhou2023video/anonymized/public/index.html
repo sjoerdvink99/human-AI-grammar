@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — personal try-on</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>personal outfit match &amp; try-on</span></h1>
+    <nav>
+      <button data-tab="taste" class="active">1 · Taste</button>
+      <button data-tab="tryon">2 · Try on</button>
+      <button data-tab="catalog">Catalog</button>
+    </nav>
+  </header>
+
+  <!-- Process 1: (r1)* -> [human_1 select] -> (r2)* -->
+  <main id="taste" class="tab active">
+    <div class="bar">
+      <p>Pick the garments you like. Your picks (<b id="likeCount">0</b> liked) shape the recommendation in <em>Try on</em>.</p>
+      <label class="upload">+ add inspiration image<input type="file" id="galleryUpload" accept="image/*" hidden /></label>
+    </div>
+    <div id="gallery" class="grid"></div>
+  </main>
+
+  <!-- Process 2 -->
+  <main id="tryon" class="tab">
+    <aside>
+      <section>
+        <h3>Your photo <small>r3</small></h3>
+        <div id="photos" class="thumbs"></div>
+        <label class="upload">+ upload full-body photo<input type="file" id="photoUpload" accept="image/*" hidden /></label>
+      </section>
+      <section>
+        <h3>What are you shopping for? <small>r4</small></h3>
+        <div id="categories" class="seg"></div>
+      </section>
+      <section>
+        <h3>Garments you like <small>r2</small></h3>
+        <div id="likedStrip" class="thumbs small"></div>
+      </section>
+      <button id="runBtn" class="primary">Find &amp; try on</button>
+      <p id="runError" class="error"></p>
+      <section>
+        <h3>History</h3>
+        <div id="history" class="history"></div>
+      </section>
+    </aside>
+    <div id="pipeline" class="pipeline">
+      <p class="empty">Choose a photo and a category, then press <b>Find &amp; try on</b>. Each step of the pipeline appears here as it completes.</p>
+    </div>
+  </main>
+
+  <!-- r5 -->
+  <main id="catalog" class="tab">
+    <div class="bar">
+      <p>The shop catalog the matcher picks from. Palettes of uploaded items are computed from their pixels.</p>
+      <form id="catalogForm" class="inline">
+        <select name="category" id="catalogCat"></select>
+        <input name="name" placeholder="name (optional)" />
+        <input type="file" name="image" accept="image/*" required />
+        <button>Add to catalog</button>
+      </form>
+    </div>
+    <div id="catalogGrid" class="grid"></div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

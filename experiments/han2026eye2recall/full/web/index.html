@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo memories</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Welcome -->
+  <section id="welcome" class="screen active">
+    <div class="card">
+      <h1>Photo memories</h1>
+      <p>We will look at a few old photographs together and talk about what they bring to mind.</p>
+      <p>Before each photo, a small dot moves across the screen. Please follow it with your eyes.</p>
+      <label class="small">Language for speech
+        <select id="lang"><option value="en-US">English</option><option value="nl-NL">Nederlands</option><option value="de-DE">Deutsch</option></select>
+      </label>
+      <label class="small">Viewing time per photo
+        <select id="viewSeconds"><option>10</option><option selected>20</option><option>30</option><option>45</option></select> seconds
+      </label>
+      <p class="small muted" id="trackerName"></p>
+      <button id="startBtn" class="big">Start</button>
+    </div>
+  </section>
+
+  <!-- Process 1: calibration_target -->
+  <section id="calibration" class="screen">
+    <p class="hint" id="calibHint">Follow the dot with your eyes</p>
+    <div id="dot"></div>
+  </section>
+
+  <!-- Processes 1–3: photo, heatmap, conversation -->
+  <section id="stage" class="screen">
+    <div class="photoWrap">
+      <img id="photo" alt="" />
+      <canvas id="gazeLive"></canvas>
+      <div id="viewBar"><div></div></div>
+    </div>
+    <figure id="heatmapInset" title="Where you looked most (click to enlarge)">
+      <img id="heatmap" alt="Heatmap of where you looked" />
+      <figcaption>Where you looked</figcaption>
+    </figure>
+    <div id="caption">
+      <div id="status" class="status"></div>
+      <p id="speech"></p>
+      <p id="transcript" class="transcript"></p>
+      <div id="controls"></div>
+    </div>
+  </section>
+
+  <section id="done" class="screen">
+    <div class="card">
+      <h1>Thank you</h1>
+      <p>That was the last photograph. Thank you for sharing your memories.</p>
+      <button class="big" onclick="location.reload()">Start again</button>
+    </div>
+  </section>
+
+  <!-- Researcher panel (press D) -->
+  <aside id="panel" hidden>
+    <h3>Researcher view <span class="muted">(D to close)</span></h3>
+    <div id="panelBody"></div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

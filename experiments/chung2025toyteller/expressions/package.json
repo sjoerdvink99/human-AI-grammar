@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Two-character motion storytelling, implemented from a Human-AI grammar design",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && for f in public/*.js public/shared/*.js server/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

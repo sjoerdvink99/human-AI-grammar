@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System X — cooking assistant</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#cook">Skip to cooking</a>
+  <header>
+    <h1>System X <span class="sub">non-visual cooking assistant</span></h1>
+    <nav role="tablist" aria-label="Mode">
+      <button role="tab" id="tab-cook" aria-controls="cook" aria-selected="true">Cook</button>
+      <button role="tab" id="tab-prepare" aria-controls="prepare" aria-selected="false">Prepare a recipe video</button>
+    </nav>
+  </header>
+
+  <!-- ===================================================== Cook (processes 2–7) -->
+  <main id="cook" role="tabpanel" aria-labelledby="tab-cook">
+    <section id="start-panel" aria-labelledby="start-h">
+      <h2 id="start-h">Start cooking</h2>
+      <label for="recipe-select">Recipe</label>
+      <select id="recipe-select"></select>
+      <button id="start-btn" class="big">Start cooking session</button>
+      <p class="hint">The camera, microphone and speech are used once the session starts. Chrome or Edge is recommended for speech recognition.</p>
+    </section>
+
+    <section id="session-panel" hidden aria-labelledby="session-h">
+      <h2 id="session-h" class="visually-hidden">Cooking session</h2>
+      <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+
+      <div class="controls" role="group" aria-label="Voice controls">
+        <button id="talk-btn" class="big primary" aria-keyshortcuts="Space">Ask <kbd>Space</kbd></button>
+        <button id="recall-btn" class="big" aria-keyshortcuts="R">What did I do? <kbd>R</kbd></button>
+        <button id="clip-btn" class="big" aria-keyshortcuts="V">Find in video <kbd>V</kbd></button>
+        <button id="playback-btn" class="big" aria-keyshortcuts="P" disabled>Video control <kbd>P</kbd></button>
+        <button id="accept-btn" class="big" aria-keyshortcuts="D" hidden>Done with answer <kbd>D</kbd></button>
+        <button id="monitor-btn" class="big" aria-keyshortcuts="M" aria-pressed="false">Monitoring off <kbd>M</kbd></button>
+        <button id="hush-btn" class="big" aria-keyshortcuts="Escape">Stop speaking <kbd>Esc</kbd></button>
+      </div>
+
+      <form id="type-form" class="type-form" aria-label="Type instead of speaking">
+        <label for="type-mode">Type instead</label>
+        <select id="type-mode">
+          <option value="ask">Question / what I sense</option>
+          <option value="recall">What did I do earlier?</option>
+          <option value="clip">Find part of the video</option>
+          <option value="playback">Video control (play, pause…)</option>
+        </select>
+        <input id="type-input" type="text" autocomplete="off" placeholder="e.g. the onions smell sweet, are they done?">
+        <button type="submit">Send</button>
+      </form>
+
+      <div class="grid">
+        <section aria-labelledby="now-h" class="card">
+          <h3 id="now-h">Now</h3>
+          <video id="camera" autoplay muted playsinline aria-label="Camera preview"></video>
+          <dl class="now">
+            <dt>Camera sees</dt><dd id="scene-observation">—</dd>
+            <dt>Recipe step</dt><dd id="current-step">—</dd>
+            <dt>Check</dt><dd id="alignment">—</dd>
+          </dl>
+        </section>
+
+        <section aria-labelledby="clip-h" class="card">
+          <h3 id="clip-h">Recipe video</h3>
+          <video id="clip-video" controls preload="metadata" aria-describedby="clip-info"></video>
+          <p id="clip-info">No clip selected.</p>
+          <p>Playback: <strong id="playback-state">stopped</strong></p>
+        </section>
+      </div>
+
+      <section aria-labelledby="log-h" class="card">
+        <h3 id="log-h">Conversation and alerts</h3>
+        <ol id="log" class="log" aria-live="polite" aria-relevant="additions"></ol>
+      </section>
+
+      <details class="card">
+        <summary>Recipe steps</summary>
+        <ol id="recipe-steps" class="steps"></ol>
+      </details>
+    </section>
+  </main>
+
+  <!-- ===================================================== Prepare (process 1) -->
+  <main id="prepare" role="tabpanel" aria-labelledby="tab-prepare" hidden>
+    <h2>Prepare a recipe video</h2>
+    <p class="hint">Done once before cooking, usually by a sighted helper or automatically. Captions (VTT or SRT) give the best transcript. Without them, speech is transcribed in the browser with Whisper (the model is downloaded once).</p>
+    <form id="prep-form">
+      <label for="prep-title">Recipe title</label>
+      <input id="prep-title" type="text" required placeholder="e.g. Tomato and egg stir-fry">
+      <label for="prep-video">Recipe video (mp4/webm)</label>
+      <input id="prep-video" type="file" accept="video/*" required>
+      <label for="prep-captions">Captions file (optional, .vtt or .srt)</label>
+      <input id="prep-captions" type="file" accept=".vtt,.srt,text/vtt">
+      <button type="submit" class="big primary">Extract recipe knowledge</button>
+    </form>
+    <ol id="prep-steps" class="pipeline" aria-live="polite"></ol>
+    <div id="prep-result"></div>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact multimodal)\n-> [tool decompose]\n-> (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool select]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio)\n-> [model_1 extract]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (object_types_1: label categorical)*\n-> [model_2 assign]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (object_types_1: label categorical)* + (sound_predictions_1: label categorical)*\n-> [model_3 evaluate]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)* + (sound_scores_1: evaluation numeric)*\n-> [tool select]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (sounding_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)*\n-> [human select]\n-> (chosen_box_1: selection spatial) + (chosen_sound_1: label categorical)\n-> [human compose]\n-> (frame_annotation_1: artifact record)\n-> [tool compose]\n-> (keyframe_annotations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(frame_1: artifact visual) + (audio_clip_1: artifact audio) + (sounding_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)*\n-> [human specify]\n-> (frame_1: artifact visual) + (manual_sound_1: label categorical)\n-> [human select]\n-> (manual_sound_1: label categorical) + (manual_box_1: selection spatial)\n-> [human compose]\n-> (frame_annotation_1: artifact record)\n-> [tool compose]\n-> (keyframe_annotations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keyframe_annotations_1: artifact record)* + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool expand]\n-> (predicted_annotations_1: artifact record)* + (keyframe_annotations_1: artifact record)*\n-> [tool evaluate]\n-> (annotation_consistency_1: evaluation categorical) + (keyframe_annotations_1: artifact record)*\n-> [tool select]\n-> (next_keyframe_1: selection numeric) + (keyframe_annotations_1: artifact record)*\n-> [tool expand]\n-> (frame_annotations_1: artifact record)* + (next_keyframe_1: selection numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(frame_annotation_1: artifact record) + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool expand]\n-> (next_frame_annotation_1: artifact record)\n-> [human evaluate]\n-> (next_frame_annotation_1: artifact record) + (confirmation_1: evaluation categorical)\n-> [tool compose]\n-> (frame_annotations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(frames_1: artifact visual)* + (frame_annotations_1: artifact record)*\n-> [tool translate]\n-> (thumbnail_grid_1: artifact visual) + (frame_annotations_1: artifact record)*\n-> [human select]\n-> (selected_frame_1: selection numeric) + (frame_annotations_1: artifact record)*\n-> [human modify]\n-> (frame_annotations_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(frames_1: artifact visual)* + (audio_clips_1: artifact audio)* + (frame_annotations_1: artifact record)*\n-> [tool compose]\n-> (annotated_video_1: artifact multimodal) + (frame_annotations_1: artifact record)*\n-> [human select]\n-> (selected_frame_2: selection numeric) + (frame_annotations_1: artifact record)*\n-> [human modify]\n-> (frame_annotations_3: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(keyframe_annotations_1: artifact record)* + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [model_3 train]\n-> (grounding_parameters_1: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

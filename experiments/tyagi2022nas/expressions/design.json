@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(datasets_1: artifact tabular)*\n-> [human select]\n-> (dataset_1: artifact tabular)\n-> [tool select]\n-> (dataset_1: artifact tabular) + (template_1: artifact graph)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph)\n-> [tool train]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (training_loss_1: evaluation numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric)\n-> [tool generate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (candidate_masks_1: artifact numeric)*\n-> [tool translate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)*\n-> [tool evaluate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)*\n-> [tool evaluate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)* + (path_fitness_1: evaluation numeric)*\n-> [tool select]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (parents_1: selection graph)* + (path_fitness_1: evaluation numeric)*\n-> [tool compose]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (child_masks_1: artifact numeric)*\n-> [tool modify]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (child_masks_2: artifact numeric)*\n-> [tool translate]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (elite_candidates_1: selection graph)* + (offspring_1: artifact graph)*\n-> [tool compose]\n-> (dataset_1: artifact tabular) + (template_2: artifact graph) + (weights_1: artifact numeric) + (population_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(template_2: artifact graph) + (validation_scores_1: evaluation numeric)*\n-> [tool generate]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)*\n-> [tool match]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)* + (distance_matrix_1: artifact tabular)\n-> [tool translate]\n-> (template_2: artifact graph) + (validation_scores_1: evaluation numeric)* + (sampled_architectures_1: artifact graph)* + (search_positions_1: artifact spatial)\n-> [tool compose]\n-> (template_2: artifact graph) + (sampled_architectures_1: artifact graph)* + (search_view_1: artifact visual)\n-> [human select]\n-> (template_2: artifact graph) + (search_view_1: artifact visual) + (focused_candidate_1: selection graph)\n-> [tool translate]\n-> (search_view_1: artifact visual) + (template_overlay_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(search_view_1: artifact visual) + (sampled_architectures_1: artifact graph)*\n-> [human select]\n-> (search_view_1: artifact visual) + (sampled_architectures_1: artifact graph)* + (search_region_1: selection spatial)\n-> [tool select]\n-> (search_region_1: selection spatial) + (region_candidates_1: selection graph)*\n-> [tool generate]\n-> (search_region_1: selection spatial) + (region_candidates_1: selection graph)* + (candidate_masks_2: artifact numeric)*\n-> [tool translate]\n-> (focused_candidates_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(template_2: artifact graph) + (population_1: artifact graph)* + (path_fitness_1: evaluation numeric)*\n-> [tool extract]\n-> (template_2: artifact graph) + (path_fitness_1: evaluation numeric)* + (path_frequency_1: artifact numeric)\n-> [human select]\n-> (template_2: artifact graph) + (path_fitness_1: evaluation numeric)* + (path_frequency_1: artifact numeric) + (selected_paths_1: selection graph)*\n-> [human modify]\n-> (template_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(population_1: artifact graph)* + (validation_scores_1: evaluation numeric)*\n-> [human specify]\n-> (population_1: artifact graph)* + (validation_scores_1: evaluation numeric)* + (search_stop_1: instruction categorical)\n-> [tool select]\n-> (final_architecture_1: artifact graph)\n-> [tool evaluate]\n-> (final_architecture_1: artifact graph) + (final_accuracy_1: evaluation numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,5 @@
+node_modules
+dist
+data/versions
+data/state.json
+data/cache

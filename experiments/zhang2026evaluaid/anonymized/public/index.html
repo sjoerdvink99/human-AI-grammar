@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Review Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Review Workspace</h1>
+    <span class="sub">evaluate a pool of documents against a rubric</span>
+    <span class="spacer"></span>
+    <button id="reset" class="ghost" title="Restore sample data">Reset sample data</button>
+  </header>
+  <main>
+    <aside id="left">
+      <section id="rubric-panel"></section>
+      <section id="docs-panel"></section>
+      <section id="analyze-panel"></section>
+      <section id="aspects-panel"></section>
+    </aside>
+    <section id="center">
+      <div id="doc-head"></div>
+      <div id="evidence-map"></div>
+      <article id="evidence-view"></article>
+    </section>
+    <aside id="right">
+      <nav id="tabs"></nav>
+      <div id="tab-body"></div>
+    </aside>
+  </main>
+  <div id="sel-toolbar" hidden>
+    <button data-act="compare">Compare with pool</button>
+    <button data-act="explain">Explain</button>
+    <button data-act="strength" class="s">+ Strength</button>
+    <button data-act="weakness" class="w">+ Weakness</button>
+  </div>
+  <div id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

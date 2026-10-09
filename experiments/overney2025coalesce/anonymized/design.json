@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record)\n-> [model_2 generate]~\n-> (r1_1: instruction record) + (r2_1: artifact language)*\n-> [human modify]\n-> (r1_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r3_1: instruction language)\n-> [tool_1 compose]\n-> (r4_1: instruction language)\n-> [model_1 generate]~\n-> (r5_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record)\n-> [human modify]\n-> (r5_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record) + (r1_1: instruction record)\n-> [human select]\n-> (r5_1: artifact record) + (r1_1: instruction record) + (r6_1: selection record)\n-> [model_2 generate]~\n-> (r5_1: artifact record) + (r7_1: artifact language)*\n-> [human select]\n-> (r5_1: artifact record) + (r8_1: selection language)\n-> [human modify]\n-> (r5_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record) + (r1_1: instruction record)\n-> [human select]\n-> (r5_1: artifact record) + (r1_1: instruction record) + (r9_1: selection record)\n-> [human specify]\n-> (r5_1: artifact record) + (r1_1: instruction record) + (r9_1: selection record) + (r10_1: instruction language)\n-> [model_2 generate]~\n-> (r5_1: artifact record) + (r11_1: artifact language)*\n-> [human select]\n-> (r5_1: artifact record) + (r12_1: selection language)\n-> [human modify]\n-> (r5_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record)\n-> [human select]\n-> (r5_1: artifact record) + (r13_1: selection record)\n-> [model_2 evaluate]~\n-> (r5_1: artifact record) + (r13_1: selection record) + (r14_1: evaluation record) + (r15_1: evaluation language)*\n-> [model_2 modify]~\n-> (r5_1: artifact record) + (r13_1: selection record) + (r14_1: evaluation record) + (r16_1: evaluation language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record) + (r13_1: selection record) + (r14_1: evaluation record) + (r16_1: evaluation language)*\n-> [model_1 generate]~\n-> (r5_1: artifact record) + (r16_1: evaluation language)* + (r17_1: artifact record)*\n-> [human select]\n-> (r5_1: artifact record) + (r18_1: selection record)\n-> [human modify]\n-> (r5_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r5_1: artifact record)\n-> [model_1 generate]~\n-> (r1_1: instruction record) + (r5_1: artifact record) + (r19_1: label language)*\n-> [model_1 assign]\n-> (r5_1: artifact record) + (r19_1: label language)* + (r20_1: label record)*\n-> [tool_2 translate]\n-> (r5_1: artifact record) + (r19_1: label language)* + (r20_1: label record)* + (r21_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact record) + (r19_1: label language)*\n-> [human modify]\n-> (r5_1: artifact record) + (r19_2: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r5_1: artifact record) + (r19_1: label language)* + (r20_1: label record)*\n-> [human select]\n-> (r1_1: instruction record) + (r5_1: artifact record) + (r20_1: label record)* + (r22_1: selection language)\n-> [model_1 generate]~\n-> (r5_1: artifact record) + (r23_1: artifact record)*\n-> [human select]\n-> (r5_1: artifact record) + (r24_1: selection record)\n-> [human modify]\n-> (r5_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r5_1: artifact record) + (r19_1: label language)* + (r20_1: label record)*\n-> [human select]\n-> (r1_1: instruction record) + (r5_1: artifact record) + (r20_1: label record)* + (r25_1: selection language)\n-> [model_1 evaluate]~\n-> (r5_1: artifact record) + (r26_1: evaluation record)*\n-> [human select]\n-> (r5_1: artifact record) + (r27_1: selection record)\n-> [human modify]\n-> (r5_2: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

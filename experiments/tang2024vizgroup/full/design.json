@@ -1,0 +1,89 @@
+{
+  "name": "System X",
+  "goal": "Live student activity analysis, conversation topic modeling, instructor exploration, context-aware notification recommendations, and notification configuration and monitoring.",
+  "description": "tool_3 helps programming instructors monitor students' coding progress and group discussions through interactive real-time visualizations. It uses language models to analyze learning difficulties and recommend customizable trackers and alerts for identifying students and groups requiring attention. Actors: model_1 = large language model; model_2 = embedding model; tool_1 = unit test runner; tool_2 = clustering algorithm; tool_3 = web-based visualization and notification system.",
+  "processes": [
+    {
+      "name": "Analyze Live Student Activity",
+      "description": "As students submit code and exchange messages, unit tests determine coding performance and model_1 classifies messages into collaboration categories and summarizes group discussions. tool_3 combines these results into current student and group activity metrics.",
+      "rawExpression": "(code_submissions_1: artifact record)* + (chat_messages_1: artifact record)*\n-> [tool_1 execute]\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)*\n-> [model_1 assign]\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)* + (message_categories_1: label categorical)*\n-> [model_1 generate]~\n-> (test_results_1: artifact record)* + (chat_messages_1: artifact record)* + (message_categories_1: label categorical)* + (group_discussion_summaries_1: artifact language)*\n-> [tool_3 compose]\n-> (live_metrics_1: artifact tabular) + (group_discussion_summaries_1: artifact language)* + (chat_messages_1: artifact record)* + (test_results_1: artifact record)*"
+    },
+    {
+      "name": "Organize Conversation Topics",
+      "description": "To organize group discussions, an embedding model converts conversations into vectors and tool_2 groups related conversations. The system summarizes the clusters and matches their topics against existing categories for the Structure View.",
+      "rawExpression": "(chat_messages_1: artifact record)*\n-> [model_2 translate]\n-> (conversation_embeddings_1: artifact numeric)*\n-> [tool_2 assign]\n-> (topic_clusters_1: label categorical)*\n-> [model_1 generate]~\n-> (cluster_summaries_1: artifact language)*\n-> [tool_3 match]\n-> (conversation_topics_1: label language)*"
+    },
+    {
+      "name": "Explore Collaborative Learning Analytics",
+      "description": "tool_3 presents student and group activity through an interactive scatterplot and supporting information panels. The instructor switches between Group, Structure, and Individual Views, then selects points or regions to inspect detailed performance, discussions, and activity history.",
+      "rawExpression": "(live_metrics_1: artifact tabular) + (conversation_topics_1: label language)* + (group_discussion_summaries_1: artifact language)*\n-> [tool_3 translate]\n-> (dashboard_1: artifact visual)\n-> [human specify]\n-> (dashboard_1: artifact visual) + (view_mode_1: instruction categorical)\n-> [tool_3 translate]\n-> (dashboard_view_1: artifact visual)\n-> [human select]\n-> (dashboard_view_1: artifact visual) + (focus_1: selection spatial)\n-> [tool_3 translate]\n-> (focused_dashboard_1: artifact visual)"
+    },
+    {
+      "name": "Suggest Notifications from Instructor Interactions",
+      "description": "When an instructor clicks a data point, highlights a scatterplot region, or expands an issue or topic in the information table, tool_3 derives notification criteria from the selected attributes and values. The resulting suggested alert serves as an editable template.",
+      "rawExpression": "(dashboard_view_1: artifact visual) + (live_metrics_1: artifact tabular)\n-> [human select]\n-> (dashboard_view_1: artifact visual) + (live_metrics_1: artifact tabular) + (interaction_focus_1: selection record)\n-> [tool_3 compose]\n-> (interaction_suggestions_1: instruction record)*"
+    },
+    {
+      "name": "Recommend Notifications from Historical Activity",
+      "description": "tool_3 prepares student or group activity histories for model_1, which identifies learning and communication problems and ranks them by seriousness. The system selects the five most concerning cases, uses model_1 to summarize their common problems and identify relevant attributes, then calculates criteria for suggested alerts and trackers.",
+      "rawExpression": "(chat_messages_1: artifact record)* + (test_results_1: artifact record)* + (live_metrics_1: artifact tabular) + (conversation_topics_1: label language)*\n-> [tool_3 compose]\n-> (student_histories_1: artifact record)*\n-> [model_1 evaluate]~\n-> (identified_issues_1: evaluation record)*\n-> [model_1 evaluate]~\n-> (ranked_issues_1: evaluation record)*\n-> [tool_3 select]\n-> (top_issues_1: selection record)*\n-> [model_1 generate]~\n-> (common_issue_summary_1: artifact language)\n-> [model_1 assign]\n-> (common_issue_summary_1: artifact language) + (issue_attributes_1: label categorical)*\n-> [tool_3 compose]\n-> (historic_suggestions_1: instruction record)*"
+    },
+    {
+      "name": "Customize and Activate Suggested Notifications",
+      "description": "The instructor selects a suggested tracker or alert generated from historical activity or interface interactions, adjusts its attributes or thresholds, and activates it. tool_3 adds the configured notification to the Active Notifications panel.",
+      "rawExpression": "(interaction_suggestions_1: instruction record)* + (historic_suggestions_1: instruction record)*\n-> [human select]\n-> (selected_suggestion_1: selection record)\n-> [human modify]\n-> (notification_configuration_1: instruction record)\n-> [tool_3 execute]\n-> (active_notifications_1: instruction record)*"
+    },
+    {
+      "name": "Create Notifications Manually",
+      "description": "Instead of using a recommendation, the instructor manually defines a tracker or alert by choosing activity attributes and, for alerts, specifying thresholds. tool_3 activates the configuration for monitoring student or group behavior.",
+      "rawExpression": "(dashboard_view_1: artifact visual)\n-> [human specify]\n-> (manual_notification_configuration_1: instruction record)\n-> [tool_3 execute]\n-> (manual_notifications_1: instruction record)*"
+    },
+    {
+      "name": "Track Student Activity Attributes",
+      "description": "For active trackers, tool_3 counts students or groups by selected attributes, including code issues, conversation topics, and numbers of participating members. It displays the results as bar charts or time-series line charts that instructors can switch between.",
+      "rawExpression": "(active_notifications_1: instruction record)* + (manual_notifications_1: instruction record)* + (live_metrics_1: artifact tabular) + (student_histories_1: artifact record)*\n-> [tool_3 extract]\n-> (tracker_counts_1: artifact tabular)\n-> [tool_3 translate]\n-> (tracker_charts_1: artifact visual)*"
+    },
+    {
+      "name": "Trigger Activity Alerts",
+      "description": "tool_3 checks active alert criteria against student and group activity data. When the number of matching students or groups exceeds a specified count, or an individual remains within specified conditions for a defined duration, tool_3 identifies the matching cases and displays flashing alerts for instructor inspection.",
+      "rawExpression": "(active_notifications_1: instruction record)* + (manual_notifications_1: instruction record)* + (live_metrics_1: artifact tabular) + (student_histories_1: artifact record)*\n-> [tool_3 evaluate]\n-> (alert_matches_1: selection record)*\n-> [tool_3 translate]\n-> (alert_notifications_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "code_submissions": "code students submit for programming exercises",
+    "chat_messages": "messages students exchange in their group chats",
+    "test_results": "pass/fail results of running unit tests on submitted code",
+    "message_categories": "collaboration categories assigned to each chat message",
+    "group_discussion_summaries": "short summaries of each group's recent discussion",
+    "live_metrics": "current performance and activity metrics per student and group",
+    "conversation_embeddings": "vector embeddings of group conversations",
+    "topic_clusters": "clusters of related conversations",
+    "cluster_summaries": "short text summaries of each conversation cluster",
+    "conversation_topics": "topic labels matched to existing categories",
+    "dashboard": "the instructor's scatterplot and information panels of class activity",
+    "view_mode": "the view the instructor switches to: group, structure, or individual",
+    "dashboard_view": "the dashboard as shown in the chosen view",
+    "focus": "points or a region the instructor selects in the scatterplot",
+    "focused_dashboard": "detailed performance, discussion and history for the selection",
+    "interaction_focus": "the attributes and values of what the instructor clicked or expanded",
+    "interaction_suggestions": "suggested alert criteria derived from the instructor's interaction",
+    "student_histories": "activity histories of students or groups over time",
+    "identified_issues": "learning and communication problems found in the histories",
+    "ranked_issues": "the problems ordered by seriousness",
+    "top_issues": "the five most concerning cases",
+    "common_issue_summary": "a summary of the problems those cases share",
+    "issue_attributes": "activity attributes relevant to the common problems",
+    "historic_suggestions": "suggested trackers and alerts with computed criteria",
+    "selected_suggestion": "the suggested tracker or alert the instructor picks",
+    "notification_configuration": "the instructor's edited attributes and thresholds for a suggestion",
+    "active_notifications": "trackers and alerts currently monitoring the class",
+    "manual_notification_configuration": "attributes and thresholds the instructor defines from scratch",
+    "manual_notifications": "trackers or alerts created manually and activated",
+    "tracker_counts": "counts of students or groups per tracked attribute over time",
+    "tracker_charts": "bar or time-series line charts of the tracker counts",
+    "alert_matches": "students or groups that meet an alert's criteria",
+    "alert_notifications": "flashing alerts shown to the instructor for inspection"
+  },
+  "references": [],
+  "images": []
+}

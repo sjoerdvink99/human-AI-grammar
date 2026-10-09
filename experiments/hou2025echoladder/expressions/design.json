@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(assets_1: artifact spatial)*\n-> [tool translate]\n-> (assets_1: artifact spatial)* + (thumbnails_1: artifact visual)*\n-> [model_1 extract]~\n-> (assets_1: artifact spatial)* + (asset_labels_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (voice_request_1: instruction audio)\n-> [model_2 translate]\n-> (scene_1: artifact spatial) + (request_1: instruction language)\n-> [tool translate]\n-> (scene_1: artifact spatial) + (request_1: instruction language) + (scene_view_1: artifact visual)\n-> [tool extract]\n-> (scene_1: artifact spatial) + (request_1: instruction language) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)*\n-> [model_1 generate]~\n-> (scene_1: artifact spatial) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)* + (suggestions_1: artifact record)*\n-> [tool translate]\n-> (scene_1: artifact spatial) + (scene_view_1: artifact visual) + (object_parameters_1: artifact record)* + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)*\n-> [model_1 translate]~\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(actions_1: artifact record)* + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [tool select]\n-> (add_action_1: artifact record) + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [model_1 generate]~\n-> (asset_query_1: instruction record) + (asset_labels_1: label record)* + (assets_1: artifact spatial)*\n-> [model_3 match]\n-> (matched_asset_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)* + (selected_suggestion_1: selection record)\n-> [tool execute]\n-> (scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestions_1: artifact record)* + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record)\n-> [tool translate]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record) + (scene_view_2: artifact visual)\n-> [tool extract]\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_1: artifact record)* + (regenerate_target_1: selection record) + (scene_view_2: artifact visual) + (object_parameters_2: artifact record)*\n-> [model_1 translate]~\n-> (scene_1: artifact spatial) + (suggestions_1: artifact record)* + (actions_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (suggestion_widgets_1: artifact visual)* + (actions_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (actions_1: artifact record)* + (undo_target_1: selection record)\n-> [tool execute]\n-> (scene_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [human select]\n-> (scene_1: artifact spatial) + (object_selection_1: selection spatial)\n-> [human modify]\n-> (scene_3: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (manual_assets_1: artifact spatial)*\n-> [human select]\n-> (scene_1: artifact spatial) + (manual_assets_1: artifact spatial)* + (asset_category_1: selection categorical)\n-> [tool select]\n-> (scene_1: artifact spatial) + (asset_previews_1: artifact visual)*\n-> [human select]\n-> (scene_1: artifact spatial) + (manual_asset_choice_1: selection record)\n-> [tool execute]\n-> (scene_4: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulation Debrief</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Simulation Debrief</div>
+    <label class="sess">Session
+      <select id="sessionSelect"></select>
+    </label>
+    <button id="newSession" class="ghost">+ New session</button>
+    <nav class="tabs" role="tablist">
+      <button data-tab="observe" class="tab active">1 · Observe</button>
+      <button data-tab="data" class="tab">2 · Data &amp; analysis</button>
+      <button data-tab="debrief" class="tab">3 · Debrief</button>
+    </nav>
+    <a class="projlink" href="/projector.html" target="projector">Open projector window ↗</a>
+  </header>
+
+  <main>
+    <!-- ============ OBSERVE: P1 + P2 ============ -->
+    <section id="tab-observe" class="tabpanel active">
+      <div class="cols">
+        <div class="card">
+          <h2>Session clock</h2>
+          <div class="clock" id="clock">0:00</div>
+          <div class="row">
+            <button id="clockStart">▶ Start</button>
+            <button id="clockPause" class="ghost">❚❚ Pause</button>
+            <button id="clockReset" class="ghost">Reset</button>
+            <input id="clockSet" placeholder="m:ss" size="6" />
+            <button id="clockSetBtn" class="ghost">Set</button>
+          </div>
+          <h2>Tag an event <span class="hint">(stamped with the clock)</span></h2>
+          <div id="tagOptions" class="tagbtns"></div>
+          <form id="addOption" class="row">
+            <input id="newOption" placeholder="Add a custom tag option" />
+            <button class="ghost">Add</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Event tags</h2>
+          <ul id="eventTags" class="list"></ul>
+        </div>
+        <div class="card">
+          <h2>Observation notes</h2>
+          <form id="noteForm">
+            <div id="noteTarget" class="hint"></div>
+            <textarea id="noteText" rows="4" placeholder="What did you observe?"></textarea>
+            <div class="row"><button>Save note</button><button type="button" id="noteDetach" class="ghost">Note without tag</button></div>
+          </form>
+          <ul id="notes" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DATA: P3–P7 ============ -->
+    <section id="tab-data" class="tabpanel">
+      <div class="cols">
+        <div class="card">
+          <h2>Sensor data</h2>
+          <div class="upload">
+            <label>Position data (CSV: t, nurse, x, y in metres)<input type="file" id="upPositions" accept=".csv,text/csv" /></label>
+            <span id="stPositions" class="pill"></span>
+          </div>
+          <div class="upload">
+            <label>Audio streams (one WAV per nurse, file name = nurse id)<input type="file" id="upAudio" accept=".wav,audio/wav" multiple /></label>
+            <span id="stAudio" class="pill"></span>
+          </div>
+          <div class="upload">
+            <label>Transcripts for audio (optional, <code>NURSE.json</code> = [{start,end,text}])<input type="file" id="upTranscript" accept=".json" multiple /></label>
+          </div>
+          <div class="upload">
+            <label>Ward layout image (SVG / PNG / JPG)<input type="file" id="upLayout" accept=".svg,.png,.jpg,.jpeg" /></label>
+            <span id="stLayout" class="pill"></span>
+          </div>
+          <details>
+            <summary>Ward layout zones (metres)</summary>
+            <p class="hint">Zones are rectangles on the floor plan. Mark the priority patient's bed with <code>"priority": true</code>.</p>
+            <textarea id="layoutJson" rows="12" spellcheck="false" class="mono"></textarea>
+            <button id="saveLayout" class="ghost">Save layout</button>
+          </details>
+          <div class="upload">
+            <label>Simulation video (MP4 / WebM)<input type="file" id="upVideo" accept="video/*" /></label>
+            <span id="stVideo" class="pill"></span>
+          </div>
+          <label class="inline">Video time at session 0:00 (s) <input id="videoOffset" type="number" step="0.1" size="6" /></label>
+        </div>
+
+        <div class="card wide">
+          <h2>Analysis processes</h2>
+          <div class="procs" id="procs"></div>
+          <div class="row"><button id="runTools">Run all tool steps (P3–P6)</button></div>
+          <div id="dataTables"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEBRIEF: P8–P11 ============ -->
+    <section id="tab-debrief" class="tabpanel">
+      <div class="card">
+        <div class="row between">
+          <h2>Timeline <span class="hint">drag to select an interval · click a tag to jump from it to the next tag</span></h2>
+          <div class="row">
+            <span id="intervalLabel" class="pill strong"></span>
+            <button id="clearInterval" class="ghost">Clear interval</button>
+          </div>
+        </div>
+        <div id="timeline"></div>
+        <div id="intervalNotes" class="hint"></div>
+      </div>
+
+      <div class="debrief">
+        <div class="card vizcard">
+          <div class="row between">
+            <div class="seg" id="modeSeg">
+              <button data-mode="v1" class="active">Whole session</button>
+              <button data-mode="v2">Selected interval</button>
+            </div>
+            <div class="row">
+              <span class="hint" id="selCount"></span>
+              <button id="projectViz">Project selected ▸</button>
+            </div>
+          </div>
+          <div id="vizGrid" class="vizgrid"></div>
+        </div>
+        <div class="card videocard">
+          <h2>Video</h2>
+          <div id="videoBox"></div>
+          <button id="projectVideo">Project this video ▸</button>
+          <hr />
+          <h3>Projector</h3>
+          <div id="projStatus" class="hint">idle</div>
+          <button id="projClear" class="ghost">Blank projector</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

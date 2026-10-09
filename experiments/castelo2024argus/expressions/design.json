@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_description_1: instruction language) + (sensor_stream_1: artifact multimodal)\n-> [model_1 extract]\n-> (task_description_1: instruction language) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)*\n-> [model_2 assign]\n-> (task_description_1: instruction language) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)*\n-> [model_3 assign]\n-> (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [tool compose]\n-> (live_dashboard_1: artifact visual) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(live_dashboard_1: artifact visual) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [human specify]\n-> (record_start_1: instruction categorical) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [tool execute]\n-> (recording_1: artifact record)\n-> [human specify]\n-> (recording_1: artifact record) + (record_stop_1: instruction categorical)\n-> [tool execute]\n-> (sessions_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sessions_1: artifact record)*\n-> [human select]\n-> (sessions_1: artifact record)* + (session_filters_1: selection record)\n-> [tool select]\n-> (matching_sessions_1: artifact record)*\n-> [human select]\n-> (session_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(session_1: artifact record)\n-> [tool translate]\n-> (video_1: artifact visual) + (model_timeline_1: artifact visual)\n-> [human select]\n-> (video_1: artifact visual) + (model_timeline_1: artifact visual) + (timestamp_1: selection numeric)\n-> [tool select]\n-> (frame_1: artifact visual) + (predictions_1: artifact record)\n-> [human specify]\n-> (frame_1: artifact visual) + (predictions_1: artifact record) + (confidence_threshold_1: instruction numeric)\n-> [tool select]\n-> (frame_1: artifact visual) + (visible_predictions_1: artifact record)\n-> [tool translate]\n-> (temporal_inspection_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(session_1: artifact record) + (video_1: artifact visual)\n-> [human specify]\n-> (session_1: artifact record) + (panorama_mode_1: instruction categorical)\n-> [tool compose]\n-> (panoramic_mosaics_1: artifact visual)*\n-> [tool translate]\n-> (panoramic_player_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(session_1: artifact record)\n-> [tool compose]\n-> (world_cloud_1: artifact spatial) + (gaze_points_1: artifact spatial)* + (object_positions_1: artifact spatial)* + (gaze_heatmap_1: artifact spatial)\n-> [tool translate]\n-> (spatial_view_1: artifact visual)\n-> [human select]\n-> (spatial_view_1: artifact visual) + (gaze_point_1: selection spatial)\n-> [tool match]\n-> (spatial_view_1: artifact visual) + (frame_2: artifact visual) + (frame_predictions_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

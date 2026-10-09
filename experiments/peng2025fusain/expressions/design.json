@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_query_1: instruction language)\n-> [tool_3 match]\n-> (source_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (object_region_1: selection spatial)\n-> [tool_1 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (object_1: artifact visual)\n-> [human compose]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (color_region_1: selection spatial)\n-> [tool_2 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (colors_1: artifact visual)*\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (color_1: selection visual)\n-> [human modify]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_images_1: artifact visual)* + (canvas_1: artifact visual)\n-> [human select]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (texture_region_1: selection spatial)\n-> [tool_1 extract]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual) + (texture_1: artifact visual)\n-> [human modify]\n-> (source_images_1: artifact visual)* + (canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human modify]\n-> (canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human specify]\n-> (canvas_1: artifact visual) + (text_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [tool_1 decompose]\n-> (canvas_1: artifact visual) + (image_input_1: artifact visual) + (color_control_1: artifact visual) + (edge_control_1: artifact visual) + (softedge_control_1: artifact visual)\n-> [model generate]~\n-> (canvas_1: artifact visual) + (generated_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual)\n-> [human select]\n-> (canvas_1: artifact visual) + (generation_regions_1: selection spatial)\n-> [tool_1 translate]\n-> (canvas_1: artifact visual) + (mask_1: artifact spatial)\n-> [model modify]~\n-> (canvas_1: artifact visual) + (generated_image_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual) + (text_prompt_1: instruction language)\n-> [tool_1 decompose]\n-> (canvas_1: artifact visual) + (text_prompt_1: instruction language) + (color_control_2: artifact visual) + (edge_control_2: artifact visual)\n-> [model generate]~\n-> (canvas_1: artifact visual) + (generated_image_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(generated_image_1: artifact visual)\n-> [human select]\n-> (image_to_reuse_1: selection visual)\n-> [tool_1 translate]\n-> (canvas_2: artifact visual)\n-> [human modify]\n-> (canvas_3: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

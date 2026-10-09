@@ -1,0 +1,8 @@
+[
+  { "prompt": "a fox sitting in a snowy forest, watercolor", "modifier": "golden hour", "result": "a fox sitting in a snowy forest at golden hour, warm low sunlight on the snow, watercolor" },
+  { "prompt": "portrait of an old sailor with a grey beard, oil painting", "modifier": "chiaroscuro", "result": "portrait of an old sailor with a grey beard, oil painting with strong chiaroscuro, deep shadows and a single warm light source" },
+  { "prompt": "a small cottage by a lake, storybook illustration", "modifier": "fog", "result": "a small cottage by a lake wrapped in soft morning fog, storybook illustration" },
+  { "prompt": "a robot walking through a city street, 3d render", "modifier": "cyberpunk", "result": "a robot walking through a rain-soaked cyberpunk city street lit by neon signs, 3d render" },
+  { "prompt": "a bowl of lemons on a table, still life", "modifier": "minimalism", "result": "a single bowl of lemons on a bare table, minimalist still life with plenty of negative space" },
+  { "prompt": "a dragon flying over mountains, digital art", "modifier": "isometric", "result": "an isometric view of a dragon flying over small blocky mountains, digital art" }
+]

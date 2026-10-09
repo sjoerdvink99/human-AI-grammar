@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record)\n-> [model_6 expand]~\n-> (r1_2: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record)\n-> [model_7 generate]~\n-> (r1_1: instruction record) + (r2_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record)\n-> [human generate]\n-> (r1_1: instruction record) + (r3_1: artifact spatial)\n-> [model_1 extract]\n-> (r1_1: instruction record) + (r3_1: artifact spatial) + (r4_1: artifact numeric)\n-> [model_2 assign]\n-> (r1_1: instruction record) + (r3_1: artifact spatial) + (r4_1: artifact numeric) + (r5_1: label categorical)\n-> [model_3 generate]\n-> (r1_1: instruction record) + (r3_1: artifact spatial) + (r4_1: artifact numeric) + (r5_1: label categorical) + (r6_1: artifact spatial)\n-> [model_4 generate]\n-> (r1_1: instruction record) + (r3_1: artifact spatial) + (r6_1: artifact spatial) + (r7_1: artifact spatial)\n-> [tool compose]\n-> (r1_1: instruction record) + (r8_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r8_1: artifact spatial)\n-> [model_1 extract]\n-> (r1_1: instruction record) + (r8_1: artifact spatial) + (r4_4: artifact numeric)\n-> [model_2 assign]\n-> (r1_1: instruction record) + (r8_1: artifact spatial) + (r4_4: artifact numeric) + (r5_4: label categorical)\n-> [tool translate]\n-> (r1_1: instruction record) + (r8_1: artifact spatial) + (r5_4: label categorical) + (r9_1: instruction numeric)\n-> [tool compose]\n-> (r8_1: artifact spatial) + (r10_1: instruction multimodal)\n-> [model_6 generate]~\n-> (r8_1: artifact spatial) + (r11_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r12_1: instruction language)\n-> [tool compose]\n-> (r13_1: instruction language)\n-> [model_6 generate]~\n-> (r1_1: instruction record) + (r14_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction record) + (r14_1: artifact language)\n-> [model_5 translate]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r15_1: artifact numeric)\n-> [tool match]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r16_1: selection numeric)*\n-> [tool compose]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r4_2: artifact numeric)\n-> [model_6 assign]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r4_2: artifact numeric) + (r5_2: label categorical)\n-> [model_3 generate]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r4_2: artifact numeric) + (r5_2: label categorical) + (r6_2: artifact spatial)\n-> [model_4 generate]\n-> (r1_1: instruction record) + (r14_1: artifact language) + (r6_2: artifact spatial) + (r7_2: artifact spatial)\n-> [tool compose]\n-> (r14_1: artifact language) + (r17_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact language) + (r4_2: artifact numeric) + (r5_2: label categorical)\n-> [human generate]\n-> (r14_1: artifact language) + (r4_2: artifact numeric) + (r5_2: label categorical) + (r3_2: artifact spatial)\n-> [model_3 generate]\n-> (r14_1: artifact language) + (r4_2: artifact numeric) + (r5_2: label categorical) + (r3_2: artifact spatial) + (r6_3: artifact spatial)\n-> [model_4 generate]\n-> (r14_1: artifact language) + (r3_2: artifact spatial) + (r6_3: artifact spatial) + (r7_3: artifact spatial)\n-> [tool compose]\n-> (r14_1: artifact language) + (r18_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact spatial) + (r11_1: artifact language)\n-> [human modify]\n-> (r8_1: artifact spatial) + (r11_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact spatial) + (r11_1: artifact language)\n-> [human modify]\n-> (r8_2: artifact spatial) + (r11_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact spatial) + (r11_1: artifact language)\n-> [human modify]\n-> (r8_1: artifact spatial)\n-> [model_1 extract]\n-> (r8_1: artifact spatial) + (r4_5: artifact numeric)\n-> [model_2 assign]\n-> (r8_1: artifact spatial) + (r4_5: artifact numeric) + (r5_5: label categorical)\n-> [tool translate]\n-> (r8_1: artifact spatial) + (r5_5: label categorical) + (r9_2: instruction numeric)\n-> [tool compose]\n-> (r8_1: artifact spatial) + (r10_2: instruction multimodal)\n-> [model_6 generate]~\n-> (r8_1: artifact spatial) + (r19_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact spatial) + (r11_1: artifact language)\n-> [tool execute]\n-> (r20_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,17 @@
+{
+  "name": "system-x-worked-examples",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "MODEL_PROVIDER=mock node --test test/",
+    "check": "node --check server.js && for f in src/*.js public/*.js; do node --check $f || exit 1; done"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "End-to-end single-screen UI evaluation, from screenshot analysis through editable intermediate results to a final structured critique.",
+  "description": "the system supports collaborative heuristic evaluation of mobile UI screenshots by structuring AI analysis into editable Perception, Comprehension, and Projection stages. Designers correct structural recognition, refine interpretations, adapt evaluation guidelines, and revise identified usability issues and proposed fixes. Actors: model_1 = vision-language model; model_2 = .",
+  "processes": [
+    {
+      "name": "Stagewise UI co-critique",
+      "description": "Given a mobile UI screenshot and task, model_1 identifies sections and components and describes their visual and functional characteristics, while the designer corrects and refines these results. The designer then supplies evaluation priorities, which model_2 combines with default heuristics into guidelines that can be revised repeatedly until satisfactory. Using the resulting guidelines and earlier analyses, model_2 identifies section- and component-level usability gaps, groups related issues by root cause, and proposes fixes, which the designer can review and edit.",
+      "rawExpression": "(screenshot_1: artifact visual) + (task_1: instruction language) + (default_guidelines_1: instruction record)*\n-> [model_1 extract]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_1: artifact record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_2: artifact record)*\n-> [model_1 extract]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_2: artifact record)* + (components_1: artifact record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_2: artifact record)* + (components_2: artifact record)*\n-> [model_1 generate]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_2: artifact record)* + (components_2: artifact record)* + (component_analyses_1: artifact record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (sections_2: artifact record)* + (components_2: artifact record)* + (component_analyses_2: artifact record)*\n-> [model_1 compose]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_1: artifact record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)*\n-> [human specify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (default_guidelines_1: instruction record)* + (priorities_1: instruction language)\n-> [model_2 compose]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)*\n-> [human specify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (guideline_notes_1: instruction language)\n-> [model_2 modify]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)*\n-> [model_2 evaluate]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (section_gaps_1: evaluation record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (section_gaps_2: evaluation record)*\n-> [model_2 evaluate]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (section_gaps_2: evaluation record)* + (component_gaps_1: evaluation record)*\n-> [human modify]\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (section_gaps_2: evaluation record)* + (component_gaps_2: evaluation record)*\n-> [model_2 compose]~\n-> (screenshot_1: artifact visual) + (task_1: instruction language) + (component_analyses_2: artifact record)* + (section_analyses_2: artifact record)* + (guidelines_1: instruction record)* + (section_gaps_2: evaluation record)* + (component_gaps_2: evaluation record)* + (root_causes_1: artifact record)*\n-> [model_2 generate]~\n-> (critiques_1: evaluation record)*\n-> [human modify]\n-> (critiques_2: evaluation record)*"
+    }
+  ],
+  "representations": {
+    "screenshot": "a mobile UI screenshot",
+    "task": "the user task the screen supports",
+    "default_guidelines": "standard usability heuristics",
+    "sections": "the screen's sections",
+    "components": "the UI components in each section",
+    "component_analyses": "visual and functional descriptions of each component",
+    "section_analyses": "descriptions of each section's role",
+    "priorities": "what the designer wants the evaluation to focus on",
+    "guidelines": "evaluation guidelines combining heuristics and priorities",
+    "guideline_notes": "the designer's revisions to the guidelines",
+    "section_gaps": "usability problems per section",
+    "component_gaps": "usability problems per component",
+    "root_causes": "related problems grouped by underlying cause",
+    "critiques": "the final critique with problems and proposed fixes"
+  },
+  "references": [],
+  "images": []
+}

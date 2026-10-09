@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "Hierarchical script generation, intermediate narrative editing, alternative generation, text continuation, and final script refinement.",
+  "description": "tool generates scripts hierarchically from a user-provided log line through successive generation of titles, characters, plot outlines, location descriptions, and scene dialogue. Writers can regenerate, extend, and manually edit narrative elements at each level of the hierarchy. Actors: model = large language model; tool = Python-based hierarchical generation and text editing system.",
+  "processes": [
+    {
+      "name": "Hierarchical script generation",
+      "description": "The writer provides a log line and selects a set of few-shot prompts. The model language model generates the title, characters, plot outline, location descriptions, and scene dialogues through successive prompts assembled by tool, which combines the resulting narrative elements into a script.",
+      "rawExpression": "(log_line_1: instruction language) + (prompt_sets_1: instruction record)*\n-> [human select]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language)\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (character_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (plot_prompt_1: instruction language)\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)*\n-> [tool extract]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (location_names_1: artifact language)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (location_prompts_1: instruction language)*\n-> [model generate]~\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (locations_1: artifact record)*\n-> [tool match]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (characters_1: artifact record)* + (scenes_1: artifact record)* + (locations_1: artifact record)* + (scene_characters_1: selection record)*\n-> [tool compose]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (title_1: artifact language) + (scenes_1: artifact record)* + (locations_1: artifact record)* + (dialogue_prompts_1: instruction language)*\n-> [model generate]~\n-> (title_1: artifact language) + (scenes_1: artifact record)* + (locations_1: artifact record)* + (dialogues_1: artifact language)*\n-> [tool compose]\n-> (script_1: artifact language)"
+    },
+    {
+      "name": "Generate and select alternative titles",
+      "description": "During title generation, the writer can request alternative titles from the model language model using the same prompt. The writer selects a preferred title from the generated alternatives.",
+      "rawExpression": "(title_prompt_1: instruction language)\n-> [model generate]~\n-> (title_candidates_1: artifact language)*\n-> [human select]\n-> (title_selection_1: selection categorical)\n-> [tool extract]\n-> (title_2: artifact language)"
+    },
+    {
+      "name": "Regenerate character descriptions",
+      "description": "After generating the characters, the writer can request another suggestion using the original character prompt. The model language model generates a replacement character list, and the process repeats until the writer chooses to retain a suggestion.",
+      "rawExpression": "(character_prompt_1: instruction language) + (characters_1: artifact record)*\n-> [human specify]\n-> (character_prompt_1: instruction language) + (characters_1: artifact record)* + (character_regeneration_request_1: instruction categorical)\n-> [model generate]~\n-> (character_prompt_1: instruction language) + (characters_1: artifact record)*"
+    },
+    {
+      "name": "Edit characters and generate plot",
+      "description": "After character generation, the writer can remove characters, change their descriptions, or introduce new characters. tool incorporates the edited character descriptions into the plot prompt, and the model language model generates a plot outline.",
+      "rawExpression": "(log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (characters_1: artifact record)*\n-> [human modify]\n-> (log_line_1: instruction language) + (prompt_prefixes_1: instruction language)* + (characters_2: artifact record)*\n-> [tool compose]\n-> (characters_2: artifact record)* + (plot_prompt_2: instruction language)\n-> [model generate]~\n-> (characters_2: artifact record)* + (scenes_2: artifact record)*"
+    },
+    {
+      "name": "Edit and continue the plot",
+      "description": "After generating a plot outline, the writer can remove or rewrite parts of it and request a continuation. tool appends the edited plot to the generation context, and the model language model extends it with additional scenes.",
+      "rawExpression": "(plot_prompt_1: instruction language) + (scenes_1: artifact record)*\n-> [human modify]\n-> (plot_prompt_1: instruction language) + (scenes_3: artifact record)*\n-> [tool compose]\n-> (scenes_3: artifact record)* + (plot_continuation_prompt_1: instruction language)\n-> [model expand]~\n-> (scenes_4: artifact record)*"
+    },
+    {
+      "name": "Revise location descriptions",
+      "description": "After generating location descriptions, the writer can choose a location and manually revise its description. The revised description is retained in the collection of locations available for dialogue generation.",
+      "rawExpression": "(locations_1: artifact record)*\n-> [human select]\n-> (locations_1: artifact record)* + (location_selection_1: selection categorical)\n-> [human modify]\n-> (locations_2: artifact record)*"
+    },
+    {
+      "name": "Revise scene dialogue",
+      "description": "After scene dialogue has been generated, the writer can choose a scene and manually rewrite or remove portions of its dialogue. The revised dialogue is retained as part of the script.",
+      "rawExpression": "(dialogues_1: artifact language)*\n-> [human select]\n-> (dialogues_1: artifact language)* + (scene_selection_1: selection categorical)\n-> [human modify]\n-> (dialogues_2: artifact language)*"
+    },
+    {
+      "name": "Continue scene dialogue",
+      "description": "The writer selects an existing scene and requests that its dialogue continue. tool combines the original scene prompt with the existing dialogue, and the model language model generates additional dialogue for that scene.",
+      "rawExpression": "(dialogue_prompts_1: instruction language)* + (dialogues_1: artifact language)*\n-> [human select]\n-> (dialogue_prompts_1: instruction language)* + (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical)\n-> [tool extract]\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_prompt_1: instruction language) + (dialogue_1: artifact language)\n-> [tool compose]\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_1: artifact language) + (dialogue_continuation_prompt_1: instruction language)\n-> [model expand]~\n-> (dialogues_1: artifact language)* + (dialogue_selection_1: selection categorical) + (dialogue_2: artifact language)\n-> [tool modify]\n-> (dialogues_3: artifact language)*"
+    },
+    {
+      "name": "Revise the log line",
+      "description": "After inspecting generated narrative material, the writer can return to the beginning of the hierarchy and rewrite the log line. The revised log line can serve as the input for subsequent hierarchical generation.",
+      "rawExpression": "(log_line_1: instruction language) + (script_1: artifact language)\n-> [human modify]\n-> (log_line_2: instruction language) + (script_1: artifact language)"
+    },
+    {
+      "name": "Finalize the script",
+      "description": "After generating a complete script, the writer manually edits and formats the text to produce a finished script.",
+      "rawExpression": "(script_1: artifact language)\n-> [human modify]\n-> (script_2: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

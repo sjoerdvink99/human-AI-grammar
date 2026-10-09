@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow covering attribution-based slice discovery, visual summarization, interactive inspection, issue annotation, spuriousness propagation, and model enhancement.",
+  "description": "tool_5 is an interactive visual analytics system that helps ML experts identify, interpret, and annotate problematic subsets of image datasets without requiring descriptive metadata. It combines model attribution analysis, visual slice summaries, human-guided annotation, label propagation, and targeted model retraining to detect and mitigate spurious correlations. Actors: model = trained convolutional neural network classifier; tool_1 = gradient-based model attribution method; tool_2 = dimensionality reduction algorithm; tool_3 = clustering algorithm; tool_4 = optimization-based feature visualization method; tool_5 = interactive visual analytics interface; tool_6 = semi-supervised label propagation algorithm; tool_7 = attribution-guided noise corruption and model retraining method.",
+  "processes": [
+    {
+      "name": "Explainable Data Slice Finding",
+      "description": "Given a labeled image dataset and a trained CNN classifier, the system extracts image features, predictions, and tool_1 attributions. It combines features with attribution weights, projects them into two dimensions using tool_2, and applies tool_3 clustering to identify slices with internally consistent model attributions.",
+      "rawExpression": "(images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric)\n-> [model extract]\n-> (images_1: artifact visual)* + (labels_1: label categorical)* + (features_1: artifact numeric)*\n-> [model assign]\n-> (features_1: artifact numeric)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_1 extract]\n-> (features_1: artifact numeric)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_1 compose]\n-> (weighted_features_1: artifact numeric)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_3 assign]\n-> (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "Slice Summarization",
+      "description": "After the slices are identified, tool_5 calculates slice-level performance metrics and constructs spatial regions around the projected clusters. tool_4 synthesizes images showing each slice's dominant attribution patterns, which the interface assembles into a slice mosaic alongside a table of slice metrics.",
+      "rawExpression": "(slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)* + (labels_1: label categorical)*\n-> [tool_5 evaluate]\n-> (slice_metrics_1: evaluation tabular) + (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)*\n-> [tool_4 extract]\n-> (slice_regions_1: artifact spatial)* + (slice_metrics_1: evaluation tabular) + (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)*\n-> [tool_4 translate]\n-> (slice_summaries_1: artifact visual)* + (slice_regions_1: artifact spatial)* + (slice_metrics_1: evaluation tabular)\n-> [tool_5 compose]\n-> (mosaic_1: artifact visual) + (slice_table_1: artifact tabular)"
+    },
+    {
+      "name": "Interactive Slice Inspection",
+      "description": "After the slice overview appears, an ML expert explores the dataset either by ranking slices using performance metrics or by visually examining the slice mosaic. Selecting a slice reveals its individual images and corresponding attribution heatmaps, allowing the expert to investigate which image features influence the classifier's decisions.",
+      "rawExpression": "(mosaic_1: artifact visual) + (slice_table_1: artifact tabular) + (slice_memberships_1: label categorical)* + (images_1: artifact visual)* + (attribution_masks_1: artifact spatial)*\n-> [human select]\n-> (selected_slice_1: selection categorical) + (slice_memberships_1: label categorical)* + (images_1: artifact visual)* + (attribution_masks_1: artifact spatial)*\n-> [tool_5 select]\n-> (selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_masks_1: artifact spatial)*\n-> [tool_5 translate]\n-> (selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_heatmaps_1: artifact visual)*"
+    },
+    {
+      "name": "Slice Annotation and Spuriousness Propagation",
+      "description": "After inspecting a slice, the expert annotates its behavior as relying on core or spurious features, or identifies mislabeled data, optionally providing a description. tool_6 uses the core and spurious annotations to estimate spuriousness probabilities for other slices; the expert can inspect and override these estimates through further annotations, repeating until the annotations are satisfactory.",
+      "rawExpression": "(selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_heatmaps_1: artifact visual)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)\n-> [human assign]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)\n-> [tool_6 evaluate]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual) + (spuriousness_scores_1: evaluation numeric)*\n-> [human modify]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)"
+    },
+    {
+      "name": "Spurious Correlation Mitigation",
+      "description": "After experts have annotated and verified problematic slices, the system identifies slices with high spuriousness and uses tool_7 to corrupt their spurious image regions with Gaussian noise guided by attribution masks. It retrains the CNN on the modified data to reduce its reliance on spurious features, producing a new classifier that can undergo another validation pass.",
+      "rawExpression": "(images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric) + (attribution_masks_1: artifact spatial)* + (slice_memberships_1: label categorical)* + (slice_annotations_1: label record)* + (spuriousness_scores_1: evaluation numeric)*\n-> [tool_7 select]\n-> (target_slices_1: selection categorical)* + (images_1: artifact visual)* + (labels_1: label categorical)* + (attribution_masks_1: artifact spatial)* + (classifier_1: artifact numeric)\n-> [tool_7 modify]\n-> (corrupted_images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric)\n-> [tool_7 train]\n-> (classifier_2: artifact numeric)"
+    }
+  ],
+  "representations": {
+    "images": "the labeled image dataset",
+    "labels": "the ground-truth class of each image",
+    "classifier": "the trained image classifier",
+    "features": "the classifier's internal feature vectors per image",
+    "predictions": "the predicted class of each image",
+    "confidences": "the prediction confidence for each image",
+    "attribution_masks": "per-image maps of which pixels drive the prediction",
+    "weighted_features": "feature vectors weighted by attribution",
+    "positions": "2D projected positions of the images",
+    "slice_memberships": "the cluster, or data slice, each image belongs to",
+    "slice_metrics": "accuracy and other performance metrics per slice",
+    "slice_regions": "spatial regions enclosing each slice in the projection",
+    "slice_summaries": "synthesized images showing each slice's dominant attribution pattern",
+    "mosaic": "an overview assembling all slice summary images by position",
+    "slice_table": "a table of slices with their metrics",
+    "selected_slice": "the slice the expert chooses to inspect",
+    "slice_images": "the images in the selected slice",
+    "slice_masks": "attribution maps for the selected slice's images",
+    "slice_heatmaps": "attribution heatmaps overlaid on the slice's images",
+    "slice_annotations": "expert labels marking a slice as core, spurious, or mislabeled, with notes",
+    "spuriousness_scores": "estimated probability that each slice relies on spurious features",
+    "target_slices": "highly spurious slices chosen for mitigation",
+    "corrupted_images": "images with spurious regions covered by noise"
+  },
+  "references": [],
+  "images": []
+}

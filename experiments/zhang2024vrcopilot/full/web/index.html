@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System X — room authoring</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">System&nbsp;X</div>
+    <div id="workspaces" title="Workspaces: miniature room variants"></div>
+    <div class="ws-actions">
+      <button id="ws-new">+ New room</button>
+      <button id="ws-dup">Duplicate</button>
+    </div>
+  </header>
+
+  <aside id="panel">
+    <nav class="tabs">
+      <button data-tab="furnish" class="active">Furnish</button>
+      <button data-tab="auto">Auto room</button>
+      <button data-tab="wire">Wireframe</button>
+    </nav>
+
+    <!-- processes 1 + 2 -->
+    <section data-pane="furnish">
+      <h3>Voice + pointing</h3>
+      <p class="hint">Click the floor to point at a spot, then hold <kbd>Space</kbd> (or the mic) and say what you want there, e.g. “a small green velvet armchair”.</p>
+      <div class="speech" id="speech-object"></div>
+      <div class="status" id="location-status">No spot selected yet.</div>
+      <div id="options" class="options hidden">
+        <div class="options-head"><strong>Suggestions</strong><span class="grow"></span>
+          <button id="options-regen">Regenerate</button><button id="options-cancel">Cancel</button></div>
+        <div id="options-grid" class="options-grid"></div>
+      </div>
+      <h3>Catalog</h3>
+      <p class="hint">Pick a model, then click in the room to position it (<kbd>R</kbd> rotates, <kbd>Esc</kbd> cancels).</p>
+      <input id="catalog-filter" placeholder="Filter catalog…" />
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <!-- process 3 -->
+    <section data-pane="auto" class="hidden">
+      <h3>Generate a full room</h3>
+      <p class="hint">Hold <kbd>Space</kbd> (or the mic) and describe the room, e.g. “a cozy scandinavian bedroom with a desk”.</p>
+      <div class="speech" id="speech-room"></div>
+      <div class="status" id="room-request"></div>
+      <button id="room-regen" disabled>Generate again</button>
+      <p class="hint">Afterwards, drag objects to move them, <kbd>R</kbd>/<kbd>Q</kbd>/<kbd>E</kbd> to rotate, <kbd>Del</kbd> to delete, or add more from the Furnish tab.</p>
+    </section>
+
+    <!-- processes 4, 5, 6 -->
+    <section data-pane="wire" class="hidden">
+      <h3>1 · Generate a wireframe layout</h3>
+      <p class="hint">Hold <kbd>Space</kbd> (or the mic) and ask for a layout, e.g. “a living room for movie nights”.</p>
+      <div class="speech" id="speech-wire"></div>
+      <div class="status" id="wire-request"></div>
+      <button id="wire-regen" disabled>Generate again</button>
+      <h3>2 · Draw and arrange</h3>
+      <p class="hint">Turn on drawing, then drag a shape on the floor <em>while saying</em> its type (“bookshelf”). Drag rectangles to move, the white handle to resize, <kbd>R</kbd>/<kbd>Q</kbd>/<kbd>E</kbd> to rotate.</p>
+      <button id="draw-toggle" class="toggle">✏️ Draw area</button>
+      <div class="status" id="draw-status"></div>
+      <h3>3 · Convert</h3>
+      <div class="row">
+        <button id="to-furniture" class="primary">Convert to furniture</button>
+        <button id="to-wireframes">Back to wireframes</button>
+      </div>
+    </section>
+
+    <section class="room-settings">
+      <h3>Room</h3>
+      <div class="row">
+        <label>W <input id="room-w" type="number" min="2" max="12" step="0.5" /></label>
+        <label>D <input id="room-d" type="number" min="2" max="12" step="0.5" /></label>
+        <button id="view-toggle">Top view</button>
+      </div>
+    </section>
+  </aside>
+
+  <main id="view">
+    <div id="selection-bar" class="hidden">
+      <span id="selection-count"></span>
+      <button data-act="rotate">Rotate 90°</button>
+      <button data-act="delete">Delete</button>
+      <button data-act="copy">Copy</button>
+    </div>
+    <div id="mode-badge" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+  </main>
+
+  <aside id="log-panel">
+    <div class="log-head"><strong>Pipeline</strong><span class="grow"></span>
+      <label><input type="checkbox" id="mute" /> mute voice</label></div>
+    <ul id="log"></ul>
+  </aside>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

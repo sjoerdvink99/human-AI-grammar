@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Idea Map</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/vendor/d3/d3.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Idea&nbsp;Map</div>
+    <!-- Process 1: design_task -->
+    <form id="task-form" class="task-form">
+      <label for="design-task" class="sr-only">Design task</label>
+      <textarea id="design-task" rows="2" placeholder="Describe a design task, e.g. “Help commuters in rainy cities stay dry when walking between transit stops.”"></textarea>
+      <button id="task-submit" type="submit" class="primary">Generate idea map</button>
+    </form>
+    <button id="reset" class="ghost" title="Clear everything">Reset</button>
+  </header>
+
+  <main class="layout">
+    <section class="map-pane">
+      <div class="toolbar" id="toolbar">
+        <!-- Process 6: overview_mode -->
+        <div class="seg" id="overview-mode" role="radiogroup" aria-label="Overview mode">
+          <button data-mode="tree" class="on">Tree</button>
+          <button data-mode="network">Network</button>
+          <button data-mode="timeline">Timeline</button>
+        </div>
+        <div class="spacer"></div>
+        <!-- Process 2: new_creation_request -->
+        <div class="group">
+          <span class="group-label">New AI idea:</span>
+          <button class="ai-req" data-request="novel" title="Something unlike the ideas on the map">Novel</button>
+          <button class="ai-req" data-request="practical" title="Feasible with existing technology">Practical</button>
+          <button class="ai-req" data-request="wildcard" title="Bold and unconventional">Wildcard</button>
+        </div>
+        <!-- Process 3 -->
+        <button id="add-human" class="human-btn">+ My idea</button>
+      </div>
+      <div id="pending" class="pending"></div>
+      <div id="map-stage" class="map-stage">
+        <svg id="overview" class="overview"></svg>
+        <div id="focus-view" class="focus-view hidden"></div>
+        <div id="empty" class="empty">
+          <h2>Start with a design task</h2>
+          <p>Describe what you want to design above. The AI proposes initial ideas and arranges them on a map. You can then add your own ideas, derive new ones from any idea (yourself or with the AI), explore the map, and choose a final solution.</p>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot task"></i>Design task</span>
+        <span><i class="dot ai"></i>AI idea</span>
+        <span><i class="dot human"></i>Human idea</span>
+        <span><i class="line derived"></i>derived (label = distance)</span>
+        <span><i class="line loose"></i>standalone / initial</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section id="selected-panel" class="panel">
+        <h3>Selected idea</h3>
+        <p class="muted">Click an idea on the map.</p>
+      </section>
+      <section id="final-panel" class="panel">
+        <h3>Final solution</h3>
+        <p class="muted">Select an idea and choose “Choose as final solution”.</p>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Process 3: standalone human idea -->
+  <dialog id="human-dialog">
+    <form id="human-form" method="dialog">
+      <h3>Add your own idea</h3>
+      <div class="seg" id="creation-mode" role="radiogroup" aria-label="Creation mode">
+        <button type="button" data-mode="write" class="on">Write</button>
+        <button type="button" data-mode="sketch">Sketch</button>
+      </div>
+      <label>Title <input name="title" maxlength="120" required /></label>
+      <div id="sketch-wrap" class="hidden">
+        <canvas id="sketch" width="440" height="240"></canvas>
+        <button type="button" id="sketch-clear" class="ghost small">Clear sketch</button>
+      </div>
+      <label><span id="desc-label">Description</span> <textarea name="description" rows="4"></textarea></label>
+      <div class="actions">
+        <button type="button" id="human-cancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary">Add to map</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

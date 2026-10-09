@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "Interactive colormap generation, ideation, refinement, preview, and export.",
+  "description": "tool is a mixed-initiative tool for creating continuous colormaps through interactive color specification and stochastic optimization. Designers can generate alternatives from scratch, refine colors and control points, and inspect perceptual and accessibility properties before exporting their designs. Actors: tool = web-based colormap design tool with simulated annealing optimization.",
+  "processes": [
+    {
+      "name": "Generate from preferences",
+      "description": "The designer chooses colors and places them at approximate positions on a preference shelf, optionally adjusting their extent. tool uses these preferences and the optimization settings to generate a continuous colormap, represented by color control points and displayed as a gradient.",
+      "rawExpression": "(settings_1: instruction record)\n-> [human specify]\n-> (settings_1: instruction record) + (preferences_1: instruction record)*\n-> [tool generate]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular)\n-> [tool translate]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)"
+    },
+    {
+      "name": "Refine color preferences",
+      "description": "After generating a colormap, the designer adds, removes, repositions, or resizes color blocks on the preference shelf. tool incorporates the updated preferences and reoptimizes the previous colormap, repeating until the designer is satisfied.",
+      "rawExpression": "(settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)\n-> [human modify]\n-> (settings_1: instruction record) + (preferences_2: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)\n-> [tool modify]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)"
+    },
+    {
+      "name": "Ideate and select a colormap",
+      "description": "When the designer requests multiple suggestions without specifying preferred colors, tool generates several colormaps using its stochastic optimizer. The designer previews the alternatives and selects one to develop further.",
+      "rawExpression": "(settings_1: instruction record)\n-> [tool generate]\n-> (settings_1: instruction record) + (candidate_curves_1: artifact tabular)*\n-> [tool translate]\n-> (settings_1: instruction record) + (candidate_curves_1: artifact tabular)* + (candidate_colormaps_1: artifact visual)*\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual)"
+    },
+    {
+      "name": "Apply local color adjustments",
+      "description": "After selecting a generated colormap, the designer hovers over a point on the scale and chooses from suggested hue or chroma adjustments. tool incorporates the chosen adjustment into the preference shelf and reoptimizes the design.",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual)\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial)\n-> [tool generate]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial) + (color_options_1: artifact visual)*\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial) + (chosen_color_1: selection visual)\n-> [tool translate]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (preferences_3: instruction record)*\n-> [tool modify]\n-> (settings_1: instruction record) + (selected_curve_2: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*"
+    },
+    {
+      "name": "Edit colormap control points",
+      "description": "The designer directly moves control points in a color-space projection to change the colormap curve. tool adds the edited colors to the preference shelf and reoptimizes the previous design while preserving as much of its structure as possible.",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_2: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*\n-> [human modify]\n-> (settings_1: instruction record) + (selected_curve_3: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*\n-> [tool translate]\n-> (settings_1: instruction record) + (selected_curve_3: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_4: instruction record)*\n-> [tool modify]\n-> (settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (preferences_4: instruction record)*"
+    },
+    {
+      "name": "Inspect and export colormap",
+      "description": "The designer inspects the colormap's perceptual characteristics, color-vision-deficiency simulation, and appearance on sample scalar fields. When satisfied, the designer exports its control points as RGB values.",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (sample_field_1: artifact tabular)\n-> [tool evaluate]\n-> (settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (sample_field_1: artifact tabular) + (perceptual_metrics_1: evaluation numeric)\n-> [tool translate]\n-> (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (perceptual_metrics_1: evaluation numeric) + (metric_charts_1: artifact visual)* + (test_previews_1: artifact visual)* + (cvd_preview_1: artifact visual)\n-> [human specify]\n-> (selected_curve_4: artifact tabular) + (export_request_1: instruction record)\n-> [tool translate]\n-> (rgb_control_points_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "settings": "optimization settings such as color-space constraints and smoothness",
+    "preferences": "preferred colors placed at approximate positions and extents along the scale",
+    "pref_curve": "control points of a colormap optimized to match the color preferences",
+    "pref_colormap": "the continuous gradient rendered from those control points",
+    "candidate_curves": "control points of several colormaps generated without color preferences",
+    "candidate_colormaps": "gradients rendered from the candidate control points",
+    "selected_curve": "control points of the colormap the designer chose to develop",
+    "selected_colormap": "the gradient of the chosen colormap",
+    "color_position": "a point on the colormap scale the designer hovers over",
+    "color_options": "suggested hue or chroma alternatives for the color at that point",
+    "chosen_color": "the suggested color adjustment the designer picks",
+    "sample_field": "a sample scalar field used to preview the colormap",
+    "perceptual_metrics": "measures of perceptual uniformity, discriminability and similar properties",
+    "metric_charts": "charts plotting the perceptual measures along the colormap",
+    "test_previews": "sample scalar fields rendered with the colormap",
+    "cvd_preview": "the colormap as seen under simulated color-vision deficiencies",
+    "export_request": "the designer's request to export the finished colormap",
+    "rgb_control_points": "the colormap's control points exported as RGB values"
+  },
+  "references": [],
+  "images": []
+}

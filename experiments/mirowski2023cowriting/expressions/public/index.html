@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — script co-writer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <aside id="sidebar">
+    <h1>System&nbsp;X <span>script co-writer</span></h1>
+    <label class="field">
+      <span>Log line</span>
+      <textarea id="log-line" rows="4" placeholder="e.g. A lighthouse keeper discovers that the ships she guides home every night have been empty for years."></textarea>
+    </label>
+    <div class="field">
+      <span>Prompt set</span>
+      <div id="prompt-sets"></div>
+    </div>
+    <button id="run-pipeline" class="primary">Write script</button>
+    <ol id="progress"></ol>
+    <div class="sidebar-footer">
+      <button id="export" class="link">Export project</button>
+      <label class="link">Import<input id="import" type="file" accept="application/json" hidden /></label>
+      <button id="reset" class="link danger">Reset</button>
+    </div>
+  </aside>
+  <main>
+    <nav id="tabs"></nav>
+    <section id="view"></section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(initial_prompt_1: instruction language)\n-> [model_1 modify]~\n-> (initial_prompt_1: instruction language) + (prompt_1: instruction language)\n-> [model_2 generate]~\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric)\n-> [tool_3 extract]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric)\n-> [tool_1 translate]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual)\n-> [tool_1 compose]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual) + (version_records_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(diffusion_db_entries_1: artifact record)*\n-> [tool_2 extract]\n-> (modifier_frequencies_1: artifact tabular)\n-> [tool_1 select]\n-> (popular_modifiers_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (popular_modifiers_1: artifact language)*\n-> [human select]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (selected_modifier_1: selection language)\n-> [model_2 translate]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (selected_modifier_1: selection language) + (selected_modifier_embedding_1: artifact numeric) + (modifier_embeddings_1: artifact numeric)*\n-> [tool_1 match]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (selected_modifier_1: selection language) + (similar_modifiers_1: artifact language)* + (dissimilar_modifiers_1: artifact language)*\n-> [human select]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (selected_modifier_1: selection language) + (replacement_modifier_1: selection language)\n-> [tool_1 modify]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)*\n-> [human specify]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)* + (style_query_modifiers_1: instruction language)*\n-> [tool_1 match]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)* + (style_query_modifiers_1: instruction language)* + (example_images_1: artifact visual)* + (example_prompts_1: artifact language)*\n-> [human select]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)* + (style_query_modifiers_1: instruction language)* + (example_images_1: artifact visual)* + (example_prompts_1: artifact language)* + (hovered_example_1: selection visual)\n-> [tool_1 extract]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)* + (style_query_modifiers_1: instruction language)* + (inspected_example_prompt_1: artifact language)\n-> [human select]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)* + (chosen_style_modifiers_1: selection language)*\n-> [tool_1 modify]\n-> (prompt_1: instruction language) + (popular_modifiers_1: artifact language)* + (diffusion_db_entries_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual) + (version_records_1: artifact record)*\n-> [human modify]\n-> (prompt_2: instruction language) + (version_records_1: artifact record)*\n-> [model_2 generate]~\n-> (prompt_2: instruction language) + (regenerated_image_1: artifact visual) + (regenerated_cross_attention_1: artifact numeric) + (version_records_1: artifact record)*\n-> [tool_3 extract]\n-> (prompt_2: instruction language) + (regenerated_image_1: artifact visual) + (regenerated_cross_attention_1: artifact numeric) + (regenerated_attention_maps_1: artifact numeric)* + (regenerated_token_saliency_1: artifact numeric) + (version_records_1: artifact record)*\n-> [tool_1 translate]\n-> (prompt_2: instruction language) + (regenerated_image_1: artifact visual) + (regenerated_cross_attention_1: artifact numeric) + (regenerated_attention_maps_1: artifact numeric)* + (regenerated_token_saliency_1: artifact numeric) + (regenerated_saliency_view_1: artifact visual) + (version_records_1: artifact record)*\n-> [tool_1 expand]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual) + (version_records_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (image_1: artifact visual) + (attention_maps_1: artifact numeric)* + (saliency_view_1: artifact visual)\n-> [human select]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (attention_maps_1: artifact numeric)* + (saliency_view_1: artifact visual) + (hovered_token_1: selection language)\n-> [tool_1 extract]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (saliency_view_1: artifact visual) + (hovered_token_1: selection language) + (selected_attention_map_1: artifact numeric)\n-> [tool_4 match]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (saliency_view_1: artifact visual) + (hovered_token_1: selection language) + (selected_attention_map_1: artifact numeric) + (related_tokens_1: selection language)*\n-> [tool_1 translate]\n-> (token_explanation_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual) + (version_records_1: artifact record)*\n-> [human select]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (selected_attention_tokens_1: selection language)* + (version_records_1: artifact record)*\n-> [human specify]\n-> (prompt_1: instruction language) + (selected_attention_tokens_1: selection language)* + (attention_factors_1: instruction numeric) + (version_records_1: artifact record)*\n-> [model_2 generate]~\n-> (prompt_1: instruction language) + (attention_adjusted_image_1: artifact visual) + (adjusted_cross_attention_1: artifact numeric) + (version_records_1: artifact record)*\n-> [tool_3 extract]\n-> (prompt_1: instruction language) + (attention_adjusted_image_1: artifact visual) + (adjusted_cross_attention_1: artifact numeric) + (adjusted_attention_maps_1: artifact numeric)* + (adjusted_token_saliency_1: artifact numeric) + (version_records_1: artifact record)*\n-> [tool_1 translate]\n-> (prompt_1: instruction language) + (attention_adjusted_image_1: artifact visual) + (adjusted_cross_attention_1: artifact numeric) + (adjusted_attention_maps_1: artifact numeric)* + (adjusted_token_saliency_1: artifact numeric) + (adjusted_saliency_view_1: artifact visual) + (version_records_1: artifact record)*\n-> [tool_1 expand]\n-> (prompt_1: instruction language) + (image_1: artifact visual) + (cross_attention_1: artifact numeric) + (attention_maps_1: artifact numeric)* + (token_saliency_1: artifact numeric) + (saliency_view_1: artifact visual) + (version_records_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual) + (version_records_1: artifact record)*\n-> [human select]\n-> (image_1: artifact visual) + (inpainting_mask_1: selection spatial) + (version_records_1: artifact record)*\n-> [human specify]\n-> (image_1: artifact visual) + (inpainting_mask_1: selection spatial) + (inpainting_prompt_1: instruction language) + (version_records_1: artifact record)*\n-> [model_3 modify]~\n-> (image_2: artifact visual) + (version_records_1: artifact record)*\n-> [tool_1 expand]\n-> (image_1: artifact visual) + (version_records_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(version_records_1: artifact record)*\n-> [human select]\n-> (version_records_1: artifact record)* + (selected_versions_1: selection categorical)*\n-> [tool_1 extract]\n-> (comparison_images_1: artifact visual)* + (comparison_prompts_1: instruction language)* + (comparison_explanations_1: artifact visual)*\n-> [tool_1 compose]\n-> (version_comparison_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

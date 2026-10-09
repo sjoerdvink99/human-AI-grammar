@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — live class monitor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">System X <span class="sub">live class monitor</span></div>
+    <div class="clock">
+      <button id="btn-play" title="Play / pause the class replay">▶</button>
+      <button id="btn-step" title="Advance 1 minute">+1 min</button>
+      <button id="btn-end" title="Jump to end of class">⏭</button>
+      <button id="btn-reset" title="Reset replay">↺</button>
+      <label>speed <select id="speed">
+        <option value="0.25">0.25 min/s</option><option value="0.5" selected>0.5 min/s</option>
+        <option value="1">1 min/s</option><option value="2">2 min/s</option></select></label>
+      <span id="clock-t" class="mono">0:00 / 50:00</span>
+    </div>
+    <div id="model-status" class="model-status"></div>
+    <a href="/student.html" target="_blank" class="link">student page ↗</a>
+  </header>
+
+  <main class="layout">
+    <section class="main">
+      <div class="toolbar">
+        <div class="seg" id="view-mode" role="group" aria-label="View mode">
+          <button data-mode="groups" class="on">Groups</button>
+          <button data-mode="students">Students</button>
+          <button data-mode="topics">Topics</button>
+        </div>
+        <span class="hint">Click or drag across the view to focus · click a metric chip for notification suggestions</span>
+        <span class="spacer"></span>
+        <button id="btn-topics" class="ghost" title="Re-run topic clustering (process 2)">Recluster topics</button>
+        <button id="btn-new-notification" class="primary">+ New notification</button>
+      </div>
+      <div id="dashboard" class="dashboard"></div>
+      <div id="focused" class="focused hidden"></div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs" id="tabs">
+        <button data-tab="suggestions" class="on">Suggestions</button>
+        <button data-tab="notifications">Notifications <span id="badge-notes" class="badge"></span></button>
+        <button data-tab="trackers">Trackers</button>
+        <button data-tab="alerts">Alerts <span id="badge-alerts" class="badge"></span></button>
+      </nav>
+      <div id="tab-suggestions" class="tab"></div>
+      <div id="tab-notifications" class="tab hidden"></div>
+      <div id="tab-trackers" class="tab hidden"></div>
+      <div id="tab-alerts" class="tab hidden"></div>
+    </aside>
+  </main>
+
+  <div id="toasts" class="toasts"></div>
+  <div id="modal" class="modal hidden"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

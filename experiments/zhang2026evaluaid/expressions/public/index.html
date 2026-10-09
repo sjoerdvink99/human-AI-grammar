@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Rubric-guided grading</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span class="muted" id="rubric-title"></span></div>
+    <div class="status" id="job-status"></div>
+    <div class="actions">
+      <button id="btn-analyze" class="primary" title="Process 1: decompose the rubric and extract evidence">Analyze essays</button>
+      <button id="btn-setup">Setup</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: essays_1* and considerations_1* -->
+    <aside class="col left">
+      <section>
+        <h2>Essays</h2>
+        <ul id="essay-list" class="list"></ul>
+      </section>
+      <section class="grow">
+        <h2>Considerations <button id="btn-clear-cons" class="link" hidden>show all</button></h2>
+        <div id="consideration-list"></div>
+      </section>
+    </aside>
+
+    <!-- Center: highlighted_essay_1 + evidence_map_1 -->
+    <section class="col center">
+      <div id="essay-header" class="essay-header"></div>
+      <div id="evidence-map" class="card"></div>
+      <article id="essay" class="essay card"></article>
+    </section>
+
+    <!-- Right: processes 5, 6, 3+4 -->
+    <aside class="col right">
+      <nav class="tabs">
+        <button data-tab="score" class="active">Score</button>
+        <button data-tab="feedback">Feedback</button>
+        <button data-tab="compare">Compare</button>
+      </nav>
+      <div id="tab-score" class="tab"></div>
+      <div id="tab-feedback" class="tab" hidden></div>
+      <div id="tab-compare" class="tab" hidden></div>
+    </aside>
+  </main>
+
+  <button id="float-add" class="float" hidden></button>
+  <div id="toast" class="toast" hidden></div>
+
+  <dialog id="setup">
+    <form method="dialog" id="setup-form"></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

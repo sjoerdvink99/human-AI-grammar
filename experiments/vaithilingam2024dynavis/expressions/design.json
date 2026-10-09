@@ -1,0 +1,70 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [tool_1 extract]\n-> (dataset_1: artifact tabular) + (data_summary_1: artifact record)\n-> [model expand]~\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (data_summary_2: artifact record)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_prompt_1: instruction language)\n-> [model generate]~\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (chart_spec_1: artifact record)\n-> [tool_2 evaluate]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_validation_1: evaluation record)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(imported_spec_1: artifact record)\n-> [tool_5 decompose]\n-> (dataset_1: artifact tabular) + (chart_spec_1: artifact record)\n-> [tool_1 extract]\n-> (dataset_1: artifact tabular) + (chart_spec_1: artifact record) + (data_summary_1: artifact record)\n-> [model expand]~\n-> (dataset_1: artifact tabular) + (chart_spec_1: artifact record) + (data_summary_2: artifact record)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (edit_prompt_1: instruction language)\n-> [tool_2 extract]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_context_1: artifact record) + (edit_prompt_1: instruction language)\n-> [model modify]~\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (chart_context_1: artifact record) + (edit_prompt_1: instruction language)\n-> [tool_2 evaluate]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (chart_context_1: artifact record) + (edit_prompt_1: instruction language) + (chart_validation_2: evaluation record)\n-> [model generate]~\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (widget_html_1: artifact formal) + (widget_callback_1: artifact formal)\n-> [tool_3 modify]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (widget_html_2: artifact formal) + (widget_callback_2: artifact formal)\n-> [tool_5 compose]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (widget_callback_2: artifact formal) + (widget_1: artifact visual)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_2: artifact record) + (chart_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (widget_prompt_1: instruction language)\n-> [tool_2 extract]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (chart_context_1: artifact record) + (widget_prompt_1: instruction language)\n-> [model generate]~\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (requested_widget_html_1: artifact formal) + (requested_widget_callback_1: artifact formal)\n-> [tool_3 modify]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (requested_widget_html_2: artifact formal) + (requested_widget_callback_2: artifact formal)\n-> [tool_5 compose]\n-> (dataset_1: artifact tabular) + (data_summary_2: artifact record) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (requested_widget_callback_2: artifact formal) + (requested_widget_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (chart_spec_1: artifact record) + (chart_validation_1: evaluation record)\n-> [tool_2 extract]\n-> (data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (chart_spec_1: artifact record) + (chart_error_1: evaluation language)\n-> [model modify]~\n-> (data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (repaired_chart_spec_1: artifact record)\n-> [tool_2 evaluate]\n-> (data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (repaired_chart_spec_1: artifact record) + (repair_validation_1: evaluation record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(data_summary_2: artifact record) + (chart_prompt_1: instruction language) + (repaired_chart_spec_1: artifact record) + (repair_validation_1: evaluation record)\n-> [model generate]~\n-> (retried_chart_spec_1: artifact record)\n-> [tool_2 evaluate]\n-> (retried_chart_spec_1: artifact record) + (retry_validation_1: evaluation record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (chart_spec_2: artifact record) + (chart_2: artifact visual) + (widget_1: artifact visual) + (widget_callback_2: artifact formal)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (chart_spec_2: artifact record) + (widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_event_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (chart_spec_3: artifact record) + (widget_2: artifact visual) + (widget_callback_2: artifact formal)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (chart_spec_2: artifact record) + (chart_2: artifact visual) + (widget_1: artifact visual) + (widget_callback_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (requested_widget_1: artifact visual) + (requested_widget_callback_2: artifact formal)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (chart_spec_1: artifact record) + (requested_widget_2: artifact visual) + (requested_widget_callback_2: artifact formal) + (requested_widget_event_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (requested_widget_chart_spec_1: artifact record) + (requested_widget_2: artifact visual) + (requested_widget_callback_2: artifact formal)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (chart_spec_1: artifact record) + (chart_1: artifact visual) + (requested_widget_1: artifact visual) + (requested_widget_callback_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (chart_spec_2: artifact record) + (chart_2: artifact visual) + (widget_1: artifact visual) + (widget_callback_2: artifact formal)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (chart_spec_2: artifact record) + (widget_3: artifact visual) + (widget_callback_2: artifact formal) + (transform_widget_event_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (widget_3: artifact visual) + (widget_callback_2: artifact formal) + (data_transforms_1: instruction record)*\n-> [tool_5 compose]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (data_transforms_1: instruction record)*\n-> [tool_4 execute]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular) + (transformed_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular) + (transformed_chart_1: artifact visual)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (transform_widget_event_2: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_2: artifact record) + (transform_widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (data_transforms_2: instruction record)*\n-> [tool_5 modify]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_2: artifact record) + (transform_widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_2: artifact record)\n-> [tool_5 compose]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_2: artifact record) + (transform_widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_2: artifact record) + (ordered_transforms_1: instruction record)*\n-> [tool_4 execute]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_2: artifact record) + (transform_widget_2: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_2: artifact record) + (transformed_data_2: artifact tabular)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_callback_2: artifact formal) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular) + (transformed_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular) + (transformed_chart_1: artifact visual)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_3: artifact visual) + (widget_transform_mapping_1: artifact record) + (transform_enabled_1: instruction categorical)\n-> [tool_5 select]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_3: artifact visual) + (widget_transform_mapping_1: artifact record) + (enabled_transforms_1: instruction record)*\n-> [tool_4 execute]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_3: artifact visual) + (widget_transform_mapping_1: artifact record) + (transformed_data_3: artifact tabular)\n-> [tool_4 translate]\n-> (dataset_1: artifact tabular) + (transform_chart_spec_1: artifact record) + (transform_widget_1: artifact visual) + (widget_transform_mapping_1: artifact record) + (transformed_data_1: artifact tabular) + (transformed_chart_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

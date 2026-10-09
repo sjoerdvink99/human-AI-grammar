@@ -1,0 +1,26 @@
+[
+  {
+    "id": "street",
+    "file": "street.jpg",
+    "title": "A shopping street with a tram",
+    "year": "c. 1955"
+  },
+  {
+    "id": "beach",
+    "file": "beach.jpg",
+    "title": "A day at the beach",
+    "year": "c. 1960"
+  },
+  {
+    "id": "kitchen",
+    "file": "kitchen.jpg",
+    "title": "Family kitchen",
+    "year": "c. 1958"
+  },
+  {
+    "id": "school",
+    "file": "school.jpg",
+    "title": "School class photo",
+    "year": "1952"
+  }
+]

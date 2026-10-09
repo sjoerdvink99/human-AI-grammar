@@ -1,0 +1,413 @@
+{
+  "id": "music_chatbot",
+  "name": "Music chatbot",
+  "description": "Processes 6–8: answers music questions, searches for music through an external API, or chats with a toxicity filter.",
+  "plan": {
+    "goal": "A chatbot that answers music questions, plays music, and chats safely otherwise.",
+    "subtasks": [
+      "Decide whether the message is about music",
+      "Find the music intent",
+      "Answer factual questions as a list",
+      "Search for requested songs",
+      "Chat about other topics and filter toxic replies"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "message",
+      "type": "input",
+      "title": "User message",
+      "x": 40,
+      "y": 340,
+      "breakpoint": false,
+      "inputs": []
+    },
+    {
+      "id": "music_relevance",
+      "type": "llm",
+      "title": "Is it about music? (model_1 assign)",
+      "x": 290,
+      "y": 340,
+      "breakpoint": false,
+      "prompt": "Is the following chat message about music (songs, artists, albums, playing music)?\n\nMessage: {{message}}",
+      "categories": [
+        "music",
+        "not_music"
+      ],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "message"
+      ]
+    },
+    {
+      "id": "gate_music",
+      "type": "filter",
+      "title": "Music messages",
+      "x": 540,
+      "y": 190,
+      "breakpoint": false,
+      "allowed": [
+        "music"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "gate_chat",
+      "type": "filter",
+      "title": "Other messages",
+      "x": 540,
+      "y": 640,
+      "breakpoint": false,
+      "allowed": [
+        "not_music"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "music_intent",
+      "type": "llm",
+      "title": "Music intent (model_1 assign)",
+      "x": 790,
+      "y": 190,
+      "breakpoint": false,
+      "prompt": "Classify the intent of this music-related message. \"artist_facts\" = asking for facts or lists of artists/songs; \"play_music\" = asking to play or find a specific song or artist.\n\nMessage: {{message}}",
+      "categories": [
+        "artist_facts",
+        "play_music"
+      ],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "message"
+      ]
+    },
+    {
+      "id": "gate_facts",
+      "type": "filter",
+      "title": "Factual question",
+      "x": 1040,
+      "y": 40,
+      "breakpoint": false,
+      "allowed": [
+        "artist_facts"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "gate_play",
+      "type": "filter",
+      "title": "Play request",
+      "x": 1040,
+      "y": 340,
+      "breakpoint": false,
+      "allowed": [
+        "play_music"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "artist_list",
+      "type": "llm",
+      "title": "Answer as numbered list (model_1 generate)",
+      "x": 1290,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Answer the music question with a numbered list of at most 5 artists, one per line, names only.\n\nQuestion: {{question}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "question"
+      ]
+    },
+    {
+      "id": "artists",
+      "type": "js",
+      "title": "Split artists (tool_2)",
+      "x": 1540,
+      "y": 40,
+      "breakpoint": false,
+      "preset": "split_list",
+      "inputs": [
+        "text"
+      ],
+      "code": "// Split a numbered / bulleted / comma list into items\nreturn helpers.splitList(inputs.text);"
+    },
+    {
+      "id": "entities_text",
+      "type": "llm",
+      "title": "Extract artists/songs (model_1 extract)",
+      "x": 1290,
+      "y": 340,
+      "breakpoint": false,
+      "prompt": "Extract the artist names and song titles mentioned in this request. Output them comma-separated, nothing else.\n\nRequest: {{request}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "request"
+      ]
+    },
+    {
+      "id": "artists_or_songs",
+      "type": "js",
+      "title": "Split names (tool_2)",
+      "x": 1540,
+      "y": 340,
+      "breakpoint": false,
+      "preset": "split_list",
+      "inputs": [
+        "text"
+      ],
+      "code": "// Split a numbered / bulleted / comma list into items\nreturn helpers.splitList(inputs.text);"
+    },
+    {
+      "id": "youtube_query",
+      "type": "js",
+      "title": "Format query (tool_2)",
+      "x": 1790,
+      "y": 340,
+      "breakpoint": false,
+      "preset": "format_query",
+      "inputs": [
+        "names"
+      ],
+      "code": "const names = Array.isArray(inputs.names) ? inputs.names : [inputs.names];\nreturn { q: names.join(' '), terms: names, maxResults: 5 };"
+    },
+    {
+      "id": "youtube_matches",
+      "type": "api",
+      "title": "Music search API (tool_3)",
+      "x": 2040,
+      "y": 340,
+      "breakpoint": false,
+      "inputs": [
+        "query"
+      ]
+    },
+    {
+      "id": "search_reply",
+      "type": "js",
+      "title": "Compose reply (tool_2)",
+      "x": 2290,
+      "y": 340,
+      "breakpoint": false,
+      "preset": "format_reply",
+      "inputs": [
+        "matches"
+      ],
+      "code": "if (!inputs.matches.length) return \"Sorry, I couldn't find that music.\";\nreturn 'Here is what I found:\\n' + inputs.matches.map((m, i) => `${i + 1}. ${m.title}${m.artist ? ' — ' + m.artist : ''} ${m.url}`).join('\\n');"
+    },
+    {
+      "id": "draft_reply",
+      "type": "llm",
+      "title": "Chat reply (model_1 generate)",
+      "x": 790,
+      "y": 640,
+      "breakpoint": false,
+      "prompt": "You are a friendly music chatbot. Reply briefly and conversationally to this message. If appropriate, steer gently back to music.\n\nMessage: {{message}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "message"
+      ]
+    },
+    {
+      "id": "toxicity_label",
+      "type": "toxicity",
+      "title": "Toxicity (model_2 assign)",
+      "x": 1040,
+      "y": 640,
+      "breakpoint": false,
+      "inputs": [
+        "text"
+      ]
+    },
+    {
+      "id": "allowed_reply",
+      "type": "filter",
+      "title": "Only non-toxic (tool_1 select)",
+      "x": 1290,
+      "y": 640,
+      "breakpoint": false,
+      "allowed": [
+        "non_toxic"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "reply",
+      "type": "output",
+      "title": "Bot reply",
+      "x": 2540,
+      "y": 340,
+      "breakpoint": false,
+      "inputs": [
+        "value"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_message_music_relevance_message",
+      "from": "message",
+      "to": "music_relevance",
+      "toHandle": "message"
+    },
+    {
+      "id": "e_message_gate_music_value",
+      "from": "message",
+      "to": "gate_music",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_music_relevance_gate_music_label",
+      "from": "music_relevance",
+      "to": "gate_music",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_message_gate_chat_value",
+      "from": "message",
+      "to": "gate_chat",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_music_relevance_gate_chat_label",
+      "from": "music_relevance",
+      "to": "gate_chat",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_music_music_intent_message",
+      "from": "gate_music",
+      "to": "music_intent",
+      "toHandle": "message"
+    },
+    {
+      "id": "e_gate_music_gate_facts_value",
+      "from": "gate_music",
+      "to": "gate_facts",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_music_intent_gate_facts_label",
+      "from": "music_intent",
+      "to": "gate_facts",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_music_gate_play_value",
+      "from": "gate_music",
+      "to": "gate_play",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_music_intent_gate_play_label",
+      "from": "music_intent",
+      "to": "gate_play",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_facts_artist_list_question",
+      "from": "gate_facts",
+      "to": "artist_list",
+      "toHandle": "question"
+    },
+    {
+      "id": "e_artist_list_artists_text",
+      "from": "artist_list",
+      "to": "artists",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_gate_play_entities_text_request",
+      "from": "gate_play",
+      "to": "entities_text",
+      "toHandle": "request"
+    },
+    {
+      "id": "e_entities_text_artists_or_songs_text",
+      "from": "entities_text",
+      "to": "artists_or_songs",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_artists_or_songs_youtube_query_names",
+      "from": "artists_or_songs",
+      "to": "youtube_query",
+      "toHandle": "names"
+    },
+    {
+      "id": "e_youtube_query_youtube_matches_query",
+      "from": "youtube_query",
+      "to": "youtube_matches",
+      "toHandle": "query"
+    },
+    {
+      "id": "e_youtube_matches_search_reply_matches",
+      "from": "youtube_matches",
+      "to": "search_reply",
+      "toHandle": "matches"
+    },
+    {
+      "id": "e_gate_chat_draft_reply_message",
+      "from": "gate_chat",
+      "to": "draft_reply",
+      "toHandle": "message"
+    },
+    {
+      "id": "e_draft_reply_toxicity_label_text",
+      "from": "draft_reply",
+      "to": "toxicity_label",
+      "toHandle": "text"
+    },
+    {
+      "id": "e_draft_reply_allowed_reply_value",
+      "from": "draft_reply",
+      "to": "allowed_reply",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_toxicity_label_allowed_reply_label",
+      "from": "toxicity_label",
+      "to": "allowed_reply",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_artists_reply_value",
+      "from": "artists",
+      "to": "reply",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_search_reply_reply_value",
+      "from": "search_reply",
+      "to": "reply",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_allowed_reply_reply_value",
+      "from": "allowed_reply",
+      "to": "reply",
+      "toHandle": "value"
+    }
+  ]
+}

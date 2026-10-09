@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "XR window manager with Arrangement Zones, Recommendation Zones, voice goals and occlusion-free areas",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "check": "node --check server.mjs && for f in src/*.mjs public/js/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

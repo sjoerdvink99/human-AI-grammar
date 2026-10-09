@@ -1,0 +1,16 @@
+{
+  "name": "system-x-ar-vr-proxies",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AR proxy mapping over physical objects, VR play with passive haptics, and Sandbox themes.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node scripts/check.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "three": "^0.187.0"
+  }
+}

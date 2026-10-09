@@ -1,0 +1,14 @@
+{
+  "name": "system-x-scene-story-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Implementation of design.json (System X): build illustrated interactive stories, play them with an LLM narrator, review transcripts, playtest packages.",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && for f in lib/*.js public/app.js scripts/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

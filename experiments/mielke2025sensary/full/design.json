@@ -1,0 +1,67 @@
+{
+  "name": "System X",
+  "goal": "Live robotic ultrasound control, force estimation, AR visualization placement, visual and vibrotactile feedback, and force-limit protection. Excludes experimental procedures and evaluation.",
+  "description": "An augmented reality system for touchless control of a robotic ultrasound probe that substitutes missing force perception with visual and vibrotactile feedback. Operators steer the robot through hand movements and foot pedals while receiving real-time information about contact force relative to a target. Actors: tool_1 = augmented reality visualization and hand-tracking application; tool_2 = force-data filtering, communication, and vibrotactile signal generation application; tool_3 = robot motion control software; tool_4 = vibrotactile wristband.",
+  "processes": [
+    {
+      "name": "Touchless probe manipulation",
+      "description": "During an ultrasound scan, the operator uses hand movements and foot pedals to control a virtual dummy probe, which tool_1 maps to robot commands executed by tool_3. This repeats as the operator navigates using the ultrasound image until the target structures have been imaged.",
+      "rawExpression": "(robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (joint_torques_1: artifact numeric)\n-> [human specify]\n-> (robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (hand_motion_1: instruction spatial) + (control_mode_1: instruction categorical)\n-> [tool_1 translate]\n-> (dummy_probe_pose_1: artifact spatial)\n-> [tool_1 translate]\n-> (robot_command_1: instruction record)\n-> [tool_3 execute]\n-> (robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (joint_torques_1: artifact numeric)"
+    },
+    {
+      "name": "Estimate contact force",
+      "description": "As the robot provides joint-torque measurements, the system derives the axial contact force, filters measurement noise on the external PC using a Kalman filter, and calculates the force deviation from the configured target.",
+      "rawExpression": "(joint_torques_1: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_3 translate]\n-> (force_1: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_2 modify]\n-> (force_2: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_2 translate]\n-> (force_2: artifact numeric) + (force_deviation_1: artifact numeric)"
+    },
+    {
+      "name": "Position AR force visualization",
+      "description": "When visual feedback is enabled, tool_1 positions the display beside the ultrasound image, over the physical probe, or in the operator's head-anchored field of view. Depending on the selected placement, it uses screen-marker tracking, registered robot positioning, or head-relative positioning.",
+      "rawExpression": "(robot_pose_1: artifact spatial) + (screen_markers_1: artifact visual) + (head_pose_1: artifact spatial) + (placement_1: instruction categorical)\n-> [tool_1 translate]\n-> (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "Display bar force feedback",
+      "description": "When bar feedback is selected, tool_1 renders a 2D bar whose height represents the applied force and whose blue, green, or red coloring indicates whether force is below, near, or above the target. The bar appears at the configured AR position and updates with new measurements.",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric) + (visual_anchor_1: artifact spatial)\n-> [tool_1 translate]\n-> (bar_1: artifact visual) + (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "Display arrow force feedback",
+      "description": "When arrow feedback is selected, tool_1 renders a 3D arrow whose length and color change with the force deviation. Its direction indicates how the probe should move to reach the target force, and the arrow is displayed at the configured AR position.",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric) + (visual_anchor_1: artifact spatial)\n-> [tool_1 translate]\n-> (arrow_1: artifact visual) + (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "Provide vibrotactile force feedback",
+      "description": "When vibrotactile feedback is enabled, the PC converts force deviation into double pulses for insufficient force or single pulses for excessive force, adjusting the pause length according to the deviation. These patterns are encoded as inaudible audio signals that drive the wristband to vibrate.",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric)\n-> [tool_2 translate]\n-> (vibration_pattern_1: instruction record)\n-> [tool_2 translate]\n-> (drive_signal_1: instruction audio)\n-> [tool_4 execute]\n-> (wrist_vibration_1: artifact haptic)"
+    },
+    {
+      "name": "Force-limit protection",
+      "description": "If the measured contact force exceeds the configured maximum of 30 N, the robot controller stops the interaction and retracts the probe by 10 mm in the direction opposite to the applied force.",
+      "rawExpression": "(force_1: artifact numeric) + (max_force_1: instruction numeric) + (robot_pose_1: artifact spatial)\n-> [tool_3 evaluate]\n-> (force_limit_check_1: evaluation categorical) + (robot_pose_1: artifact spatial)\n-> [tool_3 execute]\n-> (robot_pose_2: artifact spatial)"
+    }
+  ],
+  "representations": {
+    "robot_pose": "the current position and orientation of the robot-held probe",
+    "ultrasound_image": "the live ultrasound image from the probe",
+    "joint_torques": "torque measurements from the robot's joints",
+    "hand_motion": "the operator's tracked hand movements",
+    "control_mode": "the motion mode chosen with the foot pedals",
+    "dummy_probe_pose": "the pose of a virtual probe the operator manipulates",
+    "robot_command": "a motion command sent to the robot",
+    "target_force": "the desired contact force for the scan",
+    "force": "the estimated contact force along the probe axis",
+    "force_deviation": "the difference between measured and target force",
+    "screen_markers": "visual markers on the ultrasound screen used for tracking",
+    "head_pose": "the operator's head position and orientation",
+    "placement": "where the force display should appear in the scene",
+    "visual_anchor": "the computed position for the force display",
+    "bar": "a colored bar showing current force against the target",
+    "arrow": "a 3D arrow showing force deviation and correction direction",
+    "vibration_pattern": "pulse pattern encoding too little or too much force",
+    "drive_signal": "an inaudible audio signal that drives the wristband",
+    "wrist_vibration": "the vibration felt on the operator's wrist",
+    "max_force": "the maximum allowed contact force",
+    "force_limit_check": "whether the measured force exceeds the maximum"
+  },
+  "references": [],
+  "images": []
+}

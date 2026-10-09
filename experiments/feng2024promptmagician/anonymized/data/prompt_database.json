@@ -1,0 +1,362 @@
+[
+ {
+  "id": "p001",
+  "prompt": "a lighthouse on a cliff, stormy sea, dramatic sky, crashing waves, moody lighting",
+  "detail": 4,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p002",
+  "prompt": "a lighthouse at sunset, calm water, golden hour, minimalist, soft gradients",
+  "detail": 2,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p003",
+  "prompt": "a cozy cabin in a snowy forest, warm window light, night, falling snow",
+  "detail": 3,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p004",
+  "prompt": "mountain landscape, misty valleys, layered ridges, sunrise, serene",
+  "detail": 3,
+  "palette": "pastel"
+ },
+ {
+  "id": "p005",
+  "prompt": "desert dunes at noon, long shadows, minimal, vast empty sky",
+  "detail": 1,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p006",
+  "prompt": "tropical island, palm trees, turquoise water, bright sun, vacation poster",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p007",
+  "prompt": "a futuristic city skyline, neon lights, flying cars, cyberpunk, rain",
+  "detail": 5,
+  "palette": "neon"
+ },
+ {
+  "id": "p008",
+  "prompt": "old european street, cobblestones, cafe tables, morning light, watercolor",
+  "detail": 4,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p009",
+  "prompt": "a tiny house on a floating island, fantasy, waterfalls, clouds, whimsical",
+  "detail": 4,
+  "palette": "pastel"
+ },
+ {
+  "id": "p010",
+  "prompt": "a castle on a hill, medieval, banners, sunset, epic fantasy",
+  "detail": 4,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p011",
+  "prompt": "a cat sleeping on a windowsill, sunlight, cozy, soft shadows",
+  "detail": 2,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p012",
+  "prompt": "a fox in an autumn forest, falling leaves, orange and red, storybook illustration",
+  "detail": 3,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p013",
+  "prompt": "a whale swimming in deep ocean, rays of light, bubbles, calm, underwater",
+  "detail": 3,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p014",
+  "prompt": "an owl on a branch at night, full moon, stars, mysterious",
+  "detail": 3,
+  "palette": "monochrome"
+ },
+ {
+  "id": "p015",
+  "prompt": "a hummingbird near flowers, vibrant feathers, motion, garden",
+  "detail": 4,
+  "palette": "vivid"
+ },
+ {
+  "id": "p016",
+  "prompt": "a robot watering plants, friendly, retro futurism, greenhouse",
+  "detail": 4,
+  "palette": "pastel"
+ },
+ {
+  "id": "p017",
+  "prompt": "a giant mech in a ruined city, dramatic, smoke, sci-fi, cinematic",
+  "detail": 5,
+  "palette": "monochrome"
+ },
+ {
+  "id": "p018",
+  "prompt": "an astronaut floating in space, earth in background, stars, quiet",
+  "detail": 3,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p019",
+  "prompt": "a planet with rings, nebula, glowing stars, cosmic, vivid colors",
+  "detail": 4,
+  "palette": "neon"
+ },
+ {
+  "id": "p020",
+  "prompt": "a rocket launch at dawn, smoke trails, retro poster, bold shapes",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p021",
+  "prompt": "a bowl of ramen, steam, chopsticks, top view, appetizing",
+  "detail": 3,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p022",
+  "prompt": "a stack of pancakes with berries, breakfast, flat lay, bright",
+  "detail": 2,
+  "palette": "pastel"
+ },
+ {
+  "id": "p023",
+  "prompt": "a still life of fruit on a table, classic painting, soft light",
+  "detail": 4,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p024",
+  "prompt": "portrait of an old fisherman, weathered face, harbor, realistic",
+  "detail": 5,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p025",
+  "prompt": "a girl reading under a tree, summer afternoon, peaceful, picture book",
+  "detail": 3,
+  "palette": "pastel"
+ },
+ {
+  "id": "p026",
+  "prompt": "a jazz musician playing saxophone, smoky bar, night, expressive",
+  "detail": 4,
+  "palette": "monochrome"
+ },
+ {
+  "id": "p027",
+  "prompt": "a field of sunflowers, blue sky, summer, cheerful",
+  "detail": 2,
+  "palette": "vivid"
+ },
+ {
+  "id": "p028",
+  "prompt": "cherry blossom trees by a river, spring, petals in the wind, japanese style",
+  "detail": 3,
+  "palette": "pastel"
+ },
+ {
+  "id": "p029",
+  "prompt": "a single red rose, black background, elegant, high contrast",
+  "detail": 1,
+  "palette": "monochrome"
+ },
+ {
+  "id": "p030",
+  "prompt": "a greenhouse full of exotic plants, humid, lush, glass roof",
+  "detail": 5,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p031",
+  "prompt": "abstract geometric composition, circles and triangles, bauhaus, primary colors",
+  "detail": 2,
+  "palette": "vivid"
+ },
+ {
+  "id": "p032",
+  "prompt": "abstract flowing waves, gradients, calm, modern wallpaper",
+  "detail": 1,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p033",
+  "prompt": "mandala pattern, symmetric, intricate, ornamental",
+  "detail": 5,
+  "palette": "vivid"
+ },
+ {
+  "id": "p034",
+  "prompt": "a dragon flying over mountains, epic fantasy, fire, dramatic clouds",
+  "detail": 5,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p035",
+  "prompt": "a wizard tower in a magical forest, glowing mushrooms, night, fantasy",
+  "detail": 4,
+  "palette": "neon"
+ },
+ {
+  "id": "p036",
+  "prompt": "an underwater city, bioluminescent, domes, fish, sci-fi",
+  "detail": 5,
+  "palette": "neon"
+ },
+ {
+  "id": "p037",
+  "prompt": "a train crossing a bridge, countryside, vintage travel poster, sunny",
+  "detail": 3,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p038",
+  "prompt": "a sailboat on a calm lake, reflections, early morning, minimal",
+  "detail": 1,
+  "palette": "pastel"
+ },
+ {
+  "id": "p039",
+  "prompt": "a busy market street, lanterns, crowds, evening, vibrant",
+  "detail": 5,
+  "palette": "vivid"
+ },
+ {
+  "id": "p040",
+  "prompt": "a quiet library with tall shelves, warm lamps, cozy interior",
+  "detail": 4,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p041",
+  "prompt": "a modern living room, scandinavian design, plants, clean lines, interior",
+  "detail": 2,
+  "palette": "pastel"
+ },
+ {
+  "id": "p042",
+  "prompt": "a snowy mountain peak at night, aurora borealis, stars",
+  "detail": 3,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p043",
+  "prompt": "a volcano erupting, lava, ash clouds, dramatic, powerful",
+  "detail": 4,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p044",
+  "prompt": "a rainy city street at night, reflections, umbrellas, moody, neon signs",
+  "detail": 4,
+  "palette": "neon"
+ },
+ {
+  "id": "p045",
+  "prompt": "a lighthouse in a fantasy world, floating rocks, glowing beam, magical",
+  "detail": 4,
+  "palette": "neon"
+ },
+ {
+  "id": "p046",
+  "prompt": "a coffee cup on a wooden table, morning, steam, minimal, still life",
+  "detail": 2,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p047",
+  "prompt": "a dog running on the beach, waves, joyful, sunny day",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p048",
+  "prompt": "a koi pond, lily pads, top view, tranquil, japanese garden",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p049",
+  "prompt": "a windmill in a tulip field, netherlands, spring, bright",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p050",
+  "prompt": "a steampunk airship, brass gears, clouds, vintage, detailed",
+  "detail": 5,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p051",
+  "prompt": "low poly mountain landscape, geometric, sunset, flat colors",
+  "detail": 2,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p052",
+  "prompt": "pixel art castle, retro video game style, blue sky",
+  "detail": 3,
+  "palette": "vivid"
+ },
+ {
+  "id": "p053",
+  "prompt": "a cottage garden, flowers everywhere, stone path, storybook",
+  "detail": 4,
+  "palette": "pastel"
+ },
+ {
+  "id": "p054",
+  "prompt": "a city park in autumn, benches, golden leaves, calm afternoon",
+  "detail": 3,
+  "palette": "earth tones"
+ },
+ {
+  "id": "p055",
+  "prompt": "a polar bear on an ice floe, arctic, cold, minimal",
+  "detail": 2,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p056",
+  "prompt": "an elephant at sunset, savanna, silhouette, acacia trees",
+  "detail": 2,
+  "palette": "warm sunset"
+ },
+ {
+  "id": "p057",
+  "prompt": "a moonlit forest path, fireflies, mysterious, quiet",
+  "detail": 3,
+  "palette": "cool blues"
+ },
+ {
+  "id": "p058",
+  "prompt": "a neon arcade, retro 80s, synthwave, grid horizon",
+  "detail": 4,
+  "palette": "neon"
+ },
+ {
+  "id": "p059",
+  "prompt": "a hot air balloon festival, many balloons, colorful, morning sky",
+  "detail": 4,
+  "palette": "vivid"
+ },
+ {
+  "id": "p060",
+  "prompt": "a bridge over a river in the fog, minimal, monochrome, calm",
+  "detail": 1,
+  "palette": "monochrome"
+ }
+]

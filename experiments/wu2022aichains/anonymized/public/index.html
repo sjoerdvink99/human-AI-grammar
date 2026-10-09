@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Writing Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">writing studio</span></h1>
+    <nav id="tabs">
+      <button data-tab="map" class="active">Map → Article</button>
+      <button data-tab="outline">Outline &amp; Translate</button>
+      <button data-tab="brainstorm">Brainstorm</button>
+      <button data-tab="code">Code Check</button>
+      <button data-tab="editor">Editor</button>
+    </nav>
+    <button id="reset" class="ghost" title="Clear all saved state">Reset</button>
+  </header>
+  <main>
+    <section id="tab-map" class="tab active"></section>
+    <section id="tab-outline" class="tab"></section>
+    <section id="tab-brainstorm" class="tab"></section>
+    <section id="tab-code" class="tab"></section>
+    <section id="tab-editor" class="tab"></section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

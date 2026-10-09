@@ -1,0 +1,13 @@
+{
+  "name": "system-x-rehab-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hybrid ML + rule-based stroke rehabilitation assessment (built from design.json)",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/",
+    "check": "for f in server/*.mjs public/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=18" }
+}

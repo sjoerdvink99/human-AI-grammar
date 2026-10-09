@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [human specify]\n-> (r1_1: instruction language) + (r2_1: instruction record)\n-> [model generate]~\n-> (r3_1: artifact visual)*\n-> [human select]\n-> (r4_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact visual) + (r6_1: instruction language)\n-> [human specify]\n-> (r5_1: artifact visual) + (r6_1: instruction language) + (r7_1: instruction numeric)\n-> [model generate]~\n-> (r8_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact visual)\n-> [human select]\n-> (r8_1: artifact visual) + (r9_1: selection spatial)\n-> [human specify]\n-> (r8_1: artifact visual) + (r9_1: selection spatial) + (r10_1: instruction language)\n-> [model modify]~\n-> (r8_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

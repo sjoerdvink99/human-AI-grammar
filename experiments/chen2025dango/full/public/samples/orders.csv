@@ -1,0 +1,13 @@
+order_id,customer_id,product_id,order_date,quantity,status
+1001,C01,P10,2024-01-05,2,shipped
+1002,C02,P11,2024-01-07,1,shipped
+1003,C01,P12,2024-02-11,5,cancelled
+1004,C03,P10,2024-02-14,1,shipped
+1005,C04,P13,2024-02-20,3,pending
+1006,C02,P12,2024-03-02,2,shipped
+1007,C05,P11,2024-03-09,,shipped
+1008,C03,P13,2024-03-15,4,shipped
+1009,C06,P10,2024-04-01,1,pending
+1010,C01,P11,2024-04-03,2,shipped
+1011,C04,P12,2024-04-19,6,shipped
+1012,C05,P13,2024-05-02,1,cancelled

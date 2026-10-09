@@ -1,0 +1,52 @@
+{
+  "name": "System X",
+  "goal": "End-to-end authoring workflow covering environment layout, scene demonstration, speech interpretation and clarification, program synthesis, and robot deployment.",
+  "description": "tool_1 enables designers to program mobile robots by drawing a physical environment and demonstrating human-robot interactions through tangible figurines, gestures, and speech. It converts recorded scenes into execution traces, synthesizes an interaction program, and deploys the program on a robot. Actors: tool_1 = tabletop authoring, gesture recognition, and recording software; tool_2 = computer vision library; tool_3 = speech transcription service; model = intent recognition classifier; tool_4 = inductive program synthesis software; tool_5 = mobile robot platform.",
+  "processes": [
+    {
+      "name": "Draw Environment",
+      "description": "The demonstrator draws and names regions and objects in the robot's environment using a tablet interface. tool_1 projects the resulting layout onto the tabletop to provide a physical context for demonstrations.",
+      "rawExpression": "(layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (layout_1: artifact spatial) + (projected_layout_1: artifact visual)"
+    },
+    {
+      "name": "Demonstrate Scenes",
+      "description": "Using the projected environment, the demonstrator acts out human-robot interactions by moving figurines, manipulating their joystick controllers, and narrating speech. tool_1 tracks the figurines, recognizes gestures, transcribes utterances, classifies speech, and records the scenes.",
+      "rawExpression": "(layout_1: artifact spatial) + (projected_layout_1: artifact visual)\n-> [human specify]\n-> (figurine_motions_1: artifact spatial)* + (joystick_signals_1: artifact numeric) + (utterances_1: artifact audio)*\n-> [tool_2 extract]\n-> (tracked_motions_1: artifact spatial)* + (joystick_signals_1: artifact numeric) + (utterances_1: artifact audio)*\n-> [tool_1 assign]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (utterances_1: artifact audio)*\n-> [tool_3 translate]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (transcripts_1: artifact language)*\n-> [model assign]\n-> (tracked_motions_1: artifact spatial)* + (gesture_labels_1: label categorical)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*"
+    },
+    {
+      "name": "Resolve Speech Ambiguities",
+      "description": "After a scene is recorded, tool_1 presents speech that could not be recognized or was flagged for review. The demonstrator can assign an existing speech category or define a new category, and tool_1 updates the recorded scenes.",
+      "rawExpression": "(scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)*\n-> [tool_1 select]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_1: label categorical)* + (undefined_utterances_1: selection language)*\n-> [human assign]\n-> (scene_recordings_1: artifact tabular)* + (transcripts_1: artifact language)* + (speech_labels_2: label categorical)*\n-> [tool_1 modify]\n-> (scene_recordings_2: artifact tabular)*"
+    },
+    {
+      "name": "Synthesize Interaction Program",
+      "description": "After scenes have been recorded and ambiguities resolved, tool_1 abstracts the recordings into execution traces containing event triggers, environmental conditions, and robot behaviors. An inductive synthesizer combines the traces into an interaction program with states, transitions, and interrupt procedures.",
+      "rawExpression": "(scene_recordings_2: artifact tabular)*\n-> [tool_4 translate]\n-> (execution_traces_1: artifact formal)*\n-> [tool_4 compose]\n-> (interaction_program_1: artifact graph)"
+    },
+    {
+      "name": "Deploy Interaction",
+      "description": "When the demonstrator chooses to test or deploy the design, tool_1 compiles the synthesized interaction program for the robot. The tool_5 robot executes the program, responding to human speech and environmental conditions through movement, gestures, and speech.",
+      "rawExpression": "(interaction_program_1: artifact graph)\n-> [tool_1 translate]\n-> (compiled_program_1: artifact formal)\n-> [tool_5 execute]\n-> (robot_motions_1: artifact spatial) + (robot_utterances_1: artifact audio)*"
+    }
+  ],
+  "representations": {
+    "layout": "the named regions and objects of the robot's environment drawn on a tablet",
+    "projected_layout": "the environment drawing projected onto the tabletop",
+    "figurine_motions": "the movements of human and robot figurines on the tabletop",
+    "joystick_signals": "button and stick input from the figurines' controllers",
+    "utterances": "speech the demonstrator says for the human or robot",
+    "tracked_motions": "figurine positions and orientations tracked by camera",
+    "gesture_labels": "recognized gestures from the controller input",
+    "transcripts": "text transcriptions of the utterances",
+    "speech_labels": "the intent category of each utterance",
+    "scene_recordings": "time-ordered records of movements, gestures and speech in a scene",
+    "undefined_utterances": "utterances that were not recognized or need review",
+    "execution_traces": "scenes abstracted into triggers, conditions and robot behaviors",
+    "interaction_program": "a state machine with transitions and interrupts for the robot",
+    "compiled_program": "the interaction program compiled to run on the robot",
+    "robot_motions": "the robot's movements and gestures when running the program",
+    "robot_utterances": "the speech the robot says when running the program"
+  },
+  "references": [],
+  "images": []
+}

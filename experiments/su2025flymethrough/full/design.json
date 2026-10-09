@@ -1,0 +1,54 @@
+{
+  "name": "System X",
+  "goal": "RGB drone-video reconstruction, interactive POI annotation and refinement, segmentation propagation, 3D localization, and map review.",
+  "description": "A drone-based indoor mapping system that reconstructs 3D spaces from RGB video and lets people mark indoor facilities in video frames. model_1 propagates those annotations, and a depth-guided localization pipeline places the facilities in an interactive 3D map. Actors: tool_1 = video frame extraction utility; tool_2 = photogrammetry software; model_1 = video segmentation model; model_2 = monocular depth estimation model; tool_3 = 3D object localization and bounding-box computation; tool_4 = web-based 3D visualization tool.",
+  "processes": [
+    {
+      "name": "Reconstruct indoor space",
+      "description": "After a person manually flies a commodity drone through an indoor space and records RGB footage, the system samples video frames at 2 FPS. tool_2 estimates the frame camera poses and reconstructs a 3D mesh of the space.",
+      "rawExpression": "(drone_video_1: artifact visual)\n-> [tool_1 extract]\n-> (drone_video_1: artifact visual) + (video_frames_1: artifact visual)*\n-> [tool_2 execute]\n-> (video_frames_1: artifact visual)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)"
+    },
+    {
+      "name": "Annotate indoor facilities",
+      "description": "In the annotation interface, the user chooses frames, specifies predefined or custom facility types, and clicks target objects. model_1 returns interactive segmentation masks for the marked facilities; users can also enter optional descriptions.",
+      "rawExpression": "(video_frames_1: artifact visual)*\n-> [human select]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)*\n-> [human specify]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)*\n-> [human select]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)* + (annotation_points_1: selection spatial)*\n-> [model_1 extract]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*"
+    },
+    {
+      "name": "Refine segmentation masks",
+      "description": "When a segmentation mask needs correction, the user adds or changes positive and negative clicks, and model_1 updates the mask. This can continue until the user is satisfied with the mask.",
+      "rawExpression": "(selected_frames_1: artifact visual)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*\n-> [human modify]\n-> (selected_frames_1: artifact visual)* + (annotation_points_2: selection spatial)*\n-> [model_1 extract]\n-> (selected_frames_1: artifact visual)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*"
+    },
+    {
+      "name": "Confirm and localize facilities",
+      "description": "When the user confirms facility annotations, model_1 propagates their masks to consecutive video frames until the objects leave view. model_2 estimates depth, and the depth-guided ray-casting pipeline projects the masks into the reconstructed mesh and clusters intersections into oriented 3D bounding boxes.",
+      "rawExpression": "(video_frames_1: artifact visual)* + (object_types_1: label language)* + (masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [human select]\n-> (video_frames_1: artifact visual)* + (object_types_1: label language)* + (confirmed_masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [model_1 extract]\n-> (video_frames_1: artifact visual)* + (object_types_1: label language)* + (propagated_masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [model_2 translate]\n-> (object_types_1: label language)* + (propagated_masks_1: selection spatial)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [tool_3 translate]\n-> (object_types_1: label language)* + (segmentation_clouds_1: artifact spatial)* + (mesh_1: artifact spatial)\n-> [tool_3 execute]\n-> (object_types_1: label language)* + (intersection_points_1: artifact spatial)*\n-> [tool_3 extract]\n-> (object_types_1: label language)* + (bounding_boxes_1: artifact spatial)*"
+    },
+    {
+      "name": "Review mapped facilities",
+      "description": "After the 3D bounding boxes are generated, the review interface displays them on the reconstructed indoor space alongside a facility list. The user selects a facility and the interface focuses the 3D view on its bounding box.",
+      "rawExpression": "(mesh_1: artifact spatial) + (bounding_boxes_1: artifact spatial)* + (object_types_1: label language)*\n-> [tool_4 compose]\n-> (map_view_1: artifact visual) + (facility_list_1: artifact record)*\n-> [human select]\n-> (map_view_1: artifact visual) + (selected_facility_1: selection record)\n-> [tool_4 modify]\n-> (focused_map_view_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "drone_video": "RGB video recorded while flying a drone through an indoor space",
+    "video_frames": "frames sampled from the video",
+    "camera_poses": "the estimated camera position and orientation for each frame",
+    "mesh": "the reconstructed 3D mesh of the indoor space",
+    "selected_frames": "the frames the user chooses to annotate",
+    "object_types": "facility types assigned to marked objects",
+    "annotation_points": "positive and negative clicks on target objects",
+    "masks": "segmentation masks of the marked objects",
+    "confirmed_masks": "masks the user confirms as correct",
+    "propagated_masks": "masks carried forward to following frames",
+    "depth_maps": "estimated depth for each frame",
+    "segmentation_clouds": "3D points obtained by projecting masked pixels using depth",
+    "intersection_points": "points where projected rays hit the mesh",
+    "bounding_boxes": "oriented 3D boxes locating each facility",
+    "map_view": "the interactive 3D view of the space with facility boxes",
+    "facility_list": "a list of mapped facilities",
+    "selected_facility": "the facility the user clicks in the list",
+    "focused_map_view": "the 3D view centered on the selected facility"
+  },
+  "references": [],
+  "images": []
+}

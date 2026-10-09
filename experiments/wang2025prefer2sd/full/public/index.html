@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X · Friend Recommendation Tuning</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/vendor/d3/d3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>System X <span>similarity ↔ diversity tuning for in-game friend recommendations</span></h1>
+    <div id="p1-status"></div>
+  </header>
+  <main>
+    <section id="col-explore" class="col">
+      <h2><b>1</b> Explore players &amp; select a group</h2>
+      <div class="toolbar">
+        <label>Color by
+          <select id="color-by">
+            <option value="top_mode">favourite mode</option>
+            <option value="region">region</option>
+            <option value="level">level</option>
+            <option value="friends">friends</option>
+            <option value="win_rate">win rate</option>
+          </select>
+        </label>
+        <button id="clear-group" class="ghost">Clear group</button>
+      </div>
+      <div class="hint">Drag a lasso on the projection to select a player group.</div>
+      <svg id="projection"></svg>
+      <div id="legend"></div>
+      <h3>Group attributes <small id="group-count"></small></h3>
+      <div id="group-attrs"></div>
+      <h3>Group members <small>click ☆ to choose representatives</small></h3>
+      <div id="group-table" class="table-wrap"></div>
+    </section>
+
+    <section id="col-tune" class="col">
+      <h2><b>2</b> Tune recommendation ratios</h2>
+      <div id="rep-chips"></div>
+      <div id="tune-body" class="empty">Choose representatives in panel 1, then pick one here.</div>
+    </section>
+
+    <section id="col-prop" class="col">
+      <h2><b>3</b> Propagate &amp; refine group ratios</h2>
+      <h3>Reference ratios</h3>
+      <div id="ref-table"></div>
+      <button id="propagate-btn" class="primary">Propagate to group</button>
+      <span id="prop-status"></span>
+      <div id="prop-body"></div>
+    </section>
+  </main>
+  <div id="tooltip"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

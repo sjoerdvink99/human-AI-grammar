@@ -1,0 +1,16 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Product-scene composer implemented from a Human-AI grammar design (design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/models.js && node --check server/svg.js && node --check server/store.js && node --check shared/tools.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "express": "^4.21.2"
+  }
+}

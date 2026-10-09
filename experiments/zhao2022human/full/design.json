@@ -1,0 +1,76 @@
+{
+  "name": "System X",
+  "goal": "Image preprocessing, interactive concept identification, visualization-assisted active learning, concept-based model diagnostics, and model comparison.",
+  "description": "the system is an interactive visual analytics system that lets users define human-understandable visual concepts by labeling image patches and iteratively training concept classifier networks through active learning. The learned concepts are used to interpret model predictions, diagnose systematic errors, and compare deep learning models. Actors: model_1 = pretrained deep neural network for image classification or semantic segmentation; model_2 = convolutional neural network; model_3 = additional deep neural network selected for model comparison; tool_1 = image preprocessing, patch segmentation, and image retrieval; tool_2 = interactive visualization, t-SNE layout, filtering, and rendering; tool_3 = image data augmentation using shape and color transformations; tool_4 = model performance analysis, concept scoring, TCAV computation, and confusion matrix calculation.",
+  "processes": [
+    {
+      "name": "Preprocess and visualize image patches",
+      "description": "Given an image dataset and a trained task model, the system obtains predictions, divides images into patches or super-pixels, and extracts their embeddings from a selected model layer. It uses t-SNE and a non-overlapping grid layout to display visually similar patches close together, with information such as prediction accuracy available as overlays.",
+      "rawExpression": "(images_1: artifact visual)* + (ground_truth_labels_1: label categorical)*\n-> [model_1 assign]\n-> (images_1: artifact visual)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_1 decompose]\n-> (patches_1: artifact visual)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [model_1 extract]\n-> (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_2 translate]\n-> (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (layout_1: artifact spatial) + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (patch_view_1: artifact visual) + (patches_1: artifact visual)* + (embeddings_1: artifact numeric)* + (ground_truth_labels_1: label categorical)* + (predicted_labels_1: label categorical)*"
+    },
+    {
+      "name": "Summarize model performance",
+      "description": "When a task model is loaded, the system summarizes its prediction performance using class-level statistics, bar charts, and confusion matrices. The user can inspect this summary before exploring individual image patches.",
+      "rawExpression": "(predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 evaluate]\n-> (model_metrics_1: evaluation tabular)\n-> [tool_2 translate]\n-> (model_summary_1: artifact visual)"
+    },
+    {
+      "name": "Identify and label a visual concept",
+      "description": "The user explores the image patch view, applies filters or performance overlays to find interesting patterns, and selects examples of a visual concept. The user names the concept and marks positive and negative examples, optionally cropping positive patches to isolate the relevant visual pattern.",
+      "rawExpression": "(patch_view_1: artifact visual)\n-> [human specify]\n-> (patch_view_1: artifact visual) + (patch_filter_1: instruction record)\n-> [tool_2 select]\n-> (filtered_patches_1: selection visual)*\n-> [human select]\n-> (selected_examples_1: selection visual)*\n-> [human specify]\n-> (selected_examples_1: selection visual)* + (concept_name_1: instruction language)\n-> [human assign]\n-> (concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)*"
+    },
+    {
+      "name": "Train and refine a concept classifier",
+      "description": "Starting from user-labeled examples, the system creates augmented training images and extracts their embeddings using the pretrained task model. A separate model_2 is trained to score all patches for the chosen concept. The user filters and inspects the confidence scores, adds informative positive and negative examples, and repeats training until the retrieved patches sufficiently match the intended concept.",
+      "rawExpression": "(concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [tool_3 expand]\n-> (augmented_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [model_1 extract]\n-> (augmented_embeddings_1: artifact numeric)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*\n-> [model_2 train]\n-> (concept_extractor_1: artifact numeric) + (embeddings_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (concept_extractor_1: artifact numeric) + (concept_scores_1: evaluation numeric)*\n-> [tool_2 compose]\n-> (concept_extractor_1: artifact numeric) + (concept_scores_1: evaluation numeric)* + (scored_view_1: artifact visual)\n-> [human specify]\n-> (confidence_filter_1: instruction record) + (scored_view_1: artifact visual) + (concept_extractor_1: artifact numeric)\n-> [tool_2 select]\n-> (candidate_patches_1: selection visual)* + (concept_extractor_1: artifact numeric)\n-> [human evaluate]\n-> (candidate_patches_1: selection visual)* + (concept_judgment_1: evaluation language) + (concept_extractor_1: artifact numeric)\n-> [human assign]\n-> (concept_name_1: instruction language) + (labeled_patches_1: artifact visual)* + (concept_labels_1: label categorical)* + (embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Diagnose model behavior using visual concepts",
+      "description": "After learning a concept, the system retrieves the highest-confidence patches and their original images. It computes TCAV scores to show the concept's influence on class predictions and confusion matrices to reveal prediction errors associated with the concept. The user examines these visualizations to identify possible model weaknesses.",
+      "rawExpression": "(concept_scores_1: evaluation numeric)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 select]\n-> (concept_patches_1: selection visual)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_1 extract]\n-> (concept_images_1: artifact visual)* + (concept_extractor_1: artifact numeric) + (predicted_labels_1: label categorical)* + (ground_truth_labels_1: label categorical)*\n-> [tool_4 evaluate]\n-> (concept_images_1: artifact visual)* + (tcav_scores_1: evaluation numeric)* + (confusion_matrix_1: evaluation tabular)\n-> [tool_2 compose]\n-> (analysis_view_1: artifact visual) + (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)\n-> [human evaluate]\n-> (diagnosis_1: evaluation language) + (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)"
+    },
+    {
+      "name": "Compare models on visual concepts",
+      "description": "After extracting a concept, the user selects another trained model for comparison. The system evaluates both models on the original images associated with the concept, computes their confusion matrices, and visualizes the differences. The user examines which model performs better on images containing that particular concept.",
+      "rawExpression": "(concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular)\n-> [human specify]\n-> (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular) + (comparison_model_1: instruction record)\n-> [model_3 assign]\n-> (concept_images_1: artifact visual)* + (confusion_matrix_1: evaluation tabular) + (comparison_predictions_1: label categorical)*\n-> [tool_4 evaluate]\n-> (confusion_matrix_1: evaluation tabular) + (other_confusion_matrix_1: evaluation tabular)\n-> [tool_4 evaluate]\n-> (difference_matrix_1: evaluation tabular)\n-> [tool_2 translate]\n-> (comparison_view_1: artifact visual)\n-> [human evaluate]\n-> (comparison_judgment_1: evaluation language)"
+    }
+  ],
+  "representations": {
+    "images": "the image dataset the task model was trained or tested on",
+    "ground_truth_labels": "the true class or segmentation label of each image",
+    "predicted_labels": "the task model's prediction for each image",
+    "patches": "small image regions or super-pixels cut from the images",
+    "embeddings": "each patch's activation vector from a chosen model layer",
+    "layout": "non-overlapping grid positions placing similar patches near each other",
+    "patch_view": "the grid of patch thumbnails with optional overlays",
+    "model_metrics": "class-level accuracy statistics of the task model",
+    "model_summary": "bar charts and confusion matrices of model performance",
+    "patch_filter": "filters such as class or correctness applied to the patch view",
+    "filtered_patches": "the patches that pass the filter",
+    "selected_examples": "patches the user picks as examples of a concept",
+    "concept_name": "the name the user gives the visual concept",
+    "labeled_patches": "patches labeled for the concept, optionally cropped",
+    "concept_labels": "whether each labeled patch is a positive or negative example",
+    "augmented_patches": "shape- and color-transformed copies of the labeled patches",
+    "augmented_embeddings": "layer activations of the augmented patches",
+    "concept_extractor": "a small network trained to detect the concept from activations",
+    "concept_scores": "each patch's confidence of showing the concept",
+    "scored_view": "the patch view colored or sorted by concept confidence",
+    "confidence_filter": "a confidence range the user filters patches by",
+    "candidate_patches": "patches in the chosen confidence range for review",
+    "concept_judgment": "the user's assessment of whether retrieved patches match the concept",
+    "concept_patches": "the highest-confidence patches for the concept",
+    "concept_images": "the original images containing the concept patches",
+    "tcav_scores": "how strongly the concept influences each class prediction",
+    "confusion_matrix": "the model's confusion matrix on images with the concept",
+    "analysis_view": "a view of concept images, influence scores and errors",
+    "diagnosis": "the user's conclusion about a model weakness",
+    "comparison_model": "another trained model chosen for comparison",
+    "comparison_predictions": "the other model's predictions on the concept images",
+    "other_confusion_matrix": "the other model's confusion matrix on the concept images",
+    "difference_matrix": "the cell-wise difference between the two confusion matrices",
+    "comparison_view": "a visualization of the difference between the models",
+    "comparison_judgment": "the user's conclusion about which model handles the concept better"
+  },
+  "references": [],
+  "images": []
+}

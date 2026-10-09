@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_1: instruction language)\n-> [human decompose]\n-> (prompt_tree_1: instruction graph)\n-> [tool_1 translate]\n-> (prompt_tree_1: instruction graph) + (generation_prompt_1: instruction language)\n-> [model generate]~\n-> (prompt_tree_1: instruction graph) + (code_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_1: instruction graph) + (code_1: artifact formal)\n-> [model decompose]~\n-> (prompt_tree_1: instruction graph) + (code_1: artifact formal) + (step_mappings_1: artifact record)*\n-> [tool_1 compose]\n-> (prompt_tree_2: instruction graph) + (code_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_2: instruction graph) + (code_1: artifact formal)\n-> [model generate]~\n-> (prompt_tree_2: instruction graph) + (code_1: artifact formal) + (completion_1: instruction language)\n-> [human modify]\n-> (prompt_tree_3: instruction graph) + (code_1: artifact formal)\n-> [model modify]~\n-> (prompt_tree_3: instruction graph) + (code_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_3: instruction graph) + (code_2: artifact formal)\n-> [model generate]~\n-> (prompt_tree_3: instruction graph) + (code_2: artifact formal) + (recommendations_1: instruction language)*\n-> [human select]\n-> (prompt_tree_4: instruction graph) + (code_2: artifact formal)\n-> [model modify]~\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_4: instruction graph) + (code_3: artifact formal)\n-> [human select]\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal) + (selected_phrase_1: selection language)\n-> [model match]\n-> (prompt_tree_4: instruction graph) + (code_3: artifact formal) + (correspondences_1: selection record)*\n-> [tool_1 translate]\n-> (highlight_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_4: instruction graph) + (code_3: artifact formal)\n-> [human modify]\n-> (prompt_tree_4: instruction graph) + (code_4: artifact formal)\n-> [tool_1 modify]\n-> (prompt_tree_5: instruction graph) + (code_4: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_5: instruction graph) + (code_4: artifact formal)\n-> [human modify]\n-> (prompt_tree_6: instruction graph) + (code_4: artifact formal)\n-> [model modify]~\n-> (prompt_tree_5: instruction graph) + (code_4: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(code_4: artifact formal)\n-> [tool_2 execute]\n-> (plots_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_tree_1: instruction graph) + (code_1: artifact formal) + (prompt_tree_5: instruction graph) + (code_4: artifact formal)\n-> [tool_1 extract]\n-> (changes_1: selection record)*\n-> [tool_1 translate]\n-> (history_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

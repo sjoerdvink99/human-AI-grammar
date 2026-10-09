@@ -1,0 +1,93 @@
+{
+  "name": "System X",
+  "goal": "Project context collection, initial questionnaire generation, manual editing, question rewording, quality checking, topic analysis, and topic-based question additions and deletions.",
+  "description": "the system is a mixed-initiative questionnaire-authoring platform that helps civic leaders create surveys, interview guides, and conversation guides. It generates initial drafts from project context and provides AI assistance for rewording questions, checking question quality, and analyzing topic coverage while allowing users to edit or override suggestions. Actors: model_1 = language model; model_2 = language model; tool_1 = prompting library; tool_2 = front-end framework.",
+  "processes": [
+    {
+      "name": "Verify project context",
+      "description": "On the project launch page, the user can request suggestions for making an answer to a context-setting question more detailed. model_2 provides suggestions that the user can incorporate or ignore. The user can repeat this for other context questions until ready to create the project.",
+      "rawExpression": "(project_context_1: instruction record)\n-> [model_2 generate]~\n-> (project_context_1: instruction record) + (context_suggestions_1: artifact language)*\n-> [human modify]\n-> (project_context_1: instruction record)"
+    },
+    {
+      "name": "Generate initial questionnaire",
+      "description": "After the user submits answers about the engagement goals, community, and project logistics, the system combines this context with questionnaire-design guidance. model_1 generates a questionnaire draft containing a title, sections, text and question cells, response formats, time estimates, and explanations for the generated questions.",
+      "rawExpression": "(project_context_1: instruction record) + (design_guidance_1: instruction language)\n-> [tool_1 compose]\n-> (draft_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record)"
+    },
+    {
+      "name": "Manually edit questionnaire",
+      "description": "After generating the draft, the user can directly edit its content and organization. They can add, rename, reorder, or delete sections and cells, change question wording and response options, and adjust time estimates.",
+      "rawExpression": "(questionnaire_1: artifact record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "Generate question rewordings",
+      "description": "When the user chooses a question to reword, model_2 considers the question, project context, and neighboring questions to generate three alternative wordings. The user can select an alternative to replace the original question.",
+      "rawExpression": "(questionnaire_1: artifact record) + (project_context_1: instruction record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (reword_target_1: selection record)\n-> [model_2 generate]~\n-> (questionnaire_1: artifact record) + (rewordings_1: artifact language)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_rewording_1: selection language)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "Generate customized rewordings",
+      "description": "When the user wants a specific change to a question, they can enter a rewording request. model_2 generates three alternatives that incorporate the request while retaining relevant aspects of the original question, and the user can choose one to replace it.",
+      "rawExpression": "(questionnaire_1: artifact record) + (project_context_1: instruction record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (custom_reword_target_1: selection record)\n-> [human specify]\n-> (questionnaire_1: artifact record) + (project_context_1: instruction record) + (custom_reword_target_1: selection record) + (reword_request_1: instruction language)\n-> [model_2 generate]~\n-> (questionnaire_1: artifact record) + (custom_rewordings_1: artifact language)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_custom_rewording_1: selection language)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "Check question quality",
+      "description": "When the user opens the check question feature, three model_2 classification prompts assess the selected question for readability, bias, and specificity issues. The model also produces rationales, which another model_2 prompt rephrases into explanations that the user can review.",
+      "rawExpression": "(questionnaire_1: artifact record)\n-> [human select]\n-> (questionnaire_1: artifact record) + (check_target_1: selection record)\n-> [model_2 evaluate]~\n-> (questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (raw_rationales_1: evaluation language)*\n-> [model_2 modify]~\n-> (questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (rationales_1: evaluation language)*"
+    },
+    {
+      "name": "Apply question improvement suggestions",
+      "description": "When a quality check flags an issue, model_1 generates three alternative questions intended to address it. The user can review the explanations and suggested rewrites, then choose a replacement for the original question or leave it unchanged.",
+      "rawExpression": "(questionnaire_1: artifact record) + (check_target_1: selection record) + (quality_checks_1: evaluation record) + (rationales_1: evaluation language)*\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record) + (rationales_1: evaluation language)* + (check_rewordings_1: artifact record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_check_rewording_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "Analyze questionnaire topics",
+      "description": "When a project is created, model_1 identifies potentially relevant topics from the project context. The topic analysis feature uses model_1 to classify questions into one or more topics, then displays their distribution in an interactive stacked bar graph so the user can inspect topic coverage.",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record)\n-> [model_1 generate]~\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)*\n-> [model_1 assign]\n-> (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [tool_2 translate]\n-> (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)* + (topic_distribution_1: artifact visual)"
+    },
+    {
+      "name": "Edit detected topics",
+      "description": "After viewing the topic analysis, the user can override the topics identified by model_1. The revised topics reflect the user's judgment about which categories are relevant to the questionnaire.",
+      "rawExpression": "(questionnaire_1: artifact record) + (topics_1: label language)*\n-> [human modify]\n-> (questionnaire_1: artifact record) + (topics_2: label language)*"
+    },
+    {
+      "name": "Suggest topic additions",
+      "description": "When the user selects a topic and requests additions, an LLM generates questions that could improve its coverage. Each suggestion includes an explanation, a time estimate, and a proposed section, which the user can change before accepting the question into the questionnaire.",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [human select]\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topic_assignments_1: label record)* + (addition_topic_1: selection language)\n-> [model_1 generate]~\n-> (questionnaire_1: artifact record) + (addition_suggestions_1: artifact record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_addition_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    },
+    {
+      "name": "Suggest topic deletions",
+      "description": "When the user requests deletion suggestions for a topic containing multiple questions, an LLM identifies questions that could be removed and explains why, including the estimated time saved. The user can choose a suggested question to delete from the questionnaire.",
+      "rawExpression": "(project_context_1: instruction record) + (questionnaire_1: artifact record) + (topics_1: label language)* + (topic_assignments_1: label record)*\n-> [human select]\n-> (project_context_1: instruction record) + (questionnaire_1: artifact record) + (topic_assignments_1: label record)* + (deletion_topic_1: selection language)\n-> [model_1 evaluate]~\n-> (questionnaire_1: artifact record) + (deletion_suggestions_1: evaluation record)*\n-> [human select]\n-> (questionnaire_1: artifact record) + (chosen_deletion_1: selection record)\n-> [human modify]\n-> (questionnaire_2: artifact record)"
+    }
+  ],
+  "representations": {
+    "project_context": "the user's answers about engagement goals, community, and logistics",
+    "context_suggestions": "suggestions for making a context answer more detailed",
+    "design_guidance": "best-practice guidance for writing questionnaires",
+    "draft_prompt": "the prompt combining project context and design guidance",
+    "questionnaire": "a questionnaire with sections, text and question cells, formats, and time estimates",
+    "reword_target": "the question the user chooses to reword",
+    "rewordings": "three alternative wordings of the question",
+    "chosen_rewording": "the alternative wording the user picks",
+    "custom_reword_target": "the question the user wants changed in a specific way",
+    "reword_request": "the user's description of the desired change",
+    "custom_rewordings": "alternatives incorporating the user's requested change",
+    "chosen_custom_rewording": "the custom alternative the user picks",
+    "check_target": "the question selected for a quality check",
+    "quality_checks": "flags for readability, bias, and specificity issues",
+    "raw_rationales": "the model's reasons behind each flag",
+    "rationales": "user-friendly explanations of the flagged issues",
+    "check_rewordings": "alternative questions that address a flagged issue",
+    "chosen_check_rewording": "the improved question the user picks",
+    "topics": "topics potentially relevant to the project",
+    "topic_assignments": "the topics each question covers",
+    "topic_distribution": "a stacked bar chart of questions per topic",
+    "addition_topic": "the topic the user wants more questions for",
+    "addition_suggestions": "new questions with explanation, time estimate, and proposed section",
+    "chosen_addition": "the suggested question the user accepts",
+    "deletion_topic": "the topic the user wants to trim",
+    "deletion_suggestions": "questions that could be removed, with reasons and time saved",
+    "chosen_deletion": "the question the user chooses to delete"
+  },
+  "references": [],
+  "images": []
+}

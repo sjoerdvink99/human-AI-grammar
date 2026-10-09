@@ -1,0 +1,100 @@
+{
+  "name": "System X",
+  "goal": "Alternative camera control, targeting, movement, scene transition, and capture workflows implemented in tool_1. These processes can be combined according to the application and desired level of automation.",
+  "description": "tool_1 is a toolkit for operating virtual cameras during live VR experiences, combining manual control with event-based and heuristic-driven automation. It separates object tracking, camera movement, and scene transitions while supporting recording and replay. Actors: tool_1 = WebXR virtual cinematography toolkit; tool_2 = speech recognition library.",
+  "processes": [
+    {
+      "name": "Manual camera control",
+      "description": "The operator moves a virtual camera using VR controllers or desktop controls and adjusts parameters such as zoom and field of view. tool_1 applies configured stabilization, axis locks, or smoothing and renders the resulting camera perspective.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (manual_controls_1: instruction record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_2: artifact record)\n-> [tool_1 translate]\n-> (view_1: artifact visual)"
+    },
+    {
+      "name": "Gaze-based autofocus",
+      "description": "When gaze-based autofocus is enabled, the operator looks at an object in the VR scene. tool_1 uses the gaze target to adjust the virtual camera's focus automatically.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (gaze_target_1: selection spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_3: artifact record)\n-> [tool_1 translate]\n-> (view_2: artifact visual)"
+    },
+    {
+      "name": "Gesture-based viewfinding",
+      "description": "The operator frames an area using the thumbs and index fingers of both hands. tool_1 identifies the objects within the indicated region and automatically adjusts the camera to frame them.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (viewfinder_gesture_1: instruction spatial)\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (gesture_targets_1: selection spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_4: artifact record)\n-> [tool_1 translate]\n-> (view_3: artifact visual)"
+    },
+    {
+      "name": "Voice-directed object targeting",
+      "description": "The operator speaks a targeting command, such as asking the camera to target a named object. A speech recognition library converts the command to text, and tool_1 uses the specified object reference to direct the camera.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (utterance_1: instruction audio)\n-> [tool_2 translate]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (spoken_command_1: instruction language)\n-> [tool_1 extract]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (voice_target_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_5: artifact record)\n-> [tool_1 translate]\n-> (view_4: artifact visual)"
+    },
+    {
+      "name": "Camera motion along a virtual track",
+      "description": "The operator draws points in the virtual environment to define a camera path. tool_1 moves the camera along the specified track, using movement parameters such as smoothing to control the motion.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (camera_path_1: instruction spatial)\n-> [tool_1 execute]\n-> (scene_1: artifact spatial) + (camera_6: artifact record)\n-> [tool_1 translate]\n-> (view_5: artifact visual)"
+    },
+    {
+      "name": "Automatic active-speaker tracking",
+      "description": "During a virtual meeting, tool_1 monitors participants' microphone levels and identifies the active speaker using a voice-level threshold. The virtual camera automatically turns toward the speaker to capture the conversation.",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record) + (microphone_levels_1: artifact numeric)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (active_speaker_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_7: artifact record)\n-> [tool_1 translate]\n-> (view_6: artifact visual)"
+    },
+    {
+      "name": "Activity-based camera targeting",
+      "description": "In a sports application, tool_1 monitors object movements, interactions, audio, and events such as collisions or ball throws. It assigns activity-based heat values, targets the hottest object, and uses the configured cameras to capture the action.",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)* + (object_events_1: artifact record)*\n-> [tool_1 assign]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (heat_values_1: artifact numeric)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (hot_object_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (cameras_2: artifact record)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_2: artifact record)* + (active_camera_1: selection record)\n-> [tool_1 translate]\n-> (view_7: artifact visual)"
+    },
+    {
+      "name": "Manual multicamera switching",
+      "description": "During a multicamera production, the operator activates a virtual camera by clicking it or dwelling on it with their gaze. tool_1 switches the producer output to that camera's perspective.",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (camera_choice_1: selection record)\n-> [tool_1 translate]\n-> (producer_view_1: artifact visual)"
+    },
+    {
+      "name": "Automatic multicamera switching",
+      "description": "When automatic camera switching is enabled, tool_1 selects cameras according to configured scheduling rules. These include round-robin cycling, proximity, recent target changes, or heat values, with shot-duration and transition settings controlling the output.",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)* + (producer_rules_1: instruction record)\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (producer_rules_1: instruction record) + (active_camera_2: selection record)\n-> [tool_1 translate]\n-> (producer_view_2: artifact visual)"
+    },
+    {
+      "name": "Video capture and playback",
+      "description": "When recording is activated manually or automatically, tool_1 captures camera footage as an MP4 video. The recorded footage can then be played back in the tool_1 interface.",
+      "rawExpression": "(view_1: artifact visual)\n-> [tool_1 execute]\n-> (recording_1: artifact visual)\n-> [tool_1 execute]\n-> (playback_1: artifact visual)"
+    },
+    {
+      "name": "3D scene capture and replay",
+      "description": "When 3D recording is enabled, tool_1 captures traces of virtual objects in the scene, including networked objects. The recorded 3D activity can subsequently be replayed and viewed in VR or on a desktop.",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [tool_1 extract]\n-> (object_traces_1: artifact spatial)\n-> [tool_1 translate]\n-> (replay_view_1: artifact visual)"
+    },
+    {
+      "name": "Mixed reality camera alignment",
+      "description": "To capture a mixed reality scene, the operator performs three-point calibration between a webcam setup and the virtual environment. tool_1 aligns the virtual camera with the webcam perspective to capture physical and virtual content together.",
+      "rawExpression": "(scene_1: artifact spatial) + (webcam_view_1: artifact visual)\n-> [human specify]\n-> (scene_1: artifact spatial) + (webcam_view_1: artifact visual) + (calibration_1: instruction spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (webcam_view_1: artifact visual) + (aligned_camera_1: artifact record)\n-> [tool_1 translate]\n-> (mixed_reality_view_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "scene": "the virtual 3D environment and its objects",
+    "camera": "a virtual camera with position, orientation, and settings",
+    "manual_controls": "controller or desktop inputs that move the camera and set zoom or field of view",
+    "view": "the rendered image from a camera's perspective",
+    "gaze_target": "the scene object the operator is looking at",
+    "viewfinder_gesture": "a two-handed frame gesture marking a region",
+    "gesture_targets": "objects inside the framed region",
+    "utterance": "the operator's spoken command audio",
+    "spoken_command": "the transcribed text of the spoken command",
+    "voice_target": "the object named in the spoken command",
+    "camera_path": "points the operator draws to define a camera track",
+    "microphone_levels": "the audio levels of each participant's microphone",
+    "active_speaker": "the participant currently speaking",
+    "cameras": "the set of virtual cameras in a production",
+    "object_events": "movements, interactions, sounds, and events of scene objects",
+    "heat_values": "an activity score for each object",
+    "hot_object": "the object with the highest activity score",
+    "active_camera": "the camera currently sent to the output",
+    "camera_choice": "the camera the operator clicks or dwells on",
+    "producer_view": "the final output feed of the production",
+    "producer_rules": "scheduling rules, shot durations, and transitions for automatic switching",
+    "recording": "captured camera footage as a video file",
+    "playback": "recorded footage played back in the interface",
+    "object_traces": "recorded movement traces of virtual objects over time",
+    "replay_view": "a replay of recorded 3D activity",
+    "webcam_view": "the live image from a physical webcam",
+    "calibration": "three matched points aligning the webcam and the virtual scene",
+    "aligned_camera": "a virtual camera matched to the webcam's perspective",
+    "mixed_reality_view": "a combined image of physical and virtual content"
+  },
+  "references": [],
+  "images": []
+}

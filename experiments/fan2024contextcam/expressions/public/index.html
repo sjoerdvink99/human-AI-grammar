@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — painting companion</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X <span>context-aware painting companion</span></h1>
+    <nav>
+      <button class="tab active" data-tab="create">Create</button>
+      <button class="tab" data-tab="photo">Photo</button>
+      <button class="tab" data-tab="prefs">Preferences</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ═════ Create: Process 1 → 2 → 3 / 4 ═════ -->
+    <section id="tab-create" class="tabpane active">
+      <div class="col flow">
+        <div class="card" id="p1-request-card">
+          <h2><span class="pn">P1</span> What should we paint?</h2>
+          <textarea id="request" rows="3" placeholder="e.g. something cozy for a rainy evening"></textarea>
+          <button id="btn-themes" class="primary">Find themes</button>
+        </div>
+
+        <div class="card hidden" id="p1-context-card">
+          <h2>Context <small>tool_1 extract · model_1 assign/select</small></h2>
+          <div id="context-view"></div>
+          <p class="legend"><span class="sw std"></span>standard <span class="sw vice"></span>vice <span class="tag sel">selected</span><span class="tag alt">alternate</span></p>
+          <p id="select-reason" class="muted"></p>
+        </div>
+
+        <div class="card hidden" id="p1-themes-card">
+          <h2>Themes <small>pick one</small></h2>
+          <div id="themes" class="choices"></div>
+          <button id="btn-regen-themes" class="ghost">↻ Regenerate themes</button>
+        </div>
+
+        <div class="card hidden" id="p2-idea-card">
+          <h2><span class="pn">P2</span> Idea</h2>
+          <label>Topic</label><div id="topic" class="pill"></div>
+          <label>Topic idea <small>model_2 expand</small></label><div id="topic-idea" class="prose"></div>
+          <label>Image ideation <small>model_3 expand</small></label><div id="image-ideation" class="prose mono"></div>
+          <label for="paint-request">Your painting request</label>
+          <textarea id="paint-request" rows="2" placeholder="e.g. watercolour, square-ish, more blue"></textarea>
+          <button id="btn-paint" class="primary">Paint</button>
+        </div>
+
+        <div class="card hidden" id="p2-prompts-card">
+          <h2>Prompts <small>model_4 translate</small></h2>
+          <label>Positive</label><div id="positive-prompt" class="prose small"></div>
+          <label>Negative</label><div id="negative-prompt" class="prose small"></div>
+        </div>
+      </div>
+
+      <div class="col canvas">
+        <div class="card stage">
+          <div id="image-view" class="image-view empty">Your painting will appear here</div>
+          <p id="image-caption" class="caption"></p>
+          <div id="versions" class="versions"></div>
+        </div>
+
+        <div class="card hidden" id="p3-card">
+          <h2><span class="pn">P3</span> Edit painting</h2>
+          <textarea id="edit-instruction" rows="2" placeholder="e.g. add a cat sleeping by the window"></textarea>
+          <button id="btn-edit" class="primary">Apply edit</button>
+          <div id="edit-trace" class="edit-trace"></div>
+        </div>
+
+        <div class="card hidden" id="p4-card">
+          <h2><span class="pn">P4</span> Ask for advice</h2>
+          <textarea id="advice-request" rows="2" placeholder="e.g. how can I make the composition stronger?"></textarea>
+          <button id="btn-advice">Get suggestions</button>
+          <ol id="suggestions" class="suggestions"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════ Photo: Process 5 ═════ -->
+    <section id="tab-photo" class="tabpane">
+      <div class="col flow">
+        <div class="card">
+          <h2><span class="pn">P5</span> Your photo</h2>
+          <input type="file" id="photo-file" accept="image/png,image/jpeg,image/webp" />
+          <label for="photo-request">What would you like to do with it?</label>
+          <textarea id="photo-request" rows="2" placeholder="e.g. make it feel like a winter fairy tale"></textarea>
+          <button id="btn-photo" class="primary">Suggest transformations</button>
+        </div>
+        <div class="card hidden" id="p5-context-card">
+          <h2>Context <small>tool_1 extract · model_1</small></h2>
+          <label>Photo description <small>model_8 translate</small></label>
+          <div id="photo-description" class="prose"></div>
+          <div id="photo-context-view"></div>
+        </div>
+        <div class="card hidden" id="p5-suggestions-card">
+          <h2>Suggestions <small>pick one</small></h2>
+          <div id="photo-suggestions" class="choices"></div>
+        </div>
+        <div class="card hidden" id="p5-ideation-card">
+          <h2>Plan</h2>
+          <label>Ideation <small>model_3 expand</small></label><div id="photo-ideation" class="prose mono"></div>
+          <label>Editing model <small>model_4 select</small></label><div id="photo-editing-model" class="pill"></div>
+          <label>Edit prompt <small>model_4 translate</small></label><div id="photo-edit-prompt" class="prose small"></div>
+        </div>
+      </div>
+      <div class="col canvas">
+        <div class="card stage">
+          <div class="beforeafter">
+            <figure><figcaption>Original</figcaption><div id="photo-view" class="image-view empty">No photo yet</div></figure>
+            <figure><figcaption>Edited <small>model_7 modify</small></figcaption><div id="photo-edit-view" class="image-view empty">—</div></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════ Preferences: Process 6 → 7 ═════ -->
+    <section id="tab-prefs" class="tabpane">
+      <div class="col flow">
+        <div class="card">
+          <h2><span class="pn">P6</span> Conversation history <small id="history-count"></small></h2>
+          <pre id="history" class="history"></pre>
+          <button id="btn-learn" class="primary">Learn my preferences</button>
+          <p class="muted">Also runs automatically after every 5 new interactions.</p>
+        </div>
+      </div>
+      <div class="col canvas">
+        <div class="card">
+          <h2>Preferences <small>model_5 extract</small></h2>
+          <div id="preferences" class="prefs muted">Not learned yet.</div>
+        </div>
+        <div class="card">
+          <h2><span class="pn">P7</span> New request with your preferences</h2>
+          <textarea id="future-request" rows="2" placeholder="e.g. something for the weekend"></textarea>
+          <button id="btn-future" class="primary">Find personalised themes</button>
+          <div id="future-selected" class="muted small"></div>
+          <div id="future-themes" class="choices"></div>
+          <div id="future-ideation-wrap" class="hidden">
+            <label>Topic</label><div id="future-topic" class="pill"></div>
+            <label>Ideation <small>model_3 expand</small></label><div id="future-ideation" class="prose mono"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <details open>
+      <summary>Process trace</summary>
+      <ol id="trace"></ol>
+    </details>
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [model_1 extract]\n-> (kansei_words_1: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [tool_1 select]\n-> (kansei_words_2: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [model_1 modify]~\n-> (kansei_words_3: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [human select]\n-> (kansei_words_4: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [tool_1 compose]\n-> (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(kansei_word_1: instruction language) + (semantic_network_1: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_1: artifact graph) + (focus_word_1: selection language) + (semantic_network_1: artifact graph)\n-> [model_2 translate]\n-> (focus_embedding_1: artifact numeric) + (focus_word_1: selection language) + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [tool_1 match]\n-> (related_words_1: artifact language)* + (focus_word_1: selection language) + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [model_3 expand]~\n-> (suggested_words_1: artifact language)* + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_2: artifact graph) + (suggested_words_1: artifact language)* + (semantic_network_1: artifact graph)\n-> [human select]\n-> (thinking_map_1: artifact graph) + (focus_word_1: selection language) + (semantic_network_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(thinking_map_2: artifact graph) + (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*\n-> [human select]\n-> (kansei_path_1: selection graph) + (thinking_map_2: artifact graph) + (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*\n-> [tool_1 match]\n-> (recommended_images_1: artifact visual)* + (thinking_map_2: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_3: artifact graph) + (recommended_images_1: artifact visual)*\n-> [human select]\n-> (chosen_references_1: selection visual)* + (thinking_map_3: artifact graph)\n-> [model_4 extract]~\n-> (reference_features_1: artifact record)* + (thinking_map_3: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_4: artifact graph) + (reference_features_1: artifact record)*\n-> [human select]\n-> (selected_features_1: selection record)* + (thinking_map_4: artifact graph)\n-> [human modify]\n-> (candidate_features_1: artifact record)* + (thinking_map_4: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(candidate_features_1: artifact record)* + (thinking_map_4: artifact graph)\n-> [model_3 compose]~\n-> (suggested_prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [human modify]\n-> (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [model_5 generate]~\n-> (generated_images_1: artifact visual)* + (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [human select]\n-> (chosen_image_1: selection visual) + (generated_images_1: artifact visual)* + (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_5: artifact graph) + (generated_images_1: artifact visual)* + (prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(thinking_map_5: artifact graph) + (uploaded_images_1: artifact visual)*\n-> [tool_2 compose]\n-> (thinking_map_6: artifact graph) + (uploaded_images_1: artifact visual)*\n-> [human select]\n-> (imported_reference_1: selection visual) + (thinking_map_6: artifact graph)\n-> [model_4 extract]~\n-> (imported_features_1: artifact record)* + (thinking_map_6: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_7: artifact graph) + (imported_features_1: artifact record)*\n-> [human select]\n-> (imported_feature_selection_1: selection record)* + (thinking_map_7: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [human specify]\n-> (comparison_mode_1: instruction categorical) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [model_6 translate]\n-> (image_embeddings_1: artifact numeric)* + (comparison_mode_1: instruction categorical) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [tool_3 translate]\n-> (comparison_layout_1: artifact spatial) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [human select]\n-> (inspected_image_1: selection visual) + (comparison_layout_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (generated_images_1: artifact visual)*\n-> [human select]\n-> (inspected_design_1: selection visual) + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [tool_4 decompose]\n-> (masked_images_1: artifact visual)* + (inspected_design_1: selection visual) + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [model_6 translate]\n-> (text_image_embeddings_1: artifact numeric)* + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [tool_4 evaluate]\n-> (patch_relevance_1: evaluation numeric)* + (prompt_1: instruction language)\n-> [tool_4 translate]\n-> (relevance_heatmap_1: artifact visual) + (prompt_1: instruction language)\n-> [human modify]\n-> (prompt_2: instruction language)\n-> [model_5 generate]~\n-> (prompt_1: instruction language) + (generated_images_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

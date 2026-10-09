@@ -1,0 +1,61 @@
+customer_id,name,segment,signup_year
+C001,Customer 1,Small Business,2021
+C002,Customer 2,Small Business,2017
+C003,Customer 3,Corporate,2016
+C004,Customer 4,Small Business,2020
+C005,Customer 5,Corporate,2022
+C006,Customer 6,Small Business,2023
+C007,Customer 7,Consumer,2019
+C008,Customer 8,Corporate,2020
+C009,Customer 9,Corporate,2019
+C010,Customer 10,Small Business,2015
+C011,Customer 11,Corporate,2019
+C012,Customer 12,Corporate,2022
+C013,Customer 13,Corporate,2020
+C014,Customer 14,Small Business,2019
+C015,Customer 15,Small Business,2020
+C016,Customer 16,Consumer,2022
+C017,Customer 17,Consumer,2020
+C018,Customer 18,Consumer,2020
+C019,Customer 19,Small Business,2019
+C020,Customer 20,Consumer,2024
+C021,Customer 21,Small Business,2016
+C022,Customer 22,Consumer,2021
+C023,Customer 23,Small Business,2023
+C024,Customer 24,Corporate,2023
+C025,Customer 25,Small Business,2015
+C026,Customer 26,Corporate,2019
+C027,Customer 27,Consumer,2015
+C028,Customer 28,Consumer,2018
+C029,Customer 29,Corporate,2024
+C030,Customer 30,Small Business,2015
+C031,Customer 31,Small Business,2023
+C032,Customer 32,Small Business,2021
+C033,Customer 33,Small Business,2017
+C034,Customer 34,Small Business,2024
+C035,Customer 35,Small Business,2016
+C036,Customer 36,Consumer,2015
+C037,Customer 37,Small Business,2022
+C038,Customer 38,Small Business,2017
+C039,Customer 39,Consumer,2017
+C040,Customer 40,Consumer,2021
+C041,Customer 41,Consumer,2015
+C042,Customer 42,Corporate,2017
+C043,Customer 43,Corporate,2023
+C044,Customer 44,Small Business,2019
+C045,Customer 45,Corporate,2017
+C046,Customer 46,Corporate,2015
+C047,Customer 47,Corporate,2015
+C048,Customer 48,Corporate,2024
+C049,Customer 49,Small Business,2024
+C050,Customer 50,Consumer,2022
+C051,Customer 51,Small Business,2023
+C052,Customer 52,Consumer,2016
+C053,Customer 53,Corporate,2024
+C054,Customer 54,Small Business,2021
+C055,Customer 55,Corporate,2016
+C056,Customer 56,Consumer,2021
+C057,Customer 57,Small Business,2024
+C058,Customer 58,Small Business,2017
+C059,Customer 59,Corporate,2021
+C060,Customer 60,Small Business,2016

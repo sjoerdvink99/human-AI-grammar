@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(spoken_prompt_1: instruction audio)\n-> [tool_5 translate]\n-> (prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (environment_1: artifact categorical) + (vr_scene_1: artifact spatial)\n-> [tool_1 compose]\n-> (augmented_prompt_1: instruction language) + (vr_scene_1: artifact spatial)\n-> [model_1 generate]~\n-> (images_1: artifact visual)* + (vr_scene_1: artifact spatial)\n-> [human select]\n-> (image_1: artifact visual) + (vr_scene_1: artifact spatial)\n-> [tool_2 modify]\n-> (image_2: artifact visual) + (vr_scene_1: artifact spatial)\n-> [model_2 generate]~\n-> (generated_model_1: artifact spatial) + (vr_scene_1: artifact spatial)\n-> [tool_3 compose]\n-> (genai_scene_1: artifact spatial)\n-> [human modify]\n-> (genai_scene_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (environment_1: artifact categorical) + (vr_scene_1: artifact spatial)\n-> [tool_1 compose]\n-> (search_query_1: instruction language) + (vr_scene_1: artifact spatial)\n-> [tool_4 execute]\n-> (thumbnails_1: artifact visual)* + (vr_scene_1: artifact spatial)\n-> [human select]\n-> (thumbnail_1: artifact visual) + (vr_scene_1: artifact spatial)\n-> [tool_4 execute]\n-> (retrieved_model_1: artifact spatial) + (vr_scene_1: artifact spatial)\n-> [tool_3 compose]\n-> (sketchfab_scene_1: artifact spatial)\n-> [human modify]\n-> (sketchfab_scene_2: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

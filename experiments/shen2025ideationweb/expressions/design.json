@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(design_task_1: instruction language)\n-> [tool_1 compose]\n-> (design_task_1: instruction language) + (initialization_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (design_task_1: instruction language) + (initial_ideas_1: artifact record)*\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph) + (design_task_1: instruction language)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (new_creation_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (new_creation_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (standalone_ai_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (human_creation_mode_1: instruction categorical)\n-> [human generate]\n-> (idea_map_1: artifact graph) + (standalone_human_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric)\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric) + (analogy_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric) + (derived_ai_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (human_reasoning_mode_1: instruction categorical)\n-> [human generate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record)\n-> [model_2 translate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record) + (idea_vectors_1: artifact numeric)*\n-> [tool_2 evaluate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record) + (computed_distance_1: evaluation numeric)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (overview_mode_1: instruction categorical)\n-> [tool_1 translate]\n-> (overview_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (focused_idea_1: selection record)\n-> [tool_1 extract]\n-> (focused_idea_1: selection record) + (focused_path_1: artifact graph)\n-> [tool_1 translate]\n-> (focus_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (chosen_idea_1: selection record)\n-> [tool_1 extract]\n-> (final_solution_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(final_solution_1: artifact record) + (idea_map_1: artifact graph)\n-> [human modify]\n-> (final_solution_2: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Story-writing editor with language-model writing controls (built from design.json)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check lib/model.js && node --check lib/compose.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

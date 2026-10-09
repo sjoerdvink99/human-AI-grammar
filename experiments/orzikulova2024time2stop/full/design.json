@@ -1,0 +1,53 @@
+{
+  "name": "System X",
+  "goal": "Initial labeling and model training, just-in-time inference and intervention, feedback-based model adaptation, and optional explanation inspection and retrospective labeling.",
+  "description": "An Android system senses smartphone behavior and uses a personalized model to detect possible overuse, interrupting monitored apps with a typing task and model explanations. User feedback is used to retrain the classifier for subsequent interventions. Actors: model = supervised classification model; tool_1 = smartphone sensing and app usage tracking; tool_2 = feature extraction and model update pipeline; tool_3 = model feature attribution and explanation method; tool_4 = labeling and intervention overlay.",
+  "processes": [
+    {
+      "name": "Initialize personalized overuse model",
+      "description": "The user selects apps to monitor; the Android app senses context and usage and prompts the user to label in-the-moment overuse. A cloud pipeline combines extracted features and labels with other participants' data, weighting the individual's own data more heavily, to train a personalized model.",
+      "rawExpression": "(available_apps_1: artifact language)* + (other_users_data_1: artifact tabular)\n-> [human select]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular)\n-> [tool_1 extract]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (usage_context_1: artifact tabular)\n-> [tool_2 extract]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular)\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular) + (label_prompt_1: instruction language)\n-> [human assign]\n-> (monitored_apps_1: selection language)* + (other_users_data_1: artifact tabular) + (training_features_1: artifact tabular) + (overuse_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular)\n-> [model train]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)"
+    },
+    {
+      "name": "Adaptive just-in-time intervention",
+      "description": "At app launch and every five minutes during monitored use, the system extracts features and uses the model to classify possible overuse. For overuse predictions it shows a 12-digit typing task with tool_3 feature explanations; the user can optionally agree or disagree with the overuse judgment and leave or continue the app, while the model is retrained nightly from accumulated feedback with higher weight on recent data. The loop continues while monitored use and model updates continue, and stops when the system is no longer used.",
+      "rawExpression": "(monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)\n-> [tool_1 extract]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_context_1: artifact record)\n-> [tool_2 extract]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record)\n-> [model assign]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical)\n-> [tool_3 evaluate]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (feature_importances_1: evaluation numeric)\n-> [tool_3 translate]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (explanations_1: artifact record)*\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (overuse_prediction_1: label categorical) + (explanations_1: artifact record)* + (intervention_1: instruction record)\n-> [human assign]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (intervention_1: instruction record) + (feedback_1: label categorical)\n-> [human specify]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (feedback_1: label categorical) + (user_response_1: instruction record)\n-> [tool_4 execute]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal) + (current_features_1: artifact record) + (feedback_1: label categorical) + (app_access_1: artifact categorical)\n-> [tool_2 compose]\n-> (monitored_apps_1: selection language)* + (training_data_2: artifact tabular) + (overuse_model_1: artifact formal)\n-> [model train]\n-> (monitored_apps_1: selection language)* + (training_data_1: artifact tabular) + (overuse_model_1: artifact formal)"
+    },
+    {
+      "name": "Inspect detailed explanations",
+      "description": "When the user taps to see more on an intervention, the interface reveals the lower-level descriptions associated with the displayed feature categories.",
+      "rawExpression": "(intervention_1: instruction record) + (explanations_1: artifact record)*\n-> [human select]\n-> (explanations_1: artifact record)* + (detail_request_1: selection categorical)\n-> [tool_4 extract]\n-> (explanation_details_1: artifact language)*"
+    },
+    {
+      "name": "Retrospective overuse labeling",
+      "description": "When the user opens their app usage history, they can add missed overuse labels after the original usage session.",
+      "rawExpression": "(usage_context_1: artifact tabular)\n-> [tool_4 extract]\n-> (app_usage_history_1: artifact record)*\n-> [human assign]\n-> (retrospective_labels_1: label categorical)*"
+    }
+  ],
+  "representations": {
+    "available_apps": "the apps installed on the user's phone",
+    "other_users_data": "labeled usage data collected from other users",
+    "monitored_apps": "the apps the user chooses to monitor for overuse",
+    "usage_context": "sensed phone context and app usage logs over time",
+    "training_features": "features extracted from the sensed context and usage",
+    "label_prompt": "an in-the-moment prompt asking whether current use is overuse",
+    "overuse_labels": "the user's yes or no labels of overuse moments",
+    "training_data": "combined, weighted features and labels for training",
+    "overuse_model": "the personalized classifier that predicts overuse",
+    "current_context": "the sensed context at app launch or during use",
+    "current_features": "features extracted from the current context",
+    "overuse_prediction": "the classifier's judgment of whether this is overuse",
+    "feature_importances": "per-feature contributions to the current prediction",
+    "explanations": "short readable reasons built from the top contributing features",
+    "intervention": "an overlay with a typing task and the explanations",
+    "feedback": "the user's agreement or disagreement with the overuse judgment",
+    "user_response": "the user's choice to leave or continue the app",
+    "app_access": "whether the user continues into or exits the app",
+    "detail_request": "the user's tap to see more about an explanation",
+    "explanation_details": "lower-level descriptions behind each explanation category",
+    "app_usage_history": "a log of the user's past app usage sessions",
+    "retrospective_labels": "overuse labels the user adds after the fact"
+  },
+  "references": [],
+  "images": []
+}

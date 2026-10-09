@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)*\n-> [tool_1 translate]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (speaker_embeddings_1: artifact numeric)*\n-> [model translate]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (speech_1: artifact audio)*\n-> [tool_1 modify]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (voices_1: artifact audio)*\n-> [human select]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)* + (slider_choices_1: selection record)*\n-> [tool_2 compose]\n-> (robot_images_1: artifact visual)* + (sentences_1: artifact language)* + (voice_configs_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_images_1: artifact visual)*\n-> [human assign]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)*\n-> [human evaluate]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)* + (image_tag_feedback_1: evaluation record)*\n-> [human assign]\n-> (robot_images_1: artifact visual)* + (image_tags_2: label language)* + (image_tag_feedback_1: evaluation record)*\n-> [tool_2 modify]\n-> (robot_images_1: artifact visual)* + (image_tags_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(voices_1: artifact audio)*\n-> [human assign]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)*\n-> [human evaluate]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)* + (voice_tag_feedback_1: evaluation record)*\n-> [human assign]\n-> (voices_1: artifact audio)* + (voice_tags_2: label language)* + (voice_tag_feedback_1: evaluation record)*\n-> [tool_2 modify]\n-> (voices_1: artifact audio)* + (voice_tags_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_tags_1: label language)* + (voice_tags_1: label language)* + (literature_labels_1: label language)*\n-> [human select]\n-> (attributes_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_images_1: artifact visual)* + (attributes_1: selection language)*\n-> [human evaluate]\n-> (image_ratings_raw_1: evaluation tabular)\n-> [tool_2 compose]\n-> (image_ratings_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(voices_1: artifact audio)* + (attributes_1: selection language)*\n-> [human evaluate]\n-> (voice_ratings_raw_1: evaluation tabular)\n-> [tool_2 compose]\n-> (voice_ratings_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_ratings_1: evaluation tabular)\n-> [tool_3 extract]\n-> (perceptual_factors_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_images_1: artifact visual)* + (voice_configs_1: artifact record)*\n-> [human select]\n-> (selected_robot_1: selection record) + (voice_configs_1: artifact record)*\n-> [tool_3 match]\n-> (visual_voice_candidates_1: artifact record)* + (visual_similarities_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(perceptual_factors_1: artifact numeric) + (image_ratings_1: evaluation tabular) + (voice_configs_1: artifact record)*\n-> [human specify]\n-> (target_profile_1: instruction numeric) + (perceptual_factors_1: artifact numeric) + (image_ratings_1: evaluation tabular) + (voice_configs_1: artifact record)*\n-> [tool_3 match]\n-> (profile_voice_candidates_1: artifact record)* + (profile_similarities_1: evaluation numeric)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

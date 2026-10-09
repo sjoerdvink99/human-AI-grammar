@@ -1,0 +1,90 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(rgb_frames_1: artifact visual)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [model_1 modify]\n-> (rgb_frames_2: artifact visual)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [model_2 extract]\n-> (rgb_frames_2: artifact visual)* + (depth_maps_1: artifact spatial)* + (inferred_depth_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [tool_1 compose]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)*\n-> [model_3 extract]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)* + (masks_1: artifact spatial)*\n-> [tool_2 select]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)* + (masks_2: artifact spatial)*\n-> [tool_3 extract]\n-> (point_cloud_1: artifact spatial) + (masks_2: artifact spatial)* + (object_crops_1: artifact visual)* + (context_crops_1: artifact visual)*\n-> [model_4 assign]\n-> (point_cloud_1: artifact spatial) + (masks_2: artifact spatial)* + (semantic_labels_1: label language)*\n-> [tool_4 compose]\n-> (point_cloud_2: artifact spatial)\n-> [tool_5 cluster]\n-> (point_cloud_2: artifact spatial) + (masks_3: artifact spatial)*\n-> [tool_6 extract]\n-> (scene_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (camera_frames_1: artifact visual)*\n-> [tool_7 match]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph)\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (manual_ideas_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (brainstorm_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (brainstorm_request_1: instruction language)\n-> [model_6 generate]~\n-> (scene_graph_1: artifact graph) + (brainstorm_idea_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (brainstorm_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (brainstorm_request_2: instruction language)\n-> [model_6 generate]~\n-> (scene_graph_1: artifact graph) + (brainstorm_suggestions_1: artifact language)*\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (brainstorm_audio_2: instruction audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(brainstorm_suggestions_1: artifact language)*\n-> [human select]\n-> (selected_idea_1: selection language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial)\n-> [tool_8 execute]\n-> (scene_graph_1: artifact graph) + (preset_models_1: artifact spatial)* + (user_pose_1: artifact spatial)\n-> [human select]\n-> (scene_graph_1: artifact graph) + (selected_model_1: artifact spatial) + (user_pose_1: artifact spatial)\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (selected_model_1: artifact spatial) + (manual_placement_1: instruction spatial)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (action_plan_1: artifact record)\n-> [tool_9 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (asset_prompt_1: instruction language)\n-> [model_8 expand]~\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (boosted_prompt_1: instruction language)\n-> [model_9 generate]~\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (reference_image_1: artifact visual)\n-> [model_10 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (foreground_image_1: artifact visual)\n-> [model_11 translate]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (generated_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (generated_mesh_1: artifact spatial) + (placement_plan_1: artifact record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (creation_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record)\n-> [tool_9 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (asset_prompt_2: instruction language)\n-> [model_8 expand]~\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (boosted_prompt_2: instruction language)\n-> [model_9 generate]~\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (reference_images_1: artifact visual)*\n-> [model_10 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (foreground_images_1: artifact visual)*\n-> [model_11 translate]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (generated_meshes_1: artifact spatial)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (chosen_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (chosen_mesh_1: artifact spatial) + (placement_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (chosen_mesh_1: artifact spatial) + (chosen_placement_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (existing_asset_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (existing_asset_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (existing_asset_plan_1: artifact record)\n-> [tool_8 match]\n-> (scene_graph_1: artifact graph) + (existing_asset_plan_1: artifact record) + (retrieved_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (retrieved_mesh_1: artifact spatial) + (retrieved_placement_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (retrieved_mesh_1: artifact spatial) + (retrieved_placement_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (edit_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (edit_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (edit_action_plan_1: artifact record)\n-> [model_12 generate]~\n-> (scene_graph_2: artifact graph) + (pose_update_1: artifact record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (edit_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (edit_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (edit_action_plan_2: artifact record)\n-> [model_12 generate]~\n-> (scene_graph_2: artifact graph) + (pose_update_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_pose_update_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (removal_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (removal_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (removal_action_plan_1: artifact record)\n-> [model_12 select]\n-> (scene_graph_2: artifact graph) + (removal_targets_1: selection record)*\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (removal_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (removal_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (removal_action_plan_2: artifact record)\n-> [model_12 select]\n-> (scene_graph_2: artifact graph) + (removal_options_1: selection record)*\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_removal_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_object_1: selection spatial)\n-> [human specify]\n-> (scene_graph_2: artifact graph) + (selected_object_1: selection spatial) + (pose_settings_1: instruction record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)\n-> [human select]\n-> (scene_graph_2: artifact graph) + (object_to_remove_1: selection spatial)\n-> [human specify]\n-> (scene_graph_2: artifact graph) + (object_to_remove_1: selection spatial) + (remove_instruction_1: instruction categorical)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

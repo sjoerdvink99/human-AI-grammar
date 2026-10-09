@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language) + (r2_1: artifact visual)\n-> [model extract]\n-> (r1_1: instruction language) + (r2_1: artifact visual) + (r3_1: label categorical)*\n-> [human evaluate]\n-> (r1_1: instruction language) + (r2_1: artifact visual) + (r3_1: label categorical)* + (r4_1: evaluation numeric)*\n-> [human select]\n-> (r1_1: instruction language) + (r2_1: artifact visual) + (r4_1: evaluation numeric)* + (r5_1: selection spatial)\n-> [human specify]\n-> (r1_1: instruction language) + (r2_1: artifact visual) + (r4_1: evaluation numeric)* + (r5_1: selection spatial) + (r6_1: instruction language)\n-> [model modify]~\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual)\n-> [model evaluate]\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual) + (r8_1: evaluation categorical)*\n-> [model generate]~\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual) + (r8_1: evaluation categorical)* + (r9_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual) + (r8_1: evaluation categorical)* + (r9_1: artifact language)*\n-> [human specify]\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual) + (r10_1: instruction language)\n-> [model modify]~\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_2: artifact visual)\n-> [model evaluate]\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_2: artifact visual) + (r8_2: evaluation categorical)*\n-> [model generate]~\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_2: artifact visual) + (r8_2: evaluation categorical)* + (r9_2: artifact language)*\n-> [human select]\n-> (r1_1: instruction language) + (r4_1: evaluation numeric)* + (r7_1: artifact visual) + (r8_1: evaluation categorical)* + (r9_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)\n-> [human specify]\n-> (r7_1: artifact visual) + (r11_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_1: artifact record) + (r12_1: artifact visual)*\n-> [model assign]\n-> (r11_1: artifact record) + (r12_1: artifact visual)* + (r13_1: label categorical)*\n-> [human select]\n-> (r14_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual)\n-> [human evaluate]\n-> (r14_1: artifact visual) + (r15_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual)\n-> [human evaluate]\n-> (r14_1: artifact visual) + (r16_1: evaluation language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual)\n-> [human modify]\n-> (r14_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

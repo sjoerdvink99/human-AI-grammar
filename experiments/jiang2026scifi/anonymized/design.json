@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact graph)\n-> [human expand]\n-> (r1_2: artifact graph)\n-> [human modify]\n-> (r1_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph) + (r2_1: artifact tabular)\n-> [human select]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_1: selection categorical)\n-> [human specify]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_1: selection categorical) + (r4_1: instruction record)\n-> [tool match]\n-> (r5_1: artifact record) + (r2_1: artifact tabular) + (r4_1: instruction record)\n-> [tool match]\n-> (r5_1: artifact record) + (r6_1: artifact record) + (r4_1: instruction record)\n-> [model_1 extract]\n-> (r7_1: artifact record) + (r4_1: instruction record)\n-> [model_1 generate]~\n-> (r8_1: artifact record)*\n-> [human modify]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_1: selection categorical) + (r4_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact graph) + (r2_1: artifact tabular)\n-> [human select]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_2: selection categorical)\n-> [human specify]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_2: selection categorical) + (r9_1: instruction record)\n-> [tool match]\n-> (r5_2: artifact record) + (r9_1: instruction record)\n-> [model_1 extract]\n-> (r10_1: artifact language)* + (r9_1: instruction record)\n-> [model_1 expand]~\n-> (r11_1: artifact language)* + (r9_1: instruction record)\n-> [model_1 generate]~\n-> (r12_1: artifact record)*\n-> [human modify]\n-> (r1_2: artifact graph) + (r2_1: artifact tabular) + (r3_2: selection categorical) + (r9_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact graph)\n-> [human select]\n-> (r1_3: artifact graph) + (r13_1: selection categorical)\n-> [human specify]\n-> (r1_3: artifact graph) + (r13_1: selection categorical) + (r14_1: instruction record)\n-> [tool extract]\n-> (r15_1: artifact record) + (r14_1: instruction record)\n-> [model_1 generate]~\n-> (r15_1: artifact record) + (r14_1: instruction record) + (r16_1: artifact record)*\n-> [model_2 evaluate]~\n-> (r15_1: artifact record) + (r14_1: instruction record) + (r16_1: artifact record)* + (r17_1: evaluation record)\n-> [tool execute]\n-> (r15_1: artifact record) + (r14_1: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

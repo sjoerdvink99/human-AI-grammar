@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Persona-conditioned red-teaming workbench implemented from a Human-AI grammar design",
+  "scripts": {
+    "start": "node server.mjs",
+    "start:mock": "MODEL_PROVIDER=mock node server.mjs",
+    "test": "MODEL_PROVIDER=mock STORE_FILE=:memory: node --test test/",
+    "check": "node --check server.mjs && for f in src/*.mjs public/app.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

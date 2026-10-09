@@ -1,0 +1,74 @@
+{
+  "name": "System X",
+  "goal": "Early concept design ideation, including brainstorming, idea inspection, supporting-reference search, two refinement modes, and exploration of related scenes.",
+  "description": "the system supports environment concept designers in brainstorming diverse visual ideas, researching their elements through keyword-based image search, and iteratively refining designs by combining reference images or providing natural-language instructions. Designers can also generate related concepts for new scenes based on an existing idea. Actors: model_1 = vision-language model; model_2 = language model; model_3 = language model; model_4 = image generation model; model_5 = language model; model_6 = language model; tool = image search API.",
+  "processes": [
+    {
+      "name": "Brainstorm ideas from text",
+      "description": "The designer enters a design specification. model_2 produces eight diverse concept descriptions using different creative scores, model_3 identifies their key visual elements, and model_4 generates corresponding images for the ideas overview.",
+      "rawExpression": "(design_instruction_1: instruction language) + (creative_scores_1: instruction numeric)*\n-> [model_2 generate]~\n-> (idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)* + (ideas_1: artifact visual)*"
+    },
+    {
+      "name": "Brainstorm ideas with an image",
+      "description": "When the designer provides a reference image alongside a design instruction, model_1 captions the image. model_2 combines the caption, instruction, and creative scores to produce diverse concept descriptions, which model_3 analyzes and model_4 turns into images.",
+      "rawExpression": "(design_instruction_1: instruction language) + (input_image_1: artifact visual) + (creative_scores_2: instruction numeric)*\n-> [model_1 translate]~\n-> (design_instruction_1: instruction language) + (image_caption_1: artifact language) + (creative_scores_2: instruction numeric)*\n-> [model_2 generate]~\n-> (image_idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (image_idea_descriptions_1: artifact language)* + (image_idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (image_idea_descriptions_1: artifact language)* + (image_idea_keywords_1: artifact language)* + (image_ideas_1: artifact visual)*"
+    },
+    {
+      "name": "Inspect a generated idea",
+      "description": "After brainstorming, the designer selects an image from the ideas overview. the system opens its detail panel with the selected image, its design description, and extracted keywords organized by theme, content, art style, lighting and atmosphere, color palette, and shot angle.",
+      "rawExpression": "(idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)* + (ideas_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)*"
+    },
+    {
+      "name": "Research supporting references",
+      "description": "While inspecting an idea, the designer clicks one of its extracted keywords. The tool retrieves 50 related reference images for exploration, with additional batches available when the designer scrolls through the results.",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language)\n-> [tool execute]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)*"
+    },
+    {
+      "name": "Refine by combining a reference",
+      "description": "After searching for references, the designer selects an image to combine with the current idea. model_1 captions the reference, model_5 revises the concept description using the selected keyword and creative scores, and the system generates five visual variations with extracted keywords. The designer can select a result and continue combining references until satisfied.",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)* + (creative_scores_3: instruction numeric)*\n-> [human select]\n-> (idea_description_1: artifact language) + (search_keyword_1: selection language) + (reference_image_1: artifact visual) + (creative_scores_3: instruction numeric)*\n-> [model_1 translate]~\n-> (idea_description_1: artifact language) + (search_keyword_1: selection language) + (reference_caption_1: artifact language) + (creative_scores_3: instruction numeric)*\n-> [model_5 modify]~\n-> (combined_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (combined_descriptions_1: artifact language)* + (combined_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (combined_descriptions_1: artifact language)* + (combined_keywords_1: artifact language)* + (combined_images_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)* + (creative_scores_3: instruction numeric)*"
+    },
+    {
+      "name": "Refine by instruction",
+      "description": "The designer enters a natural-language instruction describing changes to the selected concept. model_6 produces five modified descriptions according to the instruction and creative scores, which are converted into new images and keywords. The designer can select a result and provide further instructions until satisfied.",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (creative_scores_4: instruction numeric)*\n-> [human specify]\n-> (idea_description_1: artifact language) + (refinement_instruction_1: instruction language) + (creative_scores_4: instruction numeric)*\n-> [model_6 modify]~\n-> (instruction_refined_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (instruction_refined_descriptions_1: artifact language)* + (instruction_refined_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (instruction_refined_descriptions_1: artifact language)* + (instruction_refined_keywords_1: artifact language)* + (instruction_refined_images_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (creative_scores_4: instruction numeric)*"
+    },
+    {
+      "name": "Explore related scenes",
+      "description": "After selecting an existing concept, the designer requests a related scene. model_2 uses the current concept description and new instruction to brainstorm related designs, which are converted into keywords and images without captioning the original image again.",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language)\n-> [human specify]\n-> (idea_description_1: artifact language) + (next_scene_instruction_1: instruction language) + (creative_scores_5: instruction numeric)*\n-> [model_2 generate]~\n-> (next_idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (next_idea_descriptions_1: artifact language)* + (next_idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (next_idea_descriptions_1: artifact language)* + (next_idea_keywords_1: artifact language)* + (next_ideas_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "design_instruction": "the designer's written design specification",
+    "creative_scores": "creativity levels used to vary the generated ideas",
+    "idea_descriptions": "diverse concept descriptions generated from the specification",
+    "idea_keywords": "key visual elements extracted from each description",
+    "ideas": "images generated for each concept",
+    "input_image": "a reference image the designer provides",
+    "image_caption": "a text caption of the reference image",
+    "image_idea_descriptions": "concept descriptions based on the caption and instruction",
+    "image_idea_keywords": "visual elements extracted from those descriptions",
+    "image_ideas": "images generated for those concepts",
+    "idea": "the concept image the designer opens",
+    "idea_description": "the design description of the opened concept",
+    "keywords": "the concept's keywords grouped by theme, content, style, lighting, color, and angle",
+    "search_keyword": "the keyword the designer clicks to search references",
+    "reference_images": "web images retrieved for the keyword",
+    "reference_image": "the reference picked to combine with the concept",
+    "reference_caption": "a caption of the picked reference",
+    "combined_descriptions": "revised descriptions merging the concept and reference",
+    "combined_keywords": "visual elements of the merged descriptions",
+    "combined_images": "five image variations of the merged concept",
+    "refinement_instruction": "a natural-language change the designer requests",
+    "instruction_refined_descriptions": "five descriptions revised according to the instruction",
+    "instruction_refined_keywords": "visual elements of the revised descriptions",
+    "instruction_refined_images": "images of the revised descriptions",
+    "next_scene_instruction": "a request for a related new scene",
+    "next_idea_descriptions": "concept descriptions for the related scene",
+    "next_idea_keywords": "visual elements of the related-scene concepts",
+    "next_ideas": "images of the related-scene concepts"
+  },
+  "references": [],
+  "images": []
+}

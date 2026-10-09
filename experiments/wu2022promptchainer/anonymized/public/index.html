@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — chain builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>System X</strong><span class="sub">LLM chain builder</span>
+    <div class="spacer"></div>
+    <label>Example chain
+      <select id="templateSelect"><option value="">— load example —</option></select>
+    </label>
+    <button id="newChainBtn">New empty chain</button>
+  </header>
+
+  <main class="layout">
+    <!-- Process 1: r1 task -> [human decompose] -> r2* subtasks -> [human compose] -> r3 graph -->
+    <aside class="panel" id="planPanel">
+      <h2>1 · Plan the chain</h2>
+      <label class="field">Overall task <span class="rep">r1</span>
+        <textarea id="taskInput" rows="4" placeholder="Describe what the whole chain should do…"></textarea>
+      </label>
+      <div class="field">
+        <div class="row between"><span>Subtasks <span class="rep">r2*</span></span><button id="addSubtaskBtn" class="small">+ subtask</button></div>
+        <p class="hint">Break the task into steps. Pick what kind of step each one is.</p>
+        <ol id="subtaskList" class="subtasks"></ol>
+      </div>
+      <button id="composeBtn" class="primary wide">Compose chain from subtasks →</button>
+      <p class="hint">Replaces the canvas with a linear chain you can rewire.</p>
+      <hr />
+      <h3>Example</h3>
+      <div id="templateInfo" class="hint">Load an example chain from the top bar to see the node types working together.</div>
+    </aside>
+
+    <section class="center">
+      <div class="toolbar">
+        <label>Add node
+          <select id="addNodeSelect">
+            <option value="">choose…</option>
+            <option value="llm:generate">LLM · generate</option>
+            <option value="llm:classify">LLM · classify (assign)</option>
+            <option value="llm:extract">LLM · extract</option>
+            <option value="llm:expand">LLM · expand</option>
+            <option value="split">Split (decompose)</option>
+            <option value="join">Join (compose)</option>
+            <option value="filter">Filter (select)</option>
+            <option value="toQuery">To query (translate)</option>
+            <option value="api">Country DB (API)</option>
+            <option value="humanSelect">Human select</option>
+            <option value="format">Format (modify)</option>
+            <option value="input">Chain input</option>
+            <option value="output">Chain output</option>
+          </select>
+        </label>
+        <button id="layoutBtn">Auto-layout</button>
+        <button id="deleteBtn" disabled>Delete selected</button>
+        <span class="hint" id="canvasHint">Drag from a node's ● output to another node's ○ input to connect. Click a link to remove it.</span>
+      </div>
+      <!-- r3: artifact graph -->
+      <div id="canvas" class="canvas">
+        <svg id="edges" class="edges"></svg>
+        <div id="nodes"></div>
+      </div>
+
+      <!-- Processes 4 and 5 -->
+      <div class="panel runpanel" id="runPanel">
+        <div class="row between">
+          <h2>3 · Run the chain</h2>
+          <label>History <select id="runHistory"></select></label>
+        </div>
+        <div class="row top">
+          <label class="field grow">Chain input <span class="rep">r10</span>
+            <textarea id="chainInput" rows="2" placeholder="Input for the chain's input node…"></textarea>
+          </label>
+          <button id="runBtn" class="primary">▶ Run chain</button>
+        </div>
+        <div id="runView"></div>
+      </div>
+    </section>
+
+    <!-- Processes 2 and 3 -->
+    <aside class="panel" id="inspector">
+      <h2>2 · Node</h2>
+      <div id="inspectorBody" class="hint">Select a node on the canvas.</div>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

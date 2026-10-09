@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — sounding-object annotator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header>
+    <h1>System X <small>sounding-object annotator</small></h1>
+    <label class="btn primary">Load video <input id="file" type="file" accept="video/*" hidden /></label>
+    <label>Sampling <select id="fps">
+      <option value="1">1 fps</option><option value="2" selected>2 fps</option><option value="4">4 fps</option><option value="8">8 fps</option>
+    </select></label>
+    <span id="status" class="status">No video loaded.</span>
+    <span class="spacer"></span>
+    <span id="saved" class="muted"></span>
+    <button id="export" class="btn" disabled>Export JSON</button>
+  </header>
+
+  <nav id="tabs">
+    <button data-tab="annotate" class="active">Annotate keyframes</button>
+    <button data-tab="grid">Frame grid</button>
+    <button data-tab="player">Annotated video</button>
+    <button data-tab="model">Grounding model</button>
+  </nav>
+
+  <section id="timeline-wrap">
+    <canvas id="timeline" height="34"></canvas>
+    <div class="legend">
+      <span><i class="sw kf"></i>keyframe</span><span><i class="sw interp"></i>propagated</span>
+      <span><i class="sw conf"></i>confirmed / edited</span><span><i class="sw none"></i>no sound</span>
+      <span><i class="sw next"></i>suggested next keyframe</span>
+    </div>
+  </section>
+
+  <main>
+    <!-- Processes 1, 2, 3, 4 -->
+    <section id="tab-annotate" class="tab active">
+      <div class="col-main">
+        <div class="frame-head">
+          <button id="prev" class="btn small">◀</button>
+          <strong id="frame-label">Frame –</strong>
+          <button id="next" class="btn small">▶</button>
+          <span class="spacer"></span>
+          <span id="frame-badge" class="badge"></span>
+        </div>
+        <canvas id="frame-canvas" class="frame-canvas"></canvas>
+        <div class="audio-row">
+          <img id="spec" alt="spectrogram of the audio clip" />
+          <div>
+            <button id="play-clip" class="btn small">▶ Play audio clip</button>
+            <dl id="audio-feats" class="feats"></dl>
+          </div>
+        </div>
+      </div>
+      <aside class="col-side">
+        <div class="panel">
+          <h3>1 · Find sounding objects</h3>
+          <button id="detect" class="btn primary" disabled>Detect sound sources</button>
+          <ol id="pipeline" class="pipeline"></ol>
+          <label class="row">Sounding threshold <input id="threshold" type="range" min="0" max="1" step="0.05" value="0.5" /> <span id="threshold-val">0.50</span></label>
+          <div id="sounding-list"></div>
+          <div id="choose" class="hidden">
+            <label class="row">Sound <select id="chosen-sound"></select></label>
+            <button id="save-keyframe" class="btn primary">Save keyframe annotation</button>
+          </div>
+          <details id="all-candidates"><summary>All candidates</summary><table id="cand-table"></table></details>
+        </div>
+        <div class="panel">
+          <h3>2 · Annotate manually</h3>
+          <p class="muted">Use when no proposed box is right.</p>
+          <label class="row">Sound <select id="manual-sound"></select></label>
+          <button id="draw-box" class="btn">Draw box on frame</button>
+          <button id="save-manual" class="btn primary" disabled>Save manual annotation</button>
+        </div>
+        <div class="panel">
+          <h3>3 · Propagation</h3>
+          <div id="consistency"></div>
+          <div id="next-kf"></div>
+        </div>
+        <div class="panel">
+          <h3>4 · Step through frames</h3>
+          <p class="muted">Track the current frame's annotation to the next frame and confirm or reject it.</p>
+          <button id="step-start" class="btn" disabled>Track to next frame</button>
+          <div id="step-review" class="hidden">
+            <p id="step-info"></p>
+            <button id="step-confirm" class="btn primary">✓ Confirm &amp; continue</button>
+            <button id="step-reject" class="btn danger">✗ Reject</button>
+            <button id="step-stop" class="btn">Stop</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Process 5 -->
+    <section id="tab-grid" class="tab">
+      <div class="col-main"><div id="grid" class="grid"></div></div>
+      <aside class="col-side"><div id="grid-editor" class="panel"><p class="muted">Select a frame to edit its annotation.</p></div></aside>
+    </section>
+
+    <!-- Process 6 -->
+    <section id="tab-player" class="tab">
+      <div class="col-main">
+        <div class="player">
+          <video id="player-video" controls></video>
+          <canvas id="player-overlay"></canvas>
+        </div>
+        <p class="muted">Pause on a moment, or click the timeline, to edit that frame's annotation.</p>
+      </div>
+      <aside class="col-side"><div id="player-editor" class="panel"><p class="muted">Pause the video to edit the current frame.</p></div></aside>
+    </section>
+
+    <!-- Process 7 -->
+    <section id="tab-model" class="tab">
+      <div class="col-main panel">
+        <h3>Grounding model (model_3)</h3>
+        <p>model_3 scores each candidate box as the source of the audible sound. Its raw score is passed through a learned
+          logistic calibration over the features below. Training fits this calibration on your keyframe annotations:
+          the chosen box of each keyframe is a positive example, the other candidates are negatives.</p>
+        <div id="params"></div>
+        <p><button id="train" class="btn primary">Train on keyframe annotations</button>
+          <button id="reset-params" class="btn">Reset to defaults</button></p>
+        <p id="train-status" class="muted"></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

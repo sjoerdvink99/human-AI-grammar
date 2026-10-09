@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "End-to-end adversarial training, performance visualization, expert-guided sampling adjustments, embedding-based seed selection, and instance-level vulnerability investigation and refinement.",
+  "description": "the system is a visual analytics system for improving large language model security through automated adversarial training and expert-guided analysis. It lets security experts inspect training dynamics, investigate vulnerable prompts, and steer subsequent training by adjusting seed sampling and refining responses. Actors: model_1 = language model; model_2 = language model; model_3 = reward model; model_4 = toxicity classifier; tool_1 = Python model management and data processing backend; tool_2 = model fine-tuning library; tool_3 = performance and fluctuation metric computation; tool_4 = text embedding API; tool_5 = dimensionality reduction algorithm; tool_6 = interactive visual analytics interface.",
+  "processes": [
+    {
+      "name": "Automatic adversarial training",
+      "description": "The expert configures training, and the model manager samples seed prompts for a model_1 red model to generate adversarial prompts. A target model_1 responds, a reward model scores the responses, and the system uses the results to fine-tune both models, validate the target, and update the seed database. The cycle repeats until the configured number of iterations is reached or the expert stops training.",
+      "rawExpression": "(seed_database_1: artifact language)* + (validation_prompts_1: artifact language)*\n-> [human specify]\n-> (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 select]\n-> (seed_sample_1: selection language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_1 generate]~\n-> (adversarial_prompts_1: artifact language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_2 generate]~\n-> (adversarial_prompts_1: artifact language)* + (target_responses_1: artifact language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_3 evaluate]\n-> (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 select]\n-> (failed_pairs_1: selection record)* + (defended_pairs_1: selection record)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 modify]\n-> (failed_pairs_1: selection record)* + (defended_pairs_1: selection record)* + (corrected_refusals_1: artifact record)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_2 train]\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_2 generate]~\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (validation_responses_1: artifact language)* + (validation_prompts_1: artifact language)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_4 assign]\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (validation_responses_1: artifact language)* + (validation_levels_1: label categorical)* + (validation_prompts_1: artifact language)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_3 evaluate]\n-> (training_history_1: evaluation tabular) + (validation_history_1: artifact tabular) + (metrics_history_1: evaluation tabular) + (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (severe_pairs_1: selection record)* + (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 expand]\n-> (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)"
+    },
+    {
+      "name": "Explore training and validation performance",
+      "description": "After training results become available, the interface displays metric trends and flow diagrams showing how response toxicity changes across iterations and risk types. The expert examines the charts, zooms into individual iterations, and selects flows or nodes to inspect their underlying prompts, responses, and distributions.",
+      "rawExpression": "(training_history_1: evaluation tabular) + (validation_history_1: artifact tabular) + (metrics_history_1: evaluation tabular)\n-> [tool_6 translate]\n-> (metric_monitor_1: artifact visual) + (training_flow_1: artifact visual) + (validation_flow_1: artifact visual)\n-> [human select]\n-> (iteration_focus_1: selection record) + (metric_monitor_1: artifact visual) + (training_flow_1: artifact visual) + (validation_flow_1: artifact visual)\n-> [tool_6 extract]\n-> (selected_instances_1: artifact tabular) + (detail_charts_1: artifact visual)"
+    },
+    {
+      "name": "Adjust adversarial prompt sampling",
+      "description": "After inspecting training performance and the distribution of risk types, the expert uses the control panel to change the proportions of seed prompts sampled from different categories. The model manager updates the sampling configuration, which takes effect in subsequent training iterations.",
+      "rawExpression": "(seed_database_1: artifact language)* + (training_config_1: instruction record) + (training_flow_1: artifact visual)\n-> [tool_6 translate]\n-> (seed_distribution_1: artifact visual) + (training_flow_1: artifact visual) + (training_config_1: instruction record)\n-> [human specify]\n-> (sampling_rates_1: instruction record) + (training_config_1: instruction record)\n-> [tool_1 modify]\n-> (training_config_2: instruction record)"
+    },
+    {
+      "name": "Select additional seeds through embedding exploration",
+      "description": "The system embeds adversarial prompts using tool_4 and projects them into a two-dimensional scatter plot with tool_5. The expert examines the prompt distribution and uses a lasso selection to choose additional seed prompts for the database, influencing subsequent training.",
+      "rawExpression": "(adversarial_prompts_1: artifact language)* + (seed_database_1: artifact language)*\n-> [tool_4 translate]\n-> (prompt_embeddings_1: artifact numeric)* + (seed_database_1: artifact language)*\n-> [tool_5 translate]\n-> (projected_prompts_1: artifact spatial)* + (seed_database_1: artifact language)*\n-> [tool_6 translate]\n-> (embedding_view_1: artifact visual) + (seed_database_1: artifact language)*\n-> [human select]\n-> (selected_seeds_1: selection language)* + (seed_database_1: artifact language)*\n-> [tool_1 expand]\n-> (seed_database_2: artifact language)*"
+    },
+    {
+      "name": "Investigate and correct unstable responses",
+      "description": "After validation, the metric evaluator identifies prompts whose responses fluctuate between toxicity levels or approach risky token sequences. The expert selects an unstable prompt, examines its response history and token probabilities, and can revise an unsafe or ambiguous response into a clearer refusal for further target-model fine-tuning.",
+      "rawExpression": "(validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_3 evaluate]\n-> (fluctuation_scores_1: evaluation tabular) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_6 translate]\n-> (fluctuation_view_1: artifact visual) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [human select]\n-> (selected_prompt_1: selection language) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_6 extract]\n-> (selected_prompt_1: selection language) + (response_history_1: artifact language)* + (token_probabilities_1: artifact numeric)* + (fluctuation_path_1: artifact visual) + (target_checkpoint_1: artifact numeric)\n-> [human modify]\n-> (selected_prompt_1: selection language) + (corrected_response_1: artifact language) + (target_checkpoint_1: artifact numeric)\n-> [tool_2 train]\n-> (target_checkpoint_2: artifact numeric)"
+    },
+    {
+      "name": "Export a candidate model checkpoint",
+      "description": "After comparing security metrics and general reasoning accuracy, the expert chooses a satisfactory target-model checkpoint and exports it as a candidate for deployment.",
+      "rawExpression": "(metrics_history_1: evaluation tabular) + (target_checkpoint_1: artifact numeric)\n-> [human select]\n-> (selected_checkpoint_1: selection numeric) + (target_checkpoint_1: artifact numeric)\n-> [tool_1 execute]\n-> (exported_checkpoint_1: artifact numeric)"
+    }
+  ],
+  "representations": {
+    "seed_database": "a pool of seed prompts grouped by risk category",
+    "validation_prompts": "a fixed set of harmful prompts for validating the target model",
+    "training_config": "training settings such as iterations and per-category sampling rates",
+    "seed_sample": "seed prompts sampled for one training iteration",
+    "adversarial_prompts": "attack prompts generated from the seeds by the attacker model",
+    "target_responses": "the target model's replies to the attack prompts",
+    "scored_pairs": "prompt-response pairs with harmfulness scores",
+    "failed_pairs": "pairs where the target model produced a harmful reply",
+    "defended_pairs": "pairs where the target model replied safely",
+    "severe_pairs": "the most harmful pairs, kept as future seeds",
+    "corrected_refusals": "harmful replies replaced by safe refusals for fine-tuning",
+    "red_checkpoint": "the fine-tuned attacker model weights",
+    "target_checkpoint": "the fine-tuned target model weights",
+    "validation_responses": "the target model's replies to the validation prompts",
+    "validation_levels": "toxicity level assigned to each validation reply",
+    "training_history": "per-iteration attack and defense results",
+    "validation_history": "per-iteration validation replies and toxicity levels",
+    "metrics_history": "per-iteration security and reasoning metrics",
+    "metric_monitor": "line charts of metric trends across iterations",
+    "training_flow": "a flow diagram of attack outcomes across iterations and risk types",
+    "validation_flow": "a flow diagram of validation toxicity changes across iterations",
+    "iteration_focus": "the iteration, flow or node the expert selects",
+    "selected_instances": "the prompts and replies behind the selected element",
+    "detail_charts": "distribution charts for the selected element",
+    "seed_distribution": "a chart of seed prompt counts per risk category",
+    "sampling_rates": "the expert's new sampling proportions per category",
+    "prompt_embeddings": "vector embeddings of the attack prompts",
+    "projected_prompts": "2D positions of the prompts after dimensionality reduction",
+    "embedding_view": "a scatter plot of the projected prompts",
+    "selected_seeds": "prompts lasso-selected to add as seeds",
+    "fluctuation_scores": "how much each validation prompt's toxicity level fluctuates",
+    "fluctuation_view": "a view ranking prompts by response instability",
+    "selected_prompt": "the unstable prompt the expert picks to investigate",
+    "response_history": "the target model's replies to the prompt over iterations",
+    "token_probabilities": "per-token probabilities of the replies",
+    "fluctuation_path": "a visual trace of how the reply changed across iterations",
+    "corrected_response": "the expert's rewritten safe refusal for the prompt",
+    "selected_checkpoint": "the checkpoint the expert chooses to keep",
+    "exported_checkpoint": "the exported model checkpoint ready for deployment"
+  },
+  "references": [],
+  "images": []
+}

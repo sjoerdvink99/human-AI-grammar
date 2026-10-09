@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diaolou Heritage Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">碉</span> Diaolou Heritage Studio</div>
+    <nav class="modules" id="moduleTabs">
+      <button data-module="knowledge" class="active">Knowledge Module</button>
+      <button data-module="genai">GenAI Module</button>
+      <button data-module="saved">Saved images <span id="savedCount" class="badge">0</span></button>
+    </nav>
+  </header>
+
+  <!-- ============ Knowledge Module: Process 1 + Process 2 ============ -->
+  <main id="knowledge" class="module">
+    <aside class="panel taxonomy">
+      <h3>Architectural taxonomy</h3>
+      <p class="hint">Click a category to highlight related materials.</p>
+      <div id="taxonomyTree"></div>
+    </aside>
+
+    <section class="center">
+      <nav class="sections" id="sectionTabs"></nav>
+      <div id="sectionLanding" class="landing"></div>
+      <div id="sectionView" class="section-view hidden">
+        <div class="hero" id="sectionHero"><div class="hero-text"><h2 id="sectionTitle"></h2><p id="sectionIntro"></p></div></div>
+        <div id="sectionEntries" class="entries"></div>
+      </div>
+    </section>
+
+    <aside class="panel persona">
+      <div class="persona-head">
+        <div class="avatar">邝</div>
+        <div><strong>Fong Kam-tong</strong><br /><small>Returned from British Columbia, 1922 · AI persona</small></div>
+      </div>
+      <div class="narration" id="narrationBox"><p class="muted">Open a section and I will tell you about it.</p></div>
+      <h4>Ask me about the Diaolou</h4>
+      <div class="chat" id="chatLog"></div>
+      <form id="askForm" class="ask">
+        <input id="questionInput" maxlength="500" placeholder="e.g. Why are the top floors so decorated?" autocomplete="off" />
+        <button>Ask</button>
+      </form>
+    </aside>
+  </main>
+
+  <!-- ============ GenAI Module: Process 3 + 4 + 5 ============ -->
+  <main id="genai" class="module hidden">
+    <section class="create">
+      <div class="card">
+        <h3>1 · Choose a creation theme</h3>
+        <div id="themeChoices" class="themes"></div>
+        <h3>2 · Visual presets</h3>
+        <div id="presetChoices" class="presets"></div>
+      </div>
+
+      <div class="card">
+        <h3>3 · Describe your scene</h3>
+        <textarea id="ideaInput" rows="3" maxlength="800" placeholder="e.g. Villagers drying rice in front of the tower on an autumn morning"></textarea>
+        <div class="row"><button id="scaffoldBtn" class="primary">Build prompt with heritage guide</button><span id="scaffoldStatus" class="status"></span></div>
+      </div>
+
+      <div class="card hidden" id="scaffoldCard">
+        <h3>4 · Review the scaffolded prompt</h3>
+        <div class="steps" id="scaffoldSteps"></div>
+        <details id="categoryDetails"><summary>Heritage descriptions used (<span id="categoryCount">0</span>)</summary><div id="categoryList"></div></details>
+        <details id="draftDetails"><summary>Expanded draft prompt</summary><p id="draftPrompt" class="draft"></p></details>
+        <label class="lbl" for="promptInput">Prompt (you can edit it)</label>
+        <textarea id="promptInput" rows="5" maxlength="1500"></textarea>
+        <ul id="adjustments" class="adjustments"></ul>
+        <div class="row">
+          <button id="revalidateBtn" disabled>Re-check my edit against guardrails</button>
+          <button id="acceptBtn" class="primary">Accept prompt &amp; generate 4 images</button>
+          <span id="promptStatus" class="status"></span>
+        </div>
+        <details><summary>Prompt versions (<span id="versionCount">0</span>)</summary><ol id="promptVersions" class="versions"></ol></details>
+      </div>
+
+      <div class="card hidden" id="canvasCard">
+        <h3>5 · Canvas</h3>
+        <div id="workflowView" class="workflow"></div>
+        <div id="imageGrid" class="grid"></div>
+        <div class="row">
+          <button id="saveBtn" class="primary" disabled>Save selected image</button>
+          <button id="reviseBtn">Revise idea &amp; try again</button>
+          <span id="canvasStatus" class="status"></span>
+        </div>
+        <div id="roundsBox" class="rounds hidden"><h4>Earlier rounds</h4><div id="roundsList"></div></div>
+      </div>
+    </section>
+
+    <aside class="panel side">
+      <h3>Base rendering</h3>
+      <img id="baseRendering" class="base" alt="Base rendering of a Diaolou" />
+      <h3>Authenticity guardrails</h3>
+      <p class="hint">Applied to every prompt for the chosen theme.</p>
+      <ul id="rulesList" class="rules"></ul>
+    </aside>
+  </main>
+
+  <!-- ============ Saved images ============ -->
+  <main id="saved" class="module hidden">
+    <section class="saved-wrap">
+      <h2>Saved images</h2>
+      <div id="savedGrid" class="saved-grid"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

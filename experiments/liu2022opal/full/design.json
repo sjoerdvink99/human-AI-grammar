@@ -1,0 +1,105 @@
+{
+  "name": "System X",
+  "goal": "Article analysis, concept expansion, style knowledge construction, style retrieval, image generation, and gallery curation.",
+  "description": "tool_1 supports news illustration by generating keywords, tones, and visual concepts from article text. Users select concepts and artistic styles to construct text-to-image prompts and explore a gallery of generated illustrations. Actors: model_1 = language model; model_2 = sentence embedding model; model_3 = text-to-image generation model; tool_1 = prompt construction and gallery management tool; tool_2 = asymmetric semantic search tool.",
+  "processes": [
+    {
+      "name": "Suggest keywords and tones",
+      "description": "After the illustrator submits article text, model_1 produces ten keywords and ten emotional tones that are displayed as selectable suggestions.",
+      "rawExpression": "(article_1: artifact language)\n-> [model_1 generate]~\n-> (article_1: artifact language) + (keywords_1: artifact language)* + (tones_1: artifact language)*"
+    },
+    {
+      "name": "Expand keyword into visual concepts",
+      "description": "The illustrator selects a suggested keyword for expansion. model_1 proposes ten related visual concepts that can be used as subjects for image generation.",
+      "rawExpression": "(keywords_1: artifact language)*\n-> [human select]\n-> (keywords_1: artifact language)* + (keyword_1: selection language)\n-> [model_1 expand]~\n-> (keywords_1: artifact language)* + (keyword_1: selection language) + (keyword_icons_1: artifact language)*"
+    },
+    {
+      "name": "Expand tone into visual concepts",
+      "description": "The illustrator selects a suggested emotional tone for expansion. model_1 proposes ten related visual concepts that could express that emotion.",
+      "rawExpression": "(tones_1: artifact language)*\n-> [human select]\n-> (tones_1: artifact language)* + (tone_1: selection language)\n-> [model_1 expand]~\n-> (tones_1: artifact language)* + (tone_1: selection language) + (tone_icons_1: artifact language)*"
+    },
+    {
+      "name": "Generate illustrations from keywords",
+      "description": "The illustrator selects keywords and requests image generation. tool_1 combines each selected keyword with three default artistic styles, and model_3 generates the corresponding illustrations.",
+      "rawExpression": "(keywords_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_keywords_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (keyword_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (keyword_prompts_1: instruction language)* + (keyword_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations from tones",
+      "description": "The illustrator selects emotional tones and requests image generation. tool_1 combines each selected tone with the default photo, painting, and collage styles, and model_3 generates illustrations.",
+      "rawExpression": "(tones_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_tones_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (tone_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (tone_prompts_1: instruction language)* + (tone_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations from keyword icons",
+      "description": "The illustrator selects visual concepts suggested for a keyword. tool_1 constructs prompts combining those concepts with default artistic styles, and model_3 generates illustrations.",
+      "rawExpression": "(keyword_icons_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_keyword_icons_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (keyword_icon_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (keyword_icon_prompts_1: instruction language)* + (keyword_icon_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations from tone icons",
+      "description": "The illustrator selects visual concepts suggested for an emotional tone. tool_1 constructs prompts combining those concepts with default artistic styles, and model_3 generates illustrations.",
+      "rawExpression": "(tone_icons_1: artifact language)* + (default_generation_styles_1: instruction language)*\n-> [human select]\n-> (selected_tone_icons_1: selection language)* + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (tone_icon_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (tone_icon_prompts_1: instruction language)* + (tone_icon_images_1: artifact visual)*"
+    },
+    {
+      "name": "Construct style knowledge base",
+      "description": "During system preparation, tool_1 uses model_1 to describe the defining visual characteristics of 125 curated artistic styles. model_2 encodes the resulting descriptions for subsequent semantic search.",
+      "rawExpression": "(style_catalog_1: artifact language)*\n-> [tool_1 compose]\n-> (style_catalog_1: artifact language)* + (style_description_prompts_1: instruction language)*\n-> [model_1 generate]~\n-> (style_catalog_1: artifact language)* + (style_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (style_knowledge_base_1: artifact record)*\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Search for artistic styles",
+      "description": "The illustrator enters a phrase describing a desired artistic style. model_2 encodes the query, and semantic search retrieves relevant styles together with the previously generated descriptions explaining their visual characteristics.",
+      "rawExpression": "(style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_query_1: instruction language)\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_query_embedding_1: artifact numeric)\n-> [tool_2 match]\n-> (style_recommendations_1: artifact record)*"
+    },
+    {
+      "name": "Find styles for selected subjects",
+      "description": "The illustrator selects a subject in the style browser. model_2 encodes the subject, and semantic search retrieves artistic styles whose descriptions are relevant to that subject.",
+      "rawExpression": "(style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (subject_palette_1: artifact language)*\n-> [human select]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_subject_1: selection language)\n-> [model_2 translate]\n-> (style_knowledge_base_1: artifact record)* + (style_embeddings_1: artifact numeric)* + (style_subject_1: selection language) + (subject_embedding_1: artifact numeric)\n-> [tool_2 match]\n-> (style_subject_1: selection language) + (subject_style_recommendations_1: artifact record)*"
+    },
+    {
+      "name": "Generate illustrations with recommended styles",
+      "description": "After receiving style recommendations for a subject, the illustrator selects artistic styles to explore. tool_1 combines the subject with the selected styles, and model_3 generates illustrations.",
+      "rawExpression": "(style_subject_1: selection language) + (subject_style_recommendations_1: artifact record)*\n-> [human select]\n-> (style_subject_1: selection language) + (selected_subject_styles_1: selection language)*\n-> [tool_1 compose]\n-> (subject_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (subject_style_prompts_1: instruction language)* + (subject_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations with searched styles",
+      "description": "After searching for artistic styles through a textual query, the illustrator chooses a subject and retrieved styles. tool_1 constructs the corresponding prompts, and model_3 generates illustrations.",
+      "rawExpression": "(subject_palette_1: artifact language)* + (style_recommendations_1: artifact record)*\n-> [human select]\n-> (searched_style_subject_1: selection language) + (selected_searched_styles_1: selection language)*\n-> [tool_1 compose]\n-> (searched_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (searched_style_prompts_1: instruction language)* + (searched_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations with default style browser styles",
+      "description": "The illustrator chooses a subject and styles from the style browser's predefined options. tool_1 constructs subject-style prompts, and model_3 generates illustrations.",
+      "rawExpression": "(subject_palette_1: artifact language)* + (default_explorer_styles_1: artifact language)*\n-> [human select]\n-> (default_style_subject_1: selection language) + (selected_explorer_styles_1: selection language)*\n-> [tool_1 compose]\n-> (default_style_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (default_style_prompts_1: instruction language)* + (default_style_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustrations from custom subjects",
+      "description": "The illustrator enters a subject rather than selecting a model-generated suggestion. tool_1 combines the subject with its default generation styles, and model_3 generates illustrations.",
+      "rawExpression": "(default_generation_styles_1: instruction language)*\n-> [human specify]\n-> (custom_subject_1: instruction language) + (default_generation_styles_1: instruction language)*\n-> [tool_1 compose]\n-> (custom_subject_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (custom_subject_prompts_1: instruction language)* + (custom_subject_images_1: artifact visual)*"
+    },
+    {
+      "name": "Generate illustration from custom prompt",
+      "description": "The illustrator enters a free-form textual prompt in the custom prompt area. model_3 generates an image directly from that prompt.",
+      "rawExpression": "(custom_prompt_1: instruction language)\n-> [model_3 generate]~\n-> (custom_prompt_1: instruction language) + (custom_image_1: artifact visual)"
+    },
+    {
+      "name": "Generate illustration from headline",
+      "description": "The article headline is used directly as a text-to-image prompt. model_3 generates an initial illustration.",
+      "rawExpression": "(headline_1: artifact language)\n-> [model_3 generate]~\n-> (headline_1: artifact language) + (headline_image_1: artifact visual)"
+    },
+    {
+      "name": "Construct subject palette",
+      "description": "tool_1 collects selected keywords, tones, and visual concepts in its word palette so that the illustrator can reuse them during further style exploration.",
+      "rawExpression": "(selected_keywords_1: selection language)* + (selected_tones_1: selection language)* + (selected_keyword_icons_1: selection language)* + (selected_tone_icons_1: selection language)*\n-> [tool_1 compose]\n-> (subject_palette_1: artifact language)*"
+    },
+    {
+      "name": "Accumulate illustration gallery",
+      "description": "As model_3 completes image generation requests, tool_1 displays the resulting images and their associated subject and style information in the cumulative Oeuvre gallery.",
+      "rawExpression": "(keyword_prompts_1: instruction language)* + (keyword_images_1: artifact visual)* + (tone_prompts_1: instruction language)* + (tone_images_1: artifact visual)* + (keyword_icon_prompts_1: instruction language)* + (keyword_icon_images_1: artifact visual)* + (tone_icon_prompts_1: instruction language)* + (tone_icon_images_1: artifact visual)* + (subject_style_prompts_1: instruction language)* + (subject_style_images_1: artifact visual)* + (searched_style_prompts_1: instruction language)* + (searched_style_images_1: artifact visual)* + (default_style_prompts_1: instruction language)* + (default_style_images_1: artifact visual)* + (custom_subject_prompts_1: instruction language)* + (custom_subject_images_1: artifact visual)* + (custom_prompt_1: instruction language) + (custom_image_1: artifact visual) + (headline_1: artifact language) + (headline_image_1: artifact visual)\n-> [tool_1 compose]\n-> (gallery_1: artifact record)*\n-> [tool_1 translate]\n-> (gallery_1: artifact record)* + (gallery_view_1: artifact visual)"
+    },
+    {
+      "name": "Curate illustration gallery",
+      "description": "The illustrator reviews the generated illustrations and removes unwanted results from the gallery, retaining images that may be useful for the article.",
+      "rawExpression": "(gallery_1: artifact record)* + (gallery_view_1: artifact visual)\n-> [human select]\n-> (gallery_1: artifact record)* + (discarded_images_1: selection visual)*\n-> [tool_1 modify]\n-> (gallery_2: artifact record)*\n-> [tool_1 translate]\n-> (gallery_2: artifact record)* + (gallery_view_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

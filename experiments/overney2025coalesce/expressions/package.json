@@ -1,0 +1,14 @@
+{
+  "name": "questionnaire-co-designer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted questionnaire design, implemented from a Human-AI grammar design (design.json).",
+  "scripts": {
+    "start": "node server.js",
+    "start:mock": "MOCK_MODEL=1 node server.js",
+    "check": "node --check server.js && for f in lib/*.js public/app.js; do node --check $f; done",
+    "test": "MOCK_MODEL=1 node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

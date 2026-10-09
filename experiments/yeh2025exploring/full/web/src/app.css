@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+html, body, #app { margin: 0; height: 100%; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #222; background: #fff; }
+button { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; }
+button:hover:not(:disabled) { background: #f3f4f6; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: #2f5d8a; color: white; border-color: #2f5d8a; }
+button.primary:hover:not(:disabled) { background: #244a6f; }
+input, select, textarea { font: inherit; font-size: 13px; padding: 2px 5px; border: 1px solid #ccc; border-radius: 3px; }

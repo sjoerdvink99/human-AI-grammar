@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — writing with variations</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="hint">Write in the middle. Select text and press <kbd>Make variations</kbd> to explore alternatives.</span>
+    <button id="new-doc" class="ghost">New document</button>
+  </header>
+
+  <main>
+    <!-- P1/P2: AI draft -->
+    <section id="draft-panel" class="panel">
+      <h2>AI draft</h2>
+      <label for="draft-prompt">What should the AI write at your cursor?</label>
+      <textarea id="draft-prompt" rows="4" placeholder="e.g. Write an opening paragraph about why remote teams need rituals"></textarea>
+      <button id="draft-generate" class="primary">Generate</button>
+      <div id="draft-status" class="status"></div>
+      <div id="draft-candidate-wrap" hidden>
+        <div class="sub">Candidate <span id="draft-round"></span> — select part of it to insert only that</div>
+        <div id="draft-candidate" class="candidate"></div>
+        <div class="row">
+          <button id="draft-insert" class="primary">Insert at cursor</button>
+          <button id="draft-discard" class="ghost">Discard</button>
+        </div>
+        <div class="sub small">Not right? Edit the prompt above and press Regenerate.</div>
+      </div>
+      <details id="draft-history" hidden>
+        <summary>Earlier rounds</summary>
+        <ol id="draft-rounds"></ol>
+      </details>
+    </section>
+
+    <!-- Document (artifact) -->
+    <section id="doc-panel" class="panel">
+      <div class="toolbar">
+        <button id="make-field" class="primary" title="Turn the selected text into a variation field">Make variations</button>
+        <span id="doc-status" class="status"></span>
+      </div>
+      <div id="editor" contenteditable="true" spellcheck="true" aria-label="Document"></div>
+    </section>
+
+    <!-- P3–P7: variations and modifiers -->
+    <section id="var-panel" class="panel">
+      <h2>Variations</h2>
+      <div id="var-empty" class="empty">Click a highlighted passage in the document to see its variations.</div>
+      <div id="var-body" hidden>
+        <div id="var-list"></div>
+        <button id="var-add" class="ghost">+ Blank variation</button>
+        <div id="ai-box">
+          <div class="sub">Ask AI to rewrite the <b>targeted</b> variation <span class="target-dot"></span></div>
+          <div class="row">
+            <input id="modifier-instruction" placeholder="e.g. make it more persuasive" />
+            <button id="modifier-run" class="primary">Rewrite</button>
+          </div>
+          <div class="sub small">Your instruction is saved as a reusable modifier button.</div>
+          <div id="modifier-buttons"></div>
+        </div>
+      </div>
+
+      <h2 class="lib-head">Modifier library</h2>
+      <div id="modifier-empty" class="empty">No modifiers yet.</div>
+      <ul id="modifier-library"></ul>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+{
+  "name": "System X",
+  "goal": "Final prototype, including pre-trip preference setup, mixed-initiative capture, per-moment authoring, and post-trip blog creation and export.",
+  "description": "A smart-glasses writing assistant that detects and captures interesting travel moments, asks personalized questions, and turns multimodal records and spoken reflections into travel blogs. Users can also capture moments manually, select which ones to include, and revise the final narrative by voice. Actors: model_1 = object detection model; model_2 = emotion classification model; model_3 = audio classification model; model_4 = speech recognition model; model_5 = image captioning model; model_6 = language model; model_7 = language model; tool_1 = capture and interaction software; tool_2 = image labeling and OCR API; tool_3 = frame comparison library.",
+  "processes": [
+    {
+      "name": "Configure personal interests",
+      "description": "Before travel, the user answers an LLM-generated questionnaire about travel preferences, then chooses visual objects and sound categories to watch for.",
+      "rawExpression": "(travel_preferences_1: instruction language)\n-> [model_7 generate]~\n-> (interest_questions_1: instruction language)*\n-> [human specify]\n-> (interest_answers_1: instruction language)\n-> [model_7 generate]~\n-> (interest_options_1: artifact categorical)*\n-> [human select]\n-> (interest_categories_1: instruction categorical)*"
+    },
+    {
+      "name": "Configure writing and question styles",
+      "description": "Before travel, an LLM offers example writing styles and question styles; the user chooses preferences, which the LLM turns into personalized instructions.",
+      "rawExpression": "(style_preferences_1: instruction language)\n-> [model_7 generate]~\n-> (writing_examples_1: artifact language)*\n-> [human select]\n-> (writing_choice_1: instruction categorical)\n-> [model_7 translate]~\n-> (writing_style_1: instruction language)\n-> [model_7 generate]~\n-> (writing_style_1: instruction language) + (question_examples_1: artifact language)*\n-> [human select]\n-> (writing_style_1: instruction language) + (question_choice_1: instruction categorical)\n-> [model_7 translate]~\n-> (writing_style_1: instruction language) + (question_style_1: instruction language)"
+    },
+    {
+      "name": "AI-initiated moment capture",
+      "description": "While the user travels, the system analyzes first-person video, gaze, speech emotion, and ambient sounds to detect likely interests. It automatically captures a photo and displays a subtle invitation; a spoken comment confirms the moment, while an ignored invitation fades.",
+      "rawExpression": "(fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (speech_1: artifact audio) + (interest_categories_1: instruction categorical)*\n-> [model_1 extract]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (speech_1: artifact audio) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)*\n-> [model_2 assign]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical)\n-> [model_3 assign]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical) + (audio_types_1: label categorical)*\n-> [tool_3 extract]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical) + (audio_types_1: label categorical)* + (scene_transition_1: label categorical)\n-> [tool_1 evaluate]\n-> (fpv_1: artifact visual) + (interest_1: label categorical)\n-> [tool_1 execute]\n-> (photo_1: artifact visual) + (comment_invitation_1: instruction visual)\n-> [human specify]\n-> (photo_1: artifact visual) + (voice_comment_1: artifact audio)"
+    },
+    {
+      "name": "Human-initiated moment capture",
+      "description": "When the user notices something worth recording, they use the ring mouse to take or retake a photo and can speak a comment about it.",
+      "rawExpression": "(fpv_1: artifact visual)\n-> [human specify]\n-> (fpv_1: artifact visual) + (capture_command_1: instruction categorical)\n-> [tool_1 execute]\n-> (photo_1: artifact visual) + (comment_invitation_1: instruction visual)\n-> [human specify]\n-> (photo_1: artifact visual) + (voice_comment_1: artifact audio)"
+    },
+    {
+      "name": "Analyze and summarize a captured moment",
+      "description": "After the user comments on a captured photo, vision, audio, and speech models extract contextual details, which are assembled with location and time. model_6 generates a moment summary and a personalized question, and the system saves the moment for later blog writing.",
+      "rawExpression": "(photo_1: artifact visual) + (voice_comment_1: artifact audio) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)*\n-> [model_4 translate]\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language)\n-> [tool_2 extract]\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language)\n-> [model_5 generate]~\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language) + (photo_caption_1: artifact language)\n-> [model_3 assign]\n-> (photo_1: artifact visual) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language) + (photo_caption_1: artifact language) + (ambient_category_1: label categorical)\n-> [tool_1 compose]\n-> (moment_context_1: artifact record) + (photo_1: artifact visual) + (question_style_1: instruction language) + (moment_records_1: artifact record)*\n-> [model_6 generate]~\n-> (moment_summary_1: artifact language) + (question_1: instruction language) + (moment_context_1: artifact record) + (photo_1: artifact visual) + (moment_records_1: artifact record)*\n-> [tool_1 expand]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)"
+    },
+    {
+      "name": "Enrich a moment through dialogue",
+      "description": "When the user answers a context-related question aloud, model_4 transcribes the reply and model_6 updates the moment summary and may ask another question. This repeats until the user stops responding or at most two questions have been asked for that moment.",
+      "rawExpression": "(moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)\n-> [human specify]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (answer_audio_1: artifact audio)\n-> [model_4 translate]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (answer_1: artifact language)\n-> [model_6 modify]~\n-> (moment_records_2: artifact record)* + (moment_summary_2: artifact language) + (question_2: instruction language)\n-> [tool_1 modify]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)"
+    },
+    {
+      "name": "Select moments and draft a blog",
+      "description": "After the trip, the user requests a blog; model_6 lists recorded moments with concise summaries, the user chooses which to include, and the model drafts a narrative in the preferred writing style.",
+      "rawExpression": "(moment_records_2: artifact record)* + (writing_style_1: instruction language)\n-> [model_6 extract]~\n-> (moment_records_2: artifact record)* + (writing_style_1: instruction language) + (moment_options_1: artifact language)*\n-> [human select]\n-> (moment_records_2: artifact record)* + (writing_style_1: instruction language) + (selected_moments_1: selection categorical)*\n-> [model_6 generate]~\n-> (blog_1: artifact language) + (moment_records_2: artifact record)* + (selected_moments_1: selection categorical)*"
+    },
+    {
+      "name": "Revise the travel blog",
+      "description": "After reviewing the draft, the user speaks changes such as shortening the text or changing its social-media style, and model_6 revises it. This repeats until the user accepts the writing.",
+      "rawExpression": "(blog_1: artifact language)\n-> [human specify]\n-> (blog_1: artifact language) + (revision_audio_1: instruction audio)\n-> [model_4 translate]\n-> (blog_1: artifact language) + (revision_1: instruction language)\n-> [model_6 modify]~\n-> (blog_1: artifact language)"
+    },
+    {
+      "name": "Export the travel document",
+      "description": "Once the user accepts the blog, the system exports a Word document with the narrative, captured images, and a full log of moment summaries.",
+      "rawExpression": "(blog_1: artifact language) + (moment_records_2: artifact record)* + (selected_moments_1: selection categorical)*\n-> [tool_1 compose]\n-> (travel_document_1: artifact multimodal)"
+    }
+  ],
+  "representations": {
+    "travel_preferences": "the user's stated travel interests and preferences",
+    "interest_questions": "a generated questionnaire about the user's travel interests",
+    "interest_answers": "the user's answers to the interest questionnaire",
+    "interest_options": "candidate visual objects and sound categories to watch for",
+    "interest_categories": "the object and sound categories the user chooses",
+    "style_preferences": "the user's general wishes for writing and questioning style",
+    "writing_examples": "sample passages in different writing styles",
+    "writing_choice": "the sample writing style the user picks",
+    "writing_style": "personalized instructions describing the preferred writing style",
+    "question_examples": "sample questions in different questioning styles",
+    "question_choice": "the sample question style the user picks",
+    "question_style": "personalized instructions describing the preferred question style",
+    "fpv": "first-person video from the head-worn camera",
+    "gaze": "the user's eye-gaze position over time",
+    "ambient_audio": "surrounding environmental sound recorded while travelling",
+    "speech": "the user's recorded speech",
+    "detected_objects": "objects detected in the first-person video",
+    "speech_emotion": "the emotion classified from the user's speech",
+    "audio_types": "sound categories classified from ambient audio",
+    "scene_transition": "a flag that the visual scene has changed noticeably",
+    "interest": "an inferred signal that the user finds the current moment interesting",
+    "photo": "a photo captured of the current moment",
+    "comment_invitation": "a subtle on-display prompt inviting the user to comment",
+    "voice_comment": "the user's spoken comment about a captured moment",
+    "capture_command": "the user's manual command to take or retake a photo",
+    "location": "the geographic location of a captured moment",
+    "timestamp": "the time a moment was captured",
+    "moment_records": "saved records of captured moments with their details",
+    "voice_transcript": "transcribed text of the user's spoken comment",
+    "photo_labels": "object and scene labels detected in the photo",
+    "ocr_text": "text read from signs or writing in the photo",
+    "photo_caption": "a generated caption describing the photo",
+    "ambient_category": "the sound category of the ambient audio at capture",
+    "moment_context": "combined contextual details of a captured moment",
+    "moment_summary": "a short generated summary of a captured moment",
+    "question": "a personalized follow-up question about a moment",
+    "answer_audio": "the user's spoken answer to a question",
+    "answer": "the transcribed text of the user's answer",
+    "moment_options": "concise summaries of recorded moments to choose from",
+    "selected_moments": "the moments the user chooses to include in the blog",
+    "blog": "the drafted travel blog narrative",
+    "revision_audio": "the user's spoken request to change the blog",
+    "revision": "the transcribed revision request",
+    "travel_document": "an exported document with the blog, photos and moment log"
+  },
+  "references": [],
+  "images": []
+}

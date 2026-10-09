@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(spoken_goal_1: instruction audio)\n-> [tool_2 translate]\n-> (goal_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(goal_1: instruction language) + (zone_templates_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [human select]\n-> (goal_1: instruction language) + (selected_recommendation_templates_1: selection categorical)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [human specify]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [model select]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record) + (recommended_apps_1: selection categorical)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_3 evaluate]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (layout_constraints_1: instruction record) + (recommended_apps_1: selection categorical)* + (relevance_scores_1: evaluation numeric)* + (cost_matrix_1: evaluation tabular)\n-> [tool_3 compose]\n-> (recommendation_zones_1: artifact spatial)* + (relevance_scores_1: evaluation numeric)* + (assignment_prompt_1: instruction language)\n-> [model assign]\n-> (recommendation_zones_1: artifact spatial)* + (relevance_scores_1: evaluation numeric)* + (app_assignments_1: artifact record)\n-> [tool_3 execute]\n-> (optimized_zones_1: artifact spatial)* + (app_assignments_1: artifact record)\n-> [tool_1 translate]\n-> (suggested_workspace_1: artifact spatial)\n-> [human select]\n-> (suggested_workspace_1: artifact spatial) + (app_decisions_1: selection categorical)*\n-> [tool_1 modify]\n-> (confirmed_workspace_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(suggested_workspace_1: artifact spatial)\n-> [human modify]\n-> (suggested_workspace_2: artifact spatial)\n-> [human select]\n-> (suggested_workspace_2: artifact spatial) + (app_decisions_2: selection categorical)*\n-> [tool_1 modify]\n-> (confirmed_workspace_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(zone_templates_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human select]\n-> (selected_arrangement_templates_1: selection categorical)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (spatial_edit_1: instruction spatial)\n-> [tool_1 modify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (occlusion_zones_1: artifact spatial)*\n-> [tool_1 evaluate]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (occlusion_zones_1: artifact spatial)* + (overlap_warning_1: evaluation visual)\n-> [tool_1 modify]\n-> (arrangement_zones_2: artifact spatial)* + (windows_2: artifact spatial)* + (occlusion_zones_1: artifact spatial)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

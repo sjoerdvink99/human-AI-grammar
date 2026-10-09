@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — AI-assisted writing, made visible</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X</div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="write" role="tab">Write</button>
+      <button class="tab" data-tab="read" role="tab">Read</button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="reset" class="ghost small" title="Start a new document">New document</button>
+  </header>
+
+  <!-- Process 1: write with model_1, then tool_1 extract on publish -->
+  <main id="tab-write" class="tabpanel">
+    <section class="editor-pane">
+      <div class="pane-head">
+        <h2>Draft</h2>
+        <span class="hint">Text inserted from the assistant is tinted; your own typing is not.</span>
+        <div class="spacer"></div>
+        <span id="save-state" class="hint"></span>
+        <button id="publish" class="primary">Publish for readers</button>
+      </div>
+      <div class="editor-wrap">
+        <div id="backdrop" class="editor-text backdrop" aria-hidden="true"></div>
+        <textarea id="draft" class="editor-text" spellcheck="true" placeholder="Start writing your draft here…"></textarea>
+      </div>
+      <div id="publish-result" class="publish-result hidden"></div>
+    </section>
+
+    <aside class="assistant-pane">
+      <h2>Assistant</h2>
+      <form id="prompt-form">
+        <label for="prompt" class="hint">Ask the assistant for text for your draft</label>
+        <textarea id="prompt" rows="3" placeholder="e.g. Write a counter-argument to my second paragraph"></textarea>
+        <div class="row">
+          <button type="submit" class="primary" id="ask">Ask</button>
+          <span id="gen-status" class="hint"></span>
+        </div>
+      </form>
+      <div id="outputs" class="outputs"></div>
+    </aside>
+  </main>
+
+  <!-- Processes 2–5: reader role, annotated document, marks, rationales -->
+  <main id="tab-read" class="tabpanel hidden">
+    <section class="role-bar">
+      <h2>Read as</h2>
+      <div id="roles" class="roles"></div>
+      <span id="view-status" class="hint"></span>
+    </section>
+    <div class="read-layout">
+      <section class="doc-col">
+        <div id="legend" class="legend"></div>
+        <div id="annotated" class="annotated empty">Choose a reader role to build the annotated document.</div>
+        <details id="schema-details" class="schema-details hidden">
+          <summary>Process schema (graph)</summary>
+          <pre id="schema-json"></pre>
+        </details>
+      </section>
+      <aside class="margin-col">
+        <h3>Rationales</h3>
+        <p class="hint">Select text in the document to attach a rationale.</p>
+        <div id="rationale-form" class="rationale-form hidden">
+          <blockquote id="rationale-quote"></blockquote>
+          <textarea id="rationale-text" rows="4" placeholder="Why is this passage the way it is?"></textarea>
+          <div class="row">
+            <button id="rationale-save" class="primary small">Add rationale</button>
+            <button id="rationale-cancel" class="ghost small">Cancel</button>
+          </div>
+        </div>
+        <div id="margin-notes" class="margin-notes"></div>
+      </aside>
+    </div>
+    <button id="annotate-fab" class="fab hidden">+ Rationale</button>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

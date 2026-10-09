@@ -1,0 +1,107 @@
+{
+  "name": "System X",
+  "goal": "Interactive corpus preparation, pipeline construction, document retrieval, answer-based categorization, visual exploration, hierarchical refinement, and pipeline persistence.",
+  "description": "tool_1 is a component-based visual analytics system for retrieving and categorizing biomedical documents using natural-language questions. Users construct customizable retrieval pipelines and explore their results through document tables, scatterplots, and Sankey diagrams. Actors: model_1 = dual-encoder biomedical language model with question-conditioned embedding alignment; model_2 = extractive biomedical question-answering model; tool_1 = component-based visual analytics interface and pipeline execution system; tool_2 = vector similarity search library; tool_3 = clustering algorithm; tool_4 = dimensionality reduction algorithm.",
+  "processes": [
+    {
+      "name": "Construct and initialize retrieval pipeline",
+      "description": "After uploading a CSV document corpus, the user drags components onto the canvas, connects their ports, and chooses an embedding network and document attributes. The model_1 document encoder converts the selected text into embeddings for subsequent retrieval and exploration.",
+      "rawExpression": "(corpus_1: artifact tabular)\n-> [human compose]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (embedding_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (document_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Question-based document retrieval",
+      "description": "In a document explorer, the user enters a natural-language question ending with a question mark and configures the retrieval threshold. model_1 embeds the question, aligns document embeddings to it, and retrieves the most relevant documents using similarity search, updating the document table.",
+      "rawExpression": "(corpus_1: artifact tabular) + (pipeline_1: instruction graph) + (document_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)* + (question_1: instruction language) + (retrieval_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)* + (question_1: instruction language) + (question_embedding_1: artifact numeric) + (retrieval_settings_1: instruction record)\n-> [model_1 translate]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (question_embedding_1: artifact numeric) + (aligned_document_embeddings_1: artifact numeric)* + (retrieval_settings_1: instruction record)\n-> [tool_2 match]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (question_1: instruction language) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)* + (retrieval_table_1: artifact tabular)"
+    },
+    {
+      "name": "Fine-tune retrieval threshold",
+      "description": "After retrieving documents, the user opens a line chart of sorted relevance scores and examines papers around the cutoff. Changing the threshold updates which documents are included in the results.",
+      "rawExpression": "(corpus_1: artifact tabular) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (retrieved_documents_1: artifact language)* + (relevance_scores_1: evaluation numeric)* + (threshold_chart_1: artifact visual)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (relevance_scores_1: evaluation numeric)* + (threshold_chart_1: artifact visual) + (retrieval_threshold_1: instruction numeric)\n-> [tool_1 select]\n-> (retrieved_documents_2: artifact language)*"
+    },
+    {
+      "name": "Lexical document search",
+      "description": "When the user enters text without a trailing question mark in a document explorer, tool_1 performs a lexical search instead of question-based retrieval. The table displays documents containing the matching text.",
+      "rawExpression": "(corpus_1: artifact tabular) + (pipeline_1: instruction graph)\n-> [human specify]\n-> (corpus_1: artifact tabular) + (keyword_1: instruction language)\n-> [tool_1 match]\n-> (keyword_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (keyword_documents_1: artifact language)* + (keyword_results_1: artifact tabular)"
+    },
+    {
+      "name": "Question-based document categorization",
+      "description": "After retrieval, the user connects a document categorizer, supplies a question, and can choose the number of categories. model_2 extracts answer phrases from the documents, their embeddings are clustered with tool_3, and tool_1 labels the resulting groups using frequent words from their answers.",
+      "rawExpression": "(retrieved_documents_1: artifact language)*\n-> [human specify]\n-> (retrieved_documents_1: artifact language)* + (category_question_1: instruction language) + (category_settings_1: instruction record)\n-> [model_2 extract]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (category_settings_1: instruction record)\n-> [model_2 translate]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (answer_embeddings_1: artifact numeric)* + (category_settings_1: instruction record)\n-> [tool_3 assign]\n-> (retrieved_documents_1: artifact language)* + (answers_1: artifact language)* + (category_memberships_1: label categorical)*\n-> [tool_1 extract]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (category_names_1: label language)*"
+    },
+    {
+      "name": "Refine document categories with additional questions",
+      "description": "After an initial categorization, the user selects one or more categories and passes their documents into another explorer and categorizer. A question retrieves relevant documents from the selected groups, model_2 extracts new answers, and tool_3 subdivides the documents into more specific categories.",
+      "rawExpression": "(retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)*\n-> [human select]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (chosen_categories_1: selection categorical)*\n-> [tool_1 select]\n-> (category_documents_1: artifact language)*\n-> [human specify]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language)\n-> [model_1 translate]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language) + (next_question_embedding_1: artifact numeric)\n-> [model_1 translate]\n-> (category_documents_1: artifact language)* + (next_question_1: instruction language) + (next_question_embedding_1: artifact numeric) + (next_aligned_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (refined_documents_1: artifact language)* + (next_question_1: instruction language)\n-> [model_2 extract]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)*\n-> [model_2 translate]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)* + (next_answer_embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (refined_documents_1: artifact language)* + (next_answers_1: artifact language)* + (nested_category_memberships_1: label categorical)*\n-> [tool_1 extract]\n-> (refined_documents_1: artifact language)* + (nested_category_memberships_1: label categorical)* + (nested_category_names_1: label language)*"
+    },
+    {
+      "name": "Explore documents through scatterplot selection",
+      "description": "After document embeddings are available, the user connects a document mapper to inspect their distribution. tool_4 projects the embeddings into two dimensions, and the user can lasso a cluster of points to inspect the corresponding documents in a linked document explorer.",
+      "rawExpression": "(corpus_1: artifact tabular) + (document_embeddings_1: artifact numeric)*\n-> [tool_4 translate]\n-> (corpus_1: artifact tabular) + (map_layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (corpus_1: artifact tabular) + (scatterplot_1: artifact visual)\n-> [human select]\n-> (corpus_1: artifact tabular) + (scatterplot_1: artifact visual) + (lasso_1: selection spatial)\n-> [tool_1 select]\n-> (selected_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (selected_documents_1: artifact language)* + (document_table_1: artifact tabular)"
+    },
+    {
+      "name": "Inspect hierarchical document flows",
+      "description": "Once multiple categorizers are connected, the user specifies the starting and ending categorizers for a Flow Explorer. tool_1 constructs a Sankey diagram of document movements between categories, and selecting category nodes or paths highlights the corresponding document subset, which can be exported for review.",
+      "rawExpression": "(retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (nested_category_memberships_1: label categorical)*\n-> [human specify]\n-> (retrieved_documents_1: artifact language)* + (category_memberships_1: label categorical)* + (nested_category_memberships_1: label categorical)* + (flow_extent_1: instruction record)\n-> [tool_1 compose]\n-> (category_flow_1: artifact graph)\n-> [tool_1 translate]\n-> (category_flow_1: artifact graph) + (flow_diagram_1: artifact visual)\n-> [human select]\n-> (category_flow_1: artifact graph) + (flow_diagram_1: artifact visual) + (flow_selection_1: selection spatial)\n-> [tool_1 select]\n-> (flow_documents_1: artifact language)*\n-> [tool_1 translate]\n-> (flow_documents_1: artifact language)* + (exported_documents_1: artifact tabular)"
+    },
+    {
+      "name": "Save retrieval pipeline",
+      "description": "After constructing a retrieval pipeline, the user saves it for reuse or sharing. tool_1 stores the component layout, links, and component input settings in a pipeline configuration.",
+      "rawExpression": "(pipeline_1: instruction graph)\n-> [human specify]\n-> (pipeline_1: instruction graph) + (save_request_1: instruction categorical)\n-> [tool_1 translate]\n-> (saved_pipeline_1: artifact record)"
+    },
+    {
+      "name": "Restore retrieval pipeline",
+      "description": "When the user loads a previously saved pipeline, tool_1 reconstructs its nodes, connections, layout, and input settings so the retrieval and categorization workflow can be resumed.",
+      "rawExpression": "(saved_pipeline_1: artifact record)\n-> [human specify]\n-> (saved_pipeline_1: artifact record) + (load_request_1: instruction categorical)\n-> [tool_1 translate]\n-> (pipeline_1: instruction graph)"
+    }
+  ],
+  "representations": {
+    "corpus": "an uploaded table of documents with text and attributes",
+    "pipeline": "a node-link graph of connected analysis components",
+    "embedding_settings": "the chosen embedding network and document text fields",
+    "document_embeddings": "vector embeddings of each document",
+    "question": "a natural-language question used to retrieve documents",
+    "retrieval_settings": "the relevance threshold and other retrieval options",
+    "question_embedding": "the vector embedding of the question",
+    "aligned_document_embeddings": "document embeddings adjusted toward the question",
+    "retrieved_documents": "documents most relevant to the question",
+    "relevance_scores": "similarity scores of documents to the question",
+    "retrieval_table": "a table listing the retrieved documents",
+    "threshold_chart": "a line chart of sorted relevance scores with the cutoff",
+    "retrieval_threshold": "the relevance cutoff for including documents",
+    "keyword": "a plain text query without a question mark",
+    "keyword_documents": "documents containing the query text",
+    "keyword_results": "a table of documents matching the text query",
+    "category_question": "a question whose answers are used to categorize documents",
+    "category_settings": "the chosen number of categories",
+    "answers": "answer phrases extracted from each document",
+    "answer_embeddings": "vector embeddings of the answer phrases",
+    "category_memberships": "the category each document is clustered into",
+    "category_names": "labels for each category from frequent answer words",
+    "chosen_categories": "categories the user selects for further refinement",
+    "category_documents": "the documents in the selected categories",
+    "next_question": "a follow-up question for refining selected categories",
+    "next_question_embedding": "the embedding of the follow-up question",
+    "next_aligned_embeddings": "document embeddings adjusted toward the follow-up question",
+    "refined_documents": "documents retrieved by the follow-up question",
+    "next_answers": "answers extracted for the follow-up question",
+    "next_answer_embeddings": "embeddings of the follow-up answers",
+    "nested_category_memberships": "subcategory assignments within the selected categories",
+    "nested_category_names": "labels for the subcategories",
+    "map_layout": "2D projected positions of document embeddings",
+    "scatterplot": "a scatterplot of documents by embedding similarity",
+    "lasso": "a lasso region the user draws on the scatterplot",
+    "selected_documents": "the documents inside the lasso",
+    "document_table": "a linked table of the selected documents",
+    "flow_extent": "the starting and ending categorizers for the flow view",
+    "category_flow": "document movements between categories across categorizers",
+    "flow_diagram": "a flow diagram of documents moving between categories",
+    "flow_selection": "category nodes or paths the user selects in the flow diagram",
+    "flow_documents": "the documents in the selected nodes or paths",
+    "exported_documents": "the selected documents exported for review",
+    "save_request": "the user's command to save the pipeline",
+    "saved_pipeline": "a stored configuration of components, links, layout and settings",
+    "load_request": "the user's command to load a saved pipeline"
+  },
+  "references": [],
+  "images": []
+}

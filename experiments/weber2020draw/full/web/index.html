@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — interactive image restoration</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="subtitle">interactive image restoration with a per-image convolutional generator</span>
+    <span id="session-info" class="session-info"></span>
+  </header>
+
+  <main>
+    <!-- ======================= stage: the artifact view ======================= -->
+    <section class="stage-wrap">
+      <div id="stage-banner" class="stage-banner hidden"></div>
+      <div id="stage" class="stage empty">
+        <canvas id="base-canvas"></canvas>
+        <canvas id="mask-canvas"></canvas>
+        <canvas id="paint-canvas"></canvas>
+        <div id="cursor" class="cursor hidden"></div>
+        <div id="stage-placeholder" class="placeholder">Load a damaged image to begin.</div>
+      </div>
+      <div class="stage-tools">
+        <label><input type="checkbox" id="show-mask" checked /> Show mask overlay</label>
+        <button id="compare-btn" class="ghost" disabled title="Hold to see the damaged input">Hold: show damaged input</button>
+        <span id="zoom-info" class="muted"></span>
+      </div>
+      <div id="history" class="history hidden">
+        <h3>Rounds</h3>
+        <div id="history-list" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- ======================= side panel ======================= -->
+    <aside class="panel">
+      <!-- setup = process 1 inputs: damaged_image_1 + mask_1 -->
+      <div id="setup" class="card">
+        <h2>1 · Initial restoration</h2>
+        <p class="muted">Give the damaged image and a mask of its damaged regions (white = damaged). You can also draw or fix the mask directly on the image.</p>
+        <label class="file">Damaged image
+          <input type="file" id="image-file" accept="image/*" />
+        </label>
+        <label class="file">Mask (optional file)
+          <input type="file" id="mask-file" accept="image/*" />
+        </label>
+        <button id="sample-btn" class="ghost">Load sample damaged image + mask</button>
+        <div class="row">
+          <span>Draw mask:</span>
+          <div class="seg" id="setup-mask-mode">
+            <button data-mode="add" class="on">Add</button>
+            <button data-mode="remove">Remove</button>
+          </div>
+        </div>
+        <label>Brush size <input type="range" id="setup-brush" min="2" max="80" value="16" /></label>
+        <button id="clear-mask-btn" class="ghost">Clear mask</button>
+        <button id="start-btn" class="primary" disabled>Restore</button>
+        <p id="setup-error" class="error"></p>
+      </div>
+
+      <!-- progress for every [model train] + [model translate] -->
+      <div id="progress-card" class="card hidden">
+        <h2 id="progress-title">Training generator…</h2>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="progress-text" class="muted mono"></div>
+        <button id="cancel-btn" class="ghost">Stop early (keep current result)</button>
+        <p id="job-error" class="error"></p>
+      </div>
+
+      <!-- refinement modes -->
+      <div id="refine" class="card hidden">
+        <div class="tabs" id="tabs">
+          <button data-tab="paint" class="on">Paint</button>
+          <button data-tab="mask">Mask</button>
+          <button data-tab="export">Export</button>
+        </div>
+
+        <!-- process 2: paint_layer_1 + paint_iterations_1 -->
+        <div class="tab" data-tab="paint">
+          <p class="muted">Paint corrections or missing details on a separate layer. The layer is combined with the current restoration and the generator keeps training on it.</p>
+          <div class="row">
+            <label>Colour <input type="color" id="paint-color" value="#7a6a55" /></label>
+            <span class="muted small">Alt-click the image to pick a colour</span>
+          </div>
+          <label>Brush size <input type="range" id="paint-size" min="1" max="80" value="10" /></label>
+          <label>Opacity <input type="range" id="paint-opacity" min="5" max="100" value="100" /></label>
+          <div class="row">
+            <div class="seg" id="paint-mode">
+              <button data-mode="brush" class="on">Brush</button>
+              <button data-mode="erase">Eraser</button>
+            </div>
+            <button id="paint-clear" class="ghost">Clear layer</button>
+          </div>
+          <label>Training iterations after painting
+            <input type="number" id="paint-iterations" min="1" max="5000" step="50" value="300" />
+          </label>
+          <button id="paint-apply" class="primary">Combine paint &amp; continue training</button>
+        </div>
+
+        <!-- process 3: mask_2 + mask_iterations_1 -->
+        <div class="tab hidden" data-tab="mask">
+          <p class="muted">Edit the damage mask: add regions to reconstruct, or remove regions to keep them as they are. Then continue training with the new mask.</p>
+          <div class="row">
+            <div class="seg" id="mask-mode">
+              <button data-mode="add" class="on">Include (reconstruct)</button>
+              <button data-mode="remove">Exclude (keep)</button>
+            </div>
+          </div>
+          <label>Brush size <input type="range" id="mask-size" min="2" max="80" value="16" /></label>
+          <button id="mask-reset" class="ghost">Undo mask edits</button>
+          <label>Training iterations after mask edit
+            <input type="number" id="mask-iterations" min="1" max="5000" step="50" value="300" />
+          </label>
+          <button id="mask-apply" class="primary">Apply mask &amp; continue training</button>
+        </div>
+
+        <!-- process 4: export_choice_1 -->
+        <div class="tab hidden" data-tab="export">
+          <p class="muted">Download the current restoration.</p>
+          <label>Export
+            <select id="export-choice">
+              <option value="merged-png">PNG — original pixels outside the mask</option>
+              <option value="raw-png">PNG — generator output only</option>
+              <option value="merged-jpeg">JPEG — original pixels outside the mask</option>
+              <option value="raw-jpeg">JPEG — generator output only</option>
+            </select>
+          </label>
+          <button id="export-btn" class="primary">Download restored image</button>
+        </div>
+
+        <hr />
+        <button id="restart-btn" class="ghost small">Restart initial restoration with the current mask</button>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

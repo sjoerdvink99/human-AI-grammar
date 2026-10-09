@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [model_1 compose]~\n-> (space_pages_1: artifact language)* + (page_summaries_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(space_pages_1: artifact language)* + (question_1: instruction language)\n-> [model_2 translate]\n-> (space_pages_1: artifact language)* + (question_1: instruction language) + (query_vector_1: artifact numeric)\n-> [tool_1 match]\n-> (question_1: instruction language) + (retrieved_chunks_1: artifact language)*\n-> [model_1 generate]~\n-> (answer_1: artifact language) + (source_links_1: selection record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [model_2 translate]\n-> (space_pages_1: artifact language)* + (page_vectors_1: artifact numeric)*\n-> [tool_1 match]\n-> (space_pages_1: artifact language)* + (topic_chunks_1: artifact language)*\n-> [model_1 generate]~\n-> (space_pages_1: artifact language)* + (topics_1: label language)*\n-> [tool_1 match]\n-> (topics_1: label language)* + (supporting_chunks_1: artifact language)*\n-> [model_1 compose]~\n-> (sticky_notes_1: artifact language)* + (topic_summary_1: artifact language)\n-> [tool_2 translate]\n-> (insights_whiteboard_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(space_pages_1: artifact language)*\n-> [human select]\n-> (space_pages_1: artifact language)* + (selected_pages_1: selection record)*\n-> [human specify]\n-> (space_pages_1: artifact language)* + (selected_pages_1: selection record)* + (focus_areas_1: instruction language)*\n-> [tool_1 match]\n-> (focus_areas_1: instruction language)* + (focused_chunks_1: artifact language)*\n-> [model_1 compose]~\n-> (sticky_notes_2: artifact language)* + (topic_summary_2: artifact language)\n-> [tool_2 translate]\n-> (insights_whiteboard_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(insights_whiteboard_1: artifact spatial) + (followup_question_1: instruction language)\n-> [model_1 generate]~\n-> (followup_answer_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(app_target_1: instruction language)\n-> [tool_5 execute]\n-> (dated_reviews_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dated_reviews_1: artifact record)*\n-> [tool_3 decompose]\n-> (review_chunks_1: artifact language)* + (review_metadata_1: artifact record)*\n-> [model_2 translate]\n-> (review_chunks_1: artifact language)* + (review_vectors_1: artifact numeric)* + (review_metadata_1: artifact record)*\n-> [tool_3 assign]\n-> (review_chunks_1: artifact language)* + (review_vectors_1: artifact numeric)* + (review_metadata_1: artifact record)* + (cluster_labels_1: label categorical)*\n-> [tool_1 match]\n-> (representative_chunks_1: artifact language)* + (cluster_labels_1: label categorical)* + (review_metadata_1: artifact record)*\n-> [model_1 generate]~\n-> (pain_points_1: label language)* + (cluster_labels_1: label categorical)* + (review_metadata_1: artifact record)*\n-> [tool_3 compose]\n-> (pain_point_counts_1: artifact tabular)\n-> [tool_4 translate]\n-> (pain_point_sheet_1: artifact tabular) + (pain_point_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dated_reviews_1: artifact record)*\n-> [human specify]\n-> (dated_reviews_1: artifact record)* + (target_categories_1: instruction language)*\n-> [tool_3 decompose]\n-> (review_chunks_2: artifact language)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [model_2 translate]\n-> (review_chunks_2: artifact language)* + (review_vectors_2: artifact numeric)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [tool_3 assign]\n-> (review_chunks_2: artifact language)* + (review_vectors_2: artifact numeric)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)* + (cluster_labels_2: label categorical)*\n-> [tool_1 match]\n-> (representative_chunks_2: artifact language)* + (review_metadata_2: artifact record)* + (target_categories_1: instruction language)*\n-> [model_1 compose]~\n-> (focused_pain_points_1: label language)* + (review_metadata_2: artifact record)*\n-> [tool_3 compose]\n-> (focused_counts_1: artifact tabular)\n-> [tool_4 translate]\n-> (focused_sheet_1: artifact tabular) + (focused_chart_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

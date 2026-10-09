@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-shot neural architecture search with a weight-sharing supernet and a visual-analytics front end (implemented from design.json).",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node --test test/",
+    "check": "node --check server/server.mjs && node --check server/state.mjs && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

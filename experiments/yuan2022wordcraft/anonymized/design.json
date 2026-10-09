@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [tool compose]\n-> (r2_1: instruction language)\n-> [model generate]~\n-> (r3_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [human select]\n-> (r4_1: artifact language) + (r5_1: selection spatial)\n-> [tool compose]\n-> (r6_1: instruction language)\n-> [model generate]~\n-> (r7_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [human select]\n-> (r4_1: artifact language) + (r8_1: selection spatial)\n-> [tool compose]\n-> (r9_1: instruction language)\n-> [model modify]~\n-> (r10_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language) + (r10_1: artifact language)*\n-> [human select]\n-> (r4_1: artifact language) + (r11_1: artifact language)\n-> [human modify]\n-> (r4_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [human select]\n-> (r4_1: artifact language) + (r12_1: selection spatial)\n-> [tool compose]\n-> (r13_1: instruction language)\n-> [model expand]~\n-> (r14_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [human select]\n-> (r4_1: artifact language) + (r15_1: selection spatial)\n-> [human specify]\n-> (r4_1: artifact language) + (r15_1: selection spatial) + (r16_1: instruction language)\n-> [tool compose]\n-> (r17_1: instruction language)\n-> [model modify]~\n-> (r18_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [human specify]\n-> (r4_1: artifact language) + (r19_1: instruction language)\n-> [tool compose]\n-> (r20_1: instruction language)\n-> [model generate]~\n-> (r21_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact language)\n-> [tool compose]\n-> (r22_1: instruction language)\n-> [model generate]~\n-> (r23_1: instruction language)*\n-> [human select]\n-> (r4_1: artifact language) + (r24_1: instruction language)\n-> [tool compose]\n-> (r25_1: instruction language)\n-> [model generate]~\n-> (r26_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

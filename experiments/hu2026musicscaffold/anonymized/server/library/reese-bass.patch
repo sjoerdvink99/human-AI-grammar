@@ -1,0 +1,9 @@
+# Dark, wide, growling detuned saw bass with slow phasing movement
+patch "Reese Bass"
+osc1 wave=saw octave=-1 detune=-18 level=0.7
+osc2 wave=saw octave=-1 detune=18 level=0.7
+filter type=lowpass cutoff=700 resonance=0.25 keytrack=0.2
+amp attack=0.01 decay=0.5 sustain=0.9 release=0.3
+lfo target=cutoff wave=triangle rate=0.4 depth=0.3
+fx drive=0.3
+note pitch=36 length=1.8

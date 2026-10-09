@@ -1,0 +1,24 @@
+{
+  "name": "Product descriptions (sample)",
+  "prompt": "Write a product description for {product} that costs {price}. Keep it under 50 words, mention the price, use a friendly tone, and do not use emojis.",
+  "pairs": [
+    {"product": "bamboo toothbrush", "price": "$4.99", "output": "Brush better and greener with our bamboo toothbrush. Soft bristles, a smooth biodegradable handle, and a fresh feeling every morning — all for just $4.99. Your smile and the planet will thank you."},
+    {"product": "noise-cancelling headphones", "price": "$199", "output": "🎧 Silence the world! These noise-cancelling headphones deliver rich sound and 30-hour battery life. Only $199! 🔥🔥"},
+    {"product": "cast iron skillet", "price": "$39", "output": "Our pre-seasoned cast iron skillet heats evenly and goes from stovetop to oven with ease. Built to last generations, it is the last pan you will ever need."},
+    {"product": "yoga mat", "price": "$29.50", "output": "Find your flow on this cushioned, non-slip yoga mat. Lightweight and easy to roll up, it's perfect for studio or home practice. Treat yourself for $29.50 — namaste!"},
+    {"product": "smart watch", "price": "$249", "output": "Introducing the smart watch, a revolutionary device that combines cutting-edge technology with elegant design. Track your steps, monitor your heart rate, receive notifications, control your music, measure your sleep quality, pay contactlessly, navigate with GPS, and so much more. With a battery that lasts up to a week and a water-resistant body, it is ready for every adventure you can imagine. Available now for $249."},
+    {"product": "ceramic coffee mug", "price": "$12", "output": "Start your mornings right with this hand-glazed ceramic mug. It holds 12 ounces of your favorite brew and feels great in your hands. Yours for $12."},
+    {"product": "electric kettle", "price": "$34.99", "output": "Boil water fast. Electric kettle. $34.99. Buy it."},
+    {"product": "wool socks", "price": "$15", "output": "Keep your toes toasty with our merino wool socks! Breathable, itch-free, and cozy enough for chilly hikes or lazy Sundays. Grab a pair for $15."},
+    {"product": "desk lamp", "price": "$45", "output": "This adjustable LED desk lamp brightens your workspace with three color temperatures and a sleek, minimal design. A friendly helper for late-night reading, priced at $54."},
+    {"product": "backpack", "price": "$79", "output": "Adventure awaits with this water-resistant backpack! Padded laptop sleeve, plenty of pockets, and comfy straps make every trip easier. Pick yours up for $79 today."},
+    {"product": "board game", "price": "$25", "output": "As an AI language model, I cannot browse stores, but here is a description: This board game brings friends and family together for hours of fun. Price: $25."},
+    {"product": "succulent plant", "price": "$9", "output": "Bring a little green into your home 🌵 with this easy-care succulent. It thrives on sunshine and a bit of neglect. Just $9!"},
+    {"product": "running shoes", "price": "$120", "output": "Lace up and go! These lightweight running shoes offer springy cushioning and a breathable mesh upper for happy miles. Get them for $120 and feel the difference."},
+    {"product": "scented candle", "price": "$18", "output": "Relax and unwind with our lavender scented candle, hand-poured from natural soy wax for a clean 40-hour burn. A cozy glow for just $18."},
+    {"product": "phone case", "price": "$22", "output": "This is a phone case. It protects your phone from drops. It is made of plastic. It comes in black. It costs $22. It fits most phones."},
+    {"product": "water bottle", "price": "$28", "output": "Stay refreshed all day with this insulated steel bottle that keeps drinks cold for 24 hours and hot for 12. Leak-proof, dishwasher safe, and only $28."},
+    {"product": "gardening gloves", "price": "$14", "output": "Our durable gardening gloves protect your hands from thorns and dirt while keeping your fingers nimble. Happy planting!"},
+    {"product": "bluetooth speaker", "price": "$59", "output": "Take the party anywhere with this pocket-sized bluetooth speaker. Big sound, 12-hour battery, and splash-proof design — all for a friendly $59."}
+  ]
+}

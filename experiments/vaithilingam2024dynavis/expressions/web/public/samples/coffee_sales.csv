@@ -1,0 +1,241 @@
+month,store,product,units,revenue,avg_temp_c
+2025-01-01,Harbor,Espresso,284,852,-1.5
+2025-01-01,Harbor,Latte,442,1989,-1.5
+2025-01-01,Harbor,Cold Brew,46,184,-1.5
+2025-01-01,Harbor,Tea,253,809.6,-1.5
+2025-01-01,Harbor,Pastry,216,820.8,-1.5
+2025-01-01,Uptown,Espresso,266,798,-1.5
+2025-01-01,Uptown,Latte,319,1435.5,-1.5
+2025-01-01,Uptown,Cold Brew,47,188,-1.5
+2025-01-01,Uptown,Tea,251,803.2,-1.5
+2025-01-01,Uptown,Pastry,232,881.6,-1.5
+2025-01-01,Station,Espresso,378,1134,-1.5
+2025-01-01,Station,Latte,525,2362.5,-1.5
+2025-01-01,Station,Cold Brew,65,260,-1.5
+2025-01-01,Station,Tea,315,1008,-1.5
+2025-01-01,Station,Pastry,258,980.4,-1.5
+2025-01-01,Campus,Espresso,193,579,-1.5
+2025-01-01,Campus,Latte,327,1471.5,-1.5
+2025-01-01,Campus,Cold Brew,38,152,-1.5
+2025-01-01,Campus,Tea,196,627.2,-1.5
+2025-01-01,Campus,Pastry,171,649.8,-1.5
+2025-02-01,Harbor,Espresso,329,987,0
+2025-02-01,Harbor,Latte,401,1804.5,0
+2025-02-01,Harbor,Cold Brew,82,328,0
+2025-02-01,Harbor,Tea,276,883.2,0
+2025-02-01,Harbor,Pastry,226,858.8,0
+2025-02-01,Uptown,Espresso,297,891,0
+2025-02-01,Uptown,Latte,356,1602,0
+2025-02-01,Uptown,Cold Brew,52,208,0
+2025-02-01,Uptown,Tea,180,576,0
+2025-02-01,Uptown,Pastry,212,805.6,0
+2025-02-01,Station,Espresso,415,1245,0
+2025-02-01,Station,Latte,556,2502,0
+2025-02-01,Station,Cold Brew,89,356,0
+2025-02-01,Station,Tea,283,905.6,0
+2025-02-01,Station,Pastry,302,1147.6,0
+2025-02-01,Campus,Espresso,229,687,0
+2025-02-01,Campus,Latte,306,1377,0
+2025-02-01,Campus,Cold Brew,51,204,0
+2025-02-01,Campus,Tea,193,617.6,0
+2025-02-01,Campus,Pastry,165,627,0
+2025-03-01,Harbor,Espresso,294,882,4.2
+2025-03-01,Harbor,Latte,425,1912.5,4.2
+2025-03-01,Harbor,Cold Brew,118,472,4.2
+2025-03-01,Harbor,Tea,240,768,4.2
+2025-03-01,Harbor,Pastry,259,984.2,4.2
+2025-03-01,Uptown,Espresso,295,885,4.2
+2025-03-01,Uptown,Latte,348,1566,4.2
+2025-03-01,Uptown,Cold Brew,101,404,4.2
+2025-03-01,Uptown,Tea,172,550.4,4.2
+2025-03-01,Uptown,Pastry,180,684,4.2
+2025-03-01,Station,Espresso,353,1059,4.2
+2025-03-01,Station,Latte,479,2155.5,4.2
+2025-03-01,Station,Cold Brew,172,688,4.2
+2025-03-01,Station,Tea,294,940.8,4.2
+2025-03-01,Station,Pastry,267,1014.6,4.2
+2025-03-01,Campus,Espresso,240,720,4.2
+2025-03-01,Campus,Latte,295,1327.5,4.2
+2025-03-01,Campus,Cold Brew,84,336,4.2
+2025-03-01,Campus,Tea,140,448,4.2
+2025-03-01,Campus,Pastry,149,566.2,4.2
+2025-04-01,Harbor,Espresso,285,855,12
+2025-04-01,Harbor,Latte,487,2191.5,12
+2025-04-01,Harbor,Cold Brew,267,1068,12
+2025-04-01,Harbor,Tea,162,518.4,12
+2025-04-01,Harbor,Pastry,268,1018.4,12
+2025-04-01,Uptown,Espresso,254,762,12
+2025-04-01,Uptown,Latte,319,1435.5,12
+2025-04-01,Uptown,Cold Brew,205,820,12
+2025-04-01,Uptown,Tea,122,390.4,12
+2025-04-01,Uptown,Pastry,194,737.2,12
+2025-04-01,Station,Espresso,390,1170,12
+2025-04-01,Station,Latte,534,2403,12
+2025-04-01,Station,Cold Brew,285,1140,12
+2025-04-01,Station,Tea,176,563.2,12
+2025-04-01,Station,Pastry,270,1026,12
+2025-04-01,Campus,Espresso,229,687,12
+2025-04-01,Campus,Latte,321,1444.5,12
+2025-04-01,Campus,Cold Brew,179,716,12
+2025-04-01,Campus,Tea,117,374.4,12
+2025-04-01,Campus,Pastry,185,703,12
+2025-05-01,Harbor,Espresso,290,870,16.8
+2025-05-01,Harbor,Latte,384,1728,16.8
+2025-05-01,Harbor,Cold Brew,318,1272,16.8
+2025-05-01,Harbor,Tea,137,438.4,16.8
+2025-05-01,Harbor,Pastry,289,1098.2,16.8
+2025-05-01,Uptown,Espresso,264,792,16.8
+2025-05-01,Uptown,Latte,387,1741.5,16.8
+2025-05-01,Uptown,Cold Brew,256,1024,16.8
+2025-05-01,Uptown,Tea,94,300.8,16.8
+2025-05-01,Uptown,Pastry,183,695.4,16.8
+2025-05-01,Station,Espresso,415,1245,16.8
+2025-05-01,Station,Latte,576,2592,16.8
+2025-05-01,Station,Cold Brew,399,1596,16.8
+2025-05-01,Station,Tea,138,441.6,16.8
+2025-05-01,Station,Pastry,284,1079.2,16.8
+2025-05-01,Campus,Espresso,202,606,16.8
+2025-05-01,Campus,Latte,287,1291.5,16.8
+2025-05-01,Campus,Cold Brew,231,924,16.8
+2025-05-01,Campus,Tea,98,313.6,16.8
+2025-05-01,Campus,Pastry,153,581.4,16.8
+2025-06-01,Harbor,Espresso,327,981,21
+2025-06-01,Harbor,Latte,401,1804.5,21
+2025-06-01,Harbor,Cold Brew,364,1456,21
+2025-06-01,Harbor,Tea,86,275.2,21
+2025-06-01,Harbor,Pastry,263,999.4,21
+2025-06-01,Uptown,Espresso,259,777,21
+2025-06-01,Uptown,Latte,357,1606.5,21
+2025-06-01,Uptown,Cold Brew,289,1156,21
+2025-06-01,Uptown,Tea,86,275.2,21
+2025-06-01,Uptown,Pastry,223,847.4,21
+2025-06-01,Station,Espresso,384,1152,21
+2025-06-01,Station,Latte,520,2340,21
+2025-06-01,Station,Cold Brew,402,1608,21
+2025-06-01,Station,Tea,113,361.6,21
+2025-06-01,Station,Pastry,287,1090.6,21
+2025-06-01,Campus,Espresso,244,732,21
+2025-06-01,Campus,Latte,265,1192.5,21
+2025-06-01,Campus,Cold Brew,281,1124,21
+2025-06-01,Campus,Tea,76,243.2,21
+2025-06-01,Campus,Pastry,172,653.6,21
+2025-07-01,Harbor,Espresso,278,834,23.8
+2025-07-01,Harbor,Latte,400,1800,23.8
+2025-07-01,Harbor,Cold Brew,420,1680,23.8
+2025-07-01,Harbor,Tea,81,259.2,23.8
+2025-07-01,Harbor,Pastry,286,1086.8,23.8
+2025-07-01,Uptown,Espresso,309,927,23.8
+2025-07-01,Uptown,Latte,382,1719,23.8
+2025-07-01,Uptown,Cold Brew,378,1512,23.8
+2025-07-01,Uptown,Tea,63,201.6,23.8
+2025-07-01,Uptown,Pastry,214,813.2,23.8
+2025-07-01,Station,Espresso,399,1197,23.8
+2025-07-01,Station,Latte,436,1962,23.8
+2025-07-01,Station,Cold Brew,461,1844,23.8
+2025-07-01,Station,Tea,93,297.6,23.8
+2025-07-01,Station,Pastry,317,1204.6,23.8
+2025-07-01,Campus,Espresso,247,741,23.8
+2025-07-01,Campus,Latte,248,1116,23.8
+2025-07-01,Campus,Cold Brew,283,1132,23.8
+2025-07-01,Campus,Tea,51,163.2,23.8
+2025-07-01,Campus,Pastry,175,665,23.8
+2025-08-01,Harbor,Espresso,321,963,21.7
+2025-08-01,Harbor,Latte,400,1800,21.7
+2025-08-01,Harbor,Cold Brew,410,1640,21.7
+2025-08-01,Harbor,Tea,96,307.2,21.7
+2025-08-01,Harbor,Pastry,217,824.6,21.7
+2025-08-01,Uptown,Espresso,298,894,21.7
+2025-08-01,Uptown,Latte,385,1732.5,21.7
+2025-08-01,Uptown,Cold Brew,359,1436,21.7
+2025-08-01,Uptown,Tea,86,275.2,21.7
+2025-08-01,Uptown,Pastry,212,805.6,21.7
+2025-08-01,Station,Espresso,434,1302,21.7
+2025-08-01,Station,Latte,577,2596.5,21.7
+2025-08-01,Station,Cold Brew,465,1860,21.7
+2025-08-01,Station,Tea,121,387.2,21.7
+2025-08-01,Station,Pastry,255,969,21.7
+2025-08-01,Campus,Espresso,219,657,21.7
+2025-08-01,Campus,Latte,298,1341,21.7
+2025-08-01,Campus,Cold Brew,237,948,21.7
+2025-08-01,Campus,Tea,69,220.8,21.7
+2025-08-01,Campus,Pastry,144,547.2,21.7
+2025-09-01,Harbor,Espresso,319,957,17.9
+2025-09-01,Harbor,Latte,413,1858.5,17.9
+2025-09-01,Harbor,Cold Brew,337,1348,17.9
+2025-09-01,Harbor,Tea,126,403.2,17.9
+2025-09-01,Harbor,Pastry,217,824.6,17.9
+2025-09-01,Uptown,Espresso,263,789,17.9
+2025-09-01,Uptown,Latte,370,1665,17.9
+2025-09-01,Uptown,Cold Brew,239,956,17.9
+2025-09-01,Uptown,Tea,92,294.4,17.9
+2025-09-01,Uptown,Pastry,185,703,17.9
+2025-09-01,Station,Espresso,350,1050,17.9
+2025-09-01,Station,Latte,471,2119.5,17.9
+2025-09-01,Station,Cold Brew,392,1568,17.9
+2025-09-01,Station,Tea,141,451.2,17.9
+2025-09-01,Station,Pastry,336,1276.8,17.9
+2025-09-01,Campus,Espresso,227,681,17.9
+2025-09-01,Campus,Latte,297,1336.5,17.9
+2025-09-01,Campus,Cold Brew,211,844,17.9
+2025-09-01,Campus,Tea,87,278.4,17.9
+2025-09-01,Campus,Pastry,157,596.6,17.9
+2025-10-01,Harbor,Espresso,361,1083,11.8
+2025-10-01,Harbor,Latte,439,1975.5,11.8
+2025-10-01,Harbor,Cold Brew,253,1012,11.8
+2025-10-01,Harbor,Tea,179,572.8,11.8
+2025-10-01,Harbor,Pastry,259,984.2,11.8
+2025-10-01,Uptown,Espresso,252,756,11.8
+2025-10-01,Uptown,Latte,322,1449,11.8
+2025-10-01,Uptown,Cold Brew,185,740,11.8
+2025-10-01,Uptown,Tea,123,393.6,11.8
+2025-10-01,Uptown,Pastry,200,760,11.8
+2025-10-01,Station,Espresso,371,1113,11.8
+2025-10-01,Station,Latte,546,2457,11.8
+2025-10-01,Station,Cold Brew,294,1176,11.8
+2025-10-01,Station,Tea,214,684.8,11.8
+2025-10-01,Station,Pastry,276,1048.8,11.8
+2025-10-01,Campus,Espresso,228,684,11.8
+2025-10-01,Campus,Latte,282,1269,11.8
+2025-10-01,Campus,Cold Brew,154,616,11.8
+2025-10-01,Campus,Tea,119,380.8,11.8
+2025-10-01,Campus,Pastry,169,642.2,11.8
+2025-11-01,Harbor,Espresso,342,1026,5.5
+2025-11-01,Harbor,Latte,403,1813.5,5.5
+2025-11-01,Harbor,Cold Brew,165,660,5.5
+2025-11-01,Harbor,Tea,242,774.4,5.5
+2025-11-01,Harbor,Pastry,274,1041.2,5.5
+2025-11-01,Uptown,Espresso,301,903,5.5
+2025-11-01,Uptown,Latte,323,1453.5,5.5
+2025-11-01,Uptown,Cold Brew,129,516,5.5
+2025-11-01,Uptown,Tea,178,569.6,5.5
+2025-11-01,Uptown,Pastry,222,843.6,5.5
+2025-11-01,Station,Espresso,322,966,5.5
+2025-11-01,Station,Latte,495,2227.5,5.5
+2025-11-01,Station,Cold Brew,153,612,5.5
+2025-11-01,Station,Tea,272,870.4,5.5
+2025-11-01,Station,Pastry,270,1026,5.5
+2025-11-01,Campus,Espresso,209,627,5.5
+2025-11-01,Campus,Latte,329,1480.5,5.5
+2025-11-01,Campus,Cold Brew,106,424,5.5
+2025-11-01,Campus,Tea,146,467.2,5.5
+2025-11-01,Campus,Pastry,149,566.2,5.5
+2025-12-01,Harbor,Espresso,331,993,0.6
+2025-12-01,Harbor,Latte,488,2196,0.6
+2025-12-01,Harbor,Cold Brew,72,288,0.6
+2025-12-01,Harbor,Tea,222,710.4,0.6
+2025-12-01,Harbor,Pastry,276,1048.8,0.6
+2025-12-01,Uptown,Espresso,308,924,0.6
+2025-12-01,Uptown,Latte,389,1750.5,0.6
+2025-12-01,Uptown,Cold Brew,60,240,0.6
+2025-12-01,Uptown,Tea,189,604.8,0.6
+2025-12-01,Uptown,Pastry,228,866.4,0.6
+2025-12-01,Station,Espresso,420,1260,0.6
+2025-12-01,Station,Latte,560,2520,0.6
+2025-12-01,Station,Cold Brew,104,416,0.6
+2025-12-01,Station,Tea,254,812.8,0.6
+2025-12-01,Station,Pastry,310,1178,0.6
+2025-12-01,Campus,Espresso,244,732,0.6
+2025-12-01,Campus,Latte,299,1345.5,0.6
+2025-12-01,Campus,Cold Brew,55,220,0.6
+2025-12-01,Campus,Tea,184,588.8,0.6
+2025-12-01,Campus,Pastry,181,687.8,0.6

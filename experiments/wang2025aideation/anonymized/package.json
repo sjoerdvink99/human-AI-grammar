@@ -1,0 +1,14 @@
+{
+  "name": "system-x-prompt-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/steps.js && node --check server/library.js && node --check server/svg.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

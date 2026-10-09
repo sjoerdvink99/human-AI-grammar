@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI-assisted qualitative coding, implemented from design.json",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check server/pipeline.js && node --check server/logic.js && node --check server/model.js && node --check server/store.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

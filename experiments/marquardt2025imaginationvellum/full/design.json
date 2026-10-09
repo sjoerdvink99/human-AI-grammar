@@ -1,0 +1,132 @@
+{
+  "name": "System X",
+  "goal": "Canvas-based visual ideation, including direct image generation, four path stroke modes, prompt stamps and Lenses, iterative sketch refinement, visual recomposition, history replay, and provenance inspection.",
+  "description": "tool is a freeform visual ideation canvas where users arrange sketches, images, and text to guide generative AI through spatial relationships. It supports image generation, semantic interpolation, design variations, visual remixing, and exploration of ideation history. Actors: model_1 = diffusion model; model_2 = large language model; model_3 = vision-language model; tool = spatial prompting and image-processing pipeline.",
+  "processes": [
+    {
+      "name": "Prepare ideation canvas",
+      "description": "The user draws sketches, imports images, and arranges content on the canvas. They add global and local text tags to describe ideas, styles, or constraints that will guide subsequent image generation.",
+      "rawExpression": "(canvas_1: artifact multimodal)\n-> [human compose]\n-> (canvas_2: artifact multimodal)\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*"
+    },
+    {
+      "name": "Generate sketch from selected content",
+      "description": "The user selects a sketch, image, or group of canvas elements and chooses a visual style. model_1 generates a new sketch using the selected content as visual guidance, and the system places it on the canvas.",
+      "rawExpression": "(canvas_3: artifact multimodal)\n-> [human select]\n-> (canvas_3: artifact multimodal) + (source_selection_1: selection spatial)\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (source_selection_1: selection spatial) + (style_choice_1: instruction categorical)\n-> [tool compose]\n-> (generation_request_1: instruction record)\n-> [model_1 generate]~\n-> (generated_sketch_1: artifact visual)\n-> [tool compose]\n-> (sketch_canvas_1: artifact multimodal) + (generated_sketch_1: artifact visual)"
+    },
+    {
+      "name": "Semantic path stroke",
+      "description": "The user draws a freeform path across the canvas near global and local intent tags. The system computes distance-based tag weights and constructs prompts for positions along the path, then model_1 generates a series of sketches blending the nearby concepts.",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (semantic_path_1: instruction spatial)\n-> [tool extract]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (semantic_path_1: instruction spatial) + (tag_weights_1: artifact numeric)*\n-> [tool compose]\n-> (canvas_3: artifact multimodal) + (semantic_path_1: instruction spatial) + (stroke_prompts_1: instruction language)*\n-> [model_1 generate]~\n-> (canvas_3: artifact multimodal) + (semantic_path_1: instruction spatial) + (semantic_sketches_1: artifact visual)*\n-> [tool compose]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "Transformation path stroke",
+      "description": "The user selects an existing image or sketch and draws a path across the canvas. The system constructs spatially weighted requests using nearby intent tags, and model_1 transforms the source into multiple sketches while using Scribble/Sketch ControlNet to preserve source details.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (transform_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (transform_selection_1: selection spatial) + (transform_path_1: instruction spatial)\n-> [tool compose]\n-> (semantic_canvas_1: artifact multimodal) + (transform_path_1: instruction spatial) + (transform_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (transform_path_1: instruction spatial) + (transformed_sketches_1: artifact visual)*\n-> [tool compose]\n-> (transformed_canvas_1: artifact multimodal) + (transformed_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "Variation path stroke",
+      "description": "The user selects a design and draws a stroke near or away from it. The system maps distance to the choice and weight of ControlNet and the guidance scale, so model_1 creates subtle variations near the source and increasingly divergent designs farther away.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (variation_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (variation_selection_1: selection spatial) + (variation_path_1: instruction spatial)\n-> [tool translate]\n-> (semantic_canvas_1: artifact multimodal) + (variation_path_1: instruction spatial) + (variation_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (variation_path_1: instruction spatial) + (variation_sketches_1: artifact visual)*\n-> [tool compose]\n-> (variation_canvas_1: artifact multimodal) + (variation_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "Style path stroke",
+      "description": "The user selects an image or sketch and draws a stroke at varying distances from it. The system maps distance into low-, medium-, or high-fidelity reference styles, and model_1 generates styled versions along the path.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (style_selection_1: selection spatial)\n-> [human specify]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (style_selection_1: selection spatial) + (style_path_1: instruction spatial)\n-> [tool translate]\n-> (semantic_canvas_1: artifact multimodal) + (style_path_1: instruction spatial) + (style_requests_1: instruction record)*\n-> [model_1 modify]~\n-> (semantic_canvas_1: artifact multimodal) + (style_path_1: instruction spatial) + (style_sketches_1: artifact visual)*\n-> [tool compose]\n-> (style_canvas_1: artifact multimodal) + (style_sketches_1: artifact visual)*"
+    },
+    {
+      "name": "prompt stamp",
+      "description": "The user places a prompt stamp at a chosen canvas location. The system constructs a prompt using global tags and proximity-weighted local tags, then model_1 generates one image at that location.",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human specify]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (stamp_position_1: instruction spatial)\n-> [tool compose]\n-> (canvas_3: artifact multimodal) + (stamp_position_1: instruction spatial) + (stamp_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (canvas_3: artifact multimodal) + (stamp_position_1: instruction spatial) + (stamp_image_1: artifact visual)\n-> [tool compose]\n-> (stamp_canvas_1: artifact multimodal) + (stamp_image_1: artifact visual)"
+    },
+    {
+      "name": "remix lens",
+      "description": "The user applies a remix lens over existing canvas content. The system constructs a generation request from the underlying content and nearby intent tags, and model_1 remixes that content while retaining its spatial context.",
+      "rawExpression": "(canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [human select]\n-> (canvas_3: artifact multimodal) + (global_tags_1: instruction language)* + (local_tags_1: instruction language)* + (lens_region_1: selection spatial)\n-> [tool compose]\n-> (lens_request_1: instruction record)\n-> [model_1 modify]~\n-> (lens_image_1: artifact visual)\n-> [tool compose]\n-> (lens_canvas_1: artifact multimodal) + (lens_image_1: artifact visual)"
+    },
+    {
+      "name": "Recompose and remix generated content",
+      "description": "After generating visual alternatives, the user selects interesting image regions, crops and layers them, and adds drawn details to form a new composition. The system uses this composition to guide model_1 in creating another design sketch.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)*\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (semantic_sketches_1: artifact visual)* + (source_parts_1: selection spatial)*\n-> [human compose]\n-> (composite_1: artifact visual)\n-> [tool compose]\n-> (composite_1: artifact visual) + (remix_request_1: instruction record)\n-> [model_1 modify]~\n-> (remixed_sketch_1: artifact visual)\n-> [tool compose]\n-> (remixed_canvas_1: artifact multimodal) + (remixed_sketch_1: artifact visual)"
+    },
+    {
+      "name": "Iterative sketch refinement",
+      "description": "After obtaining a generated sketch, the user draws changes directly over it and asks the diffusion model to produce a revised sketch. The user can repeat this back-and-forth refinement until satisfied with the design.",
+      "rawExpression": "(generated_sketch_1: artifact visual)\n-> [human modify]\n-> (generated_sketch_2: artifact visual)\n-> [tool compose]\n-> (redraw_request_1: instruction record)\n-> [model_1 modify]~\n-> (generated_sketch_1: artifact visual)"
+    },
+    {
+      "name": "history replay and branching",
+      "description": "When the user opens history replay, the system reconstructs the sequence of recorded canvas changes as a visual timeline. The user selects an earlier moment, and the system creates a new canvas page containing the elements present at that moment so exploration can continue from there.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal)\n-> [tool extract]\n-> (semantic_canvas_1: artifact multimodal) + (history_data_1: artifact record)\n-> [tool translate]\n-> (history_data_1: artifact record) + (timeline_1: artifact visual)\n-> [human select]\n-> (history_data_1: artifact record) + (moment_1: selection numeric)\n-> [tool compose]\n-> (branch_canvas_1: artifact multimodal)"
+    },
+    {
+      "name": "Provenance inspection",
+      "description": "When the user hovers over an existing canvas item, the system retrieves the sketches, generated images, compositions, and intent tags that contributed to it. It overlays their relationships as a color-coded provenance tree and fades unrelated content.",
+      "rawExpression": "(semantic_canvas_1: artifact multimodal)\n-> [human select]\n-> (semantic_canvas_1: artifact multimodal) + (focused_item_1: selection spatial)\n-> [tool extract]\n-> (semantic_canvas_1: artifact multimodal) + (focused_item_1: selection spatial) + (provenance_links_1: artifact graph)\n-> [tool translate]\n-> (provenance_view_1: artifact visual)"
+    },
+    {
+      "name": "Backend text prompt augmentation",
+      "description": "When the backend performs text analysis and prompt augmentation, the model_2 language model elaborates textual intent into augmented prompt content. The paper does not specify which interactions require this computation.",
+      "rawExpression": "(global_tags_1: instruction language)* + (local_tags_1: instruction language)*\n-> [model_2 expand]~\n-> (augmented_prompt_1: instruction language)"
+    },
+    {
+      "name": "Backend image and sketch analysis",
+      "description": "When the backend processes visual input, the model_3 vision-language model analyzes image or sketch content and can recognize handwriting. The paper does not specify precisely how these analysis results feed into individual generation modes.",
+      "rawExpression": "(generated_sketch_1: artifact visual)\n-> [model_3 extract]\n-> (sketch_analysis_1: artifact language)"
+    }
+  ],
+  "representations": {
+    "canvas": "the freeform canvas of sketches, images and text",
+    "global_tags": "text tags describing ideas or styles for the whole canvas",
+    "local_tags": "text tags placed on the canvas that influence nearby content",
+    "source_selection": "the canvas content selected as visual guidance",
+    "style_choice": "the visual style chosen for generation",
+    "generation_request": "a generation request built from the selection and style",
+    "generated_sketch": "a new sketch generated from the selected content",
+    "sketch_canvas": "the canvas with the generated sketch placed on it",
+    "semantic_path": "a freeform path drawn across the canvas among tags",
+    "tag_weights": "distance-based weights of nearby tags at each path position",
+    "stroke_prompts": "prompts blending nearby tags for each position along the path",
+    "semantic_sketches": "sketches generated along the path blending nearby concepts",
+    "semantic_canvas": "the canvas with the path-generated sketches placed on it",
+    "transform_selection": "the image or sketch chosen to transform",
+    "transform_path": "the path drawn to transform the selected source",
+    "transform_requests": "spatially weighted generation requests along the path",
+    "transformed_sketches": "transformed versions of the source along the path",
+    "transformed_canvas": "the canvas with the transformed sketches placed on it",
+    "variation_selection": "the design chosen to vary",
+    "variation_path": "a path whose distance from the design controls divergence",
+    "variation_requests": "generation requests with distance-mapped structure guidance and strength",
+    "variation_sketches": "variations growing more divergent along the path",
+    "variation_canvas": "the canvas with the variations placed on it",
+    "style_selection": "the image or sketch chosen as style reference",
+    "style_path": "a path whose distance from the reference controls style fidelity",
+    "style_requests": "generation requests with distance-mapped style fidelity",
+    "style_sketches": "styled versions generated along the path",
+    "style_canvas": "the canvas with the styled versions placed on it",
+    "stamp_position": "the canvas location where the user places a stamp",
+    "stamp_prompt": "a prompt from global tags and proximity-weighted local tags",
+    "stamp_image": "an image generated at the stamp location",
+    "stamp_canvas": "the canvas with the stamp image placed on it",
+    "lens_region": "the canvas region covered by a lens",
+    "lens_request": "a generation request from the covered content and nearby tags",
+    "lens_image": "a remix of the covered content",
+    "lens_canvas": "the canvas with the remixed image placed on it",
+    "source_parts": "image regions the user selects to recombine",
+    "composite": "a collage of cropped regions with drawn details",
+    "remix_request": "a generation request guided by the collage",
+    "remixed_sketch": "a new sketch generated from the collage",
+    "remixed_canvas": "the canvas with the new sketch placed on it",
+    "redraw_request": "a generation request from the user's drawn-over sketch",
+    "history_data": "the recorded sequence of canvas changes",
+    "timeline": "a visual timeline of the canvas history",
+    "moment": "the earlier point in history the user selects",
+    "branch_canvas": "a new canvas page with elements from the chosen moment",
+    "focused_item": "the canvas item the user hovers over",
+    "provenance_links": "the items and tags that contributed to the hovered item",
+    "provenance_view": "a color-coded tree overlay of contributing items",
+    "augmented_prompt": "an elaborated version of the textual intent",
+    "sketch_analysis": "a text description of a sketch or image, including handwriting"
+  },
+  "references": [],
+  "images": []
+}

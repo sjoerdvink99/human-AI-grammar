@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual prompt-chain authoring and debugging tool (from design.json)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "check": "node --check server.mjs && node --check server/engine.mjs && node --check public/app.js",
+    "examples": "node scripts/build-examples.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

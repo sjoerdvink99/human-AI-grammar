@@ -1,0 +1,7 @@
+# Deep, clean sub bass: pure low sine with a hint of triangle, punchy and round
+patch "Sub Bass"
+osc1 wave=sine octave=-1 level=0.9
+osc2 wave=triangle octave=-1 level=0.25
+filter type=lowpass cutoff=400 resonance=0.05 envamount=0.1 keytrack=0.2
+amp attack=0.005 decay=0.4 sustain=0.9 release=0.15
+note pitch=36 length=1

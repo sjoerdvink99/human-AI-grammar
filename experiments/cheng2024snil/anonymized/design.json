@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: selection categorical)\n-> [tool_1 execute]\n-> (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)*\n-> [human specify]\n-> (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r6_1: instruction language)\n-> [model_1 extract]\n-> (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r6_1: instruction language) + (r7_1: artifact record)\n-> [tool_2 decompose]\n-> (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r6_1: instruction language) + (r7_1: artifact record) + (r8_1: artifact record)*\n-> [model_2 assign]\n-> (r2_1: artifact tabular) + (r3_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r7_1: artifact record) + (r8_1: artifact record)* + (r9_1: label categorical) + (r10_1: label categorical)\n-> [tool_4 extract]\n-> (r11_1: artifact tabular) + (r12_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r7_1: artifact record) + (r9_1: label categorical) + (r10_1: label categorical)\n-> [tool_3 extract]\n-> (r11_1: artifact tabular) + (r12_1: artifact tabular) + (r4_1: artifact record) + (r5_1: artifact visual)* + (r7_1: artifact record) + (r9_1: label categorical) + (r10_1: label categorical) + (r13_1: artifact record)*\n-> [tool_4 match]\n-> (r11_1: artifact tabular) + (r12_1: artifact tabular) + (r4_1: artifact record) + (r14_1: artifact visual)* + (r7_1: artifact record) + (r9_1: label categorical) + (r10_1: label categorical)\n-> [tool_4 select]\n-> (r11_1: artifact tabular) + (r12_1: artifact tabular) + (r4_1: artifact record) + (r14_1: artifact visual)* + (r7_1: artifact record) + (r9_1: label categorical) + (r10_1: label categorical) + (r15_1: artifact record)\n-> [tool_4 compose]\n-> (r11_1: artifact tabular) + (r14_1: artifact visual)* + (r16_1: artifact record)* + (r17_1: artifact tabular)*\n-> [model_3 generate]~\n-> (r11_1: artifact tabular) + (r14_1: artifact visual)* + (r17_1: artifact tabular)* + (r18_1: artifact language)* + (r19_1: artifact language)*\n-> [tool_5 extract]\n-> (r11_1: artifact tabular) + (r14_1: artifact visual)* + (r17_1: artifact tabular)* + (r18_1: artifact language)* + (r19_1: artifact language)* + (r20_1: artifact record)*\n-> [tool_5 execute]\n-> (r14_1: artifact visual)* + (r17_1: artifact tabular)* + (r18_1: artifact language)* + (r19_1: artifact language)* + (r20_1: artifact record)* + (r21_1: artifact tabular)*\n-> [tool_5 translate]\n-> (r14_1: artifact visual)* + (r17_1: artifact tabular)* + (r18_1: artifact language)* + (r19_1: artifact language)* + (r20_1: artifact record)* + (r21_1: artifact tabular)* + (r22_1: artifact visual)*\n-> [model_3 generate]~\n-> (r14_1: artifact visual)* + (r17_1: artifact tabular)* + (r18_1: artifact language)* + (r19_1: artifact language)* + (r20_1: artifact record)* + (r21_1: artifact tabular)* + (r22_1: artifact visual)* + (r23_1: artifact language)*\n-> [tool_5 compose]\n-> (r24_1: artifact multimodal) + (r25_1: artifact record)* + (r18_1: artifact language)* + (r20_1: artifact record)* + (r21_1: artifact tabular)* + (r22_1: artifact visual)* + (r23_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r24_1: artifact multimodal) + (r3_1: artifact tabular)\n-> [tool_5 translate]\n-> (r24_1: artifact multimodal) + (r3_1: artifact tabular) + (r26_1: artifact visual)\n-> [human select]\n-> (r24_1: artifact multimodal) + (r3_1: artifact tabular) + (r26_1: artifact visual) + (r27_1: selection categorical)\n-> [tool_5 extract]\n-> (r26_1: artifact visual) + (r28_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r24_1: artifact multimodal) + (r25_1: artifact record)*\n-> [human modify]\n-> (r24_1: artifact multimodal) + (r25_2: artifact record)*\n-> [tool_5 compose]\n-> (r29_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r24_1: artifact multimodal) + (r18_1: artifact language)* + (r17_1: artifact tabular)* + (r11_1: artifact tabular)\n-> [human modify]\n-> (r24_1: artifact multimodal) + (r18_2: artifact language)* + (r17_1: artifact tabular)* + (r11_1: artifact tabular)\n-> [tool_5 extract]\n-> (r24_1: artifact multimodal) + (r18_2: artifact language)* + (r17_1: artifact tabular)* + (r11_1: artifact tabular) + (r30_1: artifact record)*\n-> [tool_5 execute]\n-> (r24_1: artifact multimodal) + (r18_2: artifact language)* + (r17_1: artifact tabular)* + (r30_1: artifact record)* + (r31_1: artifact tabular)*\n-> [tool_5 translate]\n-> (r24_1: artifact multimodal) + (r18_2: artifact language)* + (r31_1: artifact tabular)* + (r32_1: artifact visual)*\n-> [model_3 generate]~\n-> (r24_1: artifact multimodal) + (r18_2: artifact language)* + (r32_1: artifact visual)* + (r33_1: artifact language)*\n-> [tool_5 compose]\n-> (r34_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r24_1: artifact multimodal) + (r20_1: artifact record)* + (r22_1: artifact visual)* + (r11_1: artifact tabular)\n-> [human modify]\n-> (r24_1: artifact multimodal) + (r11_1: artifact tabular) + (r20_2: artifact record)* + (r35_1: instruction record)\n-> [tool_5 execute]\n-> (r24_1: artifact multimodal) + (r20_2: artifact record)* + (r35_1: instruction record) + (r36_1: artifact tabular)*\n-> [tool_5 translate]\n-> (r24_1: artifact multimodal) + (r36_1: artifact tabular)* + (r35_1: instruction record) + (r37_1: artifact visual)*\n-> [tool_5 compose]\n-> (r38_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

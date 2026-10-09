@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
+await page.goto(process.env.URL ?? "http://localhost:8787");
+await page.click("text=Load demo set");
+await page.click("text=Train & detect");
+await page.waitForSelector(".model-card", { timeout: 60000 });
+console.log(await page.textContent(".model-card"), await page.locator("table.regions tbody tr").count());
+await page.screenshot({ path: "screenshots/process1.png" });
+await browser.close();

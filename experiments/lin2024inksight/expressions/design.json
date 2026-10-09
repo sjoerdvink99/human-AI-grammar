@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chart_1: artifact visual) + (chart_spec_1: artifact record)\n-> [human select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial)\n-> [tool_1 assign]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (sketch_type_1: label categorical)\n-> [tool_1 select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (sketch_type_1: label categorical) + (data_subset_1: selection tabular)\n-> [tool_2 select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (data_subset_1: selection tabular) + (fact_types_1: selection categorical)*\n-> [tool_2 extract]\n-> (sketch_1: selection spatial) + (data_facts_1: artifact record)*\n-> [tool_3 translate]\n-> (sketch_1: selection spatial) + (draft_texts_1: artifact language)*\n-> [model modify]~\n-> (sketch_1: selection spatial) + (documentation_1: artifact language)\n-> [tool_4 compose]\n-> (documentation_1: artifact language) + (sketches_1: selection spatial)* + (documentation_cards_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(chart_spec_1: artifact record) + (sketch_1: selection spatial) + (data_subset_1: selection tabular)\n-> [tool_2 expand]\n-> (comparison_options_1: artifact record)*\n-> [tool_2 extract]\n-> (comparison_facts_1: artifact record)*\n-> [tool_3 translate]\n-> (comparison_drafts_1: artifact language)*\n-> [model modify]~\n-> (comparison_texts_1: artifact language)*\n-> [tool_4 compose]\n-> (comparison_cards_1: artifact record)*\n-> [human select]\n-> (comparison_cards_1: artifact record)* + (unwanted_comparisons_1: selection record)*\n-> [human modify]\n-> (comparison_cards_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(documentation_1: artifact language)\n-> [human modify]\n-> (documentation_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(documentation_cards_1: artifact record)*\n-> [human select]\n-> (documentation_cards_1: artifact record)* + (selected_cards_1: selection record)*\n-> [human compose]\n-> (documentation_hierarchy_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(documentation_hierarchy_1: artifact graph)\n-> [human modify]\n-> (documentation_hierarchy_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(documentation_cards_1: artifact record)* + (sketches_1: selection spatial)*\n-> [human select]\n-> (documentation_cards_1: artifact record)* + (sketches_1: selection spatial)* + (selected_card_1: selection record)\n-> [human modify]\n-> (documentation_cards_2: artifact record)* + (sketches_2: selection spatial)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

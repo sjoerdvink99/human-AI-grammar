@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "The interactive workflow from importing a 3D mesh through segmentation, functionality verification, selective stylization, and visual review. Physical fabrication is a downstream activity rather than an operation implemented by the plugin.",
+  "description": "A tool_3 plugin that automatically segments 3D meshes and identifies functional and aesthetic regions, allowing users to personalize their models with text-guided neural stylization while preserving functional geometry. Actors: tool_1 = 3D mesh processing library; tool_2 = tool_3 plugin implementing spectral mesh segmentation and similarity-based functionality classification; tool_3 = 3D modeling and rendering software; model = CLIP-guided neural mesh stylization method.",
+  "processes": [
+    {
+      "name": "Function-preserving mesh stylization",
+      "description": "After the user loads an OBJ design and starts processing, tool_2 standardizes its resolution, estimates the number of segments, partitions the mesh, and classifies its segments using topological similarity and functional relationships. The user reviews and can correct the classifications, enters a natural-language style prompt, and model modifies the aesthetic regions while preserving functional geometry; tool_3 displays the stylized result alongside the original for review.",
+      "rawExpression": "(mesh_1: artifact spatial) + (labeled_examples_1: artifact record)*\n-> [tool_1 modify]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)*\n-> [tool_2 extract]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric)\n-> [tool_2 decompose]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)*\n-> [tool_2 match]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (matches_1: artifact record)*\n-> [tool_2 assign]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (functionality_labels_1: label categorical)*\n-> [human modify]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (functionality_labels_2: label categorical)*\n-> [human specify]\n-> (mesh_2: artifact spatial) + (segments_1: artifact spatial)* + (functionality_labels_2: label categorical)* + (style_prompt_1: instruction language)\n-> [model modify]~\n-> (mesh_2: artifact spatial) + (mesh_3: artifact spatial)\n-> [tool_3 translate]\n-> (mesh_2: artifact spatial) + (mesh_3: artifact spatial) + (comparison_1: artifact visual)"
+    },
+    {
+      "name": "Adjust segmentation granularity",
+      "description": "When the automatically produced segments are too coarse or too fine, the user changes the number of segments in the interface and requests re-segmentation. tool_2 partitions the same mesh again and recomputes its functionality classifications.",
+      "rawExpression": "(mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)*\n-> [human modify]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_2: instruction numeric)\n-> [tool_2 decompose]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_2: instruction numeric) + (segments_2: artifact spatial)*\n-> [tool_2 match]\n-> (mesh_2: artifact spatial) + (segment_count_2: instruction numeric) + (segments_2: artifact spatial)* + (matches_2: artifact record)*\n-> [tool_2 assign]\n-> (mesh_2: artifact spatial) + (segments_2: artifact spatial)* + (resegmented_labels_1: label categorical)*"
+    }
+  ],
+  "representations": {
+    "mesh": "the 3D model mesh the user loads",
+    "labeled_examples": "reference meshes with segments labeled functional or aesthetic",
+    "segment_count": "the number of parts to split the mesh into",
+    "segments": "the parts of the mesh after segmentation",
+    "matches": "similar segments found in the labeled examples",
+    "functionality_labels": "a functional or aesthetic label for each segment",
+    "style_prompt": "a text description of the desired look",
+    "comparison": "the stylized model shown beside the original",
+    "resegmented_labels": "labels for the segments after re-segmentation"
+  },
+  "references": [],
+  "images": []
+}

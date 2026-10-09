@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [model train]\n-> (r2_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric)\n-> [human specify]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r5_1: instruction categorical)\n-> [tool_1 translate]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r6_1: artifact visual)\n-> [tool_2 modify]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r7_1: artifact visual)\n-> [tool_2 extract]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r8_1: artifact spatial)* + (r9_1: artifact numeric)*\n-> [tool_2 compose]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r10_1: artifact spatial)* + (r9_1: artifact numeric)*\n-> [model match]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r10_1: artifact spatial)* + (r9_1: artifact numeric)* + (r11_1: artifact numeric)*\n-> [tool_2 select]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r10_1: artifact spatial)* + (r12_1: artifact numeric)*\n-> [tool_2 modify]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r13_1: artifact visual)*\n-> [tool_3 execute]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric) + (r13_1: artifact visual)* + (r14_1: artifact visual)\n-> [human modify]\n-> (r3_1: artifact visual) + (r4_1: artifact visual) + (r2_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact visual)*\n-> [human select]\n-> (r13_1: artifact visual)* + (r15_1: selection categorical)\n-> [tool_2 select]\n-> (r16_1: artifact visual)\n-> [tool_3 execute]\n-> (r14_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact visual)*\n-> [human select]\n-> (r13_1: artifact visual)* + (r17_1: selection record)\n-> [tool_2 decompose]\n-> (r18_1: artifact visual)* + (r17_1: selection record)\n-> [tool_2 select]\n-> (r19_1: artifact visual)\n-> [tool_3 execute]\n-> (r14_3: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,1486 @@
+{
+ "genes": [
+  "BRCA1",
+  "BRCA2",
+  "PALB2",
+  "RAD51",
+  "RAD51C",
+  "RAD51D",
+  "BARD1",
+  "BRIP1",
+  "RAD52",
+  "XRCC2",
+  "XRCC3",
+  "PARP1",
+  "PARP2",
+  "XRCC1",
+  "POLB",
+  "LIG3",
+  "APEX1",
+  "OGG1",
+  "MUTYH",
+  "UNG",
+  "MLH1",
+  "MSH2",
+  "MSH6",
+  "PMS2",
+  "MSH3",
+  "EXO1",
+  "XRCC5",
+  "XRCC6",
+  "PRKDC",
+  "LIG4",
+  "DCLRE1C",
+  "NHEJ1",
+  "ATM",
+  "ATR",
+  "CHEK1",
+  "CHEK2",
+  "WEE1",
+  "TP53",
+  "MDM2",
+  "CDKN1A",
+  "CDK1",
+  "CDK2",
+  "CDK4",
+  "CDK6",
+  "CCND1",
+  "CCNE1",
+  "RB1",
+  "E2F1",
+  "PLK1",
+  "AURKA",
+  "KRAS",
+  "NRAS",
+  "HRAS",
+  "BRAF",
+  "RAF1",
+  "MAP2K1",
+  "MAPK1",
+  "NF1",
+  "EGFR",
+  "SOS1",
+  "PIK3CA",
+  "PTEN",
+  "AKT1",
+  "MTOR",
+  "TSC1",
+  "TSC2",
+  "PIK3R1",
+  "STK11",
+  "ARID1A",
+  "ARID1B",
+  "SMARCA4",
+  "SMARCA2",
+  "SMARCB1",
+  "EZH2",
+  "KMT2D",
+  "KDM6A",
+  "FANCA",
+  "FANCD2",
+  "FANCC",
+  "FANCG",
+  "FANCM",
+  "BCL2",
+  "BCL2L1",
+  "MCL1",
+  "BAX",
+  "BAK1",
+  "CASP3",
+  "XIAP",
+  "IDH1",
+  "IDH2",
+  "MTAP",
+  "PRMT5",
+  "SDHB",
+  "FH",
+  "VHL",
+  "HIF1A",
+  "CUL3",
+  "KEAP1",
+  "NFE2L2"
+ ],
+ "diseases": [
+  "Breast cancer",
+  "Colorectal cancer",
+  "Endometrial cancer",
+  "Glioblastoma",
+  "Lung cancer",
+  "Melanoma",
+  "Ovarian cancer",
+  "Pancreatic cancer",
+  "Prostate cancer"
+ ],
+ "geneDiseases": {
+  "BRCA1": [
+   "Breast cancer",
+   "Melanoma",
+   "Ovarian cancer",
+   "Pancreatic cancer"
+  ],
+  "BRCA2": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "PALB2": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer"
+  ],
+  "RAD51": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Prostate cancer"
+  ],
+  "RAD51C": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "RAD51D": [
+   "Ovarian cancer",
+   "Prostate cancer"
+  ],
+  "BARD1": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "BRIP1": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "RAD52": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "XRCC2": [
+   "Breast cancer",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "XRCC3": [
+   "Melanoma",
+   "Ovarian cancer",
+   "Pancreatic cancer",
+   "Prostate cancer"
+  ],
+  "PARP1": [
+   "Breast cancer",
+   "Colorectal cancer"
+  ],
+  "PARP2": [
+   "Colorectal cancer",
+   "Ovarian cancer"
+  ],
+  "XRCC1": [
+   "Breast cancer",
+   "Melanoma"
+  ],
+  "POLB": [
+   "Breast cancer",
+   "Colorectal cancer"
+  ],
+  "LIG3": [
+   "Breast cancer",
+   "Ovarian cancer"
+  ],
+  "APEX1": [
+   "Breast cancer",
+   "Ovarian cancer"
+  ],
+  "OGG1": [
+   "Breast cancer",
+   "Colorectal cancer"
+  ],
+  "MUTYH": [
+   "Colorectal cancer",
+   "Ovarian cancer"
+  ],
+  "UNG": [
+   "Breast cancer",
+   "Colorectal cancer",
+   "Ovarian cancer"
+  ],
+  "MLH1": [
+   "Colorectal cancer",
+   "Endometrial cancer"
+  ],
+  "MSH2": [
+   "Endometrial cancer"
+  ],
+  "MSH6": [
+   "Colorectal cancer",
+   "Endometrial cancer"
+  ],
+  "PMS2": [
+   "Colorectal cancer"
+  ],
+  "MSH3": [
+   "Breast cancer",
+   "Endometrial cancer"
+  ],
+  "EXO1": [
+   "Endometrial cancer",
+   "Glioblastoma"
+  ],
+  "XRCC5": [
+   "Breast cancer",
+   "Lung cancer"
+  ],
+  "XRCC6": [
+   "Breast cancer",
+   "Lung cancer"
+  ],
+  "PRKDC": [
+   "Breast cancer",
+   "Lung cancer"
+  ],
+  "LIG4": [
+   "Lung cancer"
+  ],
+  "DCLRE1C": [
+   "Breast cancer",
+   "Lung cancer"
+  ],
+  "NHEJ1": [
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "ATM": [
+   "Breast cancer",
+   "Colorectal cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "ATR": [
+   "Breast cancer",
+   "Ovarian cancer"
+  ],
+  "CHEK1": [
+   "Ovarian cancer"
+  ],
+  "CHEK2": [
+   "Breast cancer",
+   "Colorectal cancer",
+   "Ovarian cancer"
+  ],
+  "WEE1": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "TP53": [
+   "Breast cancer",
+   "Ovarian cancer"
+  ],
+  "MDM2": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "CDKN1A": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "CDK1": [
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "CDK2": [
+   "Breast cancer",
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "CDK4": [
+   "Breast cancer",
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "CDK6": [
+   "Lung cancer"
+  ],
+  "CCND1": [
+   "Breast cancer"
+  ],
+  "CCNE1": [
+   "Breast cancer",
+   "Lung cancer"
+  ],
+  "RB1": [
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "E2F1": [
+   "Breast cancer",
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "PLK1": [
+   "Breast cancer",
+   "Glioblastoma"
+  ],
+  "AURKA": [
+   "Breast cancer",
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "KRAS": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "NRAS": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "HRAS": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "BRAF": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "RAF1": [
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "MAP2K1": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Pancreatic cancer"
+  ],
+  "MAPK1": [
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "NF1": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "EGFR": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "SOS1": [
+   "Colorectal cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Pancreatic cancer"
+  ],
+  "PIK3CA": [
+   "Breast cancer",
+   "Endometrial cancer",
+   "Glioblastoma"
+  ],
+  "PTEN": [
+   "Endometrial cancer",
+   "Glioblastoma",
+   "Lung cancer"
+  ],
+  "AKT1": [
+   "Breast cancer",
+   "Endometrial cancer",
+   "Lung cancer"
+  ],
+  "MTOR": [
+   "Endometrial cancer",
+   "Glioblastoma"
+  ],
+  "TSC1": [
+   "Breast cancer"
+  ],
+  "TSC2": [
+   "Endometrial cancer"
+  ],
+  "PIK3R1": [
+   "Breast cancer",
+   "Endometrial cancer",
+   "Lung cancer"
+  ],
+  "STK11": [
+   "Breast cancer",
+   "Endometrial cancer",
+   "Lung cancer"
+  ],
+  "ARID1A": [
+   "Endometrial cancer",
+   "Ovarian cancer"
+  ],
+  "ARID1B": [
+   "Lung cancer"
+  ],
+  "SMARCA4": [
+   "Endometrial cancer",
+   "Ovarian cancer"
+  ],
+  "SMARCA2": [
+   "Endometrial cancer",
+   "Ovarian cancer"
+  ],
+  "SMARCB1": [
+   "Endometrial cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "EZH2": [
+   "Endometrial cancer",
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "KMT2D": [
+   "Endometrial cancer",
+   "Lung cancer",
+   "Melanoma",
+   "Ovarian cancer"
+  ],
+  "KDM6A": [
+   "Lung cancer",
+   "Ovarian cancer"
+  ],
+  "FANCA": [
+   "Ovarian cancer",
+   "Pancreatic cancer"
+  ],
+  "FANCD2": [
+   "Breast cancer",
+   "Ovarian cancer"
+  ],
+  "FANCC": [
+   "Ovarian cancer"
+  ],
+  "FANCG": [
+   "Breast cancer"
+  ],
+  "FANCM": [
+   "Breast cancer"
+  ],
+  "BCL2": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "BCL2L1": [
+   "Endometrial cancer",
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "MCL1": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "BAX": [
+   "Colorectal cancer",
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "BAK1": [
+   "Glioblastoma"
+  ],
+  "CASP3": [
+   "Glioblastoma",
+   "Melanoma"
+  ],
+  "XIAP": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "IDH1": [
+   "Lung cancer"
+  ],
+  "IDH2": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Pancreatic cancer"
+  ],
+  "MTAP": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Pancreatic cancer"
+  ],
+  "PRMT5": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Pancreatic cancer"
+  ],
+  "SDHB": [
+   "Glioblastoma",
+   "Pancreatic cancer"
+  ],
+  "FH": [
+   "Pancreatic cancer"
+  ],
+  "VHL": [
+   "Glioblastoma",
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "HIF1A": [
+   "Melanoma"
+  ],
+  "CUL3": [
+   "Lung cancer",
+   "Melanoma"
+  ],
+  "KEAP1": [
+   "Lung cancer"
+  ],
+  "NFE2L2": [
+   "Lung cancer",
+   "Melanoma"
+  ]
+ },
+ "pairs": [
+  {
+   "a": "BRCA1",
+   "b": "PARP1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA2",
+   "b": "PARP1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PALB2",
+   "b": "PARP1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "ARID1B",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "SMARCA2",
+   "b": "SMARCA4",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "MTAP",
+   "b": "PRMT5",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "BCL2L1",
+   "b": "MCL1",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "TP53",
+   "b": "WEE1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "ATR",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CDK4",
+   "b": "KRAS",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "MSH2",
+   "b": "POLB",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "ATR",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK1",
+   "b": "PTEN",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "CDK6",
+   "b": "VHL",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "EZH2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "AURKA",
+   "b": "RB1",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "CCNE1",
+   "b": "PLK1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "PARP2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "LIG3",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "OGG1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "MUTYH",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "BRCA2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA2",
+   "b": "MUTYH",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA2",
+   "b": "UNG",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PALB2",
+   "b": "PARP2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "PALB2",
+   "b": "POLB",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "LIG3",
+   "b": "PALB2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "PALB2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "OGG1",
+   "b": "PALB2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PARP1",
+   "b": "RAD51",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "RAD51",
+   "b": "XRCC1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "POLB",
+   "b": "RAD51",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "LIG3",
+   "b": "RAD51",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "RAD51",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "OGG1",
+   "b": "RAD51",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "MUTYH",
+   "b": "RAD51",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "RAD51",
+   "b": "UNG",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "PARP1",
+   "b": "RAD51C",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "LIG3",
+   "b": "RAD51C",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "PARP2",
+   "b": "RAD51D",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "RAD51D",
+   "b": "XRCC1",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "POLB",
+   "b": "RAD51D",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "RAD51D",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "PARP2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "LIG3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "OGG1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "MUTYH",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "UNG",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "PARP1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "PARP2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "LIG3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "OGG1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "MUTYH",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "UNG",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MUTYH",
+   "b": "RAD52",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "PARP1",
+   "b": "XRCC2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "LIG3",
+   "b": "XRCC2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MUTYH",
+   "b": "XRCC2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "UNG",
+   "b": "XRCC2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "PARP1",
+   "b": "XRCC3",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PARP2",
+   "b": "XRCC3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "XRCC3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "UNG",
+   "b": "XRCC3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "XRCC5",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "PRKDC",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "RAD51",
+   "b": "XRCC6",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRIP1",
+   "b": "XRCC5",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PRKDC",
+   "b": "RAD52",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "DCLRE1C",
+   "b": "XRCC3",
+   "disease": "Prostate cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "FANCA",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "FANCA",
+   "b": "OGG1",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "FANCD2",
+   "b": "LIG3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "FANCD2",
+   "b": "UNG",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "FANCC",
+   "b": "PARP2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "FANCC",
+   "b": "XRCC1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "FANCC",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "FANCC",
+   "b": "UNG",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "FANCG",
+   "b": "XRCC1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "FANCG",
+   "b": "OGG1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "MLH1",
+   "b": "PARP1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "MSH2",
+   "b": "MUTYH",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "MSH2",
+   "b": "UNG",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "MSH6",
+   "b": "OGG1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "PMS2",
+   "b": "XRCC1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "MSH3",
+   "b": "PARP2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "EXO1",
+   "b": "PARP2",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "EXO1",
+   "b": "POLB",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "WEE1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "CHEK2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "TP53",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "CHEK1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK1",
+   "b": "WEE1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK1",
+   "b": "MDM2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CDKN1A",
+   "b": "CHEK1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK1",
+   "b": "CHEK2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK1",
+   "b": "TP53",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MDM2",
+   "b": "TP53",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CDKN1A",
+   "b": "TP53",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "BRCA1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "MDM2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "BRCA2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "BRCA2",
+   "b": "CHEK1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA2",
+   "b": "WEE1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "PALB2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CDKN1A",
+   "b": "PALB2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "RAD51C",
+   "b": "WEE1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "RAD51C",
+   "b": "TP53",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "RAD51D",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CHEK2",
+   "b": "RAD51D",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "XRCC2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "WEE1",
+   "b": "XRCC2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MDM2",
+   "b": "XRCC2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MDM2",
+   "b": "XRCC3",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "CDK1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "CDK2",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "PLK1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "CCND1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CCND1",
+   "b": "CHEK1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CCNE1",
+   "b": "CHEK1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CDK1",
+   "b": "CHEK2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CDK1",
+   "b": "WEE1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CDK4",
+   "b": "WEE1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CCND1",
+   "b": "WEE1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CDK1",
+   "b": "TP53",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CDK4",
+   "b": "TP53",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CCND1",
+   "b": "TP53",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "E2F1",
+   "b": "MDM2",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CCND1",
+   "b": "KRAS",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "BRAF",
+   "b": "CDK6",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CDK2",
+   "b": "RAF1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CDK4",
+   "b": "RAF1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "E2F1",
+   "b": "RAF1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CCND1",
+   "b": "SOS1",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "KRAS",
+   "b": "PTEN",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "KRAS",
+   "b": "TSC1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "HRAS",
+   "b": "MTOR",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "MTOR",
+   "b": "RAF1",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "MAP2K1",
+   "b": "PIK3CA",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "SMARCA4",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "KDM6A",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "EZH2",
+   "b": "SMARCA2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "KDM6A",
+   "b": "SMARCA2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ARID1A",
+   "b": "SMARCB1",
+   "disease": "Endometrial cancer"
+  },
+  {
+   "a": "ARID1B",
+   "b": "EZH2",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "EZH2",
+   "b": "KDM6A",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "ARID1B",
+   "b": "ATR",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "MDM2",
+   "b": "SMARCA4",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "ATM",
+   "b": "SMARCA2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CDKN1A",
+   "b": "SMARCB1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "EZH2",
+   "b": "TP53",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "KDM6A",
+   "b": "MDM2",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BCL2",
+   "b": "CASP3",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "CASP3",
+   "b": "XIAP",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "IDH2",
+   "b": "PRMT5",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "FH",
+   "b": "MTAP",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "FH",
+   "b": "PRMT5",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "HIF1A",
+   "b": "MTAP",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "FH",
+   "b": "HIF1A",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "KEAP1",
+   "b": "SDHB",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "NFE2L2",
+   "b": "SDHB",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "AKT1",
+   "b": "CDKN1A",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "PIK3R1",
+   "b": "WEE1",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "PALB2",
+   "b": "RAD51",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "RAD51C",
+   "b": "RAD52",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "RAD52",
+   "b": "XRCC3",
+   "disease": "Prostate cancer"
+  },
+  {
+   "a": "BARD1",
+   "b": "XRCC2",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "IDH2",
+   "b": "RB1",
+   "disease": "Glioblastoma"
+  },
+  {
+   "a": "BRCA1",
+   "b": "XRCC1",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "PMS2",
+   "b": "RAD51",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "CDK2",
+   "b": "FANCM",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "ATR",
+   "b": "MAPK1",
+   "disease": "Ovarian cancer"
+  },
+  {
+   "a": "BRCA1",
+   "b": "PLK1",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "PRKDC",
+   "b": "RAD51",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "MSH6",
+   "b": "NFE2L2",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "MAP2K1",
+   "b": "MSH3",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "NF1",
+   "b": "PARP1",
+   "disease": "Colorectal cancer"
+  },
+  {
+   "a": "LIG4",
+   "b": "XRCC2",
+   "disease": "Pancreatic cancer"
+  },
+  {
+   "a": "BRAF",
+   "b": "TSC2",
+   "disease": "Melanoma"
+  },
+  {
+   "a": "AURKA",
+   "b": "CDKN1A",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "DCLRE1C",
+   "b": "PIK3CA",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "CHEK2",
+   "b": "XIAP",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "PARP1",
+   "b": "PTEN",
+   "disease": "Breast cancer"
+  },
+  {
+   "a": "HRAS",
+   "b": "XIAP",
+   "disease": "Lung cancer"
+  },
+  {
+   "a": "CUL3",
+   "b": "RAD51",
+   "disease": "Prostate cancer"
+  },
+  {
+   "a": "APEX1",
+   "b": "POLB",
+   "disease": "Breast cancer"
+  }
+ ]
+}

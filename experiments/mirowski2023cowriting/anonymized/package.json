@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hierarchical script co-writer implemented from design.json (System X)",
+  "scripts": {
+    "start": "node src/server.js",
+    "mock": "MOCK_MODEL=1 node src/server.js",
+    "test": "MOCK_MODEL=1 node --test test/",
+    "check": "node --check src/server.js && node --check src/pipeline.js && node --check src/model.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

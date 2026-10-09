@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Questionnaire Co-Designer</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Questionnaire Co-Designer</h1>
+    <div class="topbar-actions">
+      <span id="version-info" class="muted"></span>
+      <button id="undo-btn" class="ghost" title="Revert to the previous version">Undo</button>
+      <select id="history-select" title="Questionnaire versions"></select>
+      <button id="export-btn" class="ghost">Export JSON</button>
+      <label class="ghost file-btn">Import<input id="import-input" type="file" accept="application/json" hidden /></label>
+      <button id="reset-btn" class="ghost danger">New project</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Process 1 + 2: project context, design guidance, generation -->
+    <section class="panel" id="context-panel" aria-label="Project context"></section>
+
+    <!-- Process 3 (+ selection for 4,5,6): questionnaire, the main artifact -->
+    <section class="panel main" id="questionnaire-panel" aria-label="Questionnaire"></section>
+
+    <!-- Processes 4-7, 10, 11 (Assistant) and 8, 9 (Topics) -->
+    <section class="panel" id="side-panel" aria-label="Assistant">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="assist" class="tab">Assistant</button>
+        <button role="tab" data-tab="topics" class="tab">Topic coverage</button>
+      </nav>
+      <div id="assist-tab"></div>
+      <div id="topics-tab"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

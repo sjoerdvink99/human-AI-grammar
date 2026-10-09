@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(training_palettes_1: artifact tabular)\n-> [model train]\n-> (color_embedding_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric)\n-> [human specify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (request_1: instruction categorical)\n-> [tool_1 translate]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (capture_1: artifact visual)\n-> [tool_2 modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (processed_image_1: artifact visual)\n-> [tool_2 extract]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (pieces_1: artifact spatial)* + (used_colors_1: artifact numeric)*\n-> [tool_2 compose]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (used_colors_1: artifact numeric)*\n-> [model match]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (used_colors_1: artifact numeric)* + (suggested_colors_1: artifact numeric)*\n-> [tool_2 select]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (segments_1: artifact spatial)* + (ai_palettes_1: artifact numeric)*\n-> [tool_2 modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (completed_mandalas_1: artifact visual)*\n-> [tool_3 execute]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric) + (completed_mandalas_1: artifact visual)* + (projected_view_1: artifact visual)\n-> [human modify]\n-> (sketch_1: artifact visual) + (mandala_1: artifact visual) + (color_embedding_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(completed_mandalas_1: artifact visual)*\n-> [human select]\n-> (completed_mandalas_1: artifact visual)* + (completion_choice_1: selection categorical)\n-> [tool_2 select]\n-> (selected_completion_1: artifact visual)\n-> [tool_3 execute]\n-> (projected_view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(completed_mandalas_1: artifact visual)*\n-> [human select]\n-> (completed_mandalas_1: artifact visual)* + (layer_choice_1: selection record)\n-> [tool_2 decompose]\n-> (layers_1: artifact visual)* + (layer_choice_1: selection record)\n-> [tool_2 select]\n-> (selected_layer_1: artifact visual)\n-> [tool_3 execute]\n-> (projected_view_3: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

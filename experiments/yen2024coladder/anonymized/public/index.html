@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — step-based analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/vendor/hljs-styles/github.min.css" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <strong>System X</strong><span class="sub">steps ⇄ code ⇄ charts</span>
+    <label>Dataset <select id="dataset"></select></label>
+    <label class="upload">Upload CSV<input type="file" id="upload" accept=".csv" hidden /></label>
+    <span id="versions" class="versions"></span>
+    <button id="reset" class="ghost">New session</button>
+  </header>
+
+  <main>
+    <!-- Left: r1 task and r2 step graph -->
+    <section id="steps-col" class="col">
+      <h2>Task</h2>
+      <textarea id="task" rows="3" placeholder="Describe the analysis you want, e.g. 'Which regions and categories drive revenue, and how does it change over the year?'"></textarea>
+      <div class="row-head">
+        <h2>Steps</h2>
+        <span class="hint">break the task into steps; link a step to the steps it uses</span>
+      </div>
+      <div id="graph-wrap"><svg id="graph"></svg><div id="graph-empty" class="empty">No steps yet. Add the first step below.</div></div>
+      <div class="legend">
+        <span class="lg user">your step</span><span class="lg model">added by model</span><span class="lg hand">from hand-written code</span><span class="lg pending">changed, code not updated</span><span class="lg edited">code edited by hand</span>
+      </div>
+      <div id="node-editor"></div>
+      <div class="actions">
+        <button id="add-step">+ Add step</button>
+        <button id="generate" class="primary">Generate code</button>
+        <button id="update-code" class="primary">Update code from steps</button>
+      </div>
+    </section>
+
+    <!-- Middle: r4 code, r10 highlight -->
+    <section id="code-col" class="col">
+      <div class="row-head">
+        <h2>Code</h2>
+        <div class="tools">
+          <button id="relink" title="Ask the model to map code back to steps">Link code to steps</button>
+          <button id="edit-code">Edit code</button>
+          <button id="apply-edit" class="primary" hidden>Apply edit</button>
+          <button id="cancel-edit" hidden>Cancel</button>
+          <button id="run" class="primary">▶ Run</button>
+        </div>
+      </div>
+      <div id="match-bar" hidden></div>
+      <div id="code-view" class="code"></div>
+      <textarea id="code-editor" spellcheck="false" hidden></textarea>
+    </section>
+
+    <!-- Right: assistant (r6, r7*, r9*), output (r11*), compare (r13), prompt (r3), history -->
+    <section id="side-col" class="col">
+      <nav id="tabs">
+        <button data-tab="assistant" class="active">Assistant</button>
+        <button data-tab="output">Output</button>
+        <button data-tab="compare">Compare</button>
+        <button data-tab="prompt">Prompt</button>
+        <button data-tab="history">History</button>
+      </nav>
+      <div id="tab-assistant" class="tab"></div>
+      <div id="tab-output" class="tab" hidden></div>
+      <div id="tab-compare" class="tab" hidden></div>
+      <div id="tab-prompt" class="tab" hidden></div>
+      <div id="tab-history" class="tab" hidden></div>
+    </section>
+  </main>
+
+  <div id="busy" hidden><div class="spinner"></div><span id="busy-label"></span></div>
+  <div id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

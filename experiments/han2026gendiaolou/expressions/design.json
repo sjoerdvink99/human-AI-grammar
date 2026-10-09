@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(heritage_knowledge_1: artifact language) + (heritage_taxonomy_1: artifact graph) + (historical_scenes_1: artifact visual)*\n-> [human select]\n-> (heritage_knowledge_1: artifact language) + (heritage_taxonomy_1: artifact graph) + (historical_scenes_1: artifact visual)* + (section_1: selection categorical)\n-> [tool_1 select]\n-> (section_content_1: artifact language) + (historical_scene_1: artifact visual)\n-> [model_1 generate]~\n-> (section_content_1: artifact language) + (historical_scene_1: artifact visual) + (narration_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(heritage_knowledge_1: artifact language)\n-> [human specify]\n-> (heritage_knowledge_1: artifact language) + (question_1: instruction language)\n-> [model_1 generate]~\n-> (answer_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual)\n-> [human select]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record)\n-> [human specify]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language)\n-> [model_1 match]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language) + (category_descriptions_1: artifact language)*\n-> [model_1 expand]~\n-> (draft_prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language)\n-> [model_1 modify]~\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language)\n-> [human select]\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language) + (confirmation_1: selection categorical)\n-> [tool_2 compose]\n-> (synthesis_request_1: instruction record) + (diaolou_rendering_1: artifact visual)\n-> [model_2 modify]~\n-> (images_1: artifact visual)* + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (scene_settings_1: instruction record)\n-> [human modify]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)\n-> [human modify]\n-> (prompt_2: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)\n-> [model_1 modify]~\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)*\n-> [human select]\n-> (saved_image_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

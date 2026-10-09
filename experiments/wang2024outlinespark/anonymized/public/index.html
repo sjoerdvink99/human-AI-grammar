@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — document synthesis workspace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">collection → map → schema → coded charts → report</span>
+    <span id="status" class="status"></span>
+    <button id="btn-reset" class="ghost">Reset workspace</button>
+  </header>
+
+  <main>
+    <!-- Column 1: r1 documents, r2 extracts, r3 overview map, r15 selection -->
+    <section class="col">
+      <div class="panel">
+        <h2>Documents <small>r1</small></h2>
+        <div class="row">
+          <label class="btn">Upload…<input id="file-input" type="file" multiple accept=".txt,.md,.png,.jpg,.jpeg,.gif,.webp,.svg" hidden /></label>
+          <button id="btn-add-text">Paste text</button>
+          <button id="btn-samples" class="ghost">Load samples</button>
+        </div>
+        <p class="hint">Images named like <code>doc.png</code> or <code>doc-fig1.png</code> attach to <code>doc.txt</code>.</p>
+        <ul id="doc-list" class="doc-list"></ul>
+        <div class="row"><button id="btn-extract" class="primary">Extract &amp; map <small>P1</small></button></div>
+      </div>
+      <div class="panel">
+        <h2>Overview map <small>r3</small></h2>
+        <p class="hint">Click points or drag a box to select documents (r15).</p>
+        <div id="map"></div>
+        <div id="map-selection" class="selection"></div>
+      </div>
+    </section>
+
+    <!-- Column 2: r4 schema, P3 suggestion loop -->
+    <section class="col">
+      <div class="panel">
+        <h2>Schema <small>r4 · v<span id="schema-version">1</span></small></h2>
+        <div class="row">
+          <input id="new-dim" placeholder="New dimension…" />
+          <button id="btn-add-dim">Add</button>
+        </div>
+        <div id="schema"></div>
+        <p class="hint">Double-click a label to rename. Drag a category onto another dimension to move it, or onto a sibling category to merge.</p>
+      </div>
+      <div class="panel">
+        <h2>Suggestions <small>P3</small></h2>
+        <div class="row"><button id="btn-candidates">Propose candidates <small>r5</small></button></div>
+        <ul id="candidates" class="cand-list"></ul>
+        <form id="criteria-form" class="criteria" hidden>
+          <h3>Criteria <small>r6</small></h3>
+          <label>Focus <input name="focus" placeholder="e.g. who implements the intervention" /></label>
+          <label>Kind
+            <select name="kind"><option value="any">any</option><option value="dimension">dimension</option><option value="category">category</option></select>
+          </label>
+          <label>Attach under <select name="targetId"></select></label>
+          <label>At most <input name="max" type="number" min="1" max="10" value="4" /></label>
+          <button class="primary" type="submit">Shortlist <small>r7</small></button>
+        </form>
+        <ul id="shortlist" class="cand-list shortlist"></ul>
+      </div>
+    </section>
+
+    <!-- Column 3: r9 coding request, r14 charts, r11/r12/r13 details -->
+    <section class="col">
+      <div class="panel">
+        <h2>Code documents <small>P4 · r9</small></h2>
+        <form id="code-form">
+          <div id="code-dims" class="checks"></div>
+          <label class="inline"><input type="radio" name="scope" value="all" checked /> all documents</label>
+          <label class="inline"><input type="radio" name="scope" value="selected" /> map selection only</label>
+          <div class="row"><button class="primary" type="submit">Code</button></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Charts <small>r14 · v<span id="charts-version">0</span></small></h2>
+        <p class="hint">Click a document chip to inspect or correct its coding. Double-click a bar label to rename, drag a bar onto another to merge, ▲▼ to reorder.</p>
+        <div id="charts"></div>
+      </div>
+      <div class="panel" id="detail-panel" hidden>
+        <h2>Assignment <small>r11 · r12 · r13</small></h2>
+        <div id="detail"></div>
+        <div class="row"><button id="btn-apply" class="primary" disabled>Apply edits</button><span id="pending-count" class="hint"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="report-dialog">
+    <div class="dialog-head">
+      <h2>Report <small>r16 + r17</small></h2>
+      <button id="btn-dl-md">Download .md</button>
+      <button id="btn-dl-svg">Download figure</button>
+      <button id="btn-close-report" class="ghost">Close</button>
+    </div>
+    <div id="report-figure"></div>
+    <article id="report-text"></article>
+  </dialog>
+
+  <dialog id="text-dialog">
+    <form method="dialog" id="text-form">
+      <h2>Paste a document</h2>
+      <input name="title" placeholder="Title" required />
+      <textarea name="text" rows="12" placeholder="Text" required></textarea>
+      <div class="row"><button value="ok" class="primary">Add</button><button value="cancel" class="ghost" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

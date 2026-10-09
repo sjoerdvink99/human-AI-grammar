@@ -1,0 +1,10 @@
+# Static, bright drawbar-style organ: instant attack, full sustain, no decay
+patch "Organ"
+osc1 wave=sine octave=0 level=0.7
+osc2 wave=sine octave=1 level=0.5
+noise level=0.01
+filter type=lowpass cutoff=6000 resonance=0 keytrack=0.5
+amp attack=0.005 decay=0.1 sustain=1 release=0.08
+lfo target=amp wave=sine rate=6.5 depth=0.1
+fx drive=0.15 reverb=0.25
+note pitch=60 length=1.5

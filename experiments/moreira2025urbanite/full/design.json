@@ -1,0 +1,101 @@
+{
+  "name": "System X",
+  "goal": "Dataflow authoring from conversational or manual starting points, including task and subtask synchronization, node implementation, connection suggestions, parameter editing, execution, output inspection, explanations, and provenance-based revision.",
+  "description": "the system is an LLM-assisted framework for creating urban visual analytics workflows as editable dataflows. Users can construct and refine workflows through natural language, direct manipulation, code, and parameter controls, while inspecting results, requesting explanations, and tracing changes. Actors: model = language model; tool_1 = dataflow orchestration and provenance service; tool_2 = Python code execution service.",
+  "processes": [
+    {
+      "name": "Conversational dataflow generation",
+      "description": "The user describes an urban analysis goal through the LLM chat, which helps formulate a structured task and requests clarification when needed. Once the task passes validation, the LLM proposes connected analytical and visualization nodes with subtasks, which the user can accept to construct an initial dataflow.",
+      "rawExpression": "(goal_1: instruction language)\n-> [model expand]~\n-> (task_1: instruction language)\n-> [model translate]~\n-> (task_1: instruction language) + (task_schema_1: instruction record)\n-> [tool_1 evaluate]\n-> (task_1: instruction language) + (task_schema_1: instruction record) + (schema_check_1: evaluation categorical)\n-> [model decompose]~\n-> (task_1: instruction language) + (candidate_flow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human select]\n-> (task_1: instruction language) + (candidate_flow_1: artifact graph) + (accepted_nodes_1: selection record)\n-> [tool_1 compose]\n-> (task_1: instruction language) + (dataflow_1: artifact graph) + (subtasks_1: instruction language)*"
+    },
+    {
+      "name": "Manual dataflow authoring and task inference",
+      "description": "When starting from uploaded data instead of an initial task, the user manually constructs nodes and writes Python code for their operations. As nodes execute, the LLM derives natural language subtasks from their code and synthesizes an overall task description.",
+      "rawExpression": "(uploaded_data_1: artifact tabular)\n-> [human compose]\n-> (uploaded_data_1: artifact tabular) + (manual_dataflow_1: artifact graph) + (manual_node_logic_1: artifact formal)\n-> [tool_2 execute]\n-> (manual_dataflow_1: artifact graph) + (manual_node_logic_1: artifact formal) + (processed_data_1: artifact tabular)\n-> [model translate]~\n-> (manual_dataflow_1: artifact graph) + (manual_subtasks_1: instruction language)*\n-> [model compose]~\n-> (manual_dataflow_1: artifact graph) + (manual_subtasks_1: instruction language)* + (manual_task_1: instruction language)"
+    },
+    {
+      "name": "Generate node implementation",
+      "description": "When the user selects a node for implementation, the LLM uses its natural language subtask together with the node type and expected inputs and outputs to generate executable Python code or a Vega-Lite or declarative 3D urban map specification. The generated logic remains editable.",
+      "rawExpression": "(dataflow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human select]\n-> (dataflow_1: artifact graph) + (subtask_1: instruction language)\n-> [model generate]~\n-> (dataflow_1: artifact graph) + (subtask_1: instruction language) + (node_logic_1: artifact formal)"
+    },
+    {
+      "name": "Suggest and add dataflow connections",
+      "description": "When the user requests guidance on what to add next, the LLM examines existing nodes, their subtasks, and their connections. It proposes candidate nodes with descriptions of their intended operations, and the user chooses which suggestion to incorporate.",
+      "rawExpression": "(dataflow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human specify]\n-> (dataflow_1: artifact graph) + (subtasks_1: instruction language)* + (suggestion_request_1: instruction language)\n-> [model generate]~\n-> (dataflow_1: artifact graph) + (candidate_nodes_1: artifact record)*\n-> [human select]\n-> (dataflow_1: artifact graph) + (selected_node_1: selection record)\n-> [tool_1 compose]\n-> (dataflow_2: artifact graph)"
+    },
+    {
+      "name": "Refine task and suggest updated subtasks",
+      "description": "When the user edits the overall analytical task, the system asks the LLM to reconsider the responsibilities of the existing nodes. The LLM proposes revised subtasks that reflect the new goal while retaining the current dataflow structure.",
+      "rawExpression": "(dataflow_1: artifact graph) + (task_1: instruction language) + (subtasks_1: instruction language)*\n-> [human modify]\n-> (dataflow_1: artifact graph) + (task_2: instruction language) + (subtasks_1: instruction language)*\n-> [model decompose]~\n-> (dataflow_1: artifact graph) + (task_2: instruction language) + (subtasks_1: instruction language)* + (candidate_subtasks_1: instruction language)*"
+    },
+    {
+      "name": "Synchronize task from edited subtasks",
+      "description": "When the user modifies a node's subtask, the LLM summarizes the current subtasks to update the overall task description. It also checks their coherence and can warn about implementation problems or opportunities to split operations.",
+      "rawExpression": "(task_2: instruction language) + (subtasks_1: instruction language)*\n-> [human modify]\n-> (task_2: instruction language) + (subtasks_2: instruction language)*\n-> [model compose]~\n-> (task_3: instruction language) + (subtasks_2: instruction language)*"
+    },
+    {
+      "name": "Revise node implementation through a subtask",
+      "description": "When the user changes a node's natural language subtask and requests updated code, the LLM revises the implementation using the new description. This lets the user change a node's behavior without directly editing its code.",
+      "rawExpression": "(subtask_1: instruction language) + (node_logic_1: artifact formal)\n-> [human modify]\n-> (subtask_2: instruction language) + (node_logic_1: artifact formal)\n-> [model modify]~\n-> (subtask_2: instruction language) + (node_logic_2: artifact formal)"
+    },
+    {
+      "name": "Synchronize subtask from edited code",
+      "description": "When the user directly edits a node's code or declarative grammar, the system asks the LLM to infer what the changed implementation does. The corresponding natural language subtask is updated to remain consistent with the code.",
+      "rawExpression": "(subtask_2: instruction language) + (node_logic_2: artifact formal)\n-> [human modify]\n-> (subtask_2: instruction language) + (node_logic_3: artifact formal)\n-> [model translate]~\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal)"
+    },
+    {
+      "name": "Adjust node parameters",
+      "description": "When the user changes a parameter through an interface control, the system updates the corresponding code annotation without changing the dataflow structure or the node's purpose. The LLM can then synchronize the natural language description with the updated implementation.",
+      "rawExpression": "(subtask_3: instruction language) + (node_logic_3: artifact formal)\n-> [tool_1 extract]\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal) + (parameter_1: instruction record)\n-> [human modify]\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal) + (parameter_2: instruction record)\n-> [tool_1 modify]\n-> (subtask_3: instruction language) + (node_logic_4: artifact formal)\n-> [model translate]~\n-> (subtask_4: instruction language) + (node_logic_4: artifact formal)"
+    },
+    {
+      "name": "Execute and inspect node output",
+      "description": "When a node runs, the system executes its code in an isolated environment and produces data for downstream operations. The user can request a preview of a node's output through a standard visualization to check the intermediate results.",
+      "rawExpression": "(node_logic_1: artifact formal) + (input_data_1: artifact tabular)\n-> [tool_2 execute]\n-> (output_data_1: artifact tabular)\n-> [human select]\n-> (output_data_1: artifact tabular) + (inspection_focus_1: selection categorical)\n-> [tool_1 translate]\n-> (output_view_1: artifact visual)"
+    },
+    {
+      "name": "Generate explanations and debugging guidance",
+      "description": "When the user requests an explanation of a node or the broader dataflow, the LLM examines the relevant specification and implementation to describe their purpose, logic, and expected behavior. The user can also ask for debugging guidance when encountering possible errors.",
+      "rawExpression": "(dataflow_1: artifact graph) + (node_logic_1: artifact formal)\n-> [human specify]\n-> (dataflow_1: artifact graph) + (node_logic_1: artifact formal) + (explanation_request_1: instruction language)\n-> [model generate]~\n-> (explanation_1: artifact language)"
+    },
+    {
+      "name": "Inspect provenance and restore a dataflow version",
+      "description": "After a user accepts a suggestion or modifies a task, subtask, or node, the system records a versioned snapshot with the triggering action. The user can inspect previous versions in a provenance tree and select an earlier version to restore or branch from.",
+      "rawExpression": "(dataflow_2: artifact graph)\n-> [tool_1 extract]\n-> (snapshot_1: artifact record)\n-> [tool_1 compose]\n-> (history_1: artifact graph)\n-> [human select]\n-> (history_1: artifact graph) + (selected_revision_1: selection record)\n-> [tool_1 select]\n-> (history_1: artifact graph) + (dataflow_3: artifact graph)"
+    }
+  ],
+  "representations": {
+    "goal": "the user's urban analysis goal stated in chat",
+    "task": "the overall analytical task description for the workflow",
+    "task_schema": "a structured breakdown of the task into required fields",
+    "schema_check": "whether the structured task is complete and valid",
+    "candidate_flow": "a proposed graph of connected analysis and visualization nodes",
+    "subtasks": "natural-language descriptions of what each node should do",
+    "accepted_nodes": "the proposed nodes the user accepts",
+    "dataflow": "the editable graph of connected workflow nodes",
+    "uploaded_data": "a dataset the user uploads to start from",
+    "manual_dataflow": "a workflow graph the user builds by hand",
+    "manual_node_logic": "code the user writes for hand-built nodes",
+    "processed_data": "data produced by running the hand-built nodes",
+    "manual_subtasks": "node descriptions inferred from the user's code",
+    "manual_task": "an overall task description synthesized from those node descriptions",
+    "subtask": "the natural-language description of one node",
+    "node_logic": "a node's code or declarative visualization specification",
+    "suggestion_request": "the user's request for what to add next",
+    "candidate_nodes": "suggested next nodes with descriptions of their operations",
+    "selected_node": "the suggested node the user chooses to add",
+    "candidate_subtasks": "revised node descriptions fitting an edited overall task",
+    "parameter": "an adjustable value annotated in a node's code",
+    "input_data": "data flowing into a node",
+    "output_data": "data a node produces",
+    "inspection_focus": "which part of a node's output the user wants to preview",
+    "output_view": "a standard visualization previewing a node's output",
+    "explanation_request": "the user's question about a node or the workflow",
+    "explanation": "a description of purpose, logic, behavior, or debugging advice",
+    "snapshot": "a saved version of the workflow with the action that triggered it",
+    "history": "a tree of saved workflow versions",
+    "selected_revision": "the earlier version the user picks to restore or branch from"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,14 @@
+{
+  "name": "system-x-infographic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/operations.js && node --check public/app.js && node --check public/tools.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

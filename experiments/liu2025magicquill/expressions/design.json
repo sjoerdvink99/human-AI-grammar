@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record)\n-> [model_1 generate]~\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record) + (prompt_1: instruction language)\n-> [model_2 extract]\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edges_1: artifact visual)\n-> [tool translate]\n-> (image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (image_2: artifact visual)\n-> [human select]\n-> (image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [human modify]\n-> (image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_2: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (refined_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (subtract_strokes_1: instruction spatial)* + (subtract_settings_1: instruction record)\n-> [model_2 extract]\n-> (image_1: artifact visual) + (subtract_strokes_1: instruction spatial)* + (subtract_settings_1: instruction record) + (edges_1: artifact visual)\n-> [tool translate]\n-> (image_1: artifact visual) + (subtract_settings_1: instruction record) + (subtract_edge_condition_1: instruction visual) + (subtract_color_condition_1: instruction visual) + (subtract_mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (subtracted_image_1: artifact visual)\n-> [human select]\n-> (image_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

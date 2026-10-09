@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — melody sample explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">Generate, explore, cluster, combine and export model-sampled melodies</span>
+    <span id="active-set" class="pill"></span>
+  </header>
+  <div class="layout">
+    <aside>
+      <section id="gen">
+        <h2>Primer &amp; sampling <small>P1 · P6</small></h2>
+        <div id="primer-source" class="note hidden"></div>
+        <label class="row">Preset
+          <select id="preset"></select>
+        </label>
+        <label>Primer <span class="hint">(e.g. <code>C4:2 E4:2 G4:4 R:2</code>; duration in 16ths)</span>
+          <textarea id="primer" rows="3" spellcheck="false"></textarea>
+        </label>
+        <div class="primer-view"><div id="primer-roll"></div><button id="play-primer" title="Play primer">▶</button></div>
+        <div id="primer-errors" class="err"></div>
+        <fieldset id="sampling-settings">
+          <legend>Sampling settings</legend>
+          <label>Samples <input id="s-count" type="number" min="1" max="40"></label>
+          <label>Length (16ths) <input id="s-steps" type="number" min="8" max="128" step="4"></label>
+          <label>Lowest <input id="s-low" type="text" size="4"></label>
+          <label>Highest <input id="s-high" type="text" size="4"></label>
+          <label class="wide">Temperature <input id="s-temp" type="range" min="0.1" max="2" step="0.1"> <output id="s-temp-out"></output></label>
+          <label class="wide">Key / scale
+            <select id="s-key">
+              <option value="any">follow primer</option>
+              <option>C major</option><option>G major</option><option>D major</option><option>F major</option>
+              <option>A minor</option><option>E minor</option><option>D minor</option>
+              <option>C major pentatonic</option><option>A minor blues</option><option>D dorian</option>
+            </select>
+          </label>
+        </fieldset>
+        <button id="generate" class="primary">Generate samples</button>
+        <div id="gen-status" class="status"></div>
+      </section>
+
+      <section>
+        <h2>Sample sets <small>versions</small></h2>
+        <ul id="set-list" class="set-list"><li class="muted">No samples yet.</li></ul>
+      </section>
+
+      <section id="filters">
+        <h2>Revise filters <small>P5</small></h2>
+        <fieldset>
+          <label>Min notes <input id="f-minNotes" type="number" min="0"></label>
+          <label>Max notes <input id="f-maxNotes" type="number" min="0"></label>
+          <label>Max leap <input id="f-maxLeap" type="number" min="0" max="48"></label>
+          <label>Min scale fit <input id="f-minScaleFit" type="number" min="0" max="1" step="0.05"></label>
+          <label>Max repetition <input id="f-maxRepetition" type="number" min="0" max="1" step="0.05"></label>
+          <label>Lowest <input id="f-low" type="text" size="4"></label>
+          <label>Highest <input id="f-high" type="text" size="4"></label>
+        </fieldset>
+        <button id="apply-filters">Apply filters → new version</button>
+        <div id="filter-status" class="status"></div>
+      </section>
+    </aside>
+
+    <main>
+      <nav class="tabs">
+        <button data-tab="explore" class="active">Explore <small>P2</small></button>
+        <button data-tab="clusters">Clusters <small>P3</small></button>
+        <button data-tab="poly">Polyphony <small>P4</small></button>
+        <button data-tab="exports">Exports <small>P6</small></button>
+      </nav>
+      <div id="tab-explore" class="tab active"></div>
+      <div id="tab-clusters" class="tab">
+        <div class="toolbar" id="clustering-settings">
+          <strong>Clustering</strong>
+          <label>Method <select id="c-method"><option value="kmedoids">k-medoids</option><option value="agglomerative">agglomerative (average link)</option></select></label>
+          <label>Clusters <input id="c-k" type="number" min="1" max="10" value="4"></label>
+          <button id="run-clustering" class="primary">Cluster</button>
+          <span class="hint">on the pairwise similarities from Explore</span>
+        </div>
+        <div class="split">
+          <div class="panel"><h3>Cluster view</h3><svg id="cluster-view" class="overview"></svg></div>
+          <div class="panel side"><h3>Clusters <span class="hint">click to compare</span></h3><div id="cluster-list"></div></div>
+        </div>
+        <div class="panel"><h3>Cluster comparison <span class="hint">bars normalised across samples; labels show raw means</span></h3>
+          <svg id="cluster-comparison" class="bars"></svg>
+          <div id="cluster-table"></div>
+        </div>
+      </div>
+      <div id="tab-poly" class="tab"></div>
+      <div id="tab-exports" class="tab">
+        <div class="panel"><h3>Exported monophonic samples <span class="hint">select one as the next primer</span></h3><div id="export-mono" class="cards"></div></div>
+        <div class="panel"><h3>Exported polyphonic samples</h3><div id="export-poly" class="cards"></div></div>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

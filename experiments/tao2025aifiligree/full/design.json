@@ -1,0 +1,36 @@
+{
+  "name": "System X",
+  "goal": "Three user-facing design workflows: T2I divergence, I2I iteration, and local re-drawing. Offline model training and user evaluation are excluded.",
+  "description": "A generative AI design tool that helps users create and refine Chinese filigree artwork images through text-to-image generation, image-to-image generation guided by sketches or reference images, and localized image editing. It uses model with a filigree-specific LoRA model, ControlNet conditioning, and a library of traditional filigree feature prompts. Actors: model = diffusion model.",
+  "processes": [
+    {
+      "name": "T2I Divergence",
+      "description": "The designer enters filigree design keywords or chooses them from a recommended prompt library, then specifies image dimensions and the number of images to generate. The diffusion model produces multiple design alternatives, from which the designer can select and save a preferred image for further development.",
+      "rawExpression": "(keywords_1: instruction language)\n-> [human specify]\n-> (keywords_1: instruction language) + (generation_settings_1: instruction record)\n-> [model generate]~\n-> (design_images_1: artifact visual)*\n-> [human select]\n-> (design_1: artifact visual)"
+    },
+    {
+      "name": "I2I Iteration",
+      "description": "The designer uploads a sketch or reference image and provides a text description, then adjusts the image weight to control how closely the result follows the source. The diffusion model uses ControlNet guidance to generate a filigree-style rendering that preserves aspects of the reference image's shape and composition. The designer can generate additional results with different settings.",
+      "rawExpression": "(reference_image_1: artifact visual) + (image_prompt_1: instruction language)\n-> [human specify]\n-> (reference_image_1: artifact visual) + (image_prompt_1: instruction language) + (image_weight_1: instruction numeric)\n-> [model generate]~\n-> (render_1: artifact visual)"
+    },
+    {
+      "name": "Local Re-drawing Iteration",
+      "description": "After generating a design, the designer brushes over a specific region and enters keywords describing the desired change, such as replacing a filigree pattern or gemstone. The diffusion model redraws the selected area while retaining the rest of the design. The designer can repeat this process on the updated image until satisfied with the details.",
+      "rawExpression": "(render_1: artifact visual)\n-> [human select]\n-> (render_1: artifact visual) + (region_1: selection spatial)\n-> [human specify]\n-> (render_1: artifact visual) + (region_1: selection spatial) + (edit_prompt_1: instruction language)\n-> [model modify]~\n-> (render_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "keywords": "design keywords typed or picked from a prompt library",
+    "generation_settings": "image dimensions and number of images to generate",
+    "design_images": "multiple generated design alternatives",
+    "design": "the alternative the designer saves",
+    "reference_image": "an uploaded sketch or reference image",
+    "image_prompt": "a text description accompanying the reference image",
+    "image_weight": "how closely the result should follow the reference image",
+    "render": "a generated design rendering",
+    "region": "the brushed area of the image to redraw",
+    "edit_prompt": "keywords describing the desired change in that area"
+  },
+  "references": [],
+  "images": []
+}

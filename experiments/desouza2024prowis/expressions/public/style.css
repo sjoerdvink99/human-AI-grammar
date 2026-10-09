@@ -1,0 +1,86 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; color: #1d2329; background: #f3f4f6; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; background: #1f2d3a; color: #fff; }
+header h1 { margin: 0; font-size: 17px; }
+header small { font-weight: 400; opacity: .7; margin-left: 8px; }
+#counts span { margin-left: 12px; }
+main { display: grid; grid-template-columns: 640px 1fr; gap: 12px; padding: 12px; }
+.panel { background: #fff; border: 1px solid #dde1e6; border-radius: 6px; padding: 12px; min-width: 0; }
+.panel.wide { grid-column: 1 / -1; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+h3 { font-size: 13px; margin: 10px 0 4px; }
+.hint { color: #66707a; font-size: 12px; margin: 2px 0 6px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.row.top { align-items: flex-start; justify-content: flex-start; }
+.mapwrap { position: relative; }
+#domain-map { border: 1px solid #ccd; cursor: crosshair; display: block; width: 600px; height: 375px; }
+.coord { position: absolute; right: 26px; bottom: 6px; background: #fffc; padding: 1px 5px; font-size: 11px; border-radius: 3px; }
+#regions { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+#regions li { background: #eef2f6; border-radius: 4px; padding: 2px 6px; font-size: 12px; }
+#regions li b { margin-right: 4px; }
+#regions button { border: 0; background: none; cursor: pointer; color: #a33; }
+.grid-form { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px 8px; }
+.grid-form label, .controls label { display: flex; flex-direction: column; font-size: 11px; color: #4a545e; gap: 2px; }
+.controls label.check { flex-direction: row; align-items: center; gap: 4px; }
+input, select { font: inherit; padding: 3px 5px; border: 1px solid #c5ccd3; border-radius: 4px; background: #fff; }
+.actions { grid-column: 1 / -1; }
+button { font: inherit; padding: 4px 10px; border: 1px solid #b9c1c9; border-radius: 4px; background: #f8f9fa; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: #2a6fbb; color: #fff; border-color: #2a6fbb; }
+.msg { font-size: 12px; color: #a33; grid-column: 1 / -1; }
+.msg.ok { color: #2a7a45; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button.on, .tabs button.on { background: #1f2d3a; color: #fff; border-color: #1f2d3a; }
+#graph-wrap { overflow: auto; max-height: 330px; border: 1px solid #eef0f2; border-radius: 4px; }
+#runs-graph text { font-size: 11px; }
+.node { cursor: pointer; }
+.node.sel circle, .node.sel rect.exp { stroke: #000; stroke-width: 2.5; }
+.node.pick circle { stroke: #d4307a; stroke-width: 3; }
+.node.pending text { font-style: italic; fill: #667; }
+.edge { fill: none; stroke: #aab3bb; }
+.edge-label { font-size: 9px !important; fill: #8a5b00; }
+.empty { color: #889; text-align: center; padding: 20px; }
+#ensemble-picker { margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: #fdf1f6; padding: 6px; border-radius: 4px; }
+.badge { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 11px; color: #fff; }
+.progress { height: 6px; background: #e6e9ec; border-radius: 3px; overflow: hidden; margin: 4px 0; }
+.progress i { display: block; height: 100%; background: #2a6fbb; }
+#run-detail { margin-top: 10px; }
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+td, th { border-bottom: 1px solid #eef0f2; padding: 2px 4px; text-align: left; }
+.action-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.branch { background: #f6f8fb; border: 1px dashed #9ab; border-radius: 4px; padding: 8px; margin-top: 8px; }
+.branch .grid-form { grid-template-columns: repeat(4, 1fr); }
+.tabs { display: flex; gap: 0; margin-bottom: 8px; }
+.tabs button { border-radius: 0; margin-left: -1px; }
+.controls { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 6px; }
+.sel { background: #fff6d6; border: 1px solid #ecd58a; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+.sel:empty { display: none; }
+.sel button { padding: 0 4px; margin-left: 4px; font-size: 11px; }
+.legend { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; }
+.legend i { display: inline-block; width: 120px; height: 10px; border: 1px solid #ccc; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.card { border: 1px solid #dde1e6; border-radius: 5px; padding: 6px; }
+.card.sel { border-color: #000; box-shadow: 0 0 0 1px #000; }
+.card h4 { margin: 0 0 4px; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; }
+.card canvas { display: block; height: 180px; width: auto; max-width: 100%; margin: 0 auto; image-rendering: pixelated; border: 1px solid #ddd; }
+svg .axis text { font-size: 9px; fill: #778; }
+svg .grid { stroke: #eef0f2; }
+svg .brush { fill: #f0b42933; stroke: #d39a12; }
+svg .cursor { stroke: #c2187d; stroke-width: 1.5; }
+svg .frame { fill: #fafbfc; stroke: #dde1e6; }
+svg .axislabel { font-size: 11px; fill: #667; }
+.pt { cursor: pointer; }
+.pt circle { stroke: #fff; stroke-width: 1.5; }
+.pt.sel circle { stroke: #000; stroke-width: 2.5; }
+.pt text { font-size: 10px; fill: #334; }
+.keylist { font-size: 12px; margin-left: 12px; }
+.keylist div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.keylist i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.views { display: grid; grid-template-columns: 420px 1fr; gap: 14px; }
+.views canvas.big { width: 400px; image-rendering: pixelated; border: 1px solid #ddd; }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, 120px); gap: 6px; }
+.stamps figure { margin: 0; font-size: 10px; text-align: center; }
+.stamps canvas { width: 120px; image-rendering: pixelated; border: 1px solid #ddd; }
+.timebar { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.timebar input[type=range] { flex: 1; }

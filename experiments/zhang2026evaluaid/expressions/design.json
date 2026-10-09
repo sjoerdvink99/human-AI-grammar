@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(rubric_1: artifact record) + (essays_1: artifact language)*\n-> [model_1 decompose]~\n-> (considerations_1: instruction language)* + (essays_1: artifact language)*\n-> [model_1 extract]\n-> (considerations_1: instruction language)* + (essays_1: artifact language)* + (evidence_spans_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(rubric_1: artifact record) + (essays_1: artifact language)* + (considerations_1: instruction language)* + (evidence_spans_1: selection language)*\n-> [human select]\n-> (current_essay_1: artifact language) + (rubric_1: artifact record) + (considerations_1: instruction language)* + (evidence_spans_1: selection language)*\n-> [human select]\n-> (current_essay_1: artifact language) + (active_consideration_1: selection language) + (evidence_spans_1: selection language)*\n-> [tool_1 translate]\n-> (current_essay_1: artifact language) + (highlighted_essay_1: artifact visual) + (evidence_map_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(current_essay_1: artifact language) + (essays_1: artifact language)* + (evidence_spans_1: selection language)*\n-> [human select]\n-> (current_essay_1: artifact language) + (baseline_essay_1: artifact language) + (essays_1: artifact language)* + (evidence_spans_1: selection language)*\n-> [model_2 translate]\n-> (current_essay_1: artifact language) + (baseline_essay_1: artifact language) + (essays_1: artifact language)* + (baseline_embedding_1: artifact numeric) + (essay_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (current_essay_1: artifact language) + (baseline_essay_1: artifact language) + (essays_1: artifact language)* + (similarity_scores_1: artifact numeric)*\n-> [tool_1 translate]\n-> (current_essay_1: artifact language) + (baseline_essay_1: artifact language) + (similarity_scores_1: artifact numeric)* + (grading_canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(current_essay_1: artifact language) + (baseline_essay_1: artifact language)\n-> [model_1 generate]~\n-> (current_essay_1: artifact language) + (baseline_essay_1: artifact language) + (comparison_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(current_essay_1: artifact language) + (rubric_1: artifact record)\n-> [human evaluate]\n-> (current_essay_1: artifact language) + (rubric_1: artifact record) + (scores_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(current_essay_1: artifact language) + (rubric_1: artifact record) + (learning_materials_1: artifact language)*\n-> [human select]\n-> (essay_snippets_1: selection language)* + (rubric_snippets_1: selection language)* + (learning_materials_1: artifact language)*\n-> [human specify]\n-> (essay_snippets_1: selection language)* + (rubric_snippets_1: selection language)* + (feedback_request_1: instruction categorical) + (learning_materials_1: artifact language)*\n-> [tool_3 match]\n-> (essay_snippets_1: selection language)* + (rubric_snippets_1: selection language)* + (feedback_request_1: instruction categorical) + (retrieved_passages_1: artifact language)*\n-> [model_1 generate]~\n-> (feedback_drafts_1: artifact language)*\n-> [human select]\n-> (feedback_1: artifact language)\n-> [human modify]\n-> (feedback_1: artifact language) + (feedback_2: artifact language)\n-> [tool_1 evaluate]\n-> (feedback_1: artifact language) + (feedback_2: artifact language) + (ai_similarity_1: evaluation numeric)\n-> [human evaluate]\n-> (feedback_2: artifact language) + (approval_1: evaluation categorical)\n-> [tool_1 execute]\n-> (recorded_feedback_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

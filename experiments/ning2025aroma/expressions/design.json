@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_recipe_1: artifact multimodal)\n-> [tool_1 extract]\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio)\n-> [tool_2 extract]\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio) + (keyframes_1: artifact visual)*\n-> [model_1 extract]~\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio) + (visual_descriptions_1: artifact language)*\n-> [model_2 extract]~\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (visual_descriptions_1: artifact language)* + (sound_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(recipe_knowledge_1: artifact record) + (camera_stream_1: artifact multimodal) + (session_memory_1: artifact record)\n-> [model_3 extract]~\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_1: artifact record)\n-> [model_3 evaluate]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (alignment_1: evaluation record) + (session_memory_1: artifact record)\n-> [tool_6 compose]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (alignment_1: evaluation record) + (session_memory_2: artifact record)\n-> [model_4 generate]~\n-> (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (alert_1: artifact language)\n-> [tool_4 translate]\n-> (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (alert_audio_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record)\n-> [human specify]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (utterance_1: instruction audio)\n-> [tool_3 translate]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (query_1: instruction language)\n-> [model_4 assign]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (query_1: instruction language) + (event_1: label categorical)\n-> [tool_6 match]\n-> (query_1: instruction language) + (event_1: label categorical) + (retrieved_context_1: artifact record)\n-> [tool_1 compose]\n-> (grounded_prompt_1: instruction language)\n-> [model_4 generate]~\n-> (answer_1: artifact language) + (session_memory_2: artifact record)\n-> [tool_4 translate]\n-> (answer_1: artifact language) + (spoken_answer_1: artifact audio) + (session_memory_2: artifact record)\n-> [tool_6 compose]\n-> (answer_1: artifact language) + (spoken_answer_1: artifact audio) + (session_memory_3: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(answer_1: artifact language) + (session_memory_3: artifact record)\n-> [human specify]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_1: instruction audio)\n-> [tool_3 translate]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_text_1: instruction language)\n-> [model_4 assign]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_text_1: instruction language) + (followup_event_1: label categorical)\n-> [model_4 modify]~\n-> (answer_2: artifact language) + (session_memory_3: artifact record)\n-> [tool_4 translate]\n-> (answer_2: artifact language) + (followup_audio_1: artifact audio) + (session_memory_3: artifact record)\n-> [tool_6 compose]\n-> (answer_1: artifact language) + (session_memory_3: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(session_memory_3: artifact record)\n-> [human specify]\n-> (session_memory_3: artifact record) + (memory_request_1: instruction audio)\n-> [tool_3 translate]\n-> (session_memory_3: artifact record) + (memory_query_1: instruction language)\n-> [tool_6 match]\n-> (memory_query_1: instruction language) + (memory_evidence_1: artifact record)\n-> [model_4 generate]~\n-> (memory_answer_1: artifact language)\n-> [tool_4 translate]\n-> (memory_answer_audio_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record)\n-> [human specify]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record) + (clip_request_1: instruction audio)\n-> [tool_3 translate]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record) + (clip_query_1: instruction language)\n-> [model_4 match]\n-> (video_recipe_1: artifact multimodal) + (clip_selection_1: selection record)\n-> [tool_5 execute]\n-> (clip_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(clip_1: artifact multimodal)\n-> [human specify]\n-> (clip_1: artifact multimodal) + (playback_command_1: instruction audio)\n-> [tool_3 translate]\n-> (clip_1: artifact multimodal) + (playback_instruction_1: instruction language)\n-> [tool_5 execute]\n-> (clip_1: artifact multimodal) + (playback_state_1: artifact categorical)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

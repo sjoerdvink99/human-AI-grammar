@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Study planner implemented from the System X Human-AI grammar design",
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "MODEL_PROVIDER=mock node server.mjs",
+    "check": "node --check server.mjs && for f in lib/*.mjs public/*.js; do node --check $f || exit 1; done",
+    "test": "MODEL_PROVIDER=mock node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

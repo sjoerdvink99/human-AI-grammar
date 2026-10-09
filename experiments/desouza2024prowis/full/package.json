@@ -1,0 +1,13 @@
+{
+  "name": "system-x-weather-va",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Visual analytics for configuring, running, monitoring and comparing numerical weather model simulations",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node scripts/check.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_1: artifact language)\n-> [tool translate]\n-> (page_images_1: artifact visual)* + (document_text_1: artifact language) + (word_positions_1: artifact record)*\n-> [human generate]\n-> (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (pen_strokes_1: artifact spatial)*\n-> [tool compose]\n-> (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_clusters_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotation_clusters_1: artifact spatial)* + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [human select]\n-> (selected_annotation_1: selection spatial) + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [tool assign]\n-> (selected_annotation_1: selection spatial) + (stroke_types_1: label categorical)* + (page_images_1: artifact visual)* + (word_positions_1: artifact record)* + (annotation_history_1: artifact language)*\n-> [tool extract]\n-> (annotation_images_1: artifact visual)* + (annotated_text_1: artifact language) + (stroke_types_1: label categorical)* + (annotation_history_1: artifact language)*\n-> [tool match]\n-> (annotation_images_1: artifact visual)* + (annotated_text_1: artifact language) + (stroke_types_1: label categorical)* + (history_matches_1: artifact language)* + (annotation_history_1: artifact language)*\n-> [model_1 generate]~\n-> (purpose_options_1: artifact language)* + (annotation_history_1: artifact language)*\n-> [human specify]\n-> (confirmed_purpose_1: instruction language) + (annotation_history_1: artifact language)*\n-> [tool modify]\n-> (confirmed_purpose_1: instruction language) + (annotation_history_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_text_1: artifact language) + (word_positions_1: artifact record)* + (page_images_1: artifact visual)* + (confirmed_purpose_1: instruction language)\n-> [model_2 generate]~\n-> (suggested_annotations_1: artifact record)* + (document_text_1: artifact language) + (word_positions_1: artifact record)* + (page_images_1: artifact visual)*\n-> [tool match]\n-> (located_annotations_1: artifact record)* + (page_images_1: artifact visual)*\n-> [tool translate]\n-> (located_annotations_1: artifact record)* + (highlights_1: artifact visual)* + (page_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool extract]\n-> (feedback_text_1: artifact language) + (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human evaluate]\n-> (rating_1: evaluation categorical) + (feedback_target_1: selection spatial) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool modify]\n-> (reviewed_annotations_1: artifact record)* + (highlights_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (reply_target_1: selection spatial) + (located_annotations_1: artifact record)*\n-> [tool extract]\n-> (reply_target_1: selection spatial) + (feedback_for_reply_1: artifact language)\n-> [human specify]\n-> (feedback_for_reply_1: artifact language) + (reply_1: artifact language)\n-> [tool compose]\n-> (feedback_thread_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(annotation_clusters_1: artifact spatial)* + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [tool translate]\n-> (scrollbar_1: artifact visual) + (located_annotations_1: artifact record)* + (highlights_1: artifact visual)*\n-> [human select]\n-> (navigation_target_1: selection spatial) + (located_annotations_1: artifact record)*\n-> [tool translate]\n-> (focused_page_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

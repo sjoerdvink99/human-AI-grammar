@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — UI critique</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>System X</strong><span class="sub">screenshot → structure → guidelines → gaps → critiques</span>
+    <span class="spacer"></span>
+    <button id="reset" class="ghost">New session</button>
+  </header>
+  <nav id="stepper" class="stepper"></nav>
+  <main class="layout">
+    <section id="canvasPane" class="canvas-pane">
+      <div id="canvasWrap" class="canvas-wrap"></div>
+      <div id="canvasHint" class="hint"></div>
+    </section>
+    <section id="panel" class="panel"></section>
+  </main>
+  <div id="busy" class="busy hidden"><div class="spinner"></div><div id="busyText"></div></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

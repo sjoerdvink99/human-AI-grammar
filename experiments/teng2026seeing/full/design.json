@@ -1,0 +1,33 @@
+{
+  "name": "System X",
+  "goal": "Continuous event-driven assistance, from multimodal perception and memory retrieval through situated feedback and reflective memory updating.",
+  "description": "An AR assistant that interprets users' speech, gaze, and hand-object interactions from a shared first-person perspective to provide situated visual and spoken guidance. It maintains revisable object-based memory that incorporates user behavior, preferences, and corrections across interactions. Actors: model_1 = instance segmentation model; model_2 = vision-language model; model_3 = multimodal embedding model; model_4 = multimodal model; tool_1 = speech-to-text service; tool_2 = rule-based gaze and hand-object event detector; tool_3 = cosine similarity memory retrieval; tool_4 = AR display and rendering.",
+  "processes": [
+    {
+      "name": "Continuous situated assistance",
+      "description": "During a physical task, the system detects gaze and hand-object interaction events, interprets the user's situation with speech and visual context, retrieves relevant object memories, and provides visual and spoken guidance. The user acts or corrects the assistant, which assesses the outcome and updates its memory; this cycle repeats until the task is complete.",
+      "rawExpression": "(video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_cards_1: artifact record)*\n-> [model_1 extract]\n-> (video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_detections_1: artifact record)* + (object_cards_1: artifact record)*\n-> [tool_1 translate]\n-> (video_stream_1: artifact visual) + (gaze_points_1: artifact spatial)* + (object_detections_1: artifact record)* + (user_instruction_1: instruction language) + (object_cards_1: artifact record)*\n-> [tool_2 select]\n-> (video_stream_1: artifact visual) + (object_detections_1: artifact record)* + (user_instruction_1: instruction language) + (attention_event_1: selection record) + (object_cards_1: artifact record)*\n-> [model_2 extract]~\n-> (current_state_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_3 translate]\n-> (current_state_1: artifact record) + (object_embedding_1: artifact numeric) + (object_cards_1: artifact record)*\n-> [tool_3 match]\n-> (current_state_1: artifact record) + (memory_match_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_2 compose]~\n-> (contextual_state_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_2 select]\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (object_cards_1: artifact record)*\n-> [model_2 generate]~\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (feedback_text_1: artifact language) + (object_cards_1: artifact record)*\n-> [model_4 translate]\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (feedback_text_1: artifact language) + (speech_feedback_1: artifact audio) + (object_cards_1: artifact record)*\n-> [tool_4 translate]\n-> (contextual_state_1: artifact record) + (speech_feedback_1: artifact audio) + (ar_feedback_1: artifact visual) + (object_cards_1: artifact record)*\n-> [human act]\n-> (contextual_state_1: artifact record) + (speech_feedback_1: artifact audio) + (ar_feedback_1: artifact visual) + (user_reaction_1: artifact multimodal) + (object_cards_1: artifact record)*\n-> [model_2 evaluate]~\n-> (contextual_state_1: artifact record) + (user_reaction_1: artifact multimodal) + (outcome_1: evaluation record) + (object_cards_1: artifact record)*\n-> [model_2 modify]~\n-> (video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_cards_1: artifact record)*"
+    }
+  ],
+  "representations": {
+    "video_stream": "the first-person camera view",
+    "audio_stream": "what the user says",
+    "gaze_points": "where the user looks",
+    "object_cards": "remembered facts about each object, including the user's preferences",
+    "object_detections": "objects found in the current view",
+    "user_instruction": "the user's speech as text",
+    "attention_event": "a moment the user looks at or handles an object",
+    "current_state": "an interpretation of what the user is doing",
+    "object_embedding": "an embedding of the object in focus",
+    "memory_match": "the most similar remembered object",
+    "contextual_state": "the situation combined with that memory",
+    "feedback_strategy": "how and whether to help now",
+    "feedback_text": "the guidance",
+    "speech_feedback": "the guidance spoken",
+    "ar_feedback": "the guidance drawn in the user's view",
+    "user_reaction": "what the user does or says next",
+    "outcome": "whether the guidance helped, used to update memory"
+  },
+  "references": [],
+  "images": []
+}

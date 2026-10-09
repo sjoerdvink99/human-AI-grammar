@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(design_instruction_1: instruction language) + (creative_scores_1: instruction numeric)*\n-> [model_2 generate]~\n-> (idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)* + (ideas_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(design_instruction_1: instruction language) + (input_image_1: artifact visual) + (creative_scores_2: instruction numeric)*\n-> [model_1 translate]~\n-> (design_instruction_1: instruction language) + (image_caption_1: artifact language) + (creative_scores_2: instruction numeric)*\n-> [model_2 generate]~\n-> (image_idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (image_idea_descriptions_1: artifact language)* + (image_idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (image_idea_descriptions_1: artifact language)* + (image_idea_keywords_1: artifact language)* + (image_ideas_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_descriptions_1: artifact language)* + (idea_keywords_1: artifact language)* + (ideas_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language)\n-> [tool execute]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)* + (creative_scores_3: instruction numeric)*\n-> [human select]\n-> (idea_description_1: artifact language) + (search_keyword_1: selection language) + (reference_image_1: artifact visual) + (creative_scores_3: instruction numeric)*\n-> [model_1 translate]~\n-> (idea_description_1: artifact language) + (search_keyword_1: selection language) + (reference_caption_1: artifact language) + (creative_scores_3: instruction numeric)*\n-> [model_5 modify]~\n-> (combined_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (combined_descriptions_1: artifact language)* + (combined_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (combined_descriptions_1: artifact language)* + (combined_keywords_1: artifact language)* + (combined_images_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (search_keyword_1: selection language) + (reference_images_1: artifact visual)* + (creative_scores_3: instruction numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (creative_scores_4: instruction numeric)*\n-> [human specify]\n-> (idea_description_1: artifact language) + (refinement_instruction_1: instruction language) + (creative_scores_4: instruction numeric)*\n-> [model_6 modify]~\n-> (instruction_refined_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (instruction_refined_descriptions_1: artifact language)* + (instruction_refined_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (instruction_refined_descriptions_1: artifact language)* + (instruction_refined_keywords_1: artifact language)* + (instruction_refined_images_1: artifact visual)*\n-> [human select]\n-> (idea_1: artifact visual) + (idea_description_1: artifact language) + (keywords_1: artifact language)* + (creative_scores_4: instruction numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(idea_1: artifact visual) + (idea_description_1: artifact language)\n-> [human specify]\n-> (idea_description_1: artifact language) + (next_scene_instruction_1: instruction language) + (creative_scores_5: instruction numeric)*\n-> [model_2 generate]~\n-> (next_idea_descriptions_1: artifact language)*\n-> [model_3 extract]\n-> (next_idea_descriptions_1: artifact language)* + (next_idea_keywords_1: artifact language)*\n-> [model_4 generate]~\n-> (next_idea_descriptions_1: artifact language)* + (next_idea_keywords_1: artifact language)* + (next_ideas_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

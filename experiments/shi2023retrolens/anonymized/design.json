@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact formal)\n-> [tool_1 match]\n-> (r1_1: artifact formal) + (r2_1: label categorical)\n-> [tool_2 extract]\n-> (r1_1: artifact formal) + (r2_1: label categorical) + (r3_1: artifact numeric)\n-> [tool_3 assign]\n-> (r1_1: artifact formal) + (r2_1: label categorical) + (r3_1: artifact numeric) + (r4_1: label categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact graph) + (r1_1: artifact formal) + (r4_1: label categorical) + (r6_1: instruction record)\n-> [model generate]~\n-> (r5_1: artifact graph) + (r6_1: instruction record) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)*\n-> [tool_3 select]\n-> (r5_2: artifact graph) + (r6_1: instruction record) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact graph) + (r1_1: artifact formal) + (r4_1: label categorical)\n-> [human decompose]\n-> (r9_1: artifact graph) + (r10_1: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_2: artifact graph) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)*\n-> [human select]\n-> (r5_3: artifact graph) + (r7_1: artifact graph)* + (r8_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_2: artifact graph)\n-> [human select]\n-> (r5_2: artifact graph) + (r11_1: selection formal)*\n-> [human specify]\n-> (r5_2: artifact graph) + (r11_1: selection formal)* + (r12_1: instruction record)\n-> [tool_3 extract]\n-> (r5_2: artifact graph) + (r12_1: instruction record) + (r13_1: selection graph)*\n-> [tool_3 compose]\n-> (r5_2: artifact graph) + (r12_1: instruction record) + (r14_1: selection graph)*\n-> [tool_3 evaluate]\n-> (r5_2: artifact graph) + (r14_1: selection graph)* + (r15_1: evaluation numeric)*\n-> [tool_3 rank]\n-> (r5_2: artifact graph) + (r16_1: selection graph)* + (r15_1: evaluation numeric)*\n-> [human select]\n-> (r5_2: artifact graph) + (r17_1: selection graph)\n-> [human modify]\n-> (r5_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_2: artifact graph) + (r6_1: instruction record)\n-> [human modify]\n-> (r5_2: artifact graph) + (r6_2: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

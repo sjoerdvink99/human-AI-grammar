@@ -1,0 +1,14 @@
+{
+  "name": "system-x-story-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/compose.js && node --check server/model.js && node --check server/store.js && node --check server/library.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

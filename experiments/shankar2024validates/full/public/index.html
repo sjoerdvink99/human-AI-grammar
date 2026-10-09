@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — assertion alignment</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span>criteria → assertions → alignment</span></div>
+    <div class="session-picker">
+      <label for="session-select">Session</label>
+      <select id="session-select"></select>
+      <button id="new-session" class="ghost">New session</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="steps" class="steps"></nav>
+    <main id="main"></main>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

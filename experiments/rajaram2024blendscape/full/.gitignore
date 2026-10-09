@@ -1,0 +1,6 @@
+node_modules
+dist
+client/public/models
+client/public/mediapipe-wasm
+.tmp
+e2e-shots

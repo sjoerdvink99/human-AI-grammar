@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "Evaluation criteria specification, candidate assertion synthesis and execution, adaptive human grading, assertion selection, alignment reporting, and application of selected assertions to LLM pipeline outputs.",
+  "description": "the system helps developers define evaluation criteria and generate corresponding code-based or LLM-based assertions for evaluating LLM outputs. It collects human grades on sampled outputs and selects assertion implementations according to their alignment with those grades. Actors: model_1 = language model; model_2 = language model; model_3 = language model; tool_1 = adaptive sampling and assertion alignment component; tool_2 = assertion execution component; tool_3 = visual prompt engineering and evaluation toolkit.",
+  "processes": [
+    {
+      "name": "Infer evaluation criteria",
+      "description": "When the developer chooses Infer or requests criteria suggestions after preliminary grading, model_1 proposes natural-language evaluation criteria and recommends code-based or LLM-based implementations. The developer edits, adds, removes, or deselects criteria and adjusts their evaluator types before requesting implementation.",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*\n-> [model_1 generate]~\n-> (criteria_1: instruction record)*\n-> [human modify]\n-> (criteria_2: instruction record)*"
+    },
+    {
+      "name": "Grade outputs before criteria specification",
+      "description": "When the developer chooses Grade First, the system presents individual LLM outputs with their prompt and input context, and the developer supplies good or bad grades with optional explanations for bad outputs. This repeats until the developer proceeds to criteria specification after grading at least five outputs, with the collected grades informing subsequent criteria suggestions.",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*\n-> [tool_1 select]\n-> (prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)* + (preliminary_pair_1: artifact record)\n-> [human evaluate]\n-> (prompt_1: instruction language) + (pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)*"
+    },
+    {
+      "name": "Specify criteria manually",
+      "description": "When the developer chooses Manual instead of relying on generated suggestions, they enter their own evaluation criteria and specify whether each should be implemented using code or an LLM.",
+      "rawExpression": "(prompt_1: instruction language) + (pipeline_pairs_1: artifact record)*\n-> [human specify]\n-> (criteria_2: instruction record)*"
+    },
+    {
+      "name": "Synthesize and execute code-based assertions",
+      "description": "When the developer requests implementation of the selected criteria, model_1 generates candidate Python assertion functions for criteria designated as code-based. the system parses and executes these functions against the LLM pipeline outputs, obtaining binary pass or fail results that become available during human grading.",
+      "rawExpression": "(criteria_2: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 select]\n-> (code_criteria_1: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [model_2 generate]~\n-> (code_criteria_1: instruction record)* + (code_assertions_1: artifact formal)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 execute]\n-> (code_assertions_1: artifact formal)* + (code_results_1: evaluation tabular)"
+    },
+    {
+      "name": "Synthesize and execute LLM-based assertions",
+      "description": "When the developer requests implementation of criteria designated as LLM-based, model_1 generates candidate grader prompts. An evaluator LLM applies these prompts to the pipeline outputs, producing binary judgments for the candidate assertions.",
+      "rawExpression": "(criteria_2: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [tool_2 select]\n-> (llm_criteria_1: instruction record)* + (pipeline_pairs_1: artifact record)*\n-> [model_2 generate]~\n-> (llm_criteria_1: instruction record)* + (grader_prompts_1: instruction language)* + (pipeline_pairs_1: artifact record)*\n-> [model_3 evaluate]\n-> (grader_prompts_1: instruction language)* + (llm_results_1: evaluation tabular)"
+    },
+    {
+      "name": "Adaptively sample and grade LLM outputs",
+      "description": "While candidate assertions are generated and executed, the system uses their pass rates and results to estimate output quality and select examples for the developer to grade, alternating between potentially good and bad outputs. The developer supplies binary grades and optional explanations, and the system updates its alignment and sampling estimates until the developer stops grading or all outputs have been graded.",
+      "rawExpression": "(pipeline_pairs_1: artifact record)* + (preliminary_grades_1: evaluation record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)\n-> [tool_1 select]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric) + (sampled_pair_1: artifact record)\n-> [human evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_2: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)\n-> [tool_1 evaluate]\n-> (pipeline_pairs_1: artifact record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (assertion_selectivities_1: evaluation numeric) + (output_confidences_1: evaluation numeric) + (assertion_alignments_1: evaluation numeric)"
+    },
+    {
+      "name": "Select aligned assertion implementations",
+      "description": "After human grading and candidate execution finish, the system selects the candidate assertion with the highest alignment for each criterion, respecting an optional developer-specified false failure rate threshold. The selected implementations form the evaluator set.",
+      "rawExpression": "(criteria_2: instruction record)* + (code_assertions_1: artifact formal)* + (grader_prompts_1: instruction language)* + (assertion_alignments_1: evaluation numeric) + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)*\n-> [human specify]\n-> (criteria_2: instruction record)* + (code_assertions_1: artifact formal)* + (grader_prompts_1: instruction language)* + (assertion_alignments_1: evaluation numeric) + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular) + (human_grades_1: evaluation record)* + (false_failure_threshold_1: instruction numeric)\n-> [tool_1 select]\n-> (selected_assertions_1: artifact record)*"
+    },
+    {
+      "name": "Generate alignment report card",
+      "description": "Once the assertions are selected, the system calculates their per-criterion and aggregate alignment with human grades. The interface presents a report card containing alignment scores, coverage of bad responses, false failure rates, and per-criterion confusion matrices that the developer can inspect.",
+      "rawExpression": "(selected_assertions_1: artifact record)* + (human_grades_1: evaluation record)* + (code_results_1: evaluation tabular) + (llm_results_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (selected_assertions_1: artifact record)* + (alignment_metrics_1: evaluation record) + (confusion_matrices_1: evaluation tabular)*\n-> [tool_3 translate]\n-> (selected_assertions_1: artifact record)* + (alignment_report_1: evaluation visual)"
+    },
+    {
+      "name": "Apply selected assertions to pipeline outputs",
+      "description": "After reviewing the report card and returning to tool_3, the developer runs the selected assertions through the Multi-Eval node. tool_3 executes the code-based and LLM-based evaluators across the pipeline outputs and displays the resulting per-criterion judgments alongside their inputs and outputs in the Table View.",
+      "rawExpression": "(selected_assertions_1: artifact record)* + (pipeline_pairs_1: artifact record)*\n-> [human specify]\n-> (selected_assertions_1: artifact record)* + (pipeline_pairs_1: artifact record)* + (run_request_1: instruction categorical)\n-> [tool_3 execute]\n-> (pipeline_pairs_1: artifact record)* + (evaluation_results_1: evaluation tabular)\n-> [tool_3 compose]\n-> (evaluation_table_1: artifact tabular)"
+    },
+    {
+      "name": "Refine criteria in a new session",
+      "description": "After examining the generated assertions and evaluation results, the developer can reopen the system to revise existing criteria or add new criteria informed by observed outputs. The revised criteria can be submitted in a new session for assertion synthesis and alignment.",
+      "rawExpression": "(criteria_2: instruction record)* + (selected_assertions_1: artifact record)* + (evaluation_table_1: artifact tabular)\n-> [human modify]\n-> (criteria_3: instruction record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

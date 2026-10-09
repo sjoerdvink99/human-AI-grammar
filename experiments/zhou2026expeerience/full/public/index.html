@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Worked-example studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span>worked-example studio for SQL</span></div>
+    <nav id="stepper" class="stepper" aria-label="Steps"></nav>
+    <div class="top-actions">
+      <button id="peer-toggle" class="ghost">Peer examples</button>
+      <button id="reset" class="ghost danger" title="Start a new example">New</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <aside id="peer-drawer" class="drawer" hidden>
+    <div class="drawer-head">
+      <h2>Examples by other students</h2>
+      <button id="peer-close" class="ghost" aria-label="Close">✕</button>
+    </div>
+    <div id="peer-body"></div>
+  </aside>
+  <div id="toast" class="toast" hidden></div>
+  <script src="sql.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "System X",
+  "goal": "End-user onboarding, direct and question-led exploration, follow-up question answering, and selective report generation after developer-side configuration.",
+  "description": "the system augments existing visual analytics systems with LLM-generated onboarding tutorials, context-aware insight recommendations, and reports assembled from selected analysis history. It connects a chat interface to visualization views, data handlers, analytical functions, an interaction-history stream, and a report view. Actors: model = large language model; tool_1 = visual analytics interface and data handlers; tool_2 = rule-based insight computation functions; tool_3 = interactive tour guide tool.",
+  "processes": [
+    {
+      "name": "Onboarding tutorial",
+      "description": "model uses the VA system specification to write a step-by-step tour of visual encodings and relationships between views. When the analyst starts onboarding, the tour guide displays the generated steps in the existing system.",
+      "rawExpression": "(system_spec_1: artifact record)\n-> [model generate]~\n-> (tour_steps_1: artifact record)*\n-> [human select]\n-> (tour_steps_1: artifact record)* + (tour_start_1: selection categorical)\n-> [tool_3 execute]\n-> (tutorial_1: artifact visual)"
+    },
+    {
+      "name": "Direct insight recommendation",
+      "description": "When the analyst selects data in a visualization, the system updates the view and captures its selection context; model chooses analytical functions, those functions calculate insights, and model assesses and explains the results. The interface annotates relevant views and saves the step, repeating for new selections until the analyst ends the analysis round.",
+      "rawExpression": "(system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record) + (current_selection_1: selection record)\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record)\n-> [model select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (function_calls_1: artifact record)*\n-> [tool_2 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (computed_insights_1: artifact record)*\n-> [model evaluate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_1: artifact record) + (assessed_insights_1: evaluation record)*\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)"
+    },
+    {
+      "name": "Question-led insight exploration",
+      "description": "After the analyst selects data in a view, model proposes task-relevant questions and the analyst chooses one. model directly analyzes the selected textual data, and the interface annotates and records the findings; the sequence repeats with further selections until the analyst ends the analysis round.",
+      "rawExpression": "(system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record) + (current_selection_2: selection record)\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record)\n-> [model select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (insight_types_1: selection record)*\n-> [model generate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (proposed_questions_1: artifact language)* + (insight_types_1: selection record)*\n-> [human select]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (chosen_question_1: selection language)\n-> [model generate]~\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_2: artifact visual)* + (history_1: artifact record) + (selection_context_2: artifact record) + (text_insights_1: artifact record)*\n-> [tool_1 execute]\n-> (system_spec_1: artifact record) + (task_1: instruction language) + (data_1: artifact tabular) + (views_1: artifact visual)* + (history_1: artifact record)"
+    },
+    {
+      "name": "Open-question answering",
+      "description": "During exploration, the analyst types a follow-up question about the currently displayed data. model answers from the current analysis context and the system highlights the source data behind the answer.",
+      "rawExpression": "(system_spec_1: artifact record) + (data_1: artifact tabular) + (views_1: artifact visual)*\n-> [human specify]\n-> (system_spec_1: artifact record) + (data_1: artifact tabular) + (views_1: artifact visual)* + (question_1: instruction language)\n-> [model generate]~\n-> (views_1: artifact visual)* + (answer_1: artifact language) + (source_locations_1: selection record)*\n-> [tool_1 execute]\n-> (answer_1: artifact language) + (highlighted_views_1: artifact visual)*"
+    },
+    {
+      "name": "Selective report generation",
+      "description": "When the analyst opens the interaction stream and selects an exploration round, the system retrieves its saved interactions, insights, and screenshots. model drafts a report and turns it into LaTeX slides, which are presented in the report view.",
+      "rawExpression": "(history_1: artifact record)\n-> [tool_1 translate]\n-> (history_1: artifact record) + (interaction_stream_1: artifact visual)\n-> [human select]\n-> (history_1: artifact record) + (interaction_stream_1: artifact visual) + (selected_path_1: selection record)\n-> [tool_1 extract]\n-> (selected_history_1: artifact record) + (screenshots_1: artifact visual)*\n-> [model generate]~\n-> (report_draft_1: artifact language) + (screenshots_1: artifact visual)*\n-> [model translate]~\n-> (report_latex_1: artifact formal) + (screenshots_1: artifact visual)*\n-> [tool_1 execute]\n-> (report_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "system_spec": "a description of the existing visual analytics interface's views and encodings",
+    "tour_steps": "generated step-by-step onboarding explanations of views and encodings",
+    "tour_start": "the analyst's request to begin the onboarding tour",
+    "tutorial": "the guided tour overlaid on the existing interface",
+    "task": "the analyst's stated analysis task",
+    "data": "the dataset shown in the visual analytics interface",
+    "views": "the coordinated visualization views of the interface",
+    "history": "the saved record of past interactions and insights",
+    "current_selection": "the data items the analyst currently selects in a view",
+    "selection_context": "the captured state of views and selection for the model",
+    "function_calls": "chosen analytical functions with their parameters",
+    "computed_insights": "insights calculated by the analytical functions",
+    "assessed_insights": "insights ranked and explained by the language model",
+    "insight_types": "the kinds of insights relevant to the selection",
+    "proposed_questions": "task-relevant questions suggested about the selected data",
+    "chosen_question": "the suggested question the analyst picks",
+    "text_insights": "findings from the model reading the selected text data",
+    "question": "a free-form follow-up question typed by the analyst",
+    "answer": "the model's answer about the currently displayed data",
+    "source_locations": "the data items that support the answer",
+    "highlighted_views": "views with the supporting data highlighted or annotated",
+    "interaction_stream": "a visual timeline of saved exploration steps",
+    "selected_path": "the exploration round the analyst picks for reporting",
+    "selected_history": "the saved interactions and insights of the chosen round",
+    "screenshots": "captured images of the views at each saved step",
+    "report_draft": "a written report draft of the chosen exploration round",
+    "report_latex": "LaTeX slide source generated from the report draft",
+    "report": "the rendered report slides shown in the report view"
+  },
+  "references": [],
+  "images": []
+}

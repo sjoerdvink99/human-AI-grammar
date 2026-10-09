@@ -1,0 +1,16 @@
+{
+  "name": "system-x-rule-labeling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Image labeling with logic rules induced (FOIL) from a few expert-labeled examples",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo-data": "python3 scripts/make_demo.py",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

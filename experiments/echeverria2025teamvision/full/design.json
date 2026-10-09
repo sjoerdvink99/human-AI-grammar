@@ -1,0 +1,91 @@
+{
+  "name": "System X",
+  "goal": "Live observation and annotation during simulations, automated multimodal analysis, and educator-controlled post-simulation debriefing.",
+  "description": "tool_2 combines sensor-derived communication and positioning analytics with educators' live annotations to support reflective debriefs after nursing team simulations. Educators filter time periods, choose visualisations, and share selected views or video excerpts with students. Actors: model_1 = speech recognition model; model_2 = language classification model; tool_1 = voice activity detection algorithm; tool_2 = multimodal analytics and visualisation software.",
+  "processes": [
+    {
+      "name": "Tag simulation observations",
+      "description": "While observing a clinical simulation, the educator tags predefined phases and actions on a personal device, creating time-linked event annotations.",
+      "rawExpression": "(tag_options_1: artifact categorical)*\n-> [human assign]\n-> (event_tags_1: label record)*"
+    },
+    {
+      "name": "Annotate tagged actions",
+      "description": "After tagging an observed action, the educator can add an explanatory note linked to that action.",
+      "rawExpression": "(event_tags_1: label record)*\n-> [human specify]\n-> (event_tags_1: label record)* + (observation_notes_1: artifact record)*"
+    },
+    {
+      "name": "Detect speech activity",
+      "description": "During data processing, a voice activity detector extracts when each team member is speaking from their microphone recordings.",
+      "rawExpression": "(audio_streams_1: artifact audio)*\n-> [tool_1 extract]\n-> (speech_activity_1: artifact tabular)"
+    },
+    {
+      "name": "Generate priority chart",
+      "description": "From students' tracked positions, tool_2 calculates time spent working individually or together on the primary and secondary patient-care tasks and displays the prioritisation breakdown as a chart.",
+      "rawExpression": "(position_data_1: artifact tabular)\n-> [tool_2 extract]\n-> (priority_behaviours_1: artifact tabular)\n-> [tool_2 translate]\n-> (priority_chart_1: artifact visual)"
+    },
+    {
+      "name": "Generate speech and location ward map",
+      "description": "tool_2 combines tracked locations with speech presence to display where each student was positioned and speaking within the ward.",
+      "rawExpression": "(position_data_1: artifact tabular) + (speech_activity_1: artifact tabular) + (ward_layout_1: artifact visual)\n-> [tool_2 compose]\n-> (ward_map_1: artifact visual)"
+    },
+    {
+      "name": "Generate speech sociogram",
+      "description": "tool_2 infers speaking interactions using voice activity, positions, and body orientation, then visualises who communicated with whom and for how long.",
+      "rawExpression": "(position_data_1: artifact tabular) + (speech_activity_1: artifact tabular)\n-> [tool_2 extract]\n-> (speaking_interactions_1: artifact tabular)\n-> [tool_2 translate]\n-> (sociogram_1: artifact visual)"
+    },
+    {
+      "name": "Generate communication network",
+      "description": "model_1 transcribes the team recordings, model_2 assigns six communication behaviour codes to the dialogue, and tool_2 visualises code co-occurrences as a network.",
+      "rawExpression": "(audio_streams_1: artifact audio)*\n-> [model_1 translate]\n-> (transcripts_1: artifact language)*\n-> [model_2 assign]\n-> (transcripts_1: artifact language)* + (speech_codes_1: label categorical)*\n-> [tool_2 extract]\n-> (code_cooccurrences_1: artifact tabular)\n-> [tool_2 translate]\n-> (communication_network_1: artifact visual)"
+    },
+    {
+      "name": "Filter debriefing analytics",
+      "description": "After the simulation, the educator selects a phase, timeframe, or tagged action from the timeline. tool_2 updates the four visualisations to that interval and indexes a corresponding 20-second video excerpt.",
+      "rawExpression": "(priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual) + (event_tags_1: label record)* + (simulation_video_1: artifact visual)\n-> [human select]\n-> (priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual) + (simulation_video_1: artifact visual) + (interval_1: selection record)\n-> [tool_2 select]\n-> (priority_chart_2: artifact visual) + (ward_map_2: artifact visual) + (sociogram_2: artifact visual) + (communication_network_2: artifact visual) + (video_excerpt_1: artifact visual)"
+    },
+    {
+      "name": "Share overview visualisations",
+      "description": "When the debrief opens with the default full-simulation summary, the educator chooses up to three visualisations from the catalogue and shares them on the projector.",
+      "rawExpression": "(priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual)\n-> [human select]\n-> (overview_visualisations_1: selection record)*\n-> [tool_2 execute]\n-> (projected_overview_1: artifact visual)*"
+    },
+    {
+      "name": "Share filtered visualisations",
+      "description": "After selecting a phase or moment, the educator chooses up to three of the updated visualisations and shares them on the projector.",
+      "rawExpression": "(priority_chart_2: artifact visual) + (ward_map_2: artifact visual) + (sociogram_2: artifact visual) + (communication_network_2: artifact visual)\n-> [human select]\n-> (filtered_visualisations_1: selection record)*\n-> [tool_2 execute]\n-> (projected_filtered_views_1: artifact visual)*"
+    },
+    {
+      "name": "Share and play a video excerpt",
+      "description": "The educator can choose the video excerpt indexed by the timeline and play it on the shared screen during the debrief.",
+      "rawExpression": "(video_excerpt_1: artifact visual)\n-> [human select]\n-> (chosen_video_1: selection record) + (video_excerpt_1: artifact visual)\n-> [tool_2 execute]\n-> (projected_video_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "tag_options": "predefined simulation phases and actions available for tagging",
+    "event_tags": "time-stamped tags the educator applies during the simulation",
+    "observation_notes": "the educator's explanatory notes attached to tagged actions",
+    "audio_streams": "each team member's individual microphone recording",
+    "speech_activity": "time intervals when each team member is speaking",
+    "position_data": "tracked positions and body orientation of each student over time",
+    "priority_behaviours": "time spent individually or together on primary and secondary tasks",
+    "priority_chart": "a chart of how the team prioritised patient-care tasks",
+    "ward_layout": "a floor plan of the simulated ward",
+    "ward_map": "the ward floor plan showing where students stood and spoke",
+    "speaking_interactions": "inferred who-spoke-to-whom interactions with durations",
+    "sociogram": "a network diagram of who communicated with whom",
+    "transcripts": "text transcriptions of the team's speech",
+    "speech_codes": "communication behaviour codes assigned to each utterance",
+    "code_cooccurrences": "how often communication codes occur together",
+    "communication_network": "a network visualisation of co-occurring communication codes",
+    "simulation_video": "the video recording of the whole simulation",
+    "interval": "the phase, timeframe or tagged action the educator selects",
+    "video_excerpt": "a short video clip for the selected interval",
+    "overview_visualisations": "up to three whole-simulation visualisations chosen for display",
+    "projected_overview": "the chosen whole-simulation visualisations shown on the projector",
+    "filtered_visualisations": "up to three interval-filtered visualisations chosen for display",
+    "projected_filtered_views": "the chosen filtered visualisations shown on the projector",
+    "chosen_video": "the educator's choice to show the video clip",
+    "projected_video": "the video clip playing on the shared screen"
+  },
+  "references": [],
+  "images": []
+}
