@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — sketch-driven chart documentation</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nb-header">
+    <div class="nb-title"><span class="logo">◐</span> analysis.ipynb <span class="muted small">— System X plugin</span></div>
+    <div class="nb-menu">
+      <select id="preset" title="Example chart for a new cell"></select>
+      <button class="btn" id="add-cell">+ Add chart cell</button>
+      <button class="btn ghost" id="reset">Reset</button>
+      <span class="kernel muted small" id="kernel">model: …</span>
+    </div>
+  </header>
+  <main id="cells"></main>
+  <footer class="muted small help">
+    <b>Sketch</b>: drag on a chart — circle items (closed path) or stroke across bars / along a line (open path).
+    <b>Edit</b>: click a card's text. <b>Select</b>: click a card or its sketch (Ctrl/⌘/Shift for several).
+    <b>Group</b>: select cards → “Group selected”. <b>Reorder</b>: drag cards or group headers.
+    <b>Delete</b>: ✕ or the Delete key removes a card and its sketch.
+  </footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

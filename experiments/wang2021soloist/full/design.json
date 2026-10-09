@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "End-to-end tutorial generation, region customization, melody-based navigation, rehearsal recording, performance assessment, and manual score correction.",
+  "description": "the system converts existing guitar instructional videos into interactive tutorials using audio source separation, automatic segmentation, and musical note detection. Learners can customize practice regions, navigate musical phrases, record their performances, and receive pitch-based feedback and learning progression visualizations. Actors: model_1 = deep-learning audio source separation model; model_2 = convolutional neural network for monophonic pitch estimation; tool_1 = Python audio-processing and analysis server; tool_2 = JavaScript web interface using waveform and charting libraries.",
+  "processes": [
+    {
+      "name": "Generate Interactive Tutorial",
+      "description": "The learner chooses an existing guitar instructional video. the system uses model_1 to separate speech and instrument audio, identifies demonstration regions from audio loudness, and uses model_2 to estimate pitches that are converted into reference notes. The video, waveforms, practice regions, and musical information are assembled into an interactive tutorial.",
+      "rawExpression": "(video_1: artifact multimodal)\n-> [tool_1 extract]\n-> (video_1: artifact multimodal) + (audio_1: artifact audio)\n-> [model_1 decompose]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio)\n-> [tool_1 extract]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)*\n-> [model_2 extract]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)* + (pitch_estimates_1: artifact numeric)*\n-> [tool_1 translate]\n-> (video_1: artifact multimodal) + (voice_track_1: artifact audio) + (instrument_track_1: artifact audio) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [tool_2 compose]\n-> (tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*"
+    },
+    {
+      "name": "Customize Practice Regions",
+      "description": "After the tutorial is generated, the learner can draw new practice regions, adjust their boundaries, or delete existing regions directly on the waveform timeline. The interface updates the regions available for navigation and practice.",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human modify]\n-> (tutorial_2: artifact multimodal) + (regions_2: selection spatial)* + (reference_notes_1: artifact numeric)*"
+    },
+    {
+      "name": "Find Similar Musical Regions",
+      "description": "The learner selects a musical region to use as a query. the system compares its note sequence with those of other regions using sequence matching and highlights regions containing sufficiently similar melodies.",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human select]\n-> (query_region_1: selection spatial) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [tool_1 match]\n-> (query_region_1: selection spatial) + (matched_regions_1: selection spatial)*\n-> [tool_2 translate]\n-> (matched_regions_1: selection spatial)* + (matched_regions_view_1: artifact visual)"
+    },
+    {
+      "name": "Rehearse and Receive Performance Feedback",
+      "description": "The learner selects a practice region and plays along with the instructional video while the system records the guitar performance. model_2 detects the played pitches, and the system compares the resulting notes with the reference to provide melody overlays, error highlights, a correctness score, and learning progress. The learner can record another attempt for the same region.",
+      "rawExpression": "(tutorial_1: artifact multimodal) + (regions_1: selection spatial)* + (reference_notes_1: artifact numeric)*\n-> [human select]\n-> (tutorial_1: artifact multimodal) + (selected_region_1: selection spatial) + (reference_notes_1: artifact numeric)*\n-> [tool_1 select]\n-> (tutorial_1: artifact multimodal) + (selected_region_1: selection spatial) + (target_notes_1: artifact numeric)*\n-> [tool_2 execute]\n-> (reference_playback_1: artifact multimodal) + (target_notes_1: artifact numeric)*\n-> [human generate]\n-> (performance_audio_1: artifact audio) + (target_notes_1: artifact numeric)*\n-> [tool_2 execute]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)*\n-> [model_2 extract]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (detected_pitches_1: artifact numeric)*\n-> [tool_1 translate]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (performed_notes_1: artifact numeric)*\n-> [tool_1 evaluate]\n-> (recording_1: artifact audio) + (target_notes_1: artifact numeric)* + (performed_notes_1: artifact numeric)* + (score_1: evaluation numeric) + (error_intervals_1: evaluation spatial)*\n-> [tool_2 compose]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (error_intervals_1: evaluation spatial)*\n-> [tool_1 assign]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)*\n-> [tool_2 translate]\n-> (feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)"
+    },
+    {
+      "name": "Override Performance Score",
+      "description": "When the automatically calculated correctness score appears inaccurate, the learner enters a self-assessed replacement score. the system updates the recorded score and refreshes the associated learning progression, including marking a region as Aced when its score reaches 100%.",
+      "rawExpression": "(feedback_1: artifact multimodal) + (score_1: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)\n-> [human modify]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_1: label categorical)* + (progress_view_1: artifact visual)\n-> [tool_1 assign]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_2: label categorical)*\n-> [tool_2 translate]\n-> (feedback_1: artifact multimodal) + (score_2: evaluation numeric) + (region_stages_2: label categorical)* + (progress_view_2: artifact visual)"
+    }
+  ],
+  "representations": {
+    "video": "an existing guitar lesson video",
+    "audio": "the soundtrack extracted from the video",
+    "voice_track": "the separated speech of the instructor",
+    "instrument_track": "the separated guitar audio",
+    "regions": "time spans where the instructor demonstrates playing",
+    "pitch_estimates": "pitch values estimated over time from the guitar audio",
+    "reference_notes": "musical notes derived from the pitch estimates",
+    "tutorial": "the interactive tutorial combining video, waveforms, regions and notes",
+    "query_region": "the region the learner picks to find similar melodies",
+    "matched_regions": "regions whose note sequences closely match the query",
+    "matched_regions_view": "the waveform timeline with matching regions highlighted",
+    "selected_region": "the region the learner chooses to practice",
+    "target_notes": "the reference notes of the practice region",
+    "reference_playback": "the video playing the practice region",
+    "performance_audio": "the learner playing along on guitar",
+    "recording": "the recorded audio of the learner's attempt",
+    "detected_pitches": "pitch values estimated from the learner's recording",
+    "performed_notes": "musical notes derived from the learner's pitches",
+    "score": "a correctness percentage for the attempt",
+    "error_intervals": "time spans where the learner's notes differ from the reference",
+    "feedback": "melody overlays and error highlights for the attempt",
+    "region_stages": "the learning stage of each region based on its score",
+    "progress_view": "a visualization of learning progress across regions"
+  },
+  "references": [],
+  "images": []
+}

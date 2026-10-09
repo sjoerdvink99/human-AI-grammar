@@ -1,0 +1,85 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_code_1: artifact formal)\n-> [tool_2 execute]\n-> (source_code_1: artifact formal) + (source_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (source_rendering_1: artifact visual) + (history_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_1: artifact graph)\n-> [human select]\n-> (history_1: artifact graph) + (source_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_1: artifact graph) + (source_code_1: artifact formal)\n-> [human specify]\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (modification_request_1: instruction record)\n-> [model modify]~\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (modified_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_1: artifact graph) + (modified_code_1: artifact formal) + (modified_rendering_1: artifact visual) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (modified_code_1: artifact formal) + (modified_rendering_1: artifact visual) + (modification_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (autocomplete_request_1: instruction record)\n-> [model generate]~\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (prompt_suggestions_1: instruction language)*\n-> [human select]\n-> (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (selected_suggestion_1: instruction language)\n-> [tool_1 compose]\n-> (source_code_1: artifact formal) + (modification_prompt_2: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [model generate]~\n-> (history_1: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language) + (semantic_map_1: artifact record)\n-> [tool_1 compose]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (semantic_generation_request_1: instruction record)\n-> [model generate]~\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual)\n-> [tool_1 translate]\n-> (history_1: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)\n-> [tool_1 compose]\n-> (history_3: artifact graph) + (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)\n-> [human specify]\n-> (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (semantic_controls_1: artifact visual) + (semantic_parameter_values_1: instruction record)\n-> [tool_1 modify]\n-> (semantic_map_1: artifact record) + (parameterized_code_2: artifact formal) + (semantic_controls_1: artifact visual)\n-> [tool_2 execute]\n-> (semantic_map_1: artifact record) + (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (semantic_controls_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(parameterized_code_1: artifact formal)\n-> [tool_1 extract]\n-> (parameterized_code_1: artifact formal) + (global_variables_1: artifact record)\n-> [tool_1 translate]\n-> (parameterized_code_1: artifact formal) + (global_variables_1: artifact record) + (global_controls_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (global_controls_1: artifact visual)\n-> [human specify]\n-> (parameterized_code_1: artifact formal) + (global_controls_1: artifact visual) + (global_parameter_values_1: instruction record)\n-> [tool_1 modify]\n-> (parameterized_code_3: artifact formal) + (global_controls_1: artifact visual)\n-> [tool_2 execute]\n-> (parameterized_code_1: artifact formal) + (parameterized_rendering_1: artifact visual) + (global_controls_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (branch_source_selection_1: selection record)\n-> [human specify]\n-> (history_2: artifact graph) + (branch_source_selection_1: selection record) + (branch_operation_1: instruction categorical)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (duplicate_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)\n-> [human modify]\n-> (duplicate_code_2: artifact formal)\n-> [tool_2 execute]\n-> (duplicate_code_1: artifact formal) + (duplicate_rendering_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_4: artifact graph)\n-> [human select]\n-> (history_4: artifact graph) + (merge_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)*\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)* + (merge_request_1: instruction record)\n-> [model generate]~\n-> (history_4: artifact graph) + (merge_source_codes_1: artifact formal)* + (merge_prompt_1: instruction language)\n-> [model generate]~\n-> (history_4: artifact graph) + (merge_prompt_1: instruction language) + (merged_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_4: artifact graph) + (merge_prompt_1: instruction language) + (merged_code_1: artifact formal) + (merged_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_5: artifact graph) + (merged_code_1: artifact formal) + (merged_rendering_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (extraction_source_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal)\n-> [human specify]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal) + (extraction_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (extraction_source_code_1: artifact formal) + (extraction_prompt_1: instruction language) + (extraction_request_1: instruction record)\n-> [model extract]~\n-> (history_2: artifact graph) + (extracted_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (extracted_code_1: artifact formal) + (extracted_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_6: artifact graph) + (extracted_code_1: artifact formal) + (extracted_rendering_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_4: artifact graph)\n-> [human select]\n-> (history_4: artifact graph) + (comparison_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_4: artifact graph) + (comparison_codes_1: artifact formal)*\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (comparison_codes_1: artifact formal)* + (comparison_request_1: instruction record)\n-> [model extract]~\n-> (history_4: artifact graph) + (comparison_summary_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(comparison_summary_1: artifact language) + (history_4: artifact graph)\n-> [human select]\n-> (comparison_summary_1: artifact language) + (history_4: artifact graph) + (comparison_target_selection_1: selection record)\n-> [tool_1 extract]\n-> (comparison_summary_1: artifact language) + (history_4: artifact graph) + (comparison_target_code_1: artifact formal)\n-> [human specify]\n-> (history_4: artifact graph) + (comparison_target_code_1: artifact formal) + (comparison_modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_4: artifact graph) + (comparison_target_code_1: artifact formal) + (comparison_modification_request_1: instruction record)\n-> [model modify]~\n-> (history_4: artifact graph) + (comparison_modified_code_1: artifact formal)\n-> [tool_2 execute]\n-> (history_4: artifact graph) + (comparison_modified_code_1: artifact formal) + (comparison_modified_rendering_1: artifact visual)\n-> [tool_1 compose]\n-> (history_7: artifact graph) + (comparison_modified_code_1: artifact formal) + (comparison_modified_rendering_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (regeneration_operator_selection_1: selection record)\n-> [tool_1 extract]\n-> (history_2: artifact graph) + (source_code_1: artifact formal) + (modification_prompt_1: instruction language)\n-> [tool_1 compose]\n-> (history_2: artifact graph) + (source_code_1: artifact formal) + (regeneration_request_1: instruction record)\n-> [model modify]~\n-> (history_2: artifact graph) + (modified_code_2: artifact formal)\n-> [tool_2 execute]\n-> (history_2: artifact graph) + (modified_code_2: artifact formal) + (modified_rendering_2: artifact visual)\n-> [tool_1 modify]\n-> (history_8: artifact graph) + (modified_code_2: artifact formal) + (modified_rendering_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(history_2: artifact graph)\n-> [human select]\n-> (history_2: artifact graph) + (deletion_selection_1: selection record)\n-> [tool_1 modify]\n-> (history_9: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

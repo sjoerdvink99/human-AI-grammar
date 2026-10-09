@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System X — slice discovery &amp; spurious-correlation mitigation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <label>Classifier <select id="version"></select></label>
+  <span id="provenance" class="muted"></span>
+  <span id="status" class="status"></span>
+</header>
+
+<main>
+  <!-- process 2/3: mosaic_1 (slice summaries placed by position) -->
+  <section id="mosaic-panel" class="panel">
+    <div class="panel-head">
+      <h2>Slice mosaic</h2>
+      <div class="controls">
+        <label>Points <select id="point-color">
+          <option value="slice">by slice</option>
+          <option value="correct">correct / wrong</option>
+          <option value="label">by label</option>
+        </select></label>
+        <label><input type="checkbox" id="show-tiles" checked> summary images</label>
+        <label>Slices (k) <input type="number" id="k" min="2" max="60" value="16" style="width:3.5em"></label>
+        <button id="reslice" title="Re-run clustering (tool_3) and summarization with a different number of slices. Annotations are kept per k.">Re-slice</button>
+      </div>
+    </div>
+    <div id="mosaic-wrap"><svg id="mosaic"></svg><div id="tooltip" hidden></div></div>
+    <div class="legend">
+      <span>Tile border / region colour = spuriousness:</span>
+      <span>0 core</span><span class="grad"></span><span>1 spurious</span>
+      <span>· badge = expert annotation (C core, S spurious, M mislabeled) · dashed line = slice centre</span>
+    </div>
+  </section>
+
+  <!-- process 2/3: slice_table_1 -->
+  <section id="table-panel" class="panel">
+    <div class="panel-head"><h2>Slices</h2><span class="muted">click a header to rank, a row to inspect</span></div>
+    <div class="table-wrap"><table id="slice-table"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- process 3/4: inspector + annotation -->
+  <section id="inspector" class="panel">
+    <div class="panel-head"><h2 id="inspector-title">Slice inspector</h2>
+      <div class="controls">
+        <label>View <select id="img-mode">
+          <option value="heatmap">attribution heatmaps</option>
+          <option value="raw">images</option>
+          <option value="both">side by side</option>
+        </select></label>
+        <label><input type="checkbox" id="only-wrong"> misclassified only</label>
+      </div>
+    </div>
+    <div id="inspector-empty" class="muted">Select a slice in the mosaic or the table.</div>
+    <div id="inspector-body" hidden>
+      <div class="slice-head">
+        <img id="slice-summary" alt="slice summary">
+        <div id="slice-stats"></div>
+        <form id="annotation-form">
+          <div class="ann-buttons">
+            <label><input type="radio" name="ann" value="core"> Core features</label>
+            <label><input type="radio" name="ann" value="spurious"> Spurious features</label>
+            <label><input type="radio" name="ann" value="mislabeled"> Mislabeled data</label>
+          </div>
+          <textarea id="ann-note" rows="2" placeholder="Optional description, e.g. “model looks at the red corner tag”"></textarea>
+          <div><button type="submit">Save annotation</button> <button type="button" id="ann-clear">Clear</button>
+            <span id="ann-state" class="muted"></span></div>
+        </form>
+      </div>
+      <div id="slice-images" class="grid"></div>
+    </div>
+  </section>
+
+  <!-- process 5 -->
+  <section id="mitigation" class="panel">
+    <div class="panel-head"><h2>Mitigation &amp; retraining</h2></div>
+    <div class="mit-controls">
+      <label>Spuriousness threshold <input type="range" id="thr" min="0.05" max="1" step="0.05" value="0.6"> <b id="thr-v">0.60</b></label>
+      <label>Noise on attribution &ge; <input type="range" id="mthr" min="0.3" max="0.95" step="0.05" value="0.7"> <b id="mthr-v">0.70</b></label>
+      <button id="preview">Preview targets</button>
+      <button id="run-mitigation" class="primary" disabled>Mitigate &amp; retrain</button>
+    </div>
+    <div id="mit-preview" class="muted">Annotate slices first; spuriousness is propagated to the others.</div>
+    <h3>Classifier versions</h3>
+    <table id="versions"><thead></thead><tbody></tbody></table>
+    <details><summary>Pipeline log</summary><pre id="log"></pre></details>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

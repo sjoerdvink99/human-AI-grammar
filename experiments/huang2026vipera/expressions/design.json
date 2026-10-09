@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (image_count_1: instruction numeric) + (model_choice_1: instruction categorical)\n-> [model_1 generate]~\n-> (prompt_1: instruction language) + (images_1: artifact visual)*\n-> [tool_1 select]\n-> (images_1: artifact visual)* + (sampled_images_1: selection visual)*\n-> [model_2 extract]~\n-> (images_1: artifact visual)* + (image_scene_graphs_1: artifact graph)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (merged_scene_graph_1: artifact graph)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (scene_graph_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (scene_graph_1: artifact graph)\n-> [human specify]\n-> (images_1: artifact visual)* + (scene_graph_1: artifact graph) + (criterion_1: instruction record)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph)\n-> [tool_1 extract]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (partial_schema_1: artifact graph)\n-> [model_3 assign]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (criterion_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (criterion_labels_1: label categorical)* + (label_counts_1: artifact tabular)\n-> [tool_2 translate]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (criterion_labels_1: label categorical)* + (criterion_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (scene_graph_2: artifact graph)\n-> [model_4 generate]~\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (suggested_topics_1: artifact language)*\n-> [human select]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (guidance_topic_1: instruction language)\n-> [model_4 generate]~\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (comparison_images_1: selection visual)* + (criterion_suggestions_1: artifact record)*\n-> [model_4 evaluate]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (comparison_images_1: selection visual)* + (criterion_suggestions_1: artifact record)* + (suggestion_confidence_1: evaluation numeric)\n-> [tool_1 select]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (comparison_images_1: selection visual)* + (verified_criterion_suggestions_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (scene_graph_2: artifact graph) + (verified_criterion_suggestions_1: artifact record)*\n-> [human select]\n-> (images_1: artifact visual)* + (scene_graph_2: artifact graph) + (criterion_2: instruction record)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (scene_graph_3: artifact graph)\n-> [tool_1 extract]\n-> (images_1: artifact visual)* + (scene_graph_3: artifact graph) + (partial_schema_2: artifact graph)\n-> [model_3 assign]\n-> (images_1: artifact visual)* + (scene_graph_3: artifact graph) + (suggested_criterion_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (scene_graph_3: artifact graph) + (suggested_criterion_labels_1: label categorical)* + (suggested_label_counts_1: artifact tabular)\n-> [tool_2 translate]\n-> (images_1: artifact visual)* + (scene_graph_3: artifact graph) + (suggested_criterion_labels_1: label categorical)* + (suggested_criterion_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(prompt_1: instruction language) + (images_1: artifact visual)* + (scene_graph_3: artifact graph)\n-> [model_4 generate]~\n-> (prompt_1: instruction language) + (images_1: artifact visual)* + (scene_graph_3: artifact graph) + (prompt_suggestions_1: artifact language)*\n-> [human select]\n-> (prompt_2: instruction language) + (images_1: artifact visual)* + (scene_graph_3: artifact graph)\n-> [model_1 generate]~\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_3: artifact graph)\n-> [tool_1 expand]\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_4: artifact graph)\n-> [model_3 assign]\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_4: artifact graph) + (comparison_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_4: artifact graph) + (comparison_labels_1: label categorical)* + (comparison_counts_1: artifact tabular)\n-> [tool_2 translate]\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_4: artifact graph) + (comparison_labels_1: label categorical)* + (comparison_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_4: artifact graph)\n-> [human modify]\n-> (images_1: artifact visual)* + (images_2: artifact visual)* + (scene_graph_5: artifact graph)\n-> [human select]\n-> (scene_graph_5: artifact graph) + (relabel_images_1: selection visual)*\n-> [tool_1 extract]\n-> (scene_graph_5: artifact graph) + (relabel_images_1: selection visual)* + (partial_schema_3: artifact graph)\n-> [model_3 assign]\n-> (scene_graph_5: artifact graph) + (relabeled_criterion_labels_1: label categorical)*\n-> [tool_1 compose]\n-> (scene_graph_5: artifact graph) + (relabeled_criterion_labels_1: label categorical)* + (relabeled_counts_1: artifact tabular)\n-> [tool_2 translate]\n-> (scene_graph_5: artifact graph) + (relabeled_criterion_labels_1: label categorical)* + (relabeled_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (criterion_labels_1: label categorical)*\n-> [human modify]\n-> (images_1: artifact visual)* + (criterion_labels_2: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (images_2: artifact visual)* + (criterion_chart_1: artifact visual) + (suggested_criterion_chart_1: artifact visual) + (comparison_chart_1: artifact visual)\n-> [human select]\n-> (bookmarked_evidence_1: selection visual)*\n-> [human specify]\n-> (bookmarked_evidence_1: selection visual)* + (notes_1: artifact language)\n-> [model_5 expand]~\n-> (bookmarked_evidence_1: selection visual)* + (notes_1: artifact language) + (note_completion_1: artifact language)\n-> [human select]\n-> (bookmarked_evidence_1: selection visual)* + (notes_2: artifact language)\n-> [tool_1 compose]\n-> (audit_report_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

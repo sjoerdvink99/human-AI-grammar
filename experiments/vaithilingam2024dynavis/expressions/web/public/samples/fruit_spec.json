@@ -1,0 +1,56 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Fruit sold at the market",
+  "data": {
+    "values": [
+      {
+        "fruit": "Apples",
+        "kg_sold": 141,
+        "season": "summer"
+      },
+      {
+        "fruit": "Pears",
+        "kg_sold": 105,
+        "season": "autumn"
+      },
+      {
+        "fruit": "Plums",
+        "kg_sold": 185,
+        "season": "summer"
+      },
+      {
+        "fruit": "Cherries",
+        "kg_sold": 73,
+        "season": "autumn"
+      },
+      {
+        "fruit": "Figs",
+        "kg_sold": 97,
+        "season": "summer"
+      },
+      {
+        "fruit": "Quince",
+        "kg_sold": 212,
+        "season": "autumn"
+      }
+    ]
+  },
+  "mark": "bar",
+  "encoding": {
+    "x": {
+      "field": "fruit",
+      "type": "nominal",
+      "sort": "-y"
+    },
+    "y": {
+      "field": "kg_sold",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "season",
+      "type": "nominal"
+    }
+  },
+  "width": "container",
+  "height": 300
+}

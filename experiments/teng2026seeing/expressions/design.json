@@ -1,0 +1,15 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_cards_1: artifact record)*\n-> [model_1 extract]\n-> (video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_detections_1: artifact record)* + (object_cards_1: artifact record)*\n-> [tool_1 translate]\n-> (video_stream_1: artifact visual) + (gaze_points_1: artifact spatial)* + (object_detections_1: artifact record)* + (user_instruction_1: instruction language) + (object_cards_1: artifact record)*\n-> [tool_2 select]\n-> (video_stream_1: artifact visual) + (object_detections_1: artifact record)* + (user_instruction_1: instruction language) + (attention_event_1: selection record) + (object_cards_1: artifact record)*\n-> [model_2 extract]~\n-> (current_state_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_3 translate]\n-> (current_state_1: artifact record) + (object_embedding_1: artifact numeric) + (object_cards_1: artifact record)*\n-> [tool_3 match]\n-> (current_state_1: artifact record) + (memory_match_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_2 compose]~\n-> (contextual_state_1: artifact record) + (object_cards_1: artifact record)*\n-> [model_2 select]\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (object_cards_1: artifact record)*\n-> [model_2 generate]~\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (feedback_text_1: artifact language) + (object_cards_1: artifact record)*\n-> [model_4 translate]\n-> (contextual_state_1: artifact record) + (feedback_strategy_1: selection record) + (feedback_text_1: artifact language) + (speech_feedback_1: artifact audio) + (object_cards_1: artifact record)*\n-> [tool_4 translate]\n-> (contextual_state_1: artifact record) + (speech_feedback_1: artifact audio) + (ar_feedback_1: artifact visual) + (object_cards_1: artifact record)*\n-> [human act]\n-> (contextual_state_1: artifact record) + (speech_feedback_1: artifact audio) + (ar_feedback_1: artifact visual) + (user_reaction_1: artifact multimodal) + (object_cards_1: artifact record)*\n-> [model_2 evaluate]~\n-> (contextual_state_1: artifact record) + (user_reaction_1: artifact multimodal) + (outcome_1: evaluation record) + (object_cards_1: artifact record)*\n-> [model_2 modify]~\n-> (video_stream_1: artifact visual) + (audio_stream_1: artifact audio) + (gaze_points_1: artifact spatial)* + (object_cards_1: artifact record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

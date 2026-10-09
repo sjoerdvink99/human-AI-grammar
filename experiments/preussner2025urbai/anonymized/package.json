@@ -1,0 +1,15 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Brief-driven visual design editor implemented from design.json (Human-AI grammar)",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/operations.js && node --check server/svg.js && node --check server/store.js && node --check public/app.js && node --check public/editor.js && node --check public/svgutil.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

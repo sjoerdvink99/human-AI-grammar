@@ -1,0 +1,40 @@
+// Drives all three processes in a headless browser (typed answers stand in for speech).
+// Usage: npm run build && npm start (port 8787), then: node scripts/walkthrough.mjs
+import { chromium } from "playwright";
+const url = process.env.URL ?? "http://localhost:8787";
+const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
+const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
+page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
+await page.goto(url);
+const T = 240_000;
+await page.click("text=Load demo set");
+await page.click("text=Train & detect");
+await page.waitForSelector(".model-card", { timeout: T });
+console.log("P1:", await page.textContent(".model-card"));
+console.log("regions:", await page.locator("table.regions tbody tr").count());
+await page.screenshot({ path: "screenshots/process1.png" });
+await page.click("text=/Start tutoring/");
+await page.waitForSelector("textarea", { timeout: T });
+console.log("tutor msgs:", await page.locator(".msg.tutor").allTextContents());
+// record with fake mic, then type transcript
+await page.click("text=● Record answer");
+await page.waitForTimeout(1500);
+await page.click("text=■ Stop");
+await page.fill("textarea", "Region one looks like a dark brown spot with a yellow ring around it.");
+await page.click("text=Send answer");
+await page.waitForFunction(() => document.querySelectorAll(".msg.tutor").length >= 3 && document.querySelector("textarea"), null, { timeout: T });
+console.log("round1 reply:", (await page.locator(".msg.tutor").last().textContent()));
+await page.fill("textarea", "The edge is irregular and the center looks darker than the rim.");
+await page.click("text=Send answer");
+await page.waitForFunction(() => document.querySelectorAll(".msg.tutor").length >= 4 && document.querySelector("textarea"), null, { timeout: T });
+console.log("learner audio elements:", await page.locator(".msg.learner audio").count());
+await page.screenshot({ path: "screenshots/process2.png" });
+await page.click("text=End round & summarize");
+await page.waitForSelector(".summary", { timeout: T });
+console.log("P3:", await page.textContent(".summary"));
+await page.screenshot({ path: "screenshots/process3.png" });
+await page.click("text=/Study next image/");
+await page.waitForFunction(() => [...document.querySelectorAll(".steplog li")].filter(l => l.className === "done").length >= 6 && !!document.querySelector(".model-card"), null, { timeout: T });
+console.log("P1 again on:", await page.textContent(".viewer-head b"));
+console.log("errors:", await page.locator(".error").count());
+await browser.close();

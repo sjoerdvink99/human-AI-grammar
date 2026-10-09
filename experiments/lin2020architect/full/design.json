@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "The assistant's AR scene construction, recommendation-assisted and manual proxy placement, the player's subsequent VR interaction, and the optional Sandbox theme-configuration mode.",
+  "description": "the system allows an assistant to construct a virtual reality environment by placing virtual proxies over physical objects through an augmented reality interface. Image classification recommends proxies with matching interaction affordances, and a second participant subsequently explores the constructed environment in VR using physical objects as passive haptics. Actors: model_1 = image classification model; model_2 = object detection model; tool_1 = AR scene understanding and tracking toolkit; tool_2 = predefined affordance-to-proxy matching component; tool_3 = raycasting and touch-based virtual object placement; tool_4 = VR rendering and game logic engine.",
+  "processes": [
+    {
+      "name": "Recommendation-Assisted Proxy Mapping",
+      "description": "The Assistant scans the physical environment with a mobile AR interface, which detects horizontal surfaces. An image classifier, model_1, recognizes supported physical interactables, and the tool_2 suggests virtual objects with matching affordances. The Assistant chooses a proxy, places it over the physical object, and repeats the process for other interactables until the desired objects are mapped.",
+      "rawExpression": "(camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*\n-> [tool_1 extract]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)*\n-> [model_1 assign]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (object_class_1: label categorical)\n-> [tool_2 match]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (proxy_recommendations_1: artifact visual)*\n-> [human_1 select]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_1: selection visual)\n-> [human_1 specify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_1: selection visual) + (placement_1: instruction spatial)\n-> [tool_3 modify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*"
+    },
+    {
+      "name": "Manual Proxy Placement and Adjustment",
+      "description": "The Assistant selects virtual proxies for physical boundaries, obstacles, or other objects and anchors them to detected surfaces through drag-and-drop. The Assistant can also translate, rotate, resize, or remove placed proxies through touch gestures. These operations can be repeated until the virtual environment is complete.",
+      "rawExpression": "(camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*\n-> [tool_1 extract]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)*\n-> [human_1 select]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_2: selection visual)\n-> [human_1 specify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_2: selection visual) + (placement_2: instruction spatial)\n-> [tool_3 modify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*"
+    },
+    {
+      "name": "Experience the Virtual Environment",
+      "description": "After the Assistant finishes constructing the environment, the device switches to VR mode and the Player enters the virtual world. The Player walks through the environment and interacts with physical objects corresponding to virtual proxies. A model_2 object detector identifies physical interactables, tracking estimates their positions, and the game engine updates the virtual experience. This continues as the Player navigates and completes the experience's tasks, such as collecting items and interacting with furniture.",
+      "rawExpression": "(virtual_scene_1: artifact spatial) + (camera_feed_1: artifact visual)\n-> [tool_4 translate]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record)\n-> [human_2 interact]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial)\n-> [model_2 extract]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial) + (object_boxes_1: artifact spatial)*\n-> [tool_1 translate]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial) + (object_poses_1: artifact spatial)*\n-> [tool_4 execute]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record)"
+    },
+    {
+      "name": "Customize Sandbox Theme",
+      "description": "In Sandbox mode, the Assistant defines a game theme and selects 3D models from an online model library to serve as scene elements, boundaries, obstacles, interactables, and game objects. These choices establish a customized virtual environment and proxy collection that can be used with the system's placement interface.",
+      "rawExpression": "(poly_assets_1: artifact visual)*\n-> [human_1 select]\n-> (selected_assets_1: selection visual)*\n-> [human_1 assign]\n-> (selected_assets_1: selection visual)* + (asset_categories_1: label categorical)*\n-> [human_1 specify]\n-> (selected_assets_1: selection visual)* + (asset_categories_1: label categorical)* + (theme_1: instruction language)\n-> [tool_4 compose]\n-> (sandbox_scene_1: artifact spatial) + (custom_proxy_library_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "camera_feed": "the live camera image of the physical room",
+    "virtual_scene": "the virtual environment being built over the room",
+    "proxy_library": "the virtual objects available to stand in for physical objects",
+    "planes": "horizontal surfaces detected in the room",
+    "object_class": "the recognized type of the physical object in view",
+    "proxy_recommendations": "virtual objects whose interaction affordances match the physical object",
+    "selected_proxy": "the virtual object the assistant chooses to place",
+    "placement": "where and how the assistant places the virtual object",
+    "player_view": "the rendered VR view the player sees",
+    "game_state": "the progress and status of the VR game",
+    "player_action": "the player's movement and interaction with physical objects",
+    "object_boxes": "bounding boxes of physical objects detected during play",
+    "object_poses": "estimated 3D positions of the detected physical objects",
+    "poly_assets": "3D models from an online model library",
+    "selected_assets": "the 3D models the assistant picks for a theme",
+    "asset_categories": "the role of each picked model, such as boundary, obstacle or interactable",
+    "theme": "the game theme the assistant describes",
+    "sandbox_scene": "the customized virtual environment for the theme",
+    "custom_proxy_library": "the virtual objects available for the custom theme"
+  },
+  "references": [],
+  "images": []
+}

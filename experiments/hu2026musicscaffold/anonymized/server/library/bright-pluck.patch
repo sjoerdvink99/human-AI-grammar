@@ -1,0 +1,9 @@
+# Snappy, bright saw pluck with ping-pong delay, good for arps
+patch "Bright Pluck"
+osc1 wave=saw octave=0 detune=-5 level=0.7
+osc2 wave=square octave=0 detune=5 level=0.3
+filter type=lowpass cutoff=900 resonance=0.35 envamount=0.7 keytrack=0.6
+fenv attack=0.001 decay=0.18 sustain=0 release=0.15
+amp attack=0.001 decay=0.35 sustain=0.1 release=0.25
+fx delay=0.35 delaytime=0.25 reverb=0.25
+note pitch=67 length=0.4

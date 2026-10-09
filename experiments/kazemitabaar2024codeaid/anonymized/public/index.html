@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — programming help</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X</h1>
+    <div class="modes" role="tablist" aria-label="Mode">
+      <button data-mode="assistant" class="mode active" title="model_2: answers directly, may show code">Assistant</button>
+      <button data-mode="tutor" class="mode" title="model_1: guides you, no full solutions">Tutor</button>
+    </div>
+    <button id="clear" class="ghost" title="Remove all cards from this browser">Clear history</button>
+  </header>
+  <main>
+    <aside>
+      <nav id="tools"></nav>
+      <form id="form" autocomplete="off"></form>
+    </aside>
+    <section id="feed" aria-live="polite"></section>
+  </main>
+  <div id="popover" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

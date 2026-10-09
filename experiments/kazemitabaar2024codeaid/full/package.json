@@ -1,0 +1,15 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM-based C programming assistant built from design.json (Human-AI grammar).",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:mock": "MOCK_MODEL=1 node server/index.js",
+    "check": "for f in server/*.js public/app.js scripts/*.mjs; do node --check $f || exit 1; done",
+    "test": "NO_FEEDBACK_FILE=1 MOCK_MODEL=1 node --test test/",
+    "build:docs": "node scripts/build_c_docs.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

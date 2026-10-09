@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; color: #222; background: #e9e4dc; }
+body.busy { cursor: progress; }
+header { padding: 12px 20px; display: flex; gap: 16px; align-items: baseline; background: #2f2a26; color: #f5efe6; }
+header h1 { margin: 0; font-size: 20px; }
+header .sub { opacity: .75; }
+main { display: grid; grid-template-columns: minmax(420px, 640px) minmax(340px, 1fr); gap: 20px; padding: 16px 20px; align-items: start; }
+.muted { color: #777; font-weight: normal; font-size: 12px; }
+button { font: inherit; padding: 6px 10px; border: 1px solid #bbb; border-radius: 6px; background: #fff; cursor: pointer; }
+button:hover { background: #f4f1ec; }
+button.on { background: #2f2a26; color: #fff; border-color: #2f2a26; }
+.toolbar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.tools { display: flex; gap: 6px; align-items: center; }
+.pencils { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pencil { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #aaa; }
+.pencil.on { box-shadow: 0 0 0 2px #222; }
+#custom { width: 30px; height: 26px; border: none; background: none; }
+.paper { position: relative; width: 100%; aspect-ratio: 1; box-shadow: 0 6px 20px rgba(0,0,0,.25); touch-action: none; cursor: crosshair; background: #fdfcf8; }
+.paper .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.layer-color { mix-blend-mode: multiply; }
+.layer-projection { mix-blend-mode: multiply; opacity: .8; pointer-events: none; filter: saturate(1.1) blur(.4px); }
+.paper-actions { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.file { border: 1px dashed #999; padding: 5px 10px; border-radius: 6px; cursor: pointer; background: #fff; }
+.file input { display: none; }
+.right { display: flex; flex-direction: column; gap: 14px; }
+.card { background: #fff; border-radius: 10px; padding: 12px 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card h2 { margin: 0 0 8px; font-size: 15px; }
+.keypad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: #333; padding: 8px; border-radius: 10px; }
+.key { background: #4a4a4a; color: #fff; border: 1px solid #222; padding: 10px 4px; display: flex; flex-direction: column; align-items: center; font-weight: 600; }
+.key:hover { background: #5a5a5a; }
+.key small { opacity: .55; font-weight: normal; font-size: 10px; }
+.key.suggest { background: #c0392b; }
+.key.on { background: #e0a43b; color: #222; }
+.view-status { margin-top: 8px; font-size: 13px; min-height: 18px; }
+.view-status.warn { color: #c0392b; }
+#monitor { width: 240px; height: 240px; border-radius: 4px; display: block; }
+.versions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.versions canvas { border: 2px solid transparent; border-radius: 4px; cursor: pointer; }
+.versions canvas.on { border-color: #e0a43b; }
+.steps { margin: 0 0 8px; padding-left: 20px; font-family: ui-monospace, monospace; font-size: 12px; color: #999; }
+.steps li.run { color: #b07400; }
+.steps li.run::after { content: ' …'; }
+.steps li.done { color: #2a7f62; }
+.steps li.done::after { content: ' ✓'; }
+.steps li.err, .steps li.error { color: #c0392b; }
+.inspector { display: flex; flex-wrap: wrap; gap: 10px; }
+.inspector figure { margin: 0; }
+.inspector figcaption { font-size: 11px; color: #666; margin-bottom: 3px; }
+.swatches { display: flex; gap: 3px; flex-wrap: wrap; max-width: 220px; }
+.sw { display: inline-block; width: 20px; height: 20px; border-radius: 3px; border: 1px solid rgba(0,0,0,.15); }
+.suggested { display: grid; gap: 2px; }
+.sg { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.sg .bar { width: 70px; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+.sg .bar i { display: block; height: 100%; background: #2a7f62; }
+.pal { display: flex; align-items: center; gap: 6px; font-size: 11px; margin-bottom: 3px; }
+.pal span:first-child { width: 86px; }
+#emb-map { border: 1px solid #eee; border-radius: 4px; display: block; margin: 6px 0; }

@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial)\n-> [human specify]\n-> (r1_1: artifact spatial) + (r2_1: instruction audio) + (r3_1: selection spatial)\n-> [model_1 translate]\n-> (r1_1: artifact spatial) + (r4_1: instruction language) + (r3_1: selection spatial)\n-> [model_2 extract]\n-> (r1_1: artifact spatial) + (r5_1: instruction record) + (r3_1: selection spatial)\n-> [model_3 generate]~\n-> (r1_1: artifact spatial) + (r6_1: artifact record)* + (r3_1: selection spatial)\n-> [tool translate]\n-> (r1_1: artifact spatial) + (r7_1: artifact visual)* + (r3_1: selection spatial)\n-> [human select]\n-> (r1_1: artifact spatial) + (r8_1: artifact visual) + (r3_1: selection spatial)\n-> [tool compose]\n-> (r1_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact spatial) + (r9_1: artifact visual)*\n-> [human select]\n-> (r1_1: artifact spatial) + (r9_1: artifact visual)* + (r10_1: artifact visual)\n-> [human compose]\n-> (r1_1: artifact spatial) + (r9_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_1: artifact spatial)\n-> [human specify]\n-> (r11_1: artifact spatial) + (r12_1: instruction audio)\n-> [model_1 translate]\n-> (r11_1: artifact spatial) + (r13_1: instruction language)\n-> [model_2 extract]\n-> (r11_1: artifact spatial) + (r14_1: instruction record)\n-> [model_3 generate]~\n-> (r15_1: artifact record)*\n-> [tool translate]\n-> (r16_1: artifact spatial)\n-> [human modify]\n-> (r16_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_1: artifact spatial)\n-> [human specify]\n-> (r11_1: artifact spatial) + (r17_1: instruction audio)\n-> [model_1 translate]\n-> (r11_1: artifact spatial) + (r18_1: instruction language)\n-> [model_2 extract]\n-> (r11_1: artifact spatial) + (r19_1: instruction record)\n-> [model_3 generate]~\n-> (r20_1: artifact record)*\n-> [tool translate]\n-> (r21_1: artifact spatial)* + (r22_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r21_1: artifact spatial)* + (r22_1: label categorical)*\n-> [human specify]\n-> (r21_1: artifact spatial)* + (r22_1: label categorical)* + (r23_1: artifact spatial) + (r24_1: instruction audio)\n-> [model_1 translate]\n-> (r21_1: artifact spatial)* + (r22_1: label categorical)* + (r23_1: artifact spatial) + (r25_1: instruction language)\n-> [model_2 extract]\n-> (r21_1: artifact spatial)* + (r22_1: label categorical)* + (r23_1: artifact spatial) + (r26_1: instruction record)\n-> [tool translate]\n-> (r21_1: artifact spatial)* + (r22_1: label categorical)* + (r27_1: artifact spatial) + (r28_1: label categorical)\n-> [tool compose]\n-> (r29_1: artifact spatial)* + (r30_1: label categorical)*\n-> [human modify]\n-> (r29_2: artifact spatial)* + (r30_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r29_2: artifact spatial)* + (r30_1: label categorical)*\n-> [human specify]\n-> (r29_2: artifact spatial)* + (r30_1: label categorical)* + (r31_1: instruction categorical)\n-> [tool compose]\n-> (r32_1: instruction record)*\n-> [model_3 generate]~\n-> (r15_2: artifact record)*\n-> [tool translate]\n-> (r33_1: artifact spatial)\n-> [human modify]\n-> (r33_2: artifact spatial)\n-> [tool translate]\n-> (r29_2: artifact spatial)* + (r30_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: instruction record)\n-> [tool translate]\n-> (r34_1: artifact language)\n-> [model_4 translate]\n-> (r35_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r36_1: artifact spatial)*\n-> [human select]\n-> (r36_1: artifact spatial)* + (r37_1: selection categorical)\n-> [human select]\n-> (r36_1: artifact spatial)* + (r37_1: selection categorical) + (r38_1: selection spatial)*\n-> [human compose]\n-> (r36_2: artifact spatial)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

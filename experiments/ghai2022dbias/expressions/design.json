@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (causal_settings_1: instruction record)\n-> [tool_1 extract]\n-> (dataset_1: artifact tabular) + (causal_settings_1: instruction record) + (causal_graph_1: artifact graph)\n-> [tool_2 train]\n-> (dataset_1: artifact tabular) + (causal_model_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (causal_model_1: artifact graph)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (causal_model_2: artifact graph)\n-> [tool_3 evaluate]\n-> (dataset_1: artifact tabular) + (causal_model_2: artifact graph) + (bic_change_1: evaluation numeric)\n-> [human select]\n-> (dataset_1: artifact tabular) + (causal_model_1: artifact graph)\n-> [human select]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph)\n-> [human select]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (focus_1: selection record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (focus_1: selection record) + (distribution_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(refined_causal_model_1: artifact graph)\n-> [human select]\n-> (refined_causal_model_1: artifact graph) + (endpoints_1: selection record)\n-> [tool_4 extract]\n-> (refined_causal_model_1: artifact graph) + (endpoints_1: selection record) + (causal_paths_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record)\n-> [tool_6 evaluate]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record) + (original_metrics_1: evaluation record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record) + (original_metrics_1: evaluation record) + (original_dashboard_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular)\n-> [human select]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (evaluate_choice_1: selection categorical)\n-> [tool_6 evaluate]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (debiased_metrics_1: evaluation record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (debiased_metrics_1: evaluation record) + (comparison_dashboard_1: artifact visual)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_2: artifact graph) + (evaluation_settings_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(debiased_dataset_1: artifact tabular)\n-> [human select]\n-> (debiased_dataset_1: artifact tabular) + (download_choice_1: selection categorical)\n-> [tool_7 execute]\n-> (downloaded_dataset_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

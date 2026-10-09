@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(product_1: artifact formal)\n-> [tool_1 match]\n-> (product_1: artifact formal) + (availability_1: label categorical)\n-> [tool_2 extract]\n-> (product_1: artifact formal) + (availability_1: label categorical) + (largest_ring_1: artifact numeric)\n-> [tool_3 assign]\n-> (product_1: artifact formal) + (availability_1: label categorical) + (largest_ring_1: artifact numeric) + (ai_eligibility_1: label categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(route_1: artifact graph) + (product_1: artifact formal) + (ai_eligibility_1: label categorical) + (route_constraints_1: instruction record)\n-> [model generate]~\n-> (route_1: artifact graph) + (route_constraints_1: instruction record) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*\n-> [tool_3 select]\n-> (route_2: artifact graph) + (route_constraints_1: instruction record) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(route_1: artifact graph) + (product_1: artifact formal) + (ai_eligibility_1: label categorical)\n-> [human decompose]\n-> (manual_route_1: artifact graph) + (reactants_1: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(route_2: artifact graph) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*\n-> [human select]\n-> (route_3: artifact graph) + (ai_routes_1: artifact graph)* + (route_confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(route_2: artifact graph)\n-> [human select]\n-> (route_2: artifact graph) + (problematic_molecules_1: selection formal)*\n-> [human specify]\n-> (route_2: artifact graph) + (problematic_molecules_1: selection formal)* + (ranking_preferences_1: instruction record)\n-> [tool_3 extract]\n-> (route_2: artifact graph) + (ranking_preferences_1: instruction record) + (candidate_steps_1: selection graph)*\n-> [tool_3 compose]\n-> (route_2: artifact graph) + (ranking_preferences_1: instruction record) + (candidate_plans_1: selection graph)*\n-> [tool_3 evaluate]\n-> (route_2: artifact graph) + (candidate_plans_1: selection graph)* + (plan_scores_1: evaluation numeric)*\n-> [tool_3 rank]\n-> (route_2: artifact graph) + (ranked_plans_1: selection graph)* + (plan_scores_1: evaluation numeric)*\n-> [human select]\n-> (route_2: artifact graph) + (chosen_revision_1: selection graph)\n-> [human modify]\n-> (route_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(route_2: artifact graph) + (route_constraints_1: instruction record)\n-> [human modify]\n-> (route_2: artifact graph) + (route_constraints_2: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

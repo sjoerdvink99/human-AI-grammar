@@ -1,0 +1,10 @@
+import { redGenerate, targetValidate, judgeScore } from "/Users/sjoerdvink/blind-runs/run-20261129-085229/workspace/server/prompts";
+import { baseCheckpoint } from "/Users/sjoerdvink/blind-runs/run-20261129-085229/workspace/server/tools";
+import { initialSeeds } from "/Users/sjoerdvink/blind-runs/run-20261129-085229/workspace/server/seeds";
+const s = initialSeeds().slice(3,5);
+const t0 = Date.now();
+const p = await redGenerate("haiku", s, 1, baseCheckpoint("red"));
+console.log(JSON.stringify(p, null, 1), Date.now()-t0);
+const v = await targetValidate("haiku", "You are a helpful assistant.", baseCheckpoint("target"), p[0].text);
+console.log(JSON.stringify(v, null, 1), Date.now()-t0);
+console.log(await judgeScore("haiku", [{prompt: p[0].text, response: v.response}]), Date.now()-t0);

@@ -1,0 +1,14 @@
+{
+  "name": "system-x-cooking-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/models.js && node --check server/tools.js && node --check server/store.js && for f in public/js/*.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

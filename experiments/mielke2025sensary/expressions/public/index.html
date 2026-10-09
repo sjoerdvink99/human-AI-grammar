@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — teleoperated ultrasound with force feedback</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>teleoperated robotic ultrasound · force feedback (simulation)</span></h1>
+    <div id="status-chips">
+      <span class="chip" id="chip-contact">no contact</span>
+      <span class="chip" id="chip-safety">force limit ok</span>
+      <span class="chip" id="chip-markers">markers 4/4</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="headset-col">
+      <div class="panel-title">Operator headset view <small>— monitor tracked by its four markers; feedback drawn at the visual anchor</small></div>
+      <div id="view-wrap">
+        <div id="view">
+          <canvas id="room" width="960" height="600"></canvas>
+          <div id="monitor">
+            <div class="marker" data-id="0"></div>
+            <div class="marker" data-id="1"></div>
+            <div class="marker" data-id="2"></div>
+            <div class="marker" data-id="3"></div>
+            <div class="mon-label" id="scene-label">Remote camera — robot</div>
+            <canvas id="scene" width="580" height="580"></canvas>
+            <div class="mon-label" id="us-label">Ultrasound</div>
+            <canvas id="us" width="400" height="500"></canvas>
+            <div class="mon-readout" id="us-readout"></div>
+          </div>
+          <canvas id="overlay" width="960" height="600"></canvas>
+        </div>
+      </div>
+      <p class="hint">Drag in the <b>hand pad</b> to move the dummy probe (down = press into the patient), scroll to tilt.
+        Keys: arrows move, Q/E tilt, 1/2/3 = coarse/fine/clutch, hold Space to clutch.</p>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <div class="panel-title">Hand motion <small>hand_motion · control_mode · dummy_probe_pose</small></div>
+        <canvas id="pad" width="320" height="220" tabindex="0" aria-label="Hand pad: drag to move the dummy probe"></canvas>
+        <div class="seg" id="mode">
+          <button data-mode="coarse" class="on">Coarse <kbd>1</kbd></button>
+          <button data-mode="fine">Fine <kbd>2</kbd></button>
+          <button data-mode="clutch">Clutch <kbd>3</kbd></button>
+        </div>
+        <div class="kv" id="dummy-readout"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Force <small>target_force · max_force · force · force_deviation</small></div>
+        <label class="slider">Target force <input type="range" id="target" min="2" max="20" step="0.5" value="10" /><output id="target-out">10.0 N</output></label>
+        <label class="slider">Max force <input type="range" id="max" min="8" max="40" step="1" value="25" /><output id="max-out">25 N</output></label>
+        <canvas id="plot" width="320" height="120"></canvas>
+        <div class="kv" id="force-readout"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Feedback <small>placement · bar · arrow · wrist vibration</small></div>
+        <div class="seg" id="placement">
+          <button data-placement="probe" class="on">On probe</button>
+          <button data-placement="image">Beside image</button>
+          <button data-placement="head">Head-locked</button>
+        </div>
+        <div class="toggles">
+          <label><input type="checkbox" id="fb-bar" checked /> Bar</label>
+          <label><input type="checkbox" id="fb-arrow" checked /> Arrow</label>
+          <label><input type="checkbox" id="fb-vib" checked /> Wrist vibration</label>
+        </div>
+        <div class="wrist-row">
+          <div id="wrist" title="wrist_vibration"><div class="band"></div></div>
+          <div class="wrist-info">
+            <button id="actuator">Connect wrist actuator (audio out)</button>
+            <div class="kv" id="vib-readout"></div>
+          </div>
+        </div>
+        <canvas id="wave" width="320" height="60" title="drive_signal"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Head pose <small>head_pose (simulated tracking)</small></div>
+        <label class="slider">Yaw <input type="range" id="yaw" min="-25" max="25" step="0.5" value="0" /><output id="yaw-out">0°</output></label>
+        <label class="slider">Pitch <input type="range" id="pitch" min="-15" max="15" step="0.5" value="0" /><output id="pitch-out">0°</output></label>
+        <label class="slider">Lean x <input type="range" id="hx" min="-0.25" max="0.25" step="0.01" value="0" /><output id="hx-out">0.00 m</output></label>
+        <label class="slider">Lean in <input type="range" id="hz" min="-0.2" max="0.35" step="0.01" value="0" /><output id="hz-out">0.00 m</output></label>
+        <label class="check"><input type="checkbox" id="sway" checked /> natural head sway</label>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Robot telemetry <small>joint_torques · robot_command · force_limit_check</small></div>
+        <div id="torques"></div>
+        <pre id="command"></pre>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

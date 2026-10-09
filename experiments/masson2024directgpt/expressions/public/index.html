@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>System X</h1>
+    <span class="sub">Write and draw with a model</span>
+    <button id="reset" class="ghost" title="Clear document, drawing and saved commands">Reset workspace</button>
+  </header>
+
+  <main>
+    <!-- ================= DOCUMENT (processes 1–5) ================= -->
+    <section class="pane" id="doc-pane">
+      <div class="pane-head">
+        <h2>Document</h2>
+        <label class="versions">Version <select id="text-versions"></select></label>
+      </div>
+
+      <!-- P1: text_instruction -> [model generate]~ -> text_1 -->
+      <form id="p1" class="op start">
+        <textarea id="text-instruction" rows="2" placeholder="Describe the document to write, e.g. “A one-page guide to brewing pour-over coffee”"></textarea>
+        <button type="submit">Generate document</button>
+      </form>
+
+      <div id="doc-wrap" class="artifact">
+        <div id="doc" class="doc" tabindex="0" aria-label="Document (select text to work on it)"></div>
+        <div class="busy-veil" hidden><span class="spinner"></span><span class="busy-msg">Working…</span></div>
+      </div>
+
+      <nav class="tabs" data-for="text-ops">
+        <button data-tab="local" class="active">Rewrite selection</button>
+        <button data-tab="referential">Rewrite with references</button>
+        <button data-tab="global">Rewrite all</button>
+        <button data-tab="tidy">Tidy</button>
+      </nav>
+
+      <div id="text-ops">
+        <!-- P2 -->
+        <form id="p2" class="op" data-tab="local">
+          <div class="hint">Select a passage in the document, then say how to rewrite it.</div>
+          <div class="selection-line">Selection: <span id="span-view" class="muted">none</span></div>
+          <div class="row">
+            <input id="local-instruction" placeholder="e.g. make this more vivid" />
+            <button type="submit">Rewrite selection</button>
+          </div>
+        </form>
+
+        <!-- P3 -->
+        <form id="p3" class="op" data-tab="referential" hidden>
+          <div class="hint">Write an instruction that refers to passages as @1, @2, … then select each passage and add it.</div>
+          <input id="reference-instruction" placeholder="e.g. move @1 so that it follows @2" />
+          <div class="row">
+            <button type="button" id="add-referent" class="secondary">Add selection as @<span id="next-ref">1</span></button>
+            <div id="referents" class="chips"></div>
+          </div>
+          <button type="submit">Apply</button>
+        </form>
+
+        <!-- P4 -->
+        <form id="p4" class="op" data-tab="global" hidden>
+          <div class="row">
+            <input id="global-instruction" placeholder="e.g. make the whole text more formal" />
+            <button type="submit">Rewrite all</button>
+          </div>
+        </form>
+
+        <!-- P5 -->
+        <form id="p5" class="op" data-tab="tidy" hidden>
+          <div class="hint">Two automatic passes: normalise whitespace, then typographic quotes, dashes and ellipses. No model is used.</div>
+          <button type="submit">Tidy document</button>
+        </form>
+      </div>
+
+      <details class="prompt-log"><summary>Last prompt sent to the model</summary><pre id="text-prompt"></pre></details>
+      <div class="error" id="text-error" hidden></div>
+    </section>
+
+    <!-- ================= DRAWING (processes 6–9) ================= -->
+    <section class="pane" id="draw-pane">
+      <div class="pane-head">
+        <h2>Drawing</h2>
+        <label class="versions">Version <select id="svg-versions"></select></label>
+      </div>
+
+      <!-- P6: image_instruction -> [model generate]~ -> svg_1 -> [tool modify] -> svg_2 -> [tool translate] -> drawing_1 -->
+      <form id="p6" class="op start">
+        <textarea id="image-instruction" rows="2" placeholder="Describe a picture, e.g. “a calm lake with mountains at sunset”"></textarea>
+        <button type="submit">Generate drawing</button>
+      </form>
+
+      <div id="canvas-wrap" class="artifact">
+        <div id="canvas" class="canvas"><div class="empty">No drawing yet</div></div>
+        <div class="busy-veil" hidden><span class="spinner"></span><span class="busy-msg">Working…</span></div>
+      </div>
+
+      <nav class="tabs" data-for="svg-ops">
+        <button data-tab="shapes" class="active">Edit shapes</button>
+        <button data-tab="draw">Draw at points</button>
+        <button data-tab="command">Reuse command</button>
+      </nav>
+
+      <div id="svg-ops">
+        <!-- P7 -->
+        <form id="p7" class="op" data-tab="shapes">
+          <div class="hint">Click shapes to select them (Shift-click for several), then say how to change them.</div>
+          <div class="selection-line">Shapes: <span id="shapes-view" class="muted">none</span> <button type="button" class="link" id="clear-shapes">clear</button></div>
+          <div class="row">
+            <input id="image-edit-instruction" placeholder="e.g. make these blue and twice as large" />
+            <button type="submit">Edit shapes</button>
+          </div>
+        </form>
+
+        <!-- P8 -->
+        <form id="p8" class="op" data-tab="draw" hidden>
+          <div class="hint">Say what to draw, then click the places on the drawing where it should go.</div>
+          <input id="draw-instruction" placeholder="e.g. a small pine tree" />
+          <div class="selection-line">Locations: <span id="locations-view" class="muted">none</span> <button type="button" class="link" id="clear-locations">clear</button></div>
+          <button type="submit">Draw here</button>
+        </form>
+
+        <!-- P9 -->
+        <form id="p9" class="op" data-tab="command" hidden>
+          <div class="hint">Every “Draw at points” instruction becomes a reusable command. Pick one, click new places, and apply.</div>
+          <div id="commands" class="chips"><span class="muted">No commands yet — use “Draw at points” first.</span></div>
+          <div class="selection-line">Locations: <span id="locations2-view" class="muted">none</span> <button type="button" class="link" id="clear-locations2">clear</button></div>
+          <button type="submit">Apply command</button>
+        </form>
+      </div>
+
+      <details class="prompt-log"><summary>SVG source</summary><pre id="svg-source" class="code"></pre></details>
+      <details class="prompt-log"><summary>Last prompt sent to the model</summary><pre id="svg-prompt"></pre></details>
+      <div class="error" id="svg-error" hidden></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

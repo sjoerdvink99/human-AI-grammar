@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language)\n-> [model_1 generate]~\n-> (r1_1: instruction language) + (r2_1: instruction language)\n-> [human specify]\n-> (r1_1: instruction language) + (r3_1: instruction language)\n-> [model_1 generate]~\n-> (r1_1: instruction language) + (r3_1: instruction language) + (r4_1: instruction language)\n-> [human specify]\n-> (r1_1: instruction language) + (r3_1: instruction language) + (r5_1: instruction language)\n-> [model_1 generate]~\n-> (r1_1: instruction language) + (r3_1: instruction language) + (r5_1: instruction language) + (r6_1: instruction language)\n-> [human specify]\n-> (r1_1: instruction language) + (r3_1: instruction language) + (r5_1: instruction language) + (r7_1: instruction language)\n-> [model_1 compose]~\n-> (r8_1: artifact record)\n-> [model_2 expand]~\n-> (r8_1: artifact record) + (r9_1: instruction language)\n-> [model_3 expand]~\n-> (r8_1: artifact record) + (r9_1: instruction language) + (r10_1: instruction record)\n-> [model_4 select]\n-> (r9_1: instruction language) + (r10_1: instruction record) + (r11_1: selection categorical)\n-> [model_5 generate]~\n-> (r12_1: artifact visual) + (r10_1: instruction record) + (r11_1: selection categorical)\n-> [tool_1 translate]\n-> (r13_1: artifact visual) + (r10_1: instruction record) + (r11_1: selection categorical)\n-> [model_6 generate]~\n-> (r13_1: artifact visual) + (r14_1: artifact audio) + (r11_1: selection categorical)\n-> [tool_1 translate]\n-> (r13_1: artifact visual) + (r15_1: artifact audio) + (r11_1: selection categorical)\n-> [tool_1 compose]\n-> (r16_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: artifact multimodal) + (r17_1: instruction audio)\n-> [tool_2 generate]\n-> (r16_1: artifact multimodal) + (r18_1: artifact audio)\n-> [human specify]\n-> (r16_1: artifact multimodal) + (r17_1: instruction audio)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

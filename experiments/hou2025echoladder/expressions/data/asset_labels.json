@@ -1,0 +1,464 @@
+[
+  {
+    "assetId": "a01",
+    "name": "wooden dining chair",
+    "category": "furniture",
+    "description": "Simple armless wooden chair with a tall flat backrest, square seat and four straight legs, in a blocky low-poly style.",
+    "tags": [
+      "chair",
+      "dining chair",
+      "seat",
+      "wooden",
+      "high back",
+      "armless",
+      "dining room",
+      "low-poly"
+    ],
+    "colors": [
+      "brown"
+    ]
+  },
+  {
+    "assetId": "a02",
+    "name": "wooden dining table",
+    "category": "furniture",
+    "description": "Rectangular wooden table with a flat top and four straight square legs, in a simple low-poly style. Could serve as a dining table or desk.",
+    "tags": [
+      "table",
+      "dining table",
+      "desk",
+      "rectangular",
+      "wooden",
+      "dining room",
+      "kitchen",
+      "low-poly"
+    ],
+    "colors": [
+      "brown"
+    ]
+  },
+  {
+    "assetId": "a03",
+    "name": "blue sofa",
+    "category": "furniture",
+    "description": "Blue multi-seat sofa with a low backrest, two armrests and a long continuous seat cushion, in a blocky low-poly style.",
+    "tags": [
+      "sofa",
+      "couch",
+      "settee",
+      "seating",
+      "living room",
+      "lounge",
+      "armrests",
+      "low-poly"
+    ],
+    "colors": [
+      "blue"
+    ]
+  },
+  {
+    "assetId": "a04",
+    "name": "bed with dark headboard",
+    "category": "furniture",
+    "description": "Bed with a dark brown platform frame and flat headboard, a white mattress and a single long white pillow. Appears to be double-sized.",
+    "tags": [
+      "bed",
+      "double bed",
+      "headboard",
+      "platform bed",
+      "mattress",
+      "pillow",
+      "bedroom",
+      "low-poly"
+    ],
+    "colors": [
+      "dark brown",
+      "white"
+    ]
+  },
+  {
+    "assetId": "a05",
+    "name": "wooden bookshelf with books",
+    "category": "furniture",
+    "description": "Tall, narrow open wooden bookcase with four shelf compartments, holding a green book on one shelf and a red and a blue book on the shelf below.",
+    "tags": [
+      "bookshelf",
+      "bookcase",
+      "shelving",
+      "books",
+      "storage",
+      "wooden",
+      "office",
+      "living room",
+      "low-poly"
+    ],
+    "colors": [
+      "brown",
+      "green",
+      "red",
+      "blue"
+    ]
+  },
+  {
+    "assetId": "a06",
+    "name": "gray lidded canister",
+    "category": "other",
+    "description": "Cylindrical gray container with a flat, dark brown round lid that slightly overhangs the body. It could be used as a storage jar or a bin.",
+    "tags": [
+      "canister",
+      "container",
+      "jar",
+      "bin",
+      "trash can",
+      "lid",
+      "cylinder",
+      "storage",
+      "low-poly"
+    ],
+    "colors": [
+      "gray",
+      "dark brown"
+    ]
+  },
+  {
+    "assetId": "a19",
+    "name": "flat-screen monitor",
+    "category": "electronics",
+    "description": "A widescreen flat-panel display with a thin black frame, dark blue screen, and a small black block base. It can serve as a computer monitor or television.",
+    "tags": [
+      "monitor",
+      "television",
+      "tv",
+      "screen",
+      "display",
+      "computer",
+      "office",
+      "living room"
+    ],
+    "colors": [
+      "black",
+      "dark blue"
+    ]
+  },
+  {
+    "assetId": "a20",
+    "name": "open laptop computer",
+    "category": "electronics",
+    "description": "An open laptop with a flat dark gray base and an upright black-framed blue screen. The base is plain, with no visible keys or trackpad.",
+    "tags": [
+      "laptop",
+      "notebook",
+      "computer",
+      "screen",
+      "office",
+      "desk",
+      "workspace",
+      "tech"
+    ],
+    "colors": [
+      "dark gray",
+      "black",
+      "blue"
+    ]
+  },
+  {
+    "assetId": "a21",
+    "name": "wooden park bench",
+    "category": "outdoor",
+    "description": "A long bench with a slatted reddish-brown wooden seat, a single plank backrest, and dark gray legs. The backrest appears to float above the seat with no visible supports.",
+    "tags": [
+      "bench",
+      "seating",
+      "park",
+      "garden",
+      "patio",
+      "street furniture",
+      "wood",
+      "backrest"
+    ],
+    "colors": [
+      "reddish brown",
+      "dark gray"
+    ]
+  },
+  {
+    "assetId": "a22",
+    "name": "gray rounded boulders",
+    "category": "outdoor",
+    "description": "Two overlapping smooth gray spheres, one large and one smaller, which appear to represent a simple rock cluster. They could also serve as abstract spherical decoration.",
+    "tags": [
+      "rock",
+      "boulder",
+      "stone",
+      "sphere",
+      "landscape",
+      "garden",
+      "nature",
+      "abstract"
+    ],
+    "colors": [
+      "gray"
+    ]
+  },
+  {
+    "assetId": "a23",
+    "name": "white fence section",
+    "category": "outdoor",
+    "description": "A short section of white open fencing with four upright posts joined by two horizontal rails.",
+    "tags": [
+      "fence",
+      "railing",
+      "barrier",
+      "post and rail",
+      "garden",
+      "yard",
+      "farm",
+      "boundary"
+    ],
+    "colors": [
+      "white"
+    ]
+  },
+  {
+    "assetId": "a24",
+    "name": "cylindrical trash can with lid",
+    "category": "other",
+    "description": "A tall, dark navy cylindrical bin with a flat, slightly wider round lid. It resembles a trash can or storage canister.",
+    "tags": [
+      "trash can",
+      "garbage bin",
+      "waste basket",
+      "container",
+      "canister",
+      "barrel",
+      "lid",
+      "storage"
+    ],
+    "colors": [
+      "navy blue"
+    ]
+  },
+  {
+    "assetId": "a13",
+    "name": "potted cactus",
+    "category": "plants",
+    "description": "Stylized low-detail cactus with a tall green cylindrical stem and one shorter side arm, standing in a short orange-brown pot.",
+    "tags": [
+      "cactus",
+      "potted plant",
+      "succulent",
+      "desert",
+      "houseplant",
+      "low poly",
+      "stylized"
+    ],
+    "colors": [
+      "green",
+      "orange"
+    ]
+  },
+  {
+    "assetId": "a14",
+    "name": "dark green cone tree",
+    "category": "plants",
+    "description": "Plain dark green cone with a pointed top and round base, likely a stylized evergreen or pine tree. It has no trunk or surface detail, so it could also serve as a generic cone shape.",
+    "tags": [
+      "tree",
+      "pine",
+      "evergreen",
+      "conifer",
+      "cone",
+      "christmas tree",
+      "stylized",
+      "primitive"
+    ],
+    "colors": [
+      "dark green"
+    ]
+  },
+  {
+    "assetId": "a15",
+    "name": "bordered rectangular rug",
+    "category": "decor",
+    "description": "Flat rectangular rug with a mustard-yellow woven-textured center and a dark red border.",
+    "tags": [
+      "rug",
+      "carpet",
+      "mat",
+      "floor covering",
+      "rectangular",
+      "bordered"
+    ],
+    "colors": [
+      "mustard yellow",
+      "dark red"
+    ]
+  },
+  {
+    "assetId": "a16",
+    "name": "blue bottle",
+    "category": "decor",
+    "description": "Simple solid blue bottle with a wide oval cylindrical body and a short narrow cylindrical neck or cap.",
+    "tags": [
+      "bottle",
+      "container",
+      "flask",
+      "jar",
+      "vase",
+      "stylized",
+      "primitive"
+    ],
+    "colors": [
+      "blue"
+    ]
+  },
+  {
+    "assetId": "a17",
+    "name": "brown-framed wall panel",
+    "category": "decor",
+    "description": "Rectangular object with a brown wood-like frame and orange inner surface, possibly a picture frame or wall art. The thumbnail is badly cropped, showing only the bottom edge at the top of the image, so the identification is uncertain and the asset should be re-rendered.",
+    "tags": [
+      "frame",
+      "picture frame",
+      "wall art",
+      "panel",
+      "cropped thumbnail",
+      "needs review"
+    ],
+    "colors": [
+      "brown",
+      "orange"
+    ]
+  },
+  {
+    "assetId": "a18",
+    "name": "white globe lamp",
+    "category": "lighting",
+    "description": "White spherical globe resting on a shallow round base, appearing to be a globe-style table or floor lamp.",
+    "tags": [
+      "lamp",
+      "globe light",
+      "orb",
+      "sphere",
+      "table lamp",
+      "modern",
+      "minimalist"
+    ],
+    "colors": [
+      "white"
+    ]
+  },
+  {
+    "assetId": "a07",
+    "name": "white storage bench with wooden top",
+    "category": "furniture",
+    "description": "A long, low rectangular bench with a white box-like base and a brown wood-colored top slab. It could serve as a storage chest, entryway bench or low cabinet.",
+    "tags": [
+      "bench",
+      "storage bench",
+      "chest",
+      "low cabinet",
+      "entryway",
+      "seating",
+      "wooden top",
+      "modern"
+    ],
+    "colors": [
+      "white",
+      "brown"
+    ]
+  },
+  {
+    "assetId": "a08",
+    "name": "cone shade floor lamp",
+    "category": "lighting",
+    "description": "A tall floor lamp with a pale yellow conical shade, a thin dark pole and a round flat base.",
+    "tags": [
+      "floor lamp",
+      "standing lamp",
+      "cone shade",
+      "living room",
+      "indoor lighting"
+    ],
+    "colors": [
+      "cream",
+      "pale yellow",
+      "dark brown"
+    ]
+  },
+  {
+    "assetId": "a09",
+    "name": "table lamp with drum shade",
+    "category": "lighting",
+    "description": "A small table lamp with a mustard-orange cylindrical drum shade, a slim gray stem and a round white base.",
+    "tags": [
+      "table lamp",
+      "desk lamp",
+      "bedside lamp",
+      "drum shade",
+      "indoor lighting"
+    ],
+    "colors": [
+      "mustard yellow",
+      "gray",
+      "white"
+    ]
+  },
+  {
+    "assetId": "a10",
+    "name": "street lamp post",
+    "category": "lighting",
+    "description": "A tall, thin dark pole with a short horizontal arm holding a pale yellow globe light.",
+    "tags": [
+      "street light",
+      "lamp post",
+      "outdoor lighting",
+      "globe light",
+      "street",
+      "park",
+      "path"
+    ],
+    "colors": [
+      "black",
+      "pale yellow"
+    ]
+  },
+  {
+    "assetId": "a11",
+    "name": "potted topiary plant",
+    "category": "plants",
+    "description": "A stylized plant with two rounded green foliage spheres on top of a short, thick terracotta-colored cylinder that reads as a pot.",
+    "tags": [
+      "potted plant",
+      "topiary",
+      "bush",
+      "shrub",
+      "planter",
+      "greenery",
+      "low poly"
+    ],
+    "colors": [
+      "green",
+      "terracotta"
+    ]
+  },
+  {
+    "assetId": "a12",
+    "name": "round canopy tree",
+    "category": "plants",
+    "description": "A stylized tree with a slender brown trunk and a rounded dark green canopy made of two overlapping spheres.",
+    "tags": [
+      "tree",
+      "deciduous tree",
+      "outdoor",
+      "garden",
+      "park",
+      "landscape",
+      "low poly"
+    ],
+    "colors": [
+      "dark green",
+      "brown"
+    ]
+  }
+]

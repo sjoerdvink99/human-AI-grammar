@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — two-character story stage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>System X <small>act it out, and the story writes itself — or write it, and the characters act it out</small></h1>
+    <div class="header-actions">
+      <button id="export">Export story</button>
+      <label class="file-btn">Import<input id="import" type="file" accept="application/json" hidden></label>
+      <button id="reset" class="danger">New story</button>
+    </div>
+  </header>
+  <main>
+    <!-- left: setting (instruction record), processes 1 and 2 -->
+    <section id="setting-panel" class="panel">
+      <h2>Setting</h2>
+      <div id="setting-versions" class="versions"></div>
+      <form id="setting-form"></form>
+      <div class="row">
+        <button id="expand-setting" title="process 1 · model_6 expand">✨ Expand with AI</button>
+        <button id="gen-portraits" title="process 2 · model_7 generate">🎨 Generate portraits</button>
+      </div>
+      <div id="setting-proposal"></div>
+      <div id="portraits" class="gallery"></div>
+    </section>
+
+    <!-- centre: stage, motion editor, pipeline -->
+    <section id="stage-panel" class="panel">
+      <div class="tabs" id="stage-tabs"></div>
+      <div id="stage-hint" class="hint"></div>
+      <canvas id="stage" width="840" height="400"></canvas>
+      <div id="editor-controls" class="controls"></div>
+      <div id="stage-actions" class="row"></div>
+      <div id="pipeline"></div>
+    </section>
+
+    <!-- right: story beats -->
+    <section id="story-panel" class="panel">
+      <h2>Story</h2>
+      <div id="direction-box">
+        <textarea id="direction" rows="2" placeholder="Direction for the next sentence, e.g. “Mira finally confronts the thief”"></textarea>
+        <button id="write-sentence" title="process 5 · tool compose → model_6 generate, then process 6">✍️ Write next sentence</button>
+      </div>
+      <div id="beats"></div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "name": "System X",
+  "goal": "Offline environment preparation, localization, and manual, AI-assisted, and AI-decided AR authoring interactions.",
+  "description": "A mobile AR authoring system that lets users brainstorm, create, place, edit, and remove virtual objects in pre-scanned outdoor environments using speech and manual controls. It combines offline scene graphs, on-demand 3D generation, and LLM agents for planning and spatial assembly. Actors: model_1 = image blurring model; model_2 = monocular depth estimation model; model_3 = 3D instance mask proposal network; model_4 = vision-language model; model_5 = speech transcription model; model_6 = language model used as Brainstorming agent; model_7 = language model used as Action Plan agent; model_8 = language model for prompt boosting; model_9 = text-to-image model; model_10 = foreground segmentation model; model_11 = single-image-to-3D reconstruction model; model_12 = language model used as Assembly agent; tool_1 = scan reconstruction and depth fusion pipeline; tool_2 = 3D mask filtering and merging pipeline; tool_3 = visible-frame and object/context image crop extractor; tool_4 = semantic label propagation pipeline; tool_5 = density-based clustering algorithm; tool_6 = scene graph and 3D bounding-box extraction pipeline; tool_7 = visual localization service; tool_8 = preset and previously generated 3D asset library; tool_9 = mobile AR interface and scene execution engine.",
+  "processes": [
+    {
+      "name": "Offline scene understanding",
+      "description": "Before a location is used for authoring, it is scanned and processed offline. The system reconstructs a point cloud, detects and labels objects, merges redundant masks, and stores object labels with 3D bounding boxes in a scene graph.",
+      "rawExpression": "(rgb_frames_1: artifact visual)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [model_1 modify]\n-> (rgb_frames_2: artifact visual)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [model_2 extract]\n-> (rgb_frames_2: artifact visual)* + (depth_maps_1: artifact spatial)* + (inferred_depth_1: artifact spatial)* + (camera_poses_1: artifact spatial)*\n-> [tool_1 compose]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)*\n-> [model_3 extract]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)* + (masks_1: artifact spatial)*\n-> [tool_2 select]\n-> (point_cloud_1: artifact spatial) + (rgb_frames_2: artifact visual)* + (depth_maps_2: artifact spatial)* + (masks_2: artifact spatial)*\n-> [tool_3 extract]\n-> (point_cloud_1: artifact spatial) + (masks_2: artifact spatial)* + (object_crops_1: artifact visual)* + (context_crops_1: artifact visual)*\n-> [model_4 assign]\n-> (point_cloud_1: artifact spatial) + (masks_2: artifact spatial)* + (semantic_labels_1: label language)*\n-> [tool_4 compose]\n-> (point_cloud_2: artifact spatial)\n-> [tool_5 cluster]\n-> (point_cloud_2: artifact spatial) + (masks_3: artifact spatial)*\n-> [tool_6 extract]\n-> (scene_graph_1: artifact graph)"
+    },
+    {
+      "name": "Localize in the scanned environment",
+      "description": "When the user points the phone around a pre-scanned location, tool_7 estimates the phone pose and the app retrieves the corresponding scene graph for subsequent authoring.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (camera_frames_1: artifact visual)*\n-> [tool_7 match]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial)"
+    },
+    {
+      "name": "Manual brainstorming",
+      "description": "When the user opens the post-it-style brainstorming panel, they can type their own ideas without AI assistance.",
+      "rawExpression": "(scene_graph_1: artifact graph)\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (manual_ideas_1: artifact language)*"
+    },
+    {
+      "name": "AI-decided brainstorming",
+      "description": "When the user asks for an idea in AI-decided mode, model_5 transcribes the speech and the model_6 Brainstorming agent proposes an idea informed by the current scene graph.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (brainstorm_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (brainstorm_request_1: instruction language)\n-> [model_6 generate]~\n-> (scene_graph_1: artifact graph) + (brainstorm_idea_1: artifact language)"
+    },
+    {
+      "name": "Conversational AI-assisted brainstorming",
+      "description": "When the user starts an AI-assisted brainstorming conversation, model_5 transcribes their speech and the model_6 Brainstorming agent offers environment-aware ideas. The user can respond in further turns until satisfied with an idea.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (brainstorm_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (brainstorm_request_2: instruction language)\n-> [model_6 generate]~\n-> (scene_graph_1: artifact graph) + (brainstorm_suggestions_1: artifact language)*\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (brainstorm_audio_2: instruction audio)"
+    },
+    {
+      "name": "Choose a brainstormed idea",
+      "description": "After AI-assisted brainstorming, the user chooses the idea they want to pursue from the suggestions.",
+      "rawExpression": "(brainstorm_suggestions_1: artifact language)*\n-> [human select]\n-> (selected_idea_1: selection language)"
+    },
+    {
+      "name": "Manual object selection and placement",
+      "description": "When the user opens the preset asset library, they choose a 3D object and tap a position indicated by the live AR mesh; the app inserts the object into the scene.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial)\n-> [tool_8 execute]\n-> (scene_graph_1: artifact graph) + (preset_models_1: artifact spatial)* + (user_pose_1: artifact spatial)\n-> [human select]\n-> (scene_graph_1: artifact graph) + (selected_model_1: artifact spatial) + (user_pose_1: artifact spatial)\n-> [human specify]\n-> (scene_graph_1: artifact graph) + (selected_model_1: artifact spatial) + (manual_placement_1: instruction spatial)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "AI-decided generation and placement",
+      "description": "When the user requests a new object aloud in AI-decided mode, the Action Plan agent interprets the request, the server generates a textured 3D mesh, and the Assembly agent determines its pose and places it in AR.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (action_plan_1: artifact record)\n-> [tool_9 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (asset_prompt_1: instruction language)\n-> [model_8 expand]~\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (boosted_prompt_1: instruction language)\n-> [model_9 generate]~\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (reference_image_1: artifact visual)\n-> [model_10 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (foreground_image_1: artifact visual)\n-> [model_11 translate]\n-> (scene_graph_1: artifact graph) + (action_plan_1: artifact record) + (generated_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (generated_mesh_1: artifact spatial) + (placement_plan_1: artifact record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "AI-assisted generation and placement",
+      "description": "When the user requests a new object in AI-assisted mode, three asset generators provide candidate meshes and the user selects one. Three Assembly agent calls propose arrangements; the user chooses the preferred placement, which the app applies to the AR scene.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (creation_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (creation_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record)\n-> [tool_9 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (asset_prompt_2: instruction language)\n-> [model_8 expand]~\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (boosted_prompt_2: instruction language)\n-> [model_9 generate]~\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (reference_images_1: artifact visual)*\n-> [model_10 extract]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (foreground_images_1: artifact visual)*\n-> [model_11 translate]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (generated_meshes_1: artifact spatial)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (action_plan_2: artifact record) + (chosen_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (chosen_mesh_1: artifact spatial) + (placement_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (chosen_mesh_1: artifact spatial) + (chosen_placement_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "AI placement of an existing asset",
+      "description": "When a spoken creation request refers to a preset or previously generated asset, the Action Plan agent marks it for retrieval rather than new mesh generation. The app loads the asset and the Assembly agent proposes placements; in AI-assisted mode the user picks an arrangement.",
+      "rawExpression": "(scene_graph_1: artifact graph) + (user_pose_1: artifact spatial) + (existing_asset_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_1: artifact graph) + (existing_asset_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_1: artifact graph) + (existing_asset_plan_1: artifact record)\n-> [tool_8 match]\n-> (scene_graph_1: artifact graph) + (existing_asset_plan_1: artifact record) + (retrieved_mesh_1: artifact spatial)\n-> [model_12 generate]~\n-> (scene_graph_1: artifact graph) + (retrieved_mesh_1: artifact spatial) + (retrieved_placement_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_1: artifact graph) + (retrieved_mesh_1: artifact spatial) + (retrieved_placement_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)"
+    },
+    {
+      "name": "AI-decided object modification",
+      "description": "When the user asks AI to change an existing object's position, rotation, or scale, model_5 transcribes the request, the Action Plan agent marks it for updating, and the Assembly agent chooses and applies the new arrangement.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (edit_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (edit_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (edit_action_plan_1: artifact record)\n-> [model_12 generate]~\n-> (scene_graph_2: artifact graph) + (pose_update_1: artifact record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "AI-assisted object modification",
+      "description": "When the user requests a change to an existing object, three Assembly agent calls offer alternative positions, rotations, or scales. The user chooses one option and the app applies it.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (edit_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (edit_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (edit_action_plan_2: artifact record)\n-> [model_12 generate]~\n-> (scene_graph_2: artifact graph) + (pose_update_options_1: artifact record)*\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_pose_update_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "AI-decided object removal",
+      "description": "When the user verbally requests removal, the Action Plan agent marks the relevant objects for deletion and the Assembly agent determines which objects to remove. The app then deletes them from the scene.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (removal_audio_1: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (removal_request_1: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (removal_action_plan_1: artifact record)\n-> [model_12 select]\n-> (scene_graph_2: artifact graph) + (removal_targets_1: selection record)*\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "AI-assisted object removal",
+      "description": "When the user asks AI to remove virtual objects in AI-assisted mode, the Assembly agent provides three possible removal selections. The user chooses an option before the app deletes the selected objects.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (removal_audio_2: instruction audio)\n-> [model_5 translate]\n-> (scene_graph_2: artifact graph) + (removal_request_2: instruction language)\n-> [model_7 assign]\n-> (scene_graph_2: artifact graph) + (removal_action_plan_2: artifact record)\n-> [model_12 select]\n-> (scene_graph_2: artifact graph) + (removal_options_1: selection record)*\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_removal_1: selection record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "Manual object modification",
+      "description": "When the user taps an existing virtual object, the app opens controls for its position, rotation, and scale. The user adjusts those properties and the app updates the scene.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)\n-> [human select]\n-> (scene_graph_2: artifact graph) + (selected_object_1: selection spatial)\n-> [human specify]\n-> (scene_graph_2: artifact graph) + (selected_object_1: selection spatial) + (pose_settings_1: instruction record)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    },
+    {
+      "name": "Manual object removal",
+      "description": "When the user taps a placed object and chooses the delete control, the app removes that object from the AR scene and its scene graph.",
+      "rawExpression": "(scene_graph_2: artifact graph) + (ar_scene_1: artifact visual)\n-> [human select]\n-> (scene_graph_2: artifact graph) + (object_to_remove_1: selection spatial)\n-> [human specify]\n-> (scene_graph_2: artifact graph) + (object_to_remove_1: selection spatial) + (remove_instruction_1: instruction categorical)\n-> [tool_9 execute]\n-> (scene_graph_3: artifact graph) + (ar_scene_2: artifact visual)"
+    }
+  ],
+  "representations": {
+    "rgb_frames": "color video frames from scanning the outdoor location",
+    "depth_maps": "per-frame depth images from the scan",
+    "camera_poses": "the camera position and orientation for each frame",
+    "inferred_depth": "depth estimated from the color frames",
+    "point_cloud": "a reconstructed 3D point cloud of the location",
+    "masks": "3D instance masks proposing individual objects in the point cloud",
+    "object_crops": "image crops showing each masked object",
+    "context_crops": "wider image crops showing each object's surroundings",
+    "semantic_labels": "text labels naming each detected object",
+    "scene_graph": "objects with labels and 3D bounding boxes and their spatial relations",
+    "camera_frames": "live phone camera frames used for localization",
+    "user_pose": "the phone's estimated position and orientation in the scanned location",
+    "manual_ideas": "ideas the user types on sticky notes",
+    "brainstorm_audio": "the user's spoken request for ideas",
+    "brainstorm_request": "the transcribed request for ideas",
+    "brainstorm_idea": "a single scene-aware idea proposed by the AI",
+    "brainstorm_suggestions": "several scene-aware ideas proposed in conversation",
+    "selected_idea": "the suggested idea the user decides to pursue",
+    "preset_models": "ready-made 3D models available for placement",
+    "selected_model": "the 3D model the user picks from the library",
+    "manual_placement": "the spot on the live AR mesh the user taps",
+    "ar_scene": "the AR view showing placed virtual objects in the real location",
+    "creation_audio": "the user's spoken request to create an object",
+    "creation_request": "the transcribed creation request",
+    "action_plan": "a structured plan of what to create, update, retrieve or remove",
+    "asset_prompt": "a short text description of the object to generate",
+    "boosted_prompt": "an enriched prompt for image generation",
+    "reference_image": "a generated image of the requested object",
+    "foreground_image": "the object image with background removed",
+    "generated_mesh": "a textured 3D mesh reconstructed from the object image",
+    "placement_plan": "position, rotation and scale chosen for the new object",
+    "reference_images": "several generated candidate images of the requested object",
+    "foreground_images": "the candidate images with backgrounds removed",
+    "generated_meshes": "candidate 3D meshes reconstructed from the images",
+    "chosen_mesh": "the candidate mesh the user picks",
+    "placement_options": "alternative arrangements proposed for the chosen mesh",
+    "chosen_placement": "the arrangement the user picks",
+    "existing_asset_audio": "a spoken request referring to an existing asset",
+    "existing_asset_request": "the transcribed request for an existing asset",
+    "existing_asset_plan": "a plan marking the asset for retrieval and placement",
+    "retrieved_mesh": "the existing 3D model loaded from the library",
+    "retrieved_placement_options": "alternative arrangements proposed for the retrieved model",
+    "retrieved_placement": "the arrangement chosen for the retrieved model",
+    "edit_audio": "a spoken request to move, rotate or scale an object",
+    "edit_request": "the transcribed modification request",
+    "edit_action_plan": "a plan marking which object to update",
+    "pose_update": "the new position, rotation or scale for the object",
+    "pose_update_options": "alternative new poses proposed for the object",
+    "selected_pose_update": "the pose option the user picks",
+    "removal_audio": "a spoken request to remove objects",
+    "removal_request": "the transcribed removal request",
+    "removal_action_plan": "a plan marking objects for deletion",
+    "removal_targets": "the objects chosen for removal",
+    "removal_options": "alternative sets of objects proposed for removal",
+    "selected_removal": "the removal option the user picks",
+    "selected_object": "the placed object the user taps to edit",
+    "pose_settings": "position, rotation and scale values the user sets",
+    "object_to_remove": "the placed object the user taps to delete",
+    "remove_instruction": "the user's tap on the delete control"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,60 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact language)*\n-> [model_1 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (positions_1: artifact spatial)*\n-> [tool_2 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (plot_1: artifact visual)\n-> [human select]\n-> (plot_1: artifact visual) + (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (sentence_1: artifact language) + (embedding_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataset_1: artifact language)* + (embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (dataset_1: artifact language)* + (cluster_ids_1: label categorical)*\n-> [model_2 generate]~\n-> (cluster_ids_1: label categorical)* + (category_labels_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(plot_1: artifact visual) + (dataset_1: artifact language)*\n-> [human specify]\n-> (plot_1: artifact visual) + (filter_1: instruction record)\n-> [tool_2 select]\n-> (filtered_sentences_1: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reference_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (reference_embeddings_1: artifact numeric)*\n-> [model_3 train]\n-> (concept_vectors_1: artifact numeric)*\n-> [tool_4 match]\n-> (concept_vectors_1: artifact numeric)* + (concept_examples_1: artifact language)*\n-> [model_4 generate]~\n-> (concept_vectors_1: artifact numeric)* + (concept_labels_1: label language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sentence_1: artifact language) + (embedding_1: artifact numeric) + (concept_vectors_1: artifact numeric)* + (concept_labels_1: label language)*\n-> [tool_4 match]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (suggested_concepts_1: artifact record)*\n-> [human specify]\n-> (embedding_1: artifact numeric) + (concept_settings_1: instruction record)* + (concept_count_1: instruction numeric)\n-> [tool_5 modify]\n-> (edited_embedding_1: artifact numeric)\n-> [model_5 translate]\n-> (inverted_concept_sentence_1: artifact language)\n-> [model_6 modify]~\n-> (concept_sentences_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sentence_1: artifact language) + (embedding_1: artifact numeric) + (dataset_1: artifact language)*\n-> [human select]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (interpolation_target_1: selection spatial)\n-> [tool_4 match]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (endpoint_suggestions_1: artifact language)*\n-> [human specify]\n-> (embedding_1: artifact numeric) + (endpoint_sentence_1: artifact language) + (interpolation_count_1: instruction numeric)\n-> [model_1 translate]\n-> (embedding_1: artifact numeric) + (endpoint_embedding_1: artifact numeric) + (interpolation_count_1: instruction numeric)\n-> [tool_5 interpolate]\n-> (interpolated_embeddings_1: artifact numeric)*\n-> [model_5 translate]\n-> (inverted_interpolation_sentences_1: artifact language)*\n-> [model_6 modify]~\n-> (interpolation_sentences_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sentence_1: artifact language)\n-> [model_6 generate]~\n-> (sentence_1: artifact language) + (prompt_ideas_1: artifact language)*\n-> [human specify]\n-> (sentence_1: artifact language) + (llm_prompt_1: instruction language) + (llm_count_1: instruction numeric)\n-> [model_6 generate]~\n-> (llm_sentences_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(plot_1: artifact visual) + (concept_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (concept_sentences_1: artifact language)* + (concept_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (concept_sentences_1: artifact language)* + (concept_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (concept_result_plot_1: artifact visual) + (concept_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_concept_sentences_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(plot_1: artifact visual) + (interpolation_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (interpolation_sentences_1: artifact language)* + (interpolation_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (interpolation_sentences_1: artifact language)* + (interpolation_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (interpolation_result_plot_1: artifact visual) + (interpolation_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_interpolation_sentences_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(plot_1: artifact visual) + (llm_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (llm_sentences_1: artifact language)* + (llm_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (llm_sentences_1: artifact language)* + (llm_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (llm_result_plot_1: artifact visual) + (llm_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_llm_sentences_1: artifact language)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

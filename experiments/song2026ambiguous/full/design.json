@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "Family image selection, composite generation, and collaborative storytelling.",
+  "description": "the system is a collaborative image-generation platform where family members contribute personally meaningful images that AI combines into a shared composite. The resulting image prompts family storytelling and conversations about memories, culture, and belonging. Actors: model = image-to-image generative model.",
+  "processes": [
+    {
+      "name": "Collaborative image storytelling",
+      "description": "After joining a shared room, family members each select and upload a personally meaningful image. model combines their contributions into a composite image, which the family uses to share stories and discuss memories. Families can begin another round with new images.",
+      "rawExpression": "(room_1: artifact record)\n-> [human select]\n-> (room_1: artifact record) + (images_1: artifact visual)*\n-> [model compose]~\n-> (room_1: artifact record) + (composite_image_1: artifact visual)\n-> [human generate]\n-> (room_1: artifact record) + (composite_image_1: artifact visual) + (stories_1: artifact audio)*"
+    }
+  ],
+  "representations": {
+    "room": "a shared session the family members join",
+    "images": "a personally meaningful image from each member",
+    "composite_image": "one image combining them",
+    "stories": "the stories the family tells about it"
+  },
+  "references": [],
+  "images": []
+}

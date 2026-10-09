@@ -1,0 +1,63 @@
+{
+  "name": "System X",
+  "goal": "AI recommendation computation and interactive navigation of pathology scans for mitosis examination.",
+  "description": "tool helps pathologists navigate high-resolution pathology scans to locate and assess suspected mitotic cells. It combines hierarchical AI recommendations across magnification levels, customizable recommendation criteria, navigation shortcuts, and explanations of AI findings. Actors: model_1 = nuclei segmentation model; model_2 = proliferation probability classification model; model_3 = mitosis classification model; tool = pathology navigation and recommendation software.",
+  "processes": [
+    {
+      "name": "Generate hierarchical recommendations",
+      "description": "When a pathology scan is loaded, tool divides it into tiles and applies three models to estimate cellular counts, proliferation probabilities, and mitosis detections. It combines these results to identify and rank Local and High-Power Field regions, highlights suspected mitotic cells, and provides qualitative explanations of the recommendations.",
+      "rawExpression": "(scan_1: artifact visual)\n-> [tool decompose]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)*\n-> [model_1 extract]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)*\n-> [model_2 evaluate]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)* + (proliferation_scores_1: evaluation numeric)*\n-> [model_3 evaluate]\n-> (scan_1: artifact visual) + (tiles_1: artifact visual)* + (cell_counts_1: artifact numeric)* + (proliferation_scores_1: evaluation numeric)* + (mitosis_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)*\n-> [tool select]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)*\n-> [tool rank]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [tool translate]\n-> (scan_1: artifact visual) + (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)* + (verbal_explanations_1: artifact language)*"
+    },
+    {
+      "name": "Navigate hierarchical recommendations",
+      "description": "After enabling AI recommendations, the pathologist selects a Local recommendation from the scan overview, and tool zooms and centers the selected region. The pathologist then selects a High-Power Field recommendation to inspect the tissue at higher magnification, where suspected mitotic cells are highlighted.",
+      "rawExpression": "(scan_1: artifact visual) + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)* + (verbal_explanations_1: artifact language)*\n-> [human select]\n-> (scan_1: artifact visual) + (selected_local_1: selection spatial) + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [tool translate]\n-> (local_view_1: artifact visual) + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [human select]\n-> (local_view_1: artifact visual) + (selected_hpf_1: selection spatial) + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*\n-> [tool translate]\n-> (hpf_view_1: artifact visual) + (selected_hpf_1: selection spatial) + (cell_recommendations_1: selection spatial)* + (verbal_explanations_1: artifact language)*"
+    },
+    {
+      "name": "Inspect and adjudicate suspected cells",
+      "description": "While examining a High-Power Field, the pathologist can select a highlighted Cell recommendation to zoom into a suspected mitosis. The pathologist examines the cell and decides whether it is mitotic; a close-up is optional when the visible recommendation already provides sufficient information.",
+      "rawExpression": "(hpf_view_1: artifact visual) + (cell_recommendations_1: selection spatial)*\n-> [human select]\n-> (hpf_view_1: artifact visual) + (selected_cell_1: selection spatial)\n-> [tool translate]\n-> (cell_view_1: artifact visual) + (selected_cell_1: selection spatial)\n-> [human evaluate]\n-> (cell_view_1: artifact visual) + (mitosis_judgment_1: evaluation categorical)"
+    },
+    {
+      "name": "View Cell recommendation evidence",
+      "description": "When the pathologist requests an explanation for a suspected mitotic cell, tool presents an evidence card containing the AI classification probability, confidence level, and saliency map. The pathologist can use this information to inform the adjudication.",
+      "rawExpression": "(selected_cell_1: selection spatial) + (scan_1: artifact visual) + (mitosis_scores_1: evaluation numeric)*\n-> [human select]\n-> (selected_cell_1: selection spatial) + (scan_1: artifact visual) + (mitosis_scores_1: evaluation numeric)* + (evidence_request_1: selection categorical)\n-> [tool compose]\n-> (selected_cell_1: selection spatial) + (evidence_card_1: artifact multimodal)"
+    },
+    {
+      "name": "Customize AI recommendations",
+      "description": "During examination, the pathologist can adjust sliders to change the importance of cellular count, proliferation probability, and mitosis count, or modify mitosis detection sensitivity. tool recalculates the recommended regions and their priorities using the selected settings, and the pathologist can adjust the settings again.",
+      "rawExpression": "(criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (local_recommendations_1: selection spatial)* + (hpf_recommendations_1: selection spatial)* + (cell_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [human specify]\n-> (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (recommendation_settings_1: instruction record)\n-> [tool select]\n-> (criteria_1: artifact tabular) + (mitosis_scores_1: evaluation numeric)* + (recommendation_settings_1: instruction record) + (local_recommendations_2: selection spatial)* + (hpf_recommendations_2: selection spatial)* + (cell_recommendations_2: selection spatial)*\n-> [tool rank]\n-> (criteria_1: artifact tabular) + (recommendation_settings_1: instruction record) + (local_recommendations_2: selection spatial)* + (hpf_recommendations_2: selection spatial)* + (cell_recommendations_2: selection spatial)* + (recommendation_ranks_2: artifact numeric)*"
+    },
+    {
+      "name": "Navigate between High-Power Fields",
+      "description": "After examining a High-Power Field, the pathologist can click the viewport edge to move to an adjacent field or select a numbered navigation cue to jump to a remote AI recommendation. tool automatically relocates the viewport to the chosen field without requiring manual panning.",
+      "rawExpression": "(hpf_view_1: artifact visual) + (hpf_recommendations_1: selection spatial)* + (recommendation_ranks_1: artifact numeric)*\n-> [human select]\n-> (hpf_view_1: artifact visual) + (selected_next_hpf_1: selection spatial)\n-> [tool translate]\n-> (hpf_view_2: artifact visual) + (selected_next_hpf_1: selection spatial)"
+    }
+  ],
+  "representations": {
+    "scan": "a high-resolution whole-slide pathology scan",
+    "tiles": "small image tiles the scan is divided into",
+    "cell_counts": "estimated numbers of cells per tile",
+    "proliferation_scores": "estimated proliferation probability per tile",
+    "mitosis_scores": "detection probabilities of mitotic cells",
+    "criteria": "weighted combination of counts and scores used to rank regions",
+    "local_recommendations": "ranked suggested regions at low magnification",
+    "hpf_recommendations": "ranked suggested fields at high magnification",
+    "cell_recommendations": "highlighted suspected mitotic cells",
+    "recommendation_ranks": "priority order of the recommended regions",
+    "verbal_explanations": "short qualitative explanations of why a region is recommended",
+    "selected_local": "the low-magnification region the pathologist picks",
+    "local_view": "the viewport zoomed and centered on that region",
+    "selected_hpf": "the high-magnification field the pathologist picks",
+    "hpf_view": "the viewport showing that field with suspected cells marked",
+    "selected_cell": "a suspected mitotic cell the pathologist picks",
+    "cell_view": "a close-up of the selected cell",
+    "mitosis_judgment": "the pathologist's decision whether the cell is mitotic",
+    "evidence_request": "the pathologist's request for an explanation of a cell",
+    "evidence_card": "classification probability, confidence level and saliency map for a cell",
+    "recommendation_settings": "slider weights for the criteria and detection sensitivity",
+    "selected_next_hpf": "an adjacent or numbered field to jump to next"
+  },
+  "references": [],
+  "images": []
+}

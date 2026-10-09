@@ -1,0 +1,9 @@
+torch
+numpy
+scikit-learn
+fastapi
+uvicorn
+pillow
+pydantic
+pytest
+httpx

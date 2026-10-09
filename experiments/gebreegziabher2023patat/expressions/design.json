@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular)\n-> [human generate]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record)\n-> [human assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*\n-> [tool_2 extract]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (linguistic_features_1: artifact record)*\n-> [tool_1 generate]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)*\n-> [tool_1 select]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric) + (code_predictions_1: label record)*\n-> [tool_2 match]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric) + (code_predictions_1: label record)* + (matched_spans_1: selection language)*\n-> [human assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (curated_prediction_set_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (curated_prediction_set_1: artifact formal)* + (curated_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (curated_prediction_set_1: artifact formal)* + (curated_code_predictions_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (evidence_span_1: selection language)\n-> [tool_1 generate]\n-> (candidate_patterns_2: artifact formal)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (prediction_patterns_1: artifact formal)*\n-> [human modify]\n-> (reviews_1: artifact tabular) + (prediction_patterns_2: artifact formal)*\n-> [tool_2 match]\n-> (prediction_patterns_2: artifact formal)* + (revised_matches_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (selected_pattern_1: selection formal)\n-> [tool_2 match]\n-> (matching_items_1: selection tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (prediction_patterns_1: artifact formal)*\n-> [human modify]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_1: label record)* + (reassigned_patterns_1: artifact formal)*\n-> [tool_1 assign]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (reassigned_patterns_1: artifact formal)*\n-> [tool_1 generate]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (codebook_candidate_patterns_1: artifact formal)*\n-> [tool_1 select]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (codebook_prediction_patterns_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (codebook_prediction_patterns_1: artifact formal)* + (codebook_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (codebook_2: artifact record) + (revised_code_predictions_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular)\n-> [human specify]\n-> (reviews_1: artifact tabular) + (semantic_group_mode_1: instruction categorical)\n-> [model_2 translate]\n-> (reviews_1: artifact tabular) + (review_embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (reviews_1: artifact tabular) + (semantic_groups_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (prediction_group_mode_1: instruction categorical)\n-> [model_3 assign]\n-> (reviews_1: artifact tabular) + (prediction_groups_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)* + (pattern_group_mode_1: instruction categorical)\n-> [tool_2 match]\n-> (reviews_1: artifact tabular) + (pattern_matches_1: label record)*\n-> [tool_3 assign]\n-> (reviews_1: artifact tabular) + (pattern_groups_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reviews_1: artifact tabular) + (code_predictions_1: label record)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (code_predictions_1: label record)* + (ranking_strategy_1: instruction categorical)\n-> [tool_3 rank]\n-> (ranked_reviews_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

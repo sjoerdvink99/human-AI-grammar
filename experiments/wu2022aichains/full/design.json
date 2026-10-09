@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "Peer-feedback rewriting, travel-flashcard creation, intermediate-output and prompt editing, chain rewiring, the tutorial metaphor chain, and the two case-study chains.",
+  "description": "An interactive interface for executing chains of independently prompted language-model steps. Users inspect intermediate text, edit step instructions and outputs, and add, remove, or reconnect steps and data layers in a visual chain editor. Actors: model = language model.",
+  "processes": [
+    {
+      "name": "Rewrite peer feedback",
+      "description": "Starting from a feedback paragraph, the language model extracts individual presentation problems, proposes suggestions for each problem, and writes one friendly paragraph covering the problems and suggestions.",
+      "rawExpression": "(review_chain_1: artifact graph) + (original_feedback_1: artifact language)\n-> [model extract]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)*\n-> [model generate]~\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_1: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (friendly_review_1: artifact language)"
+    },
+    {
+      "name": "Revise intermediate suggestions",
+      "description": "After the suggestion step, the user adds, removes, or edits individual suggestions. The language model then uses the changed suggestions and original problems to produce a revised friendly paragraph.",
+      "rawExpression": "(review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_1: artifact language)*\n-> [human modify]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (suggestions_2: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (friendly_review_2: artifact language)"
+    },
+    {
+      "name": "Revise a step prompt",
+      "description": "After extracting the presentation problems, the user changes the instruction for generating suggestions. The language model runs the revised step and uses the new suggestions to rewrite the feedback paragraph.",
+      "rawExpression": "(review_chain_1: artifact graph) + (problems_1: artifact language)* + (ideation_prompt_1: instruction language)\n-> [human modify]\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (ideation_prompt_2: instruction language)\n-> [model generate]~\n-> (review_chain_1: artifact graph) + (problems_1: artifact language)* + (prompted_suggestions_1: artifact language)*\n-> [model compose]~\n-> (review_chain_1: artifact graph) + (review_from_prompt_1: artifact language)"
+    },
+    {
+      "name": "Edit chain structure",
+      "description": "In the chain view editing mode, the user adds, removes, or reconnects model operations and their data layers. The interface updates the chain layout and step defaults to match the new connections.",
+      "rawExpression": "(review_chain_1: artifact graph)\n-> [human modify]\n-> (review_chain_2: artifact graph)"
+    },
+    {
+      "name": "Create travel flashcards",
+      "description": "Starting from a city to visit, the language model proposes conversation topics, generates English example sentences for each topic, and translates each sentence into French to create aligned pairs.",
+      "rawExpression": "(city_1: instruction language)\n-> [model generate]~\n-> (city_1: instruction language) + (interaction_types_1: artifact language)*\n-> [model generate]~\n-> (english_examples_1: artifact language)*\n-> [model translate]~\n-> (english_examples_1: artifact language)* + (french_examples_1: artifact language)*"
+    },
+    {
+      "name": "Generate metaphors",
+      "description": "Given a concept, the language model proposes distinctive traits and then generates a metaphor for each trait.",
+      "rawExpression": "(concept_1: instruction language)\n-> [model generate]~\n-> (traits_1: artifact language)*\n-> [model generate]~\n-> (metaphors_1: artifact language)*"
+    },
+    {
+      "name": "Debug a Vega-Lite specification",
+      "description": "Given a Vega-Lite specification and visualization rules, the language model restates the specification in natural language, extracts relevant rules, checks for violations and suggests repairs, then rewrites the specification.",
+      "rawExpression": "(vegalite_spec_1: artifact formal) + (visualization_constraints_1: instruction language)*\n-> [model translate]\n-> (vegalite_spec_1: artifact formal) + (visualization_description_1: artifact language) + (visualization_constraints_1: instruction language)*\n-> [model extract]\n-> (vegalite_spec_1: artifact formal) + (visualization_description_1: artifact language) + (relevant_constraints_1: instruction language)*\n-> [model evaluate]~\n-> (vegalite_spec_1: artifact formal) + (validation_1: evaluation language)\n-> [model modify]~\n-> (vegalite_spec_2: artifact formal)"
+    },
+    {
+      "name": "Expand ambiguous shorthand",
+      "description": "When the entered text contains abbreviations, the language model identifies it as shorthand and proposes possible expansions. The user selects an option and can add more shorthand to refine it; this repeats until the text can be treated as a phrase.",
+      "rawExpression": "(entered_text_1: artifact language)\n-> [model assign]\n-> (entered_text_1: artifact language) + (shorthand_type_1: label categorical)\n-> [model expand]~\n-> (expansion_options_1: artifact language)*\n-> [human select]\n-> (expanded_text_1: artifact language)\n-> [human modify]\n-> (entered_text_1: artifact language)"
+    },
+    {
+      "name": "Autocomplete a phrase",
+      "description": "When the entered text is already a phrase rather than shorthand, the language model identifies it as such and proposes full-sentence continuations for the user to choose from.",
+      "rawExpression": "(entered_text_1: artifact language)\n-> [model assign]\n-> (entered_text_1: artifact language) + (phrase_type_1: label categorical)\n-> [model generate]~\n-> (completions_1: artifact language)*\n-> [human select]\n-> (completed_sentence_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

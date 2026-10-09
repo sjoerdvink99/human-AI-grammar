@@ -1,0 +1,58 @@
+{
+  "name": "System X",
+  "goal": "End-to-end infographic authoring across the Input, Story, Stylization, Layout, and Canva views.",
+  "description": "the system transforms long or unstructured documents and user-defined story goals into storytelling infographics. It uses language models to structure stories and recommend visual designs, rule-based algorithms to generate layouts, and interactive interfaces for users to refine the results. Actors: model_1 = language model; model_2 = image generation model; tool_1 = rule-based layout scoring algorithm; tool_2 = constraint-based layout optimization algorithm; tool_3 = SVG rendering and export function.",
+  "processes": [
+    {
+      "name": "Construct and refine story",
+      "description": "The user uploads a document and provides a story goal. model_1 extracts relevant story pieces, identifies their narrative relationships, and extracts detailed story units with data insight labels. The user can then revise the constructed story.",
+      "rawExpression": "(source_text_1: artifact language) + (story_goal_1: instruction language)\n-> [model_1 extract]\n-> (story_pieces_1: artifact language)* + (story_links_1: artifact graph)\n-> [model_1 extract]\n-> (story_pieces_1: artifact language)* + (story_links_1: artifact graph) + (story_units_1: artifact language)* + (insight_labels_1: label categorical)*\n-> [human modify]\n-> (story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (insight_labels_1: label categorical)*"
+    },
+    {
+      "name": "Generate and refine visual encodings",
+      "description": "After story construction, model_1 identifies important text to highlight, suggests semantic keywords for icons, and produces suitable charts when the story units contain numerical information. The user can adjust the proposed highlights, icon keywords, and charts.",
+      "rawExpression": "(story_units_2: artifact language)* + (insight_labels_1: label categorical)*\n-> [model_1 extract]\n-> (story_units_2: artifact language)* + (insight_labels_1: label categorical)* + (highlights_1: selection language)*\n-> [model_1 generate]~\n-> (story_units_2: artifact language)* + (insight_labels_1: label categorical)* + (highlights_1: selection language)* + (icon_keywords_1: instruction language)*\n-> [model_1 translate]\n-> (highlights_1: selection language)* + (icon_keywords_1: instruction language)* + (charts_1: artifact visual)*\n-> [human modify]\n-> (highlights_2: selection language)* + (icon_keywords_2: instruction language)* + (charts_1: artifact visual)*"
+    },
+    {
+      "name": "Stylize story and generate icons",
+      "description": "model_1 recommends colors and fonts based on the story's semantic and emotional tone. The user can customize these choices, after which model_2 generates SVG icons from the selected keywords and colors.",
+      "rawExpression": "(story_pieces_2: artifact language)* + (story_units_2: artifact language)* + (icon_keywords_2: instruction language)*\n-> [model_1 generate]~\n-> (style_1: artifact record) + (icon_keywords_2: instruction language)*\n-> [human modify]\n-> (style_2: artifact record) + (icon_keywords_2: instruction language)*\n-> [model_2 generate]~\n-> (style_2: artifact record) + (icons_1: artifact visual)*"
+    },
+    {
+      "name": "Refresh color suggestions",
+      "description": "After receiving a suggested color palette, the user can request alternative colors from model_1. This can repeat until the user is satisfied with the suggestions.",
+      "rawExpression": "(style_1: artifact record) + (story_pieces_2: artifact language)*\n-> [human specify]\n-> (style_1: artifact record) + (story_pieces_2: artifact language)* + (refresh_request_1: instruction categorical)\n-> [model_1 generate]~\n-> (style_1: artifact record) + (story_pieces_2: artifact language)*"
+    },
+    {
+      "name": "Recommend and select layout",
+      "description": "After the story and visual designs are prepared, a rule-based algorithm scores and ranks six infographic layouts using story structure and narrative relationships. A layout optimization algorithm generates candidate blueprints from story and visual constraints, and the user previews and selects a layout.",
+      "rawExpression": "(story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record)\n-> [tool_1 evaluate]\n-> (story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record) + (layout_rankings_1: evaluation record)\n-> [tool_2 generate]\n-> (layout_rankings_1: evaluation record) + (layout_blueprints_1: artifact spatial)*\n-> [human select]\n-> (layout_blueprint_1: artifact spatial)"
+    },
+    {
+      "name": "Compose and edit infographic",
+      "description": "After the user selects a layout, the system arranges the story content and visual elements according to the blueprint to render an editable infographic. The user can reposition elements, change text and styling, and add annotations on the canvas before exporting the final SVG.",
+      "rawExpression": "(layout_blueprint_1: artifact spatial) + (story_pieces_2: artifact language)* + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record)\n-> [tool_3 compose]\n-> (infographic_1: artifact visual)\n-> [human modify]\n-> (infographic_2: artifact visual)\n-> [tool_3 translate]\n-> (svg_file_1: artifact formal)"
+    }
+  ],
+  "representations": {
+    "source_text": "the document the user uploads",
+    "story_goal": "what the user wants the infographic to tell",
+    "story_pieces": "the main parts of the story",
+    "story_links": "narrative relations between the parts",
+    "story_units": "short text units inside each part",
+    "insight_labels": "the kind of data insight each unit expresses",
+    "highlights": "phrases to emphasize in the text",
+    "icon_keywords": "keywords for the icons",
+    "charts": "charts for units with numbers",
+    "style": "colors and fonts",
+    "icons": "generated SVG icons",
+    "refresh_request": "the user's request for other colors",
+    "layout_rankings": "scores for the available layout types",
+    "layout_blueprints": "candidate placements of all elements",
+    "layout_blueprint": "the layout the user picks",
+    "infographic": "the editable infographic on a canvas",
+    "svg_file": "the exported infographic"
+  },
+  "references": [],
+  "images": []
+}

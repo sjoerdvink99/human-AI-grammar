@@ -1,0 +1,25 @@
+{
+  "description": "answer_templates_1: patterns that read each sub-task answer out of an nvBench-style visualization query (VQL).",
+  "clauses": {
+    "mark":   "^Visualize\\s+(BAR|LINE|SCATTER|PIE|AREA)\\s+",
+    "select": "SELECT\\s+(.+?)\\s+FROM\\s+(\\w+)",
+    "where":  "WHERE\\s+(.+?)(?=\\s+GROUP BY|\\s+ORDER BY|\\s+LIMIT|$)",
+    "group":  "GROUP BY\\s+(\\w+)",
+    "order":  "ORDER BY\\s+(.+?)\\s+(ASC|DESC)",
+    "limit":  "LIMIT\\s+(\\d+)",
+    "condition": "^(\\w+)\\s*(=|!=|>=|<=|>|<)\\s*(.+)$",
+    "aggregate": "^(COUNT|SUM|AVG|MIN|MAX)\\((\\w+)\\)$"
+  },
+  "maps": {
+    "mark": {"BAR": "bar", "LINE": "line", "SCATTER": "point", "PIE": "arc", "AREA": "area"},
+    "aggregate": {"COUNT": "count", "SUM": "sum", "AVG": "mean", "MIN": "min", "MAX": "max"}
+  },
+  "steps": {
+    "columns":   "all columns named in SELECT, WHERE and GROUP BY, in that order",
+    "filter":    "one filter per WHERE condition joined by AND",
+    "aggregate": "groupby = GROUP BY column; aggregate = the aggregate SELECT item, named op_field (count for COUNT)",
+    "sort":      "ORDER BY item (aggregate items map to their output name) and LIMIT",
+    "mark":      "maps.mark of the Visualize keyword",
+    "encoding":  "x = first SELECT item, y = second; for PIE color = first, theta = second"
+  }
+}

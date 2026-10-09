@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — slice discovery</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>System X <span class="sub">slice discovery &amp; spurious-feature mitigation</span></h1>
+  <div class="controls">
+    <label>Classifier <select id="version"></select></label>
+    <label>Slices <input id="k" type="number" min="2" max="30" value="10"></label>
+    <button id="analyze">Analyze</button>
+    <span id="status" class="status"></span>
+  </div>
+</header>
+
+<main>
+  <section id="mosaic-panel" class="panel">
+    <div class="panel-head">
+      <h2>Mosaic</h2>
+      <div class="legend">
+        <label>Region colour
+          <select id="color-by">
+            <option value="error">error rate</option>
+            <option value="score">spuriousness score</option>
+          </select>
+        </label>
+        <span><i class="dot ok"></i>correct</span><span><i class="dot err"></i>misclassified</span>
+        <label><input type="checkbox" id="show-thumbs" checked> summaries</label>
+      </div>
+    </div>
+    <svg id="mosaic" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="color-legend" class="color-legend"></div>
+  </section>
+
+  <section id="table-panel" class="panel">
+    <div class="panel-head"><h2>Slices</h2><span id="overall" class="muted"></span></div>
+    <div class="table-wrap"><table id="slice-table"></table></div>
+  </section>
+
+  <section id="inspector" class="panel">
+    <div class="panel-head">
+      <h2 id="inspector-title">Select a slice on the mosaic or in the table</h2>
+      <div class="legend">
+        <label><input type="radio" name="view" value="heatmap" checked> heatmaps</label>
+        <label><input type="radio" name="view" value="image"> images</label>
+        <label><input type="radio" name="view" value="both"> both</label>
+      </div>
+    </div>
+    <div class="inspector-body">
+      <div id="gallery" class="gallery"></div>
+      <form id="annotation" class="annotation hidden">
+        <h3>Annotate slice</h3>
+        <div class="verdicts">
+          <label><input type="radio" name="verdict" value="core"> core feature</label>
+          <label><input type="radio" name="verdict" value="spurious"> spurious feature</label>
+          <label><input type="radio" name="verdict" value="unsure"> unsure</label>
+        </div>
+        <label>Concept the model attends to
+          <input name="concept" maxlength="200" placeholder="e.g. red corner patch">
+        </label>
+        <label>Note <textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        <div class="row">
+          <button type="submit">Save annotation</button>
+          <button type="button" id="remove-annotation" class="secondary">Remove</button>
+        </div>
+        <div id="score-box" class="score-box"></div>
+        <div id="annotation-meta" class="muted"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="mitigation" class="panel">
+    <div class="panel-head"><h2>Mitigate: corrupt spurious regions &amp; retrain</h2></div>
+    <div class="mitigation-body">
+      <div class="mit-controls">
+        <label>Score threshold <input id="threshold" type="range" min="0" max="1" step="0.05" value="0.8">
+          <output id="threshold-out">0.80</output></label>
+        <label>Corrupt top attributed pixels <input id="quantile" type="range" min="0.5" max="0.95" step="0.05" value="0.8">
+          <output id="quantile-out">20%</output></label>
+        <label>Epochs <input id="epochs" type="number" min="1" max="30" value="8"></label>
+        <div id="targets-preview" class="muted"></div>
+        <button id="mitigate">Corrupt &amp; retrain</button>
+      </div>
+      <div id="mitigation-result" class="mit-result"></div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

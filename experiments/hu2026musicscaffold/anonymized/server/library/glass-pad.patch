@@ -1,0 +1,10 @@
+# Airy, glassy bright pad with shimmering tremolo and long reverb
+patch "Glass Pad"
+osc1 wave=triangle octave=1 detune=-4 level=0.6
+osc2 wave=sine octave=2 detune=5 level=0.35
+noise level=0.04
+filter type=highpass cutoff=400 resonance=0.2 envamount=0 keytrack=0.2
+amp attack=0.6 decay=1 sustain=0.8 release=2.5
+lfo target=amp wave=sine rate=5 depth=0.25
+fx reverb=0.7 delay=0.2 delaytime=0.33
+note pitch=60 length=2.5

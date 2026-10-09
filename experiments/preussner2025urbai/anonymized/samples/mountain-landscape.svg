@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ec5e8"/>
+      <stop offset="1" stop-color="#e6f2fa"/>
+    </linearGradient>
+  </defs>
+  <rect id="sky-bg" width="640" height="400" fill="url(#sky)"/>
+  <polygon id="mountain-back" points="0,300 160,120 320,300" fill="#7b8fa6"/>
+  <polygon id="mountain-front" points="200,320 400,90 600,320" fill="#4e6377"/>
+  <polygon id="snowcap" points="365,130 400,90 435,130 418,140 400,128 382,140" fill="#ffffff"/>
+  <rect id="ground" x="0" y="300" width="640" height="100" fill="#5c8a4a"/>
+  <circle id="cloud-1" cx="120" cy="80" r="26" fill="#ffffff"/>
+  <circle id="cloud-2" cx="150" cy="72" r="32" fill="#ffffff"/>
+  <circle id="cloud-3" cx="182" cy="82" r="24" fill="#ffffff"/>
+</svg>

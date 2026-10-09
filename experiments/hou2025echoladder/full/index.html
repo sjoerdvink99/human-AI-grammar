@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — voice-driven VR scene authoring</title>
+  </head>
+  <body>
+    <header>
+      <h1>System X <span>voice-driven scene authoring</span></h1>
+      <div class="header-actions">
+        <span id="vr-slot"></span>
+        <button id="reset-scene">Reset scene</button>
+        <a href="/admin.html">Asset library admin</a>
+      </div>
+    </header>
+    <main>
+      <aside id="left">
+        <section class="panel">
+          <h2>Design request</h2>
+          <form id="request-form">
+            <div class="mic-row">
+              <button type="button" id="mic" class="mic">🎤 Speak</button>
+              <span class="muted small">or hold <kbd>V</kbd></span>
+            </div>
+            <div id="voice-status" class="small"></div>
+            <textarea id="request" rows="2" placeholder="Transcript appears here — or type a request and press Enter"></textarea>
+            <button type="submit" class="primary">Generate suggestions</button>
+          </form>
+        </section>
+        <section class="panel grow">
+          <h2>Suggestions</h2>
+          <div id="label-warning" class="warn small" hidden>
+            The asset library is not annotated yet, so suggestions cannot add new objects. Open <a href="/admin.html">Asset library admin</a> and run annotation.
+          </div>
+          <div id="widgets"></div>
+        </section>
+      </aside>
+      <div id="viewport"></div>
+      <aside id="right">
+        <section class="panel">
+          <h2>Selected object</h2>
+          <div id="inspector"></div>
+        </section>
+        <section class="panel grow">
+          <h2>Object library</h2>
+          <div id="library"></div>
+        </section>
+      </aside>
+    </main>
+    <div id="toast"></div>
+    <script type="module" src="/client/main.ts"></script>
+  </body>
+</html>

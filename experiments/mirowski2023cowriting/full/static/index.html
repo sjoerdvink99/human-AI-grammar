@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — hierarchical script writer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span class="sub">hierarchical script writer</span></div>
+    <div class="top-actions">
+      <span id="status" class="status"></span>
+      <button id="btn-reset" class="ghost" title="Clear the whole session">New session</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav id="rail" class="rail" aria-label="Hierarchy levels"></nav>
+    <main id="main" class="main"></main>
+  </div>
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script src="app.js"></script>
+</body>
+</html>

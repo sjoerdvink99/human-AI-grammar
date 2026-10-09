@@ -1,0 +1,100 @@
+prompt,seed,step,cfg,sampler,width,height
+"a cozy cottage in a misty forest, watercolor painting, soft pastel colors, loose brush strokes, storybook illustration",2247155189,30,7.5,ddim,768,768
+"portrait of an old fisherman with a weathered face, oil painting, rembrandt lighting, highly detailed, dramatic chiaroscuro",1569825172,50,7,k_euler,512,640
+"cyberpunk city street at night, neon signs, rain reflections, blade runner aesthetic, cinematic, octane render, 8k",1420510411,50,7.5,k_lms,768,512
+"a cute baby dragon sleeping on a pile of books, pixar style, 3d render, soft lighting, adorable, trending on artstation",1981112837,50,10,k_euler_a,512,512
+"majestic mountain landscape at sunrise, golden hour, photorealistic, national geographic photo, ultra wide angle",3667357921,100,12,k_dpm_2,768,512
+"anime girl with long silver hair standing on a rooftop, studio ghibli, makoto shinkai sky, vibrant colors",3330554485,30,7,ddim,512,640
+"steampunk airship flying over victorian london, brass and copper, intricate details, concept art, matte painting",3672765731,20,10,k_lms,512,512
+"minimalist poster of a lone tree on a hill, flat vector illustration, limited color palette, clean shapes",1563279628,50,7,k_euler_a,512,768
+"surreal melting clocks in a desert, dreamlike, salvador dali style, soft shadows, oil on canvas",1702926635,100,10,ddim,512,640
+"pixel art castle on a floating island, 16-bit, retro video game, vibrant palette, sprite art",1248565673,100,7,k_euler_a,640,768
+"gothic cathedral interior, volumetric light rays through stained glass, dark atmosphere, highly detailed, unreal engine",318814277,100,7,k_dpm_2,512,640
+"a fox in a snowy forest, watercolor and ink, wet on wet, delicate details, japanese woodblock influence",3613413333,20,7.5,k_dpm_2,768,768
+"astronaut riding a horse on mars, photorealistic, cinematic lighting, dramatic sky, 35mm film",2312194824,50,7,k_lms,512,640
+"a bowl of fruit on a wooden table, still life, oil painting, warm tones, impressionist, visible brush strokes",2289422631,100,12,k_euler,640,512
+"haunted victorian mansion on a hill, full moon, fog, horror, dark fantasy, eerie atmosphere, artstation",808613777,50,7,ddim,768,640
+"cute cartoon cat wearing a wizard hat, sticker design, bold outlines, flat colors, white background",3937210083,30,7,k_lms,512,640
+"futuristic sci-fi city with flying cars, utopian, clean white architecture, syd mead, concept art",3546081542,50,10,k_lms,512,640
+"a lighthouse on a rocky cliff during a storm, crashing waves, dramatic, oil painting, ivan aivazovsky",2489499568,50,12,ddim,512,512
+"character design of an elven ranger, full body, fantasy armor, detailed costume, concept art sheet",1282594323,20,7.5,k_lms,512,512
+"abstract geometric composition, bauhaus, primary colors, circles and triangles, kandinsky",2645986795,50,7,k_dpm_2,512,512
+"a quiet japanese street in kyoto at dusk, lanterns, cherry blossoms, ukiyo-e style, woodblock print",3035871982,50,7,k_euler_a,768,640
+"portrait of a cyborg woman, half human half machine, chrome, neon rim light, hyperrealistic, 8k",1606790542,100,7,k_dpm_2,512,512
+"enchanted forest with glowing mushrooms, bioluminescent, fantasy, magical atmosphere, dreamy, soft focus",1667612195,100,12,k_euler,512,512
+"vintage travel poster of paris, art deco, retro typography, muted colors, 1930s illustration",93790054,50,7,k_dpm_2,768,768
+"an owl perched on a branch, pencil sketch, detailed cross hatching, black and white, graphite drawing",817119121,100,7,k_lms,512,512
+"underwater coral reef with tropical fish, vibrant colors, sunlight rays, national geographic, sharp focus",1311802864,50,7.5,k_euler,640,640
+"a samurai standing in a bamboo forest, ink wash painting, sumi-e, minimal, monochrome",1500103950,50,10,k_lms,768,640
+"low poly mountain landscape, isometric, pastel colors, 3d render, blender, soft shadows",228871345,50,7,k_euler,768,512
+"retro 80s synthwave sunset, palm trees, purple and pink gradient, grid floor, outrun aesthetic",3720623016,100,12,k_euler_a,640,768
+"a medieval village marketplace, bustling crowd, fantasy rpg, detailed illustration, warm sunlight",509822368,20,7,k_dpm_2,640,640
+"portrait of a lion with a mane of fire, digital art, epic, dramatic lighting, fantasy, highly detailed",1017071723,20,7,k_euler,512,640
+"an abandoned spaceship overgrown with plants, post-apocalyptic, moody, cinematic, concept art",1433845520,50,7,k_dpm_2,768,768
+"children's book illustration of a bear having a picnic, gouache, soft colors, whimsical, charming",2984742641,100,7,ddim,640,768
+"macro photography of a dewdrop on a leaf, bokeh, shallow depth of field, crisp detail, natural light",913082599,20,10,k_lms,512,512
+"dark fantasy knight facing a giant dragon, epic battle, frank frazetta, dramatic composition, oil painting",113224625,20,10,k_dpm_2,512,512
+"cozy coffee shop interior on a rainy day, lofi aesthetic, warm lighting, anime background art",1564117431,50,7,k_euler_a,768,768
+"art nouveau portrait of a woman with flowers in her hair, alphonse mucha, ornate border, pastel palette",847548961,20,7,ddim,512,768
+"a robot tending a garden, wholesome, soft lighting, studio ghibli inspired, watercolor textures",1561006546,30,10,k_euler,512,768
+"desert canyon at sunset, long shadows, warm orange palette, landscape photography, 4k",115493297,50,10,k_euler_a,512,512
+"isometric diorama of a tiny wizard tower, cute, 3d render, tilt shift, miniature",2491197943,30,7.5,k_dpm_2,512,512
+"a jellyfish floating in deep space, surreal, cosmic, nebula colors, ethereal glow, digital painting",3822958946,50,7,k_euler_a,640,768
+"noir detective in a rainy alley, black and white, film noir, high contrast, dramatic shadows",2858793258,100,10,k_lms,640,512
+"a cathedral made of ice, frozen kingdom, crystal, cold blue palette, fantasy concept art",1020780563,30,12,k_euler_a,640,512
+"street photography of new york in the 1950s, black and white, candid, grainy film",857938289,50,7,k_dpm_2,640,768
+"a cute corgi astronaut, chibi, kawaii, pastel colors, sticker, vector art",3649555683,50,7,k_dpm_2,512,512
+"alien jungle planet with strange plants, sci-fi, vibrant bioluminescent colors, matte painting",2868326187,50,7,k_dpm_2,512,768
+"portrait of a queen in renaissance clothing, oil painting, rich fabrics, vermeer lighting",423846825,50,7.5,k_lms,512,512
+"a tiny house on the back of a giant turtle, fantasy, whimsical, detailed, digital illustration",2214724063,100,7,k_euler,640,640
+"brutalist concrete building under an overcast sky, architectural photography, minimal, moody",871685981,50,7,k_lms,512,640
+"a fairy sitting on a flower, delicate, watercolor, soft pastel, botanical illustration",558130264,100,10,k_lms,512,640
+"mech robot in a ruined city, giant, dramatic scale, anime style, gundam, dynamic pose",1719817161,20,7.5,k_euler,640,512
+"autumn forest path with falling leaves, warm colors, impressionist painting, claude monet",2958528518,50,7,ddim,768,640
+"a wolf howling at the moon, silhouette, minimal, flat design, two-tone, vector poster",1707839488,20,12,k_lms,512,512
+"neon-lit ramen shop at night in tokyo, cyberpunk, rain, cinematic, atmospheric, 35mm",1723561286,100,7,ddim,512,768
+"a tea party with talking animals, alice in wonderland, victorian illustration, john tenniel style, ink",2423529267,30,7,k_euler,768,512
+"cosmic horror creature emerging from the sea, lovecraftian, dark, tentacles, ominous, oil painting",3486148476,50,10,k_euler_a,640,512
+"ancient greek temple ruins at sunset, golden light, romanticism, landscape painting",3492445468,30,7,ddim,768,640
+"vaporwave statue bust with glitch effects, pink and cyan, retro computer graphics, 90s aesthetic",2377207279,30,7,k_dpm_2,512,640
+"a hummingbird drinking nectar, high speed photography, vivid colors, sharp detail, wildlife photo",2809921383,20,10,k_euler_a,512,512
+"cottagecore kitchen with herbs drying, sunlight through window, cozy, warm, detailed painting",2234290242,20,7,k_lms,512,512
+"a battle mage casting a spell, magical particles, fantasy, dynamic lighting, digital art, artstation",1955439090,100,7.5,k_dpm_2,512,768
+"paper cut art of a mountain landscape, layered paper, depth, shadow box, craft",5832672,50,7.5,k_lms,512,768
+"a city skyline reflected in a lake at night, long exposure photography, city lights, calm water",2469145894,20,12,k_euler_a,640,512
+"graffiti mural of a tiger on a brick wall, street art, spray paint, vibrant colors",770715340,20,7,k_euler_a,512,512
+"a sleepy village under a starry night sky, van gogh style, swirling brush strokes, post-impressionism",3489389419,20,10,k_dpm_2,768,768
+"portrait of a cat as a renaissance nobleman, oil painting, regal, humorous, detailed",3826700210,20,7,k_lms,512,640
+"the inside of a giant clockwork machine, gears and cogs, steampunk, warm brass tones, intricate",1286318778,50,10,k_lms,512,640
+"an otherworldly desert with floating rocks, moebius style, clean lines, pastel colors, comic art",73023796,20,7,k_euler_a,512,512
+"a red panda eating bamboo, cute, wildlife photography, soft natural light, detailed fur",2233433246,20,7,k_lms,512,512
+"dark gothic forest with twisted trees, crows, moonlight, horror illustration, ink and charcoal",597486615,20,7.5,k_euler_a,768,512
+"a bustling space station market, aliens and robots, sci-fi concept art, detailed, colorful",2965309143,30,7.5,k_lms,512,640
+"stained glass window of a phoenix, vibrant colors, lead lines, cathedral glass, symmetrical",1365013122,50,7.5,k_dpm_2,768,640
+"a quiet beach at dawn, minimalist photography, soft pastel sky, calm sea, negative space",1098335385,50,7,ddim,512,512
+"fantasy map of an island kingdom, parchment, hand drawn, ink, old cartography",3419732213,50,10,k_euler,768,512
+"a knight in shining armor, studio photography, dramatic rim light, highly detailed metal",1635704517,100,12,k_euler_a,640,512
+"whimsical mushroom house in the woods, storybook, warm glow, watercolor, beatrix potter",3044075489,30,7,k_euler_a,640,768
+"a portrait made of geometric shapes, cubism, picasso style, bold colors",3535819768,50,7,k_dpm_2,512,512
+"claymation style character of a friendly monster, stop motion, plasticine, soft lighting",629335880,50,12,k_lms,512,768
+"a train passing through snowy mountains, cinematic wide shot, cold palette, photorealistic",495426177,20,7,ddim,640,768
+"deep sea anglerfish in the dark, bioluminescent light, eerie, scientific illustration",3982200622,100,7,k_lms,512,768
+"a flower field at golden hour, dreamy, soft focus, film photography, warm tones",2490006923,20,7.5,k_dpm_2,768,512
+"a futuristic samurai with a glowing katana, cyberpunk, neon, dynamic pose, digital art",2777161598,30,7.5,ddim,768,640
+"a cozy library with a fireplace, dark academia, warm candle light, detailed interior, oil painting",3393423557,20,12,k_dpm_2,512,640
+"an origami crane flying over a city, minimal, paper texture, soft shadows, 3d render",922435283,50,7,ddim,512,768
+"a kraken attacking a pirate ship, stormy sea, epic, dramatic, oil painting, maritime art",849073886,50,10,k_euler,768,768
+"portrait of a young woman, soft natural light, film photography, kodak portra 400, shallow depth of field",2215072631,50,10,k_euler_a,640,768
+"a candy land with chocolate rivers, whimsical, vibrant colors, cute, 3d render, pixar",1009612560,100,7,k_lms,640,512
+"an ancient tree of life glowing with magic, fantasy, epic scale, ethereal light, concept art",1968340873,30,7,k_euler,768,768
+"a ballerina in motion, charcoal sketch, gestural lines, expressive, monochrome",3153871536,30,10,k_lms,512,512
+"sunflowers in a vase, post-impressionism, thick impasto, vivid yellow, van gogh",1478670239,100,7.5,k_dpm_2,768,512
+"a moody bar interior, edward hopper style, lonely figures, muted colors, realism",2728997707,50,7.5,k_euler,512,768
+"an armored bear warrior, fantasy character, detailed, painterly, dramatic lighting",20169734,50,7,k_lms,768,512
+"a scifi corridor with glowing lights, symmetrical, clean, 3d render, unreal engine 5",2650891065,100,7,k_lms,512,512
+"a frog playing a banjo on a lily pad, whimsical, children's book illustration, colored pencil",3900008797,100,12,k_euler,768,512
+"volcanic eruption at night, lava flows, dramatic, landscape photography, long exposure",3319666862,50,7.5,k_euler,640,640
+"a hand-drawn comic panel of a superhero landing, bold ink, halftone dots, pop art",3105212211,50,12,k_lms,512,768
+"a misty lake with a wooden boat, tranquil, muted colors, minimalist, chinese ink painting",3372019767,20,7,k_euler,640,512
+"",1,50,7,k_lms,512,512
+"a cozy cottage in a misty forest, watercolor painting, soft pastel colors, loose brush strokes, storybook illustration",99,50,7,k_lms,512,512

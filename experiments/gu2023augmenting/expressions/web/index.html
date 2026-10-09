@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X · Mitosis recommendations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>mitosis recommendations</span></h1>
+    <div class="case-bar">
+      <select id="case-select" title="Open a previous case"><option value="">— cases —</option></select>
+      <label class="btn">Upload scan<input id="upload" type="file" accept="image/*" hidden /></label>
+      <button id="sample-btn" class="btn secondary">Load synthetic sample</button>
+    </div>
+  </header>
+
+  <div id="status" class="status hidden">
+    <div class="status-text"><span id="status-stage"></span> <span id="status-pct"></span></div>
+    <div class="bar"><div id="status-bar"></div></div>
+  </div>
+  <div id="warnings" class="warnings hidden"></div>
+
+  <main id="main" class="hidden">
+    <!-- left: overview + ranked recommendations + criteria + settings -->
+    <aside class="left">
+      <canvas id="overview" title="Click a region to open it"></canvas>
+      <nav class="tabs">
+        <button data-tab="recs" class="active">Recommendations</button>
+        <button data-tab="criteria">Criteria</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+      <section id="tab-recs" class="tab">
+        <div id="version-note" class="note hidden"></div>
+        <h3>Regions</h3><ol id="list-local" class="rec-list"></ol>
+        <h3>Fields (HPF)</h3><ol id="list-hpf" class="rec-list"></ol>
+        <h3>Cells</h3><ol id="list-cell" class="rec-list"></ol>
+      </section>
+      <section id="tab-criteria" class="tab hidden">
+        <div class="table-wrap"><table id="criteria-table"></table></div>
+      </section>
+      <section id="tab-settings" class="tab hidden">
+        <form id="settings-form"></form>
+      </section>
+    </aside>
+
+    <!-- centre: scan / local view / HPF view -->
+    <section class="centre">
+      <div class="viewer-head">
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <div id="hpf-nav" class="hpf-nav hidden">
+          <button id="prev-hpf" class="btn secondary" title="Previous recommended field ( [ )">◀ Prev field</button>
+          <span id="hpf-pos"></span>
+          <button id="next-hpf" class="btn" title="Next recommended field ( ] )">Next field ▶</button>
+        </div>
+      </div>
+      <div class="viewer-wrap"><canvas id="viewer"></canvas></div>
+      <p id="view-explanation" class="explanation"></p>
+    </section>
+
+    <!-- right: cell view, judgment, evidence -->
+    <aside class="right">
+      <h2>Cell</h2>
+      <div id="cell-empty" class="note">Open a field and click a cell marker, or pick one from the Cells list.</div>
+      <div id="cell-panel" class="hidden">
+        <canvas id="cell-view" width="300" height="300"></canvas>
+        <p id="cell-explanation" class="explanation"></p>
+        <div class="judgment">
+          <button data-j="mitotic" class="j-mitotic">Mitotic <kbd>M</kbd></button>
+          <button data-j="not_mitotic" class="j-not">Not mitotic <kbd>N</kbd></button>
+          <button data-j="unsure" class="j-unsure">Unsure <kbd>U</kbd></button>
+        </div>
+        <h3>Evidence</h3>
+        <div id="evidence-buttons" class="evidence-buttons"></div>
+        <div id="evidence-card" class="evidence-card hidden"></div>
+      </div>
+      <div class="tally" id="tally"></div>
+    </aside>
+  </main>
+
+  <div id="empty" class="empty">
+    <p>Upload an H&amp;E scan (PNG/JPG) or load the synthetic sample. The scan is split into
+      high-power fields, three models count cells, score proliferation and score mitotic figures,
+      and the results are turned into ranked region, field and cell recommendations.</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

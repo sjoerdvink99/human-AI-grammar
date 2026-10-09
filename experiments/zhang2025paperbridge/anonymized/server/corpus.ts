@@ -1,0 +1,18 @@
+// Small offline fallback corpus for tool_1 execute when Wikipedia is unreachable.
+export const OFFLINE_CORPUS = [
+  { id: 'o1', title: 'Urban gardening', url: 'https://en.wikipedia.org/wiki/Urban_gardening', snippet: 'Urban gardening is the practice of cultivating plants in cities: on rooftops, balconies, vacant lots and community plots, often to grow food and build neighbourhood ties.' },
+  { id: 'o2', title: 'Repair café', url: 'https://en.wikipedia.org/wiki/Repair_caf%C3%A9', snippet: 'A repair café is a meeting where people repair household electrical and mechanical devices, bicycles and clothing together, reducing waste and sharing skills.' },
+  { id: 'o3', title: 'Tool library', url: 'https://en.wikipedia.org/wiki/Tool_library', snippet: 'A tool library lets members borrow tools, equipment and how-to guidance, functioning like a public library for tools.' },
+  { id: 'o4', title: 'Gamification', url: 'https://en.wikipedia.org/wiki/Gamification', snippet: 'Gamification applies game-design elements such as points, badges and leaderboards in non-game contexts to motivate participation.' },
+  { id: 'o5', title: 'Citizen science', url: 'https://en.wikipedia.org/wiki/Citizen_science', snippet: 'Citizen science is scientific research conducted with participation from the public, who collect or analyse data.' },
+  { id: 'o6', title: 'Pop-up retail', url: 'https://en.wikipedia.org/wiki/Pop-up_retail', snippet: 'Pop-up retail is the trend of opening short-term sales spaces that create urgency and novelty for shoppers.' },
+  { id: 'o7', title: 'Biophilic design', url: 'https://en.wikipedia.org/wiki/Biophilic_design', snippet: 'Biophilic design increases occupant connectivity to the natural environment through direct and indirect nature, light and natural materials.' },
+  { id: 'o8', title: 'Circular economy', url: 'https://en.wikipedia.org/wiki/Circular_economy', snippet: 'A circular economy keeps products and materials in use through reuse, repair, refurbishment and recycling, minimising waste.' },
+  { id: 'o9', title: 'Slow food', url: 'https://en.wikipedia.org/wiki/Slow_Food', snippet: 'Slow Food promotes local food and traditional cooking as an alternative to fast food, preserving regional cuisine and biodiversity.' },
+  { id: 'o10', title: 'Wayfinding', url: 'https://en.wikipedia.org/wiki/Wayfinding', snippet: 'Wayfinding encompasses the ways people orient themselves in physical space and navigate from place to place, supported by signage and maps.' },
+  { id: 'o11', title: 'Storytelling', url: 'https://en.wikipedia.org/wiki/Storytelling', snippet: 'Storytelling is the social and cultural activity of sharing stories, often with improvisation, theatrics or embellishment.' },
+  { id: 'o12', title: 'Micromobility', url: 'https://en.wikipedia.org/wiki/Micromobility', snippet: 'Micromobility refers to lightweight vehicles such as e-scooters and bicycles for short urban trips, often shared through apps.' },
+  { id: 'o13', title: 'Mindfulness', url: 'https://en.wikipedia.org/wiki/Mindfulness', snippet: 'Mindfulness is the practice of purposely bringing attention to the present moment without judgement.' },
+  { id: 'o14', title: 'Augmented reality', url: 'https://en.wikipedia.org/wiki/Augmented_reality', snippet: 'Augmented reality overlays computer-generated content onto the real world in real time, through phones or headsets.' },
+  { id: 'o15', title: 'Zero-waste', url: 'https://en.wikipedia.org/wiki/Zero_waste', snippet: 'Zero waste is a set of principles focused on waste prevention, redesigning resource life cycles so that all products are reused.' },
+];

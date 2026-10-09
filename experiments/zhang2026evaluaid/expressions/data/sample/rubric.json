@@ -1,0 +1,66 @@
+{
+  "title": "Argumentative Essay Rubric (Grade 10)",
+  "task": "Should our school switch to a four-day school week? Write an argumentative essay that takes a clear position and supports it.",
+  "criteria": [
+    {
+      "id": "C1",
+      "name": "Claim",
+      "description": "States a clear, arguable position on the prompt and maintains it throughout the essay.",
+      "maxScore": 4,
+      "levels": [
+        { "score": 4, "descriptor": "Precise, arguable claim stated early and sustained consistently." },
+        { "score": 3, "descriptor": "Clear claim, mostly sustained." },
+        { "score": 2, "descriptor": "Claim is vague, late, or drifts." },
+        { "score": 1, "descriptor": "No identifiable claim." }
+      ]
+    },
+    {
+      "id": "C2",
+      "name": "Evidence and Reasoning",
+      "description": "Supports the claim with relevant, specific evidence and explains how the evidence supports the claim.",
+      "maxScore": 4,
+      "levels": [
+        { "score": 4, "descriptor": "Specific, credible evidence with reasoning that clearly links it to the claim." },
+        { "score": 3, "descriptor": "Relevant evidence with some explanation." },
+        { "score": 2, "descriptor": "General or anecdotal evidence, little explanation." },
+        { "score": 1, "descriptor": "Little or no evidence." }
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Counterargument",
+      "description": "Acknowledges an opposing view and responds to it with reasoning.",
+      "maxScore": 4,
+      "levels": [
+        { "score": 4, "descriptor": "Fairly presents a strong opposing view and convincingly rebuts it." },
+        { "score": 3, "descriptor": "Presents an opposing view with a reasonable response." },
+        { "score": 2, "descriptor": "Mentions an opposing view without a real response." },
+        { "score": 1, "descriptor": "Ignores opposing views." }
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Organization",
+      "description": "Has an introduction, logically ordered body paragraphs with transitions, and a conclusion.",
+      "maxScore": 4,
+      "levels": [
+        { "score": 4, "descriptor": "Purposeful structure; smooth transitions; conclusion extends the argument." },
+        { "score": 3, "descriptor": "Clear structure with some transitions." },
+        { "score": 2, "descriptor": "Structure is uneven; transitions are missing or mechanical." },
+        { "score": 1, "descriptor": "No discernible structure." }
+      ]
+    },
+    {
+      "id": "C5",
+      "name": "Conventions",
+      "description": "Uses correct grammar, spelling, punctuation and an appropriately formal style.",
+      "maxScore": 4,
+      "levels": [
+        { "score": 4, "descriptor": "Nearly error-free; formal, varied sentences." },
+        { "score": 3, "descriptor": "Minor errors that do not distract." },
+        { "score": 2, "descriptor": "Frequent errors or informal style that distract." },
+        { "score": 1, "descriptor": "Errors impede understanding." }
+      ]
+    }
+  ]
+}

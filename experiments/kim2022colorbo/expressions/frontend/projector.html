@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Projector — System X</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #888; font: 13px system-ui, sans-serif; }
+      #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      #view { max-width: 100vmin; max-height: 100vmin; transform-origin: center; }
+      #help { position: absolute; left: 12px; bottom: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><img id="view" alt="" /></div>
+    <div id="help"></div>
+    <script type="module" src="/src/projector.ts"></script>
+  </body>
+</html>

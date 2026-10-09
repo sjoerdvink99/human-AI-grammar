@@ -1,0 +1,74 @@
+[
+  { "grade": "K", "subject": "Science", "concepts": [
+    { "id": "K-SCI-1", "name": "Weather patterns", "description": "Describe daily weather such as sunny, rainy, cloudy, and windy." },
+    { "id": "K-SCI-2", "name": "Sunlight warms things", "description": "The sun warms the Earth's surface, such as ground, water, and sand." },
+    { "id": "K-SCI-3", "name": "Needs of living things", "description": "Plants and animals need water, food, and air to live and grow." },
+    { "id": "K-SCI-4", "name": "Observing with senses", "description": "Use sight, sound, touch, smell, and taste to notice the world." }
+  ]},
+  { "grade": "K", "subject": "Math", "concepts": [
+    { "id": "K-MATH-1", "name": "Counting to 10", "description": "Count objects one by one and say how many." },
+    { "id": "K-MATH-2", "name": "Comparing numbers", "description": "Tell which group has more, fewer, or the same." },
+    { "id": "K-MATH-3", "name": "Adding within 5", "description": "Put two small groups together and find how many in all." },
+    { "id": "K-MATH-4", "name": "Shapes around us", "description": "Name circles, squares, triangles, and rectangles in pictures." }
+  ]},
+  { "grade": "K", "subject": "Social-Emotional Learning", "concepts": [
+    { "id": "K-SEL-1", "name": "Naming feelings", "description": "Recognize and name feelings like happy, sad, scared, and surprised." },
+    { "id": "K-SEL-2", "name": "Sharing and taking turns", "description": "Share things and take turns with others." },
+    { "id": "K-SEL-3", "name": "Asking for help", "description": "Know when and how to ask a grown-up or friend for help." },
+    { "id": "K-SEL-4", "name": "Being kind", "description": "Notice ways to be kind to friends and family." }
+  ]},
+  { "grade": "K", "subject": "Language Arts", "concepts": [
+    { "id": "K-ELA-1", "name": "Characters and setting", "description": "Name who is in the story and where it happens." },
+    { "id": "K-ELA-2", "name": "Sound words", "description": "Notice words that sound like what they mean (splash, ding)." },
+    { "id": "K-ELA-3", "name": "Retelling events", "description": "Tell what happened first, next, and last." },
+    { "id": "K-ELA-4", "name": "New vocabulary", "description": "Learn the meaning of a new word from the story and the picture." }
+  ]},
+  { "grade": "1", "subject": "Science", "concepts": [
+    { "id": "1-SCI-1", "name": "Water changes form", "description": "Water can disappear into the air (evaporate) and come back as rain." },
+    { "id": "1-SCI-2", "name": "Plant parts and growth", "description": "Plants grow from seeds and have roots, stems, leaves, and flowers." },
+    { "id": "1-SCI-3", "name": "Patterns in the sky", "description": "The sun, clouds, and moon follow patterns we can observe." },
+    { "id": "1-SCI-4", "name": "Animals and their young", "description": "Young animals are like their parents and get help from them." }
+  ]},
+  { "grade": "1", "subject": "Math", "concepts": [
+    { "id": "1-MATH-1", "name": "Addition within 10", "description": "Add two numbers whose sum is 10 or less." },
+    { "id": "1-MATH-2", "name": "Subtraction within 10", "description": "Take away and find how many are left." },
+    { "id": "1-MATH-3", "name": "Halves and sharing", "description": "Split a whole into two equal parts called halves." },
+    { "id": "1-MATH-4", "name": "Telling time with events", "description": "Order events in a day: morning, afternoon, evening." }
+  ]},
+  { "grade": "1", "subject": "Social-Emotional Learning", "concepts": [
+    { "id": "1-SEL-1", "name": "Handling disappointment", "description": "Find calm ways to cope when things do not go as planned." },
+    { "id": "1-SEL-2", "name": "Teamwork", "description": "Work together with others toward a shared goal." },
+    { "id": "1-SEL-3", "name": "Gratitude", "description": "Notice and say thank you for help and kindness." },
+    { "id": "1-SEL-4", "name": "Perspective taking", "description": "Think about how someone else might feel." }
+  ]},
+  { "grade": "1", "subject": "Language Arts", "concepts": [
+    { "id": "1-ELA-1", "name": "Asking and answering questions", "description": "Ask and answer who, what, where, when, and why questions about a story." },
+    { "id": "1-ELA-2", "name": "Describing words", "description": "Use adjectives to describe people, places, and things." },
+    { "id": "1-ELA-3", "name": "Story sequence", "description": "Put the beginning, middle, and end of a story in order." },
+    { "id": "1-ELA-4", "name": "Making predictions", "description": "Guess what will happen next using clues from the story." }
+  ]},
+  { "grade": "2", "subject": "Science", "concepts": [
+    { "id": "2-SCI-1", "name": "Water cycle", "description": "Evaporation, condensation into clouds, and precipitation as rain." },
+    { "id": "2-SCI-2", "name": "What plants need to grow", "description": "Test how water and light affect plant growth." },
+    { "id": "2-SCI-3", "name": "Seed dispersal", "description": "Animals and people help move seeds to new places." },
+    { "id": "2-SCI-4", "name": "Habitats", "description": "Different living things live in different places that meet their needs." }
+  ]},
+  { "grade": "2", "subject": "Math", "concepts": [
+    { "id": "2-MATH-1", "name": "Addition within 20", "description": "Add numbers with sums up to 20 using strategies." },
+    { "id": "2-MATH-2", "name": "Equal groups", "description": "Use equal groups and repeated addition as a start to multiplication." },
+    { "id": "2-MATH-3", "name": "Fractions: halves and fourths", "description": "Partition shapes into halves and fourths." },
+    { "id": "2-MATH-4", "name": "Word problems", "description": "Solve one- and two-step story problems." }
+  ]},
+  { "grade": "2", "subject": "Social-Emotional Learning", "concepts": [
+    { "id": "2-SEL-1", "name": "Growth mindset", "description": "Mistakes and setbacks help us learn and try again." },
+    { "id": "2-SEL-2", "name": "Community helpers", "description": "People help each other and share with their community." },
+    { "id": "2-SEL-3", "name": "Responsible choices", "description": "Make choices that take care of yourself, others, and things." },
+    { "id": "2-SEL-4", "name": "Empathy", "description": "Understand and share the feelings of others." }
+  ]},
+  { "grade": "2", "subject": "Language Arts", "concepts": [
+    { "id": "2-ELA-1", "name": "Character feelings and actions", "description": "Describe how characters respond to events and challenges." },
+    { "id": "2-ELA-2", "name": "Cause and effect", "description": "Tell why something happened in the story." },
+    { "id": "2-ELA-3", "name": "Main lesson", "description": "Find the central message or lesson of the story." },
+    { "id": "2-ELA-4", "name": "Dialogue", "description": "Notice who is speaking and what quotation marks show." }
+  ]}
+]

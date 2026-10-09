@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>System X</h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-mode="write" class="tab active">Write</button>
+      <button role="tab" data-mode="draw" class="tab">Draw</button>
+    </nav>
+    <div id="status" class="status" aria-live="polite"></div>
+  </header>
+
+  <!-- ===================== WRITE MODE (processes 1–5) ===================== -->
+  <main id="mode-write" class="mode">
+    <section class="stage">
+      <div class="stage-bar">
+        <span id="w-version-label" class="pill">No document yet</span>
+        <span id="w-viewing-old" class="warn hidden">Viewing an earlier version — <button id="w-restore" class="link">restore it as current</button> or <button id="w-back-latest" class="link">back to latest</button></span>
+      </div>
+      <div id="w-empty" class="empty">Describe what you want written in the panel on the right and press <b>Generate</b>.</div>
+      <!-- r2: artifact language -->
+      <article id="w-doc" class="doc hidden" tabindex="0"></article>
+      <p class="hint">Select text in the document with the mouse to use it in <b>Rewrite selection</b> or <b>Focused edit</b>.</p>
+    </section>
+
+    <aside class="panel">
+      <!-- Process 1 -->
+      <details class="card" open id="w-card-generate">
+        <summary>1 · Generate</summary>
+        <label for="w-r1">What should be written? <small>(r1)</small></label>
+        <textarea id="w-r1" rows="4" placeholder="e.g. A short blog post about the history of the bicycle, with three sections"></textarea>
+        <div class="row"><button id="w-generate" class="primary">Generate</button></div>
+      </details>
+
+      <!-- Process 2 -->
+      <details class="card" open id="w-card-span">
+        <summary>2 · Rewrite selection</summary>
+        <div class="field-label">Selected passage <small>(r3)</small></div>
+        <blockquote id="w-r3" class="sel-preview muted">Select a passage in the document.</blockquote>
+        <label for="w-r4">How should it change? <small>(r4)</small></label>
+        <input id="w-r4" type="text" placeholder="e.g. make it more vivid" />
+        <div class="row"><button id="w-rewrite" class="primary">Rewrite</button></div>
+        <div id="w-r6-box" class="proposal hidden">
+          <div class="field-label">Proposed replacement <small>(r6)</small></div>
+          <div class="diff">
+            <div><div class="tiny">Before</div><div id="w-r6-before" class="del"></div></div>
+            <div><div class="tiny">After</div><div id="w-r6" class="ins"></div></div>
+          </div>
+          <div class="row">
+            <button id="w-r6-accept" class="primary">Accept</button>
+            <button id="w-r6-retry">Try again</button>
+            <button id="w-r6-discard">Discard</button>
+          </div>
+        </div>
+      </details>
+
+      <!-- Process 3 -->
+      <details class="card" id="w-card-multi">
+        <summary>3 · Focused edit (several passages)</summary>
+        <label for="w-r7">Instruction <small>(r7)</small></label>
+        <input id="w-r7" type="text" placeholder="e.g. make these passages consistent in tone" />
+        <div class="field-label">Focus passages <small>(r8*)</small></div>
+        <ol id="w-r8" class="span-list"></ol>
+        <div class="row">
+          <button id="w-r8-add">Add current selection</button>
+          <button id="w-multi-apply" class="primary">Apply edit</button>
+        </div>
+      </details>
+
+      <!-- Process 4 -->
+      <details class="card" id="w-card-global">
+        <summary>4 · Edit whole document</summary>
+        <label for="w-r10">Instruction <small>(r10)</small></label>
+        <input id="w-r10" type="text" placeholder="e.g. shorten by a third, keep the headings" />
+        <div class="row"><button id="w-global" class="primary">Apply to document</button></div>
+      </details>
+
+      <!-- Process 5 -->
+      <details class="card" id="w-card-finalize">
+        <summary>5 · Finalize</summary>
+        <p class="muted small">Two automatic passes: clean up whitespace and typography, then number the section headings.</p>
+        <div class="row"><button id="w-finalize" class="primary">Finalize</button><button id="w-download">Download .md</button></div>
+      </details>
+
+      <details class="card" id="w-card-history">
+        <summary>Versions of the document (r2)</summary>
+        <ol id="w-history" class="history"></ol>
+      </details>
+
+      <details class="card">
+        <summary>Last prompt sent to the model</summary>
+        <pre id="w-last-prompt" class="prompt-view muted">—</pre>
+      </details>
+    </aside>
+  </main>
+
+  <!-- ===================== DRAW MODE (processes 6–9) ===================== -->
+  <main id="mode-draw" class="mode hidden">
+    <section class="stage">
+      <div class="stage-bar">
+        <span id="d-version-label" class="pill">No drawing yet</span>
+        <span class="muted small">Drag on the drawing to mark regions; click a region's × to remove it.</span>
+        <button id="d-clear-regions" class="link">Clear regions</button>
+      </div>
+      <div id="d-empty" class="empty">Describe a drawing in the panel on the right and press <b>Generate</b>.</div>
+      <div id="d-canvas" class="canvas hidden">
+        <!-- r13: artifact visual (rendered SVG) -->
+        <div id="d-render" class="render"></div>
+        <!-- r14 / r18: selection spatial (regions) -->
+        <svg id="d-overlay" class="overlay" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <!-- Process 6 -->
+      <details class="card" open>
+        <summary>1 · Generate drawing</summary>
+        <label for="d-r11">What should be drawn? <small>(r11)</small></label>
+        <textarea id="d-r11" rows="3" placeholder="e.g. A lighthouse on a rocky coast at sunset, flat style"></textarea>
+        <div class="row"><button id="d-generate" class="primary">Generate</button></div>
+      </details>
+
+      <!-- Processes 7 and 8 -->
+      <details class="card" open>
+        <summary>2 · Edit marked regions</summary>
+        <div class="field-label">Marked regions <small>(r14* / r18*)</small></div>
+        <ol id="d-regions" class="span-list"></ol>
+        <label for="d-instruction">Instruction <small>(r15 / r17)</small></label>
+        <input id="d-instruction" type="text" placeholder="e.g. make this red and add a small flag" />
+        <div id="d-repeat-banner" class="repeat hidden">
+          <div class="tiny">Repeating previous edit <small>(r20)</small></div>
+          <div id="d-r20"></div>
+          <button id="d-repeat-cancel" class="link">cancel repeat</button>
+        </div>
+        <div class="row">
+          <button id="d-apply" class="primary">Apply edit</button>
+          <button id="d-repeat" disabled title="Re-use the previous instruction on newly marked regions">Repeat last edit on new regions</button>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary>Code (r12)</summary>
+        <pre id="d-code" class="code"></pre>
+      </details>
+
+      <details class="card" open>
+        <summary>Versions of the drawing</summary>
+        <ol id="d-history" class="thumbs"></ol>
+      </details>
+
+      <details class="card">
+        <summary>Last prompt sent to the model</summary>
+        <pre id="d-last-prompt" class="prompt-view muted">—</pre>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Warm, slow-evolving analog pad with detuned saws and soft filter sweep
+patch "Warm Pad"
+osc1 wave=saw octave=0 detune=-8 level=0.6
+osc2 wave=saw octave=0 detune=8 level=0.6
+filter type=lowpass cutoff=900 resonance=0.15 envamount=0.25 keytrack=0.3
+fenv attack=1.2 decay=1.5 sustain=0.4 release=1.5
+amp attack=0.9 decay=1 sustain=0.85 release=1.8
+lfo target=cutoff wave=sine rate=0.25 depth=0.25
+fx drive=0 delay=0.1 delaytime=0.4 reverb=0.45
+note pitch=48 length=2.5

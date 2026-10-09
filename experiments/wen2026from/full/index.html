@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanctuary — personalised VR companion</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">◐ Sanctuary</div>
+      <div class="sub">Describe what you need. A Companion Manager will build you a calm VR space with a companion to talk to.</div>
+    </header>
+
+    <main id="create" class="layout">
+      <section class="panel chat">
+        <h2>Companion Manager</h2>
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+        <form id="chat-form" class="chat-form">
+          <textarea id="chat-input" rows="3" placeholder="What's on your mind? What kind of support do you need right now?"></textarea>
+          <button type="submit" id="chat-send">Send</button>
+        </form>
+      </section>
+
+      <section class="panel pipeline">
+        <h2>Building your sanctuary</h2>
+        <p class="hint" id="pipeline-hint">The specialised assistants start once you've answered the Manager's three questions.</p>
+        <div id="cards" class="cards"></div>
+        <div class="enter-row">
+          <button id="enter-btn" class="primary" disabled>Enter sanctuary</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="vr-view" class="vr-view" hidden>
+      <div id="vr-canvas" class="vr-canvas"></div>
+      <div class="vr-hud">
+        <div class="vr-top">
+          <span id="vr-title" class="vr-title"></span>
+          <span id="vr-button-host"></span>
+          <button id="exit-btn" class="ghost">Leave sanctuary</button>
+        </div>
+        <div class="vr-bottom">
+          <div id="conv-log" class="conv-log"></div>
+          <div class="talk-row">
+            <button id="talk-btn" class="talk">Hold to talk <kbd>Space</kbd></button>
+            <form id="type-form" class="type-form">
+              <input id="type-input" placeholder="…or type to your companion" autocomplete="off" />
+            </form>
+            <button id="end-btn" class="ghost">End conversation</button>
+          </div>
+          <div id="conv-status" class="conv-status">Drag to look around. In a headset, hold the controller trigger to talk.</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

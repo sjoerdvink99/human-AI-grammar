@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)\n-> [human specify]\n-> (r1_1: artifact visual) + (r2_1: instruction spatial)* + (r3_1: instruction record)\n-> [model_1 generate]~\n-> (r1_1: artifact visual) + (r2_1: instruction spatial)* + (r3_1: instruction record) + (r4_1: instruction language)\n-> [model_2 extract]\n-> (r1_1: artifact visual) + (r2_1: instruction spatial)* + (r3_1: instruction record) + (r4_1: instruction language) + (r5_1: artifact visual)\n-> [tool translate]\n-> (r1_1: artifact visual) + (r3_1: instruction record) + (r4_1: instruction language) + (r6_1: instruction visual) + (r7_1: instruction visual) + (r8_1: selection spatial)\n-> [model_3 modify]~\n-> (r1_1: artifact visual) + (r1_2: artifact visual)\n-> [human select]\n-> (r1_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r3_1: instruction record) + (r4_1: instruction language) + (r6_1: instruction visual) + (r7_1: instruction visual) + (r8_1: selection spatial)\n-> [human modify]\n-> (r1_1: artifact visual) + (r3_1: instruction record) + (r4_2: instruction language) + (r6_1: instruction visual) + (r7_1: instruction visual) + (r8_1: selection spatial)\n-> [model_3 modify]~\n-> (r1_1: artifact visual) + (r9_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)\n-> [human specify]\n-> (r1_1: artifact visual) + (r10_1: instruction spatial)* + (r11_1: instruction record)\n-> [model_2 extract]\n-> (r1_1: artifact visual) + (r10_1: instruction spatial)* + (r11_1: instruction record) + (r5_1: artifact visual)\n-> [tool translate]\n-> (r1_1: artifact visual) + (r11_1: instruction record) + (r12_1: instruction visual) + (r13_1: instruction visual) + (r14_1: selection spatial)\n-> [model_3 modify]~\n-> (r1_1: artifact visual) + (r15_1: artifact visual)\n-> [human select]\n-> (r1_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

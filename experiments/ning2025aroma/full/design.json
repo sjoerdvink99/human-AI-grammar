@@ -1,0 +1,82 @@
+{
+  "name": "System X",
+  "goal": "Offline video-recipe preprocessing and runtime cooking assistance, including proactive monitoring, conversational question answering, follow-up clarification, session-memory retrieval, and video-segment playback.",
+  "description": "the system assists blind and low-vision people in cooking by combining their spoken non-visual perceptions, real-time camera observations, and instructional video knowledge. It answers contextual questions, proactively identifies cooking errors, provides spoken guidance, and supports retrieval of recipe clips and previous cooking activity. Actors: model_1 = vision-language model; model_2 = audio-language model; model_3 = multimodal language model; model_4 = language model; tool_1 = video preprocessing and information compilation; tool_2 = scene detection package; tool_3 = speech transcription API; tool_4 = text-to-speech API; tool_5 = video segment playback; tool_6 = session history storage and retrieval.",
+  "processes": [
+    {
+      "name": "Extract video-recipe knowledge",
+      "description": "When a recipe video is loaded, the system extracts its spoken instructions and identifies key frames corresponding to transcript sentences. model_1 describes the visual cooking steps and ingredients, while model_2 describes environmental sounds. The system combines these descriptions with the transcript into a JSON representation of the recipe before cooking begins.",
+      "rawExpression": "(video_recipe_1: artifact multimodal)\n-> [tool_1 extract]\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio)\n-> [tool_2 extract]\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio) + (keyframes_1: artifact visual)*\n-> [model_1 extract]~\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (recipe_audio_1: artifact audio) + (visual_descriptions_1: artifact language)*\n-> [model_2 extract]~\n-> (video_recipe_1: artifact multimodal) + (transcript_1: artifact language) + (visual_descriptions_1: artifact language)* + (sound_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record)"
+    },
+    {
+      "name": "Monitor cooking and provide proactive guidance",
+      "description": "During cooking, the model_3 visual analysis agent examines the first-person camera stream approximately every two seconds, describes the current cooking activity, and compares it with the recipe. Its observations are recorded in session memory. When it detects a missed or incorrectly performed step, the interactive language model produces corrective guidance that the system delivers through speech.",
+      "rawExpression": "(recipe_knowledge_1: artifact record) + (camera_stream_1: artifact multimodal) + (session_memory_1: artifact record)\n-> [model_3 extract]~\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_1: artifact record)\n-> [model_3 evaluate]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (alignment_1: evaluation record) + (session_memory_1: artifact record)\n-> [tool_6 compose]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (alignment_1: evaluation record) + (session_memory_2: artifact record)\n-> [model_4 generate]~\n-> (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (alert_1: artifact language)\n-> [tool_4 translate]\n-> (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (alert_audio_1: artifact audio)"
+    },
+    {
+      "name": "Answer contextual cooking questions",
+      "description": "When the user asks a spoken question or describes a non-visual sensory observation, the system transcribes the speech and uses the interactive language model to identify the request type. The system assembles a state-specific prompt using recipe knowledge, current visual observations, and relevant session history. model_4 generates an answer, which is spoken to the user and stored with the interaction history.",
+      "rawExpression": "(recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record)\n-> [human specify]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (utterance_1: instruction audio)\n-> [tool_3 translate]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (query_1: instruction language)\n-> [model_4 assign]\n-> (recipe_knowledge_1: artifact record) + (scene_observation_1: artifact language) + (session_memory_2: artifact record) + (query_1: instruction language) + (event_1: label categorical)\n-> [tool_6 match]\n-> (query_1: instruction language) + (event_1: label categorical) + (retrieved_context_1: artifact record)\n-> [tool_1 compose]\n-> (grounded_prompt_1: instruction language)\n-> [model_4 generate]~\n-> (answer_1: artifact language) + (session_memory_2: artifact record)\n-> [tool_4 translate]\n-> (answer_1: artifact language) + (spoken_answer_1: artifact audio) + (session_memory_2: artifact record)\n-> [tool_6 compose]\n-> (answer_1: artifact language) + (spoken_answer_1: artifact audio) + (session_memory_3: artifact record)"
+    },
+    {
+      "name": "Clarify or revise an answer",
+      "description": "After receiving an answer, the user can ask for more detail, provide additional sensory information, or disagree with the response. The interactive language model uses the follow-up and previous conversation to revise its answer, which is delivered through speech. The user can continue asking follow-ups until satisfied; the system returns to its initial monitoring state after acceptance or inactivity.",
+      "rawExpression": "(answer_1: artifact language) + (session_memory_3: artifact record)\n-> [human specify]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_1: instruction audio)\n-> [tool_3 translate]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_text_1: instruction language)\n-> [model_4 assign]\n-> (answer_1: artifact language) + (session_memory_3: artifact record) + (followup_text_1: instruction language) + (followup_event_1: label categorical)\n-> [model_4 modify]~\n-> (answer_2: artifact language) + (session_memory_3: artifact record)\n-> [tool_4 translate]\n-> (answer_2: artifact language) + (followup_audio_1: artifact audio) + (session_memory_3: artifact record)\n-> [tool_6 compose]\n-> (answer_1: artifact language) + (session_memory_3: artifact record)"
+    },
+    {
+      "name": "Recall previous cooking activity",
+      "description": "When the user asks about an earlier action or cooking state, the system transcribes the question and retrieves relevant past observations and conversations from session memory. model_4 uses this history to answer the question, and the system speaks the answer to the user.",
+      "rawExpression": "(session_memory_3: artifact record)\n-> [human specify]\n-> (session_memory_3: artifact record) + (memory_request_1: instruction audio)\n-> [tool_3 translate]\n-> (session_memory_3: artifact record) + (memory_query_1: instruction language)\n-> [tool_6 match]\n-> (memory_query_1: instruction language) + (memory_evidence_1: artifact record)\n-> [model_4 generate]~\n-> (memory_answer_1: artifact language)\n-> [tool_4 translate]\n-> (memory_answer_audio_1: artifact audio)"
+    },
+    {
+      "name": "Retrieve and play recipe video segments",
+      "description": "When the user requests a particular part of the original recipe video, the system transcribes the spoken request and model_4 identifies the relevant sentence-level video segment. The system then plays that segment so the user can refer directly to the original instructions.",
+      "rawExpression": "(video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record)\n-> [human specify]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record) + (clip_request_1: instruction audio)\n-> [tool_3 translate]\n-> (video_recipe_1: artifact multimodal) + (recipe_knowledge_1: artifact record) + (clip_query_1: instruction language)\n-> [model_4 match]\n-> (video_recipe_1: artifact multimodal) + (clip_selection_1: selection record)\n-> [tool_5 execute]\n-> (clip_1: artifact multimodal)"
+    },
+    {
+      "name": "Control video playback",
+      "description": "While a retrieved recipe clip is available, the user can issue spoken commands such as play or pause. the system transcribes the command and adjusts the clip playback accordingly.",
+      "rawExpression": "(clip_1: artifact multimodal)\n-> [human specify]\n-> (clip_1: artifact multimodal) + (playback_command_1: instruction audio)\n-> [tool_3 translate]\n-> (clip_1: artifact multimodal) + (playback_instruction_1: instruction language)\n-> [tool_5 execute]\n-> (clip_1: artifact multimodal) + (playback_state_1: artifact categorical)"
+    }
+  ],
+  "representations": {
+    "video_recipe": "an instructional cooking video",
+    "transcript": "the spoken instructions of the video as sentences",
+    "recipe_audio": "the video's audio track",
+    "keyframes": "video frames matching each transcript sentence",
+    "visual_descriptions": "descriptions of cooking steps and ingredients seen in key frames",
+    "sound_descriptions": "descriptions of environmental cooking sounds in the video",
+    "recipe_knowledge": "a structured recipe combining transcript, visual, and sound descriptions",
+    "camera_stream": "the user's live first-person camera feed",
+    "session_memory": "a log of observations and conversations during the cooking session",
+    "scene_observation": "a description of the current cooking activity",
+    "alignment": "how the current activity matches or deviates from the recipe",
+    "alert": "corrective guidance about a missed or wrong step",
+    "alert_audio": "the spoken version of the corrective guidance",
+    "utterance": "the user's spoken question or sensory description",
+    "query": "the transcribed question",
+    "event": "the type of request the question represents",
+    "retrieved_context": "relevant past observations and conversation for the request",
+    "grounded_prompt": "a prompt combining recipe, current observation, and history",
+    "answer": "the text answer to the user's question",
+    "spoken_answer": "the answer as speech",
+    "followup": "the user's spoken follow-up or disagreement",
+    "followup_text": "the transcribed follow-up",
+    "followup_event": "the type of follow-up",
+    "followup_audio": "the revised answer as speech",
+    "memory_request": "a spoken question about earlier cooking activity",
+    "memory_query": "the transcribed question about earlier activity",
+    "memory_evidence": "past session entries relevant to that question",
+    "memory_answer": "the text answer about earlier activity",
+    "memory_answer_audio": "the spoken answer about earlier activity",
+    "clip_request": "a spoken request for part of the recipe video",
+    "clip_query": "the transcribed clip request",
+    "clip_selection": "the sentence-level video segment matching the request",
+    "clip": "the played video segment",
+    "playback_command": "a spoken play, pause, or similar command",
+    "playback_instruction": "the transcribed playback command",
+    "playback_state": "whether the clip is playing, paused, or stopped"
+  },
+  "references": [],
+  "images": []
+}

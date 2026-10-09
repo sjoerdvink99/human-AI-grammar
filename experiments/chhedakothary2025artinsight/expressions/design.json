@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language)\n-> [model generate]~\n-> (artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (title_1: artifact language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(descriptive_description_1: artifact language) + (creative_description_1: artifact language)\n-> [human_1 select]\n-> (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (description_style_1: selection categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(artwork_photo_1: artifact visual)\n-> [human_1 specify]\n-> (artwork_photo_1: artifact visual) + (recording_request_1: instruction categorical)\n-> [human_2 generate]\n-> (artwork_photo_1: artifact visual) + (audio_recording_1: artifact audio)\n-> [tool translate]\n-> (artwork_photo_1: artifact visual) + (audio_recording_1: artifact audio) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)* + (transcript_1: artifact language)\n-> [human_1 select]\n-> (artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)* + (transcript_1: artifact language) + (use_recording_1: selection categorical)\n-> [model modify]~\n-> (artwork_photo_1: artifact visual) + (transcript_1: artifact language) + (descriptive_description_2: artifact language) + (creative_description_2: artifact language) + (questions_2: artifact language)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

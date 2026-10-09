@@ -1,0 +1,14 @@
+{
+  "name": "system-x-interior-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/pipeline.js && node --check server/tools.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

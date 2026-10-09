@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity Advisor — shared decision-making</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Activity Advisor</h1>
+    <span class="sub">Let's decide on a physical activity plan together</span>
+    <div class="spacer"></div>
+    <span id="phase" class="phase"></span>
+    <button id="settings-btn" class="ghost" type="button">Advisor settings</button>
+    <button id="reset-btn" class="ghost" type="button">Start over</button>
+  </header>
+  <main>
+    <section class="chat-col">
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <form id="composer" class="composer" hidden>
+        <textarea id="composer-input" rows="2" placeholder="Type your answer…"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    <aside id="panel" class="panel"></aside>
+  </main>
+  <dialog id="settings">
+    <form method="dialog">
+      <h2>Advisor prompt</h2>
+      <p class="hint">Defines the advisor's role and the scripted topics it covers before proposing options. Changes apply when you start a new conversation.</p>
+      <textarea id="advisor-prompt" rows="14"></textarea>
+      <div class="row">
+        <button value="default" id="advisor-default" class="ghost" type="button">Restore default</button>
+        <div class="spacer"></div>
+        <button value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

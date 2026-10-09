@@ -1,0 +1,25 @@
+{
+  "codebook": {
+    "themes": [
+      { "name": "Work-life boundaries", "definition": "Statements about how work and personal life separate, blend, or conflict.", "example": "I never really log off anymore; my laptop is on the kitchen table." },
+      { "name": "Isolation", "definition": "Feelings of loneliness or disconnection from colleagues or community.", "example": "Some days I don't talk to a single person until my partner gets home." },
+      { "name": "Autonomy", "definition": "Control over when, where, or how one does one's work.", "example": "I can do deep work in the morning and run errands at lunch." },
+      { "name": "Communication overhead", "definition": "Effort, friction, or volume of messages and meetings needed to coordinate.", "example": "Everything that used to be a quick question is now a meeting." },
+      { "name": "Productivity", "definition": "Perceived changes in output, focus, or efficiency.", "example": "Without the commute I get two extra hours of focused work." },
+      { "name": "Tooling", "definition": "Software, hardware, or infrastructure that enables or hinders work.", "example": "The VPN drops every hour and I lose my session." },
+      { "name": "Career concerns", "definition": "Worries about visibility, promotion, learning, or long-term career progress.", "example": "I worry my manager forgets I exist when promotions come around." }
+    ]
+  },
+  "snippets": [
+    { "id": "s01", "text": "Honestly the best part is not commuting. I start at eight, I'm done by four, and I actually see my kids in the afternoon. But the laptop is always right there, so I end up answering Slack at ten at night." },
+    { "id": "s02", "text": "I joined the team during lockdown and I've still never met most of them in person. When I get stuck I don't know who to ask, and pinging someone feels like interrupting." },
+    { "id": "s03", "text": "We have a stand-up, a sync, a retro, and then a meeting to plan the meetings. Half my day is on video calls and the actual coding happens after everyone logs off." },
+    { "id": "s04", "text": "My manager trusts me to get things done however I want. I go for a run at noon and work later in the evening, and nobody cares as long as the work ships." },
+    { "id": "s05", "text": "The company sent us a monitor and a chair, which was nice, but the VPN is awful. Every time it disconnects I lose whatever I was doing in the remote desktop." },
+    { "id": "s06", "text": "I'm worried that the people who go into the office will get the interesting projects. You don't get noticed when you're a little square on a screen." },
+    { "id": "s07", "text": "Some weeks I feel super productive because there are no distractions. Other weeks I just stare at the screen and miss having people around to bounce ideas off." },
+    { "id": "s08", "text": "My apartment is tiny, so my desk is also my dining table. I tried to pack everything away at six to make the day feel over, but I gave up after a month." },
+    { "id": "s09", "text": "Learning from senior engineers used to happen by overhearing conversations. Now I have to schedule a call to ask anything, so I mostly just figure it out alone, which is slower." },
+    { "id": "s10", "text": "Our team moved everything to written docs and async updates. It took a while, but now I can catch up on decisions whenever I want instead of being in every meeting." }
+  ]
+}

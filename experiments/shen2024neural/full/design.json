@@ -1,0 +1,149 @@
+{
+  "name": "System X",
+  "goal": "The main 3D sketching and image-generation workflows, three conditioning modes, four projection methods, auxiliary AI image operations, depth-based layering, sky environment generation, and camera navigation.",
+  "description": "A web-based scenic design platform combining planar 3D sketching, generative image models, and projection tools. Designers arrange sketches in 3D space, generate visual appearances from text or sketches, and project generated imagery onto spatial canvases to construct and refine scenes. Actors: tool = web-based 3D sketching, rendering, image editing, and projection platform; model_1 = diffusion image generation model; model_2 = sketch-conditioned diffusion image generation pipeline; model_3 = image segmentation model; model_4 = image generation model; model_5 = monocular depth estimation model; model_6 = semantic image synthesis model; model_7 = diffusion-based image-to-sketch pipeline; model_8 = image contour extraction model; model_9 = generative sky-environment service.",
+  "processes": [
+    {
+      "name": "Create and position 3D sketches",
+      "description": "The designer places planar canvases in a 3D environment and draws strokes on them. They can select strokes and a destination plane, and the editor projects the strokes onto that plane while preserving their appearance from the current viewpoint.",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [human generate]\n-> (scene_2: artifact spatial) + (sketch_1: artifact spatial)\n-> [human select]\n-> (scene_2: artifact spatial) + (sketch_1: artifact spatial) + (stroke_1: selection spatial) + (target_canvas_1: selection spatial)\n-> [tool translate]\n-> (scene_3: artifact spatial) + (sketch_2: artifact spatial)"
+    },
+    {
+      "name": "Generate image from text",
+      "description": "The designer enters a text description of a desired scene or visual asset. model_1 generates an image that can subsequently be edited or incorporated into the 3D environment.",
+      "rawExpression": "(text_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (text_image_1: artifact visual)"
+    },
+    {
+      "name": "Generate image from current canvas",
+      "description": "After creating a 3D sketch, the designer selects a canvas and supplies a text prompt. The editor provides that canvas's drawn content to model_2, which generates an image conditioned on the sketch and text.",
+      "rawExpression": "(scene_3: artifact spatial) + (sketch_2: artifact spatial)\n-> [human select]\n-> (scene_3: artifact spatial) + (sketch_2: artifact spatial) + (canvas_selection_1: selection spatial)\n-> [tool translate]\n-> (canvas_render_1: artifact visual)\n-> [human specify]\n-> (canvas_render_1: artifact visual) + (canvas_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (sketch_image_1: artifact visual)"
+    },
+    {
+      "name": "Generate image from full-screen view",
+      "description": "After arranging a 3D scene, the designer chooses a camera perspective. The editor renders the complete scene from that viewpoint into a 2D image, which can be used with a text prompt to condition image generation.",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human select]\n-> (scene_3: artifact spatial) + (camera_view_1: selection record)\n-> [tool translate]\n-> (view_render_1: artifact visual)\n-> [human specify]\n-> (view_render_1: artifact visual) + (view_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (view_image_1: artifact visual)"
+    },
+    {
+      "name": "Generate image with background reference",
+      "description": "When extending an existing 3D scene, the designer draws on a new canvas. The editor supplies both the new sketch and the existing scene background as image inputs, allowing model_2 to generate content that follows the sketch while remaining visually consistent with the background.",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human generate]\n-> (scene_4: artifact spatial) + (overlay_sketch_1: artifact spatial)\n-> [tool translate]\n-> (overlay_render_1: artifact visual) + (background_render_1: artifact visual)\n-> [human specify]\n-> (overlay_render_1: artifact visual) + (background_render_1: artifact visual) + (reference_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (referenced_image_1: artifact visual)"
+    },
+    {
+      "name": "Project image onto a 3D plane",
+      "description": "After generating an image, the designer selects a destination plane in the 3D environment. The editor projects the image corners onto that plane and warps the image to fit the projected shape, adding the image to the scene.",
+      "rawExpression": "(scene_3: artifact spatial) + (view_image_1: artifact visual)\n-> [human select]\n-> (scene_3: artifact spatial) + (view_image_1: artifact visual) + (image_target_1: selection spatial)\n-> [tool translate]\n-> (scene_7: artifact spatial)"
+    },
+    {
+      "name": "Project generated content using sketch strokes",
+      "description": "After generating an image from a multi-plane sketch, the editor groups connected sketch strokes and converts the groups into masks. model_3 segments the generated image, and the editor matches image segments to the stroke masks before projecting the corresponding image parts onto their original sketch canvases.",
+      "rawExpression": "(scene_3: artifact spatial) + (sketch_2: artifact spatial) + (sketch_image_1: artifact visual)\n-> [tool decompose]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_groups_1: artifact spatial)*\n-> [tool translate]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_masks_1: artifact spatial)*\n-> [model_3 extract]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_masks_1: artifact spatial)* + (image_segments_1: artifact spatial)*\n-> [tool match]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (matched_segments_1: selection spatial)*\n-> [tool translate]\n-> (scene_5: artifact spatial)"
+    },
+    {
+      "name": "Project image segments onto selected planes",
+      "description": "After generating an image, the designer marks an area of interest and chooses a destination plane. model_3 segments the image, and the editor selects the segments sufficiently covered by the marked area, merges them, and projects the resulting object onto the chosen plane.",
+      "rawExpression": "(scene_3: artifact spatial) + (text_image_1: artifact visual)\n-> [human select]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (region_1: selection spatial) + (segment_target_1: selection spatial)\n-> [model_3 extract]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (region_1: selection spatial) + (segment_target_1: selection spatial) + (image_segments_2: artifact spatial)*\n-> [tool select]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (segment_target_1: selection spatial) + (chosen_segments_1: selection spatial)*\n-> [tool translate]\n-> (scene_6: artifact spatial)"
+    },
+    {
+      "name": "Extract image assets",
+      "description": "After generating an image, the designer identifies objects or regions they want to reuse. model_3 segments the image, allowing the editor to isolate selected content as separate visual assets.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human select]\n-> (text_image_1: artifact visual) + (region_2: selection spatial)\n-> [model_3 extract]\n-> (text_image_1: artifact visual) + (region_2: selection spatial) + (image_segments_3: artifact spatial)*\n-> [tool select]\n-> (extracted_assets_1: artifact visual)*"
+    },
+    {
+      "name": "Inpaint an image",
+      "description": "After creating or extracting image content, the designer identifies an unwanted or missing region. The editor prepares a binary mask, and model_1 fills the masked area using the surrounding image as context.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human select]\n-> (text_image_1: artifact visual) + (inpaint_region_1: selection spatial)\n-> [tool translate]\n-> (text_image_1: artifact visual) + (inpaint_mask_1: artifact spatial)\n-> [model_1 modify]~\n-> (text_image_2: artifact visual)"
+    },
+    {
+      "name": "Outpaint an image",
+      "description": "After obtaining an image, the designer invokes image outpainting to extend its content beyond the original boundaries. model_4 generates an expanded image that continues the existing visual scene.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_4 expand]~\n-> (text_image_3: artifact visual)"
+    },
+    {
+      "name": "Generate a variation from an image",
+      "description": "The designer provides an existing image to the image-to-image function. model_2 generates a new version while preserving a similar color distribution.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_2 modify]~\n-> (text_image_4: artifact visual)"
+    },
+    {
+      "name": "Transfer image style",
+      "description": "The designer provides an image and a text description of the desired style. model_1 transforms the image's visual appearance according to the description.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human specify]\n-> (text_image_1: artifact visual) + (style_prompt_1: instruction language)\n-> [model_1 modify]~\n-> (text_image_5: artifact visual)"
+    },
+    {
+      "name": "Convert image to sketch",
+      "description": "The designer provides an existing image to the image-to-sketch function. model_7 generates a sketch-like depiction of the image.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_7 translate]~\n-> (converted_sketch_1: artifact visual)"
+    },
+    {
+      "name": "Extract image contours",
+      "description": "The designer provides an image to the contour extraction function. model_8 extracts simplified contours that can be used as sketches for further scene design.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_8 extract]\n-> (contour_sketch_1: artifact visual)"
+    },
+    {
+      "name": "Generate image from semantic painting",
+      "description": "The designer uses semantic brushes to paint color-coded regions describing objects and scene layout. model_6 converts the resulting semantic map into a synthesized image.",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human generate]\n-> (scene_3: artifact spatial) + (semantic_map_1: label spatial)\n-> [model_6 generate]~\n-> (semantic_image_1: artifact visual)"
+    },
+    {
+      "name": "Split image into depth layers",
+      "description": "After obtaining an image, the designer specifies the number of desired layers. model_5 estimates pixel depths, and the editor applies KNN clustering to separate the image into layers according to its estimated depth.",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human specify]\n-> (text_image_1: artifact visual) + (layer_count_1: instruction numeric)\n-> [model_5 extract]\n-> (text_image_1: artifact visual) + (layer_count_1: instruction numeric) + (depth_map_1: artifact spatial)\n-> [tool assign]\n-> (image_layers_1: artifact visual)*"
+    },
+    {
+      "name": "Generate a surrounding sky environment",
+      "description": "While designing a 3D scene, the designer supplies a text prompt describing the surrounding environment. model_9 generates an environmental texture, which the editor applies to a spherical sky dome.",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human specify]\n-> (scene_3: artifact spatial) + (sky_prompt_1: instruction language)\n-> [model_9 generate]~\n-> (scene_3: artifact spatial) + (sky_texture_1: artifact visual)\n-> [tool translate]\n-> (scene_8: artifact spatial)"
+    },
+    {
+      "name": "Create a camera tour",
+      "description": "After constructing a scene, the designer bookmarks camera viewpoints. The camera module interpolates their parameters and navigates the virtual camera through the scene to produce an animated tour.",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human specify]\n-> (scene_3: artifact spatial) + (camera_bookmarks_1: artifact record)*\n-> [tool translate]\n-> (scene_3: artifact spatial) + (camera_path_1: artifact spatial)\n-> [tool execute]\n-> (tour_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "scene": "the 3D scene of planar canvases, sketches and projected images",
+    "sketch": "strokes drawn on planar canvases placed in 3D space",
+    "stroke": "the sketch strokes the designer selects to move",
+    "target_canvas": "the destination plane strokes are projected onto",
+    "text_prompt": "a text description of a desired scene or visual asset",
+    "text_image": "an image generated from the text description",
+    "canvas_selection": "the canvas whose drawing is used to condition generation",
+    "canvas_render": "a 2D image of that canvas's drawn content",
+    "canvas_prompt": "a text prompt accompanying the canvas drawing",
+    "sketch_image": "an image generated from the canvas drawing and prompt",
+    "camera_view": "the camera viewpoint chosen for rendering the whole scene",
+    "view_render": "the full scene rendered to a 2D image from that viewpoint",
+    "view_prompt": "a text prompt accompanying the rendered view",
+    "view_image": "an image generated from the rendered view and prompt",
+    "overlay_sketch": "a new sketch drawn over an existing scene",
+    "overlay_render": "a 2D image of the new sketch",
+    "background_render": "a 2D image of the existing scene behind the new sketch",
+    "reference_prompt": "a text prompt for generation with a background reference",
+    "referenced_image": "an image following the new sketch and consistent with the background",
+    "image_target": "the destination plane an image is projected onto",
+    "stroke_groups": "groups of connected sketch strokes",
+    "stroke_masks": "image masks made from the stroke groups",
+    "image_segments": "segments of a generated image found by a segmentation model",
+    "matched_segments": "image segments matched to the stroke masks",
+    "region": "an area of interest the designer marks on an image",
+    "segment_target": "the destination plane for the marked object",
+    "chosen_segments": "segments mostly covered by the marked area, merged into one object",
+    "extracted_assets": "image regions isolated as separate reusable assets",
+    "inpaint_region": "an image region the designer wants filled or replaced",
+    "inpaint_mask": "a binary mask of the region to inpaint",
+    "style_prompt": "a text description of the desired visual style",
+    "converted_sketch": "a sketch-like depiction generated from an image",
+    "contour_sketch": "simplified contours extracted from an image",
+    "semantic_map": "a painting of color-coded regions labeling objects and layout",
+    "semantic_image": "an image synthesized from the semantic painting",
+    "layer_count": "the number of depth layers the designer asks for",
+    "depth_map": "estimated per-pixel depth of an image",
+    "image_layers": "image parts separated by clustered depth",
+    "sky_prompt": "a text description of the surrounding environment",
+    "sky_texture": "a generated panoramic texture applied to a sky dome",
+    "camera_bookmarks": "saved camera viewpoints",
+    "camera_path": "an interpolated camera path between bookmarked viewpoints",
+    "tour": "an animated camera tour through the scene"
+  },
+  "references": [],
+  "images": []
+}

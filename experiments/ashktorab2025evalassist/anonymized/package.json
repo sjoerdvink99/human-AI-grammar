@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evaluator workbench implemented from design.json (System X)",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "for f in server.mjs src/*.mjs public/app.js; do node --check $f || exit 1; done && echo build ok",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

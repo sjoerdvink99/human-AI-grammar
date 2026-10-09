@@ -1,0 +1,64 @@
+{
+  "name": "System X",
+  "goal": "Core system workflow from table demonstrations or conversational instructions through intent clarification, DSL synthesis, explanation-based correction, script execution, and provenance inspection.",
+  "description": "the system is a mixed-initiative system that synthesizes multi-table data wrangling scripts from table demonstrations and natural-language instructions. It asks questions to clarify ambiguous intent and lets users inspect and correct generated scripts through step-by-step explanations and data provenance. Actors: model_1 = language model; model_2 = language model; model_3 = language model; tool_1 = table edit event logger and chat history manager; tool_2 = DSL syntax checker; tool_3 = rule-based DSL-to-natural-language translator; tool_4 = Python code execution; tool_5 = data lineage calculation and provenance visualization.",
+  "processes": [
+    {
+      "name": "Capture table demonstrations",
+      "description": "When the user demonstrates edits, moves, insertions, or deletions on uploaded tables, the system records the changes as table diffs while retaining the original data for later execution.",
+      "rawExpression": "(tables_1: artifact tabular)*\n-> [human modify]\n-> (tables_1: artifact tabular)* + (demo_tables_1: artifact tabular)*\n-> [tool_1 extract]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)*"
+    },
+    {
+      "name": "Clarify ambiguous intent",
+      "description": "When the analysis agent finds an unclear part of a demonstration or chat request, it asks multiple-choice questions, and the user answers by choosing an option or providing a custom response. The answers enter the chat history, and this repeats until the intent is sufficiently clear.",
+      "rawExpression": "(tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)\n-> [model_1 generate]~\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language) + (questions_1: instruction record)*\n-> [human specify]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language) + (answers_1: instruction record)*\n-> [tool_1 compose]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)"
+    },
+    {
+      "name": "Synthesize and explain wrangling script",
+      "description": "Once the demonstration and/or chat instructions are clear, the analysis agent summarizes the intent and the synthesis agent creates a step-by-step plan and a DSL script. A syntax checker validates the script and a rule-based translator presents each command as a natural-language step.",
+      "rawExpression": "(tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)\n-> [model_1 generate]~\n-> (tables_1: artifact tabular)* + (intent_1: instruction language)\n-> [model_2 decompose]~\n-> (tables_1: artifact tabular)* + (intent_1: instruction language) + (plan_1: artifact record)\n-> [model_2 translate]~\n-> (tables_1: artifact tabular)* + (script_1: artifact formal)\n-> [tool_2 evaluate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "Correct invalid DSL syntax",
+      "description": "If the syntax checker rejects the generated DSL script, the synthesis agent uses its error messages to revise the script, which is checked again. This repeats until the script passes the syntax check.",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)\n-> [model_2 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_2 evaluate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)"
+    },
+    {
+      "name": "Refine script through explanation edits",
+      "description": "After reviewing the step-by-step explanation, the user edits, adds, or deletes a step, and the explanation agent revises the DSL script accordingly. The updated script is explained again, and this repeats until the user is satisfied.",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human modify]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_2: artifact language)\n-> [model_3 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "Refine script through chat feedback",
+      "description": "Instead of editing an explanation step, the user can describe a correction in the chatroom; the explanation agent revises the DSL script and the system updates its explanation. The user can repeat the correction until the script meets their intent.",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human specify]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language) + (feedback_1: instruction language)\n-> [model_3 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "Execute script and inspect data provenance",
+      "description": "When the user runs an accepted script, the synthesis agent generates Python that calls the DSL functions and the system executes it on copies of the original tables. the system shows versioned output tables and their dependencies in a provenance graph; selecting a graph node displays that table version.",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal)\n-> [model_2 translate]~\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (python_code_1: artifact formal)\n-> [tool_4 execute]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)*\n-> [tool_5 extract]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph)\n-> [human select]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph) + (table_node_1: selection categorical)\n-> [tool_5 select]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph) + (selected_table_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "tables": "the uploaded data tables to be wrangled",
+    "demo_tables": "the tables after the user's demonstrated edits",
+    "table_diffs": "recorded differences between original and demonstrated tables",
+    "chat_instruction": "the user's natural-language wrangling request",
+    "chat_history": "the running conversation between user and system",
+    "questions": "multiple-choice questions clarifying ambiguous parts of the intent",
+    "answers": "the user's chosen or custom answers to the questions",
+    "intent": "a summary of what the user wants done to the tables",
+    "plan": "a step-by-step plan of wrangling operations",
+    "script": "a wrangling script written in a domain-specific language",
+    "syntax_check": "the result of validating the script's syntax, with errors",
+    "explanation": "the script rendered as numbered natural-language steps",
+    "feedback": "the user's chat description of a needed correction",
+    "python_code": "Python code that calls the wrangling functions",
+    "result_tables": "versioned output tables produced by running the script",
+    "provenance": "a graph of how output tables derive from earlier versions",
+    "table_node": "the graph node the user clicks",
+    "selected_table": "the table version shown for the clicked node"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,56 @@
+{
+  "name": "System X",
+  "goal": "End-to-end visualization debugging, including initial clarification, grounded solution generation, manual editing, and iterative AI-assisted refinement.",
+  "description": "A mixed-initiative system for debugging defective Vega-Lite visualizations. It clarifies user intent from multimodal inputs, retrieves relevant technical knowledge, generates and previews candidate solutions, and supports iterative refinement through visual annotations, textual feedback, and code editing. Actors: model_1 = multimodal language model; model_2 = large language model; tool_1 = embedding-based similarity search over a vector database; tool_2 = Vega-Lite visualization editor and compiler.",
+  "processes": [
+    {
+      "name": "Multimodal Clarification",
+      "description": "The user submits a debugging question with defective Vega-Lite code and images. A multimodal language model converts the visual information into text and combines it with the question, highlighting image-derived interpretations. The user can correct the description if it does not yet express the intended result.",
+      "rawExpression": "(question_1: instruction language) + (defective_spec_1: artifact formal) + (images_1: artifact visual)*\n-> [model_1 translate]~\n-> (question_1: instruction language) + (defective_spec_1: artifact formal) + (intent_1: instruction language)\n-> [human modify]\n-> (question_1: instruction language) + (defective_spec_1: artifact formal) + (intent_1: instruction language)"
+    },
+    {
+      "name": "Retrieval Augmentation and Code Preview",
+      "description": "After the user clarifies the problem, a language model proposes three exploratory debugging plans. The system retrieves five relevant documents for each plan from Vega-Lite documentation, GitHub issues, and Stack Overflow posts. The model summarizes the retrieved knowledge and generates candidate Vega-Lite specifications, which are rendered for visual comparison.",
+      "rawExpression": "(intent_1: instruction language)\n-> [model_2 generate]~\n-> (intent_1: instruction language) + (plans_1: artifact language)*\n-> [tool_1 match]\n-> (intent_1: instruction language) + (plans_1: artifact language)* + (documents_1: artifact language)*\n-> [model_2 compose]~\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (summaries_1: artifact language)*\n-> [model_2 generate]~\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (candidate_specs_1: artifact formal)*\n-> [tool_2 execute]\n-> (intent_1: instruction language) + (documents_1: artifact language)* + (candidate_specs_1: artifact formal)* + (candidate_views_1: artifact visual)*"
+    },
+    {
+      "name": "Hybrid Feedback",
+      "description": "When the user wants to refine a generated solution, they select its visualization, sketch corrections directly on it, and edit accompanying text. The language model combines the annotations, text, current code, and original intent into a feedback instruction. The user can revise this instruction before it is consolidated into the context for another debugging round.",
+      "rawExpression": "(intent_1: instruction language) + (candidate_specs_1: artifact formal)* + (candidate_views_1: artifact visual)*\n-> [human select]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (selected_view_1: artifact visual)\n-> [human specify]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (annotation_1: instruction spatial) + (feedback_text_1: instruction language)\n-> [model_2 compose]~\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (feedback_intent_1: instruction language)\n-> [human modify]\n-> (intent_1: instruction language) + (selected_spec_1: artifact formal) + (feedback_intent_2: instruction language)\n-> [tool_3 compose]\n-> (historical_context_1: instruction record)"
+    },
+    {
+      "name": "Iterative AI-Assisted Debugging",
+      "description": "After the user finalizes feedback, the system uses the accumulated debugging context to search for relevant knowledge and generate revised Vega-Lite solutions. The user can select a new candidate and provide further visual and textual feedback, which updates the context for another round. This cycle repeats until the user is satisfied with the visualization.",
+      "rawExpression": "(historical_context_1: instruction record)\n-> [model_2 generate]~\n-> (historical_context_1: instruction record) + (plans_2: artifact language)*\n-> [tool_1 match]\n-> (historical_context_1: instruction record) + (plans_2: artifact language)* + (documents_2: artifact language)*\n-> [model_2 compose]~\n-> (historical_context_1: instruction record) + (documents_2: artifact language)* + (summaries_2: artifact language)*\n-> [model_2 generate]~\n-> (historical_context_1: instruction record) + (revised_specs_1: artifact formal)*\n-> [tool_2 execute]\n-> (historical_context_1: instruction record) + (revised_specs_1: artifact formal)* + (revised_views_1: artifact visual)*\n-> [human select]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (revised_view_1: artifact visual)\n-> [human specify]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (revised_view_1: artifact visual) + (annotation_2: instruction spatial) + (feedback_text_2: instruction language)\n-> [model_2 compose]~\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (feedback_intent_3: instruction language)\n-> [human modify]\n-> (historical_context_1: instruction record) + (revised_spec_1: artifact formal) + (feedback_intent_4: instruction language)\n-> [tool_3 compose]\n-> (historical_context_1: instruction record)"
+    },
+    {
+      "name": "Direct Code Editing",
+      "description": "After selecting a generated visualization, the user can open it in the embedded Vega-Lite editor rather than requesting AI changes. The editor displays the rendered chart, compiler logs, and dataflow information. The user can repeatedly modify the Vega-Lite specification and inspect the updated results until satisfied.",
+      "rawExpression": "(selected_spec_1: artifact formal) + (selected_view_1: artifact visual)\n-> [tool_2 execute]\n-> (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (compiler_feedback_1: artifact record)\n-> [human modify]\n-> (selected_spec_2: artifact formal) + (compiler_feedback_1: artifact record)\n-> [tool_2 execute]\n-> (selected_spec_1: artifact formal) + (selected_view_1: artifact visual) + (compiler_feedback_1: artifact record)"
+    }
+  ],
+  "representations": {
+    "question": "the user's debugging question",
+    "defective_spec": "the chart specification that does not work as intended",
+    "images": "screenshots or sketches of the problem or the wanted result",
+    "intent": "a text description of the intended result",
+    "plans": "three possible ways to fix the problem",
+    "documents": "relevant documentation pages, issues and forum posts",
+    "summaries": "the useful knowledge from them",
+    "candidate_specs": "proposed fixed specifications",
+    "candidate_views": "the rendered candidates",
+    "selected_spec": "the candidate the user picks",
+    "selected_view": "its rendering",
+    "annotation": "the user's sketch on the chart",
+    "feedback_text": "the user's written feedback",
+    "feedback_intent": "an instruction combining sketch, text, code and intent",
+    "historical_context": "everything learned across debugging rounds",
+    "revised_specs": "new candidate specifications",
+    "revised_views": "their renderings",
+    "revised_spec": "the specification the user edits by hand",
+    "revised_view": "its rendering",
+    "compiler_feedback": "compiler logs and dataflow information"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "End-to-end prompt construction, masked-word prediction, semantic clustering, interactive exploration of coordinated visualizations, and data export.",
+  "description": "tool_1 is a human-in-the-loop visual analytics system for probing masked language models with multiple fill-in-the-blank prompts. It groups predicted words by semantic similarity and provides coordinated visualizations for comparing predictions, probabilities, and learned associations across prompts. Actors: model = masked language model; tool_1 = visual analytics interface; tool_2 = taxonomy-based semantic clustering component.",
+  "processes": [
+    {
+      "name": "Probe and visualize language model predictions",
+      "description": "The user enters fill-in-the-blank sentence templates and subject replacements, chooses a masked language model, and configures prediction settings. tool_1 constructs the prompt variations, retrieves the model's top predicted words and probabilities, groups them by semantic similarity, and displays a heat map, set view, and scatter plot. The user can revise the prompts or settings and repeat the analysis until finished exploring.",
+      "rawExpression": "(prompt_grid_1: instruction tabular) + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)\n-> [tool_1 compose]\n-> (prompts_1: instruction language)* + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)\n-> [model predict]\n-> (predictions_1: artifact tabular)\n-> [tool_2 assign]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [tool_1 translate]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human modify]\n-> (prompt_grid_1: instruction tabular) + (model_choice_1: instruction categorical) + (analysis_settings_1: instruction record)"
+    },
+    {
+      "name": "Compare individual predictions across prompts",
+      "description": "After generating the predictions, the user chooses a sorting mode and selects a predicted word in the Set View. tool_1 connects and aligns occurrences of that word across prompt columns, allowing the user to compare probabilities, shared predictions, and relative rankings. When sorted by rank, the view also reveals neighboring predictions around the selected word.",
+      "rawExpression": "(set_view_1: artifact visual) + (predictions_1: artifact tabular)\n-> [human specify]\n-> (set_view_1: artifact visual) + (predictions_1: artifact tabular) + (sort_mode_1: instruction categorical)\n-> [human select]\n-> (set_view_1: artifact visual) + (predictions_1: artifact tabular) + (sort_mode_1: instruction categorical) + (selected_word_1: selection language)\n-> [tool_1 modify]\n-> (set_view_2: artifact visual)"
+    },
+    {
+      "name": "Explore relationships through spatial arrangement",
+      "description": "After the scatter plot is displayed, the user drags prompt points to new positions. tool_1 updates the positions of predicted words and the surrounding plot geometry, allowing the user to examine relationships between predictions and prompts under different spatial arrangements.",
+      "rawExpression": "(scatter_plot_1: artifact visual) + (predictions_1: artifact tabular)\n-> [human specify]\n-> (scatter_plot_1: artifact visual) + (predictions_1: artifact tabular) + (prompt_positions_1: instruction spatial)\n-> [tool_1 modify]\n-> (scatter_plot_2: artifact visual)"
+    },
+    {
+      "name": "Filter prompts and prediction sets",
+      "description": "After the prediction views are generated, the user selects which template subjects to include and can restrict predictions to words shared across all visible prompts or unique to individual prompts. tool_1 filters the prediction data and updates the heat map, set view, and scatter plot to reflect the selected subset.",
+      "rawExpression": "(predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (filters_1: instruction record)\n-> [tool_1 select]\n-> (filtered_predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [tool_1 translate]\n-> (heat_map_2: artifact visual) + (set_view_3: artifact visual) + (scatter_plot_3: artifact visual)"
+    },
+    {
+      "name": "Search for predictions across visualizations",
+      "description": "After generating the prediction views, the user searches for a particular predicted word. tool_1 finds occurrences of that word across the prompts and highlights them in the heat map, set view, and scatter plot.",
+      "rawExpression": "(predictions_1: artifact tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual) + (search_term_1: instruction language)\n-> [tool_1 match]\n-> (matches_1: selection tabular) + (heat_map_1: artifact visual) + (set_view_1: artifact visual) + (scatter_plot_1: artifact visual)\n-> [tool_1 modify]\n-> (heat_map_3: artifact visual) + (set_view_4: artifact visual) + (scatter_plot_4: artifact visual)"
+    },
+    {
+      "name": "Export prediction data",
+      "description": "After the model predictions and semantic clusters have been computed, the user requests an export. tool_1 assembles the extracted prompt, prediction, probability, and cluster information into a table for further analysis outside the interface.",
+      "rawExpression": "(predictions_1: artifact tabular) + (cluster_assignments_1: label tabular)\n-> [human specify]\n-> (predictions_1: artifact tabular) + (cluster_assignments_1: label tabular) + (export_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (export_table_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "prompt_grid": "fill-in-the-blank sentence templates and the subjects substituted into them",
+    "model_choice": "the masked language model chosen for probing",
+    "analysis_settings": "prediction settings such as the number of top words",
+    "prompts": "the prompt variations built from templates and subjects",
+    "predictions": "top predicted words and their probabilities for each prompt",
+    "cluster_assignments": "semantic groups assigned to the predicted words",
+    "heat_map": "a heat map of prediction probabilities across prompts",
+    "set_view": "columns of predictions per prompt, with shared words connected",
+    "scatter_plot": "a plot placing predicted words relative to prompt anchor points",
+    "sort_mode": "how predictions are ordered, for example by probability or rank",
+    "selected_word": "a predicted word the user selects to compare",
+    "prompt_positions": "the positions the user drags prompt points to",
+    "filters": "chosen subjects and shared-or-unique restrictions on predictions",
+    "filtered_predictions": "the predictions left after filtering",
+    "search_term": "a word the user searches for",
+    "matches": "occurrences of the searched word across prompts",
+    "export_request": "the user's request to export the results",
+    "export_table": "a table of prompts, predictions, probabilities and clusters"
+  },
+  "references": [],
+  "images": []
+}

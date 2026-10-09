@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analogy Studio — make numbers relatable</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Analogy Studio</h1>
+    <p>Turn a number into a familiar comparison, then into an illustration.</p>
+    <nav class="stepper" aria-label="Steps">
+      <a href="#p1" data-step="1" class="active">1 · Generate analogies</a>
+      <a href="#p2" data-step="2">2 · Rank &amp; refine</a>
+      <a href="#p3" data-step="3">3 · Illustrate</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Process 1: Generate data analogies -->
+    <section id="p1" class="panel">
+      <h2>1 · Generate data analogies</h2>
+      <div class="grid-2">
+        <div>
+          <label class="field">
+            <span>Data sentence <small>(data_sentence)</small></span>
+            <textarea id="data_sentence" rows="3" placeholder="e.g. The Amazon rainforest lost about 11,000 square km of forest in 2022.">The Amazon rainforest lost about 11,000 square km of forest in 2022.</textarea>
+          </label>
+          <div class="field">
+            <span>Input format</span>
+            <div class="segmented" id="input_format" role="radiogroup">
+              <button type="button" data-value="sentence" class="on">Sentence (detect the number)</button>
+              <button type="button" data-value="structured">Structured (value + unit)</button>
+            </div>
+          </div>
+          <div id="structured_fields" class="structured hidden">
+            <label class="field"><span>Value</span><input id="q_value" type="number" min="0" step="any"></label>
+            <label class="field"><span>Unit</span><input id="q_unit" type="text" placeholder="square km"></label>
+          </div>
+          <p id="parsed_quantity" class="muted"></p>
+          <div class="field">
+            <span>Analogy strategy</span>
+            <div class="segmented" id="strategy" role="radiogroup"></div>
+            <p id="strategy_hint" class="muted"></p>
+          </div>
+          <button id="btn_generate" class="primary">Generate analogies</button>
+          <p id="p1_error" class="error" role="alert"></p>
+        </div>
+        <div>
+          <h3>Pipeline</h3>
+          <ol id="p1_steps" class="steps"></ol>
+          <details id="p1_trace" class="trace">
+            <summary>Show intermediate representations</summary>
+            <div id="p1_trace_body"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process 2: Rank and refine analogy -->
+    <section id="p2" class="panel disabled">
+      <h2>2 · Rank &amp; refine</h2>
+      <div class="weights" id="weights">
+        <!-- ranking_weights sliders -->
+      </div>
+      <ol id="ranked_list" class="ranked"></ol>
+      <div class="chosen hidden" id="chosen_box">
+        <label class="field">
+          <span>Chosen analogy — edit freely <small>(chosen_analogy)</small></span>
+          <textarea id="chosen_analogy" rows="3"></textarea>
+        </label>
+        <div class="row">
+          <button id="btn_reset_chosen" class="ghost">Revert to original wording</button>
+          <button id="btn_design" class="primary">Design illustration →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process 3: Design and create illustration -->
+    <section id="p3" class="panel disabled">
+      <h2>3 · Design &amp; create illustration</h2>
+      <p id="p3_status" class="muted"></p>
+      <p id="p3_error" class="error" role="alert"></p>
+      <div id="design_box" class="hidden">
+        <div class="theme"><span class="tag">Theme</span> <span id="theme"></span>
+          <button id="btn_redesign" class="ghost small">Suggest again</button></div>
+        <p class="muted">Edit, remove or add keywords, and tick the ones to use. Each ticked object and background becomes one image; visual attributes set the style.</p>
+        <div id="keyword_groups" class="keyword-groups"></div>
+        <button id="btn_materials" class="primary">Generate illustration materials</button>
+      </div>
+      <div id="materials_box" class="hidden">
+        <details class="trace"><summary>Image prompts (image_prompts)</summary><ol id="image_prompts"></ol></details>
+        <h3>Materials</h3>
+        <div id="materials" class="materials"></div>
+        <h3>Assemble the illustration</h3>
+        <p class="muted">Click “Add” on a material, drag layers to move them, drag the corner handle to resize. Or download the materials to use in your own design software.</p>
+        <div id="composer"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

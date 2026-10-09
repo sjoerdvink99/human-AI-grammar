@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(photos_1: artifact visual)* + (calibration_target_1: artifact spatial)\n-> [tool_1 extract]\n-> (calibration_samples_1: artifact record)* + (photos_1: artifact visual)*\n-> [tool_1 train]\n-> (gaze_mapping_1: artifact record) + (photos_1: artifact visual)*\n-> [tool_2 select]\n-> (photo_1: artifact visual) + (gaze_mapping_1: artifact record) + (photos_1: artifact visual)*\n-> [tool_1 extract]\n-> (gaze_samples_1: artifact record)* + (photo_1: artifact visual) + (photos_1: artifact visual)*\n-> [tool_2 extract]\n-> (rois_1: selection spatial)* + (gaze_samples_1: artifact record)* + (photo_1: artifact visual) + (photos_1: artifact visual)*\n-> [tool_2 translate]\n-> (heatmap_1: artifact visual) + (rois_1: selection spatial)* + (photo_1: artifact visual) + (photos_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [tool_2 compose]\n-> (summary_prompt_1: instruction record)\n-> [model_1 generate]~\n-> (summary_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [model_2 translate]\n-> (summary_audio_1: artifact audio) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [tool_2 compose]\n-> (question_prompt_1: instruction record)\n-> [model_1 generate]~\n-> (question_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [model_2 translate]\n-> (question_audio_1: artifact audio) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [human generate]\n-> (user_speech_1: artifact audio) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [model_3 translate]\n-> (user_text_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [tool_2 compose]\n-> (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [tool_2 compose]\n-> (followup_prompt_1: instruction record)\n-> [model_1 generate]~\n-> (reply_1: artifact language) + (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [model_2 translate]\n-> (reply_audio_1: artifact audio) + (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [human generate]\n-> (user_speech_2: artifact audio) + (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [model_3 translate]\n-> (user_text_2: artifact language) + (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)\n-> [tool_2 compose]\n-> (dialogue_1: artifact language) + (photo_1: artifact visual) + (heatmap_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dialogue_1: artifact language) + (photo_1: artifact visual) + (photos_1: artifact visual)*\n-> [tool_2 compose]\n-> (closing_prompt_1: instruction record) + (photos_1: artifact visual)*\n-> [model_1 generate]~\n-> (closing_1: artifact language) + (photos_1: artifact visual)*\n-> [model_2 translate]\n-> (closing_audio_1: artifact audio) + (photos_1: artifact visual)*\n-> [tool_2 select]\n-> (next_photo_1: artifact visual) + (photos_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

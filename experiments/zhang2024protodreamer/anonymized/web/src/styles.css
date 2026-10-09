@@ -1,0 +1,69 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f2f4; color: #1d1f23; font-size: 14px; }
+button { font: inherit; border: 1px solid #c8ccd2; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button:hover:not(:disabled) { border-color: #888; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.primary { background: #2554d9; color: #fff; border-color: #2554d9; }
+button.danger { background: #fff0f0; border-color: #e5a0a0; color: #a32020; }
+button.big { width: 100%; padding: 10px; margin-top: 12px; font-size: 15px; }
+button.active { background: #1d1f23; color: #fff; border-color: #1d1f23; }
+input, textarea { font: inherit; border: 1px solid #c8ccd2; border-radius: 6px; padding: 6px 8px; width: 100%; }
+a { color: #2554d9; cursor: pointer; text-decoration: underline; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: #fff; border-bottom: 1px solid #dde0e4; }
+header h1 { font-size: 17px; margin: 0; }
+header nav { display: flex; gap: 6px; }
+
+main { display: grid; gap: 14px; padding: 14px; }
+.grid-create { grid-template-columns: minmax(420px, 1.3fr) minmax(300px, 1fr) minmax(300px, 1fr); }
+.grid-edit, .grid-layout { grid-template-columns: minmax(420px, 1.4fr) minmax(300px, 1fr); }
+@media (max-width: 1100px) { .grid-create, .grid-edit, .grid-layout { grid-template-columns: 1fr; } }
+
+.card { background: #fff; border: 1px solid #dde0e4; border-radius: 10px; padding: 14px; min-width: 0; }
+.card h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: 0.04em; color: #555; }
+.sub { font-weight: 600; margin: 14px 0 6px; font-size: 13px; }
+.muted { color: #777; }
+.small { font-size: 12px; }
+.error { color: #a32020; background: #fff0f0; padding: 6px 8px; border-radius: 6px; margin-top: 8px; font-size: 13px; }
+.loading { padding: 12px; background: #f4f6ff; border-radius: 6px; color: #2554d9; margin-bottom: 8px; animation: fade 1.4s ease-in-out infinite alternate; }
+@keyframes fade { from { opacity: 1; } to { opacity: 0.5; } }
+.row { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.grow { flex: 1; min-width: 200px; }
+
+.palette { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.palette button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; font-size: 12px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.layout-canvas { width: 100%; border: 1px solid #c8ccd2; border-radius: 6px; touch-action: none; user-select: none; display: block; }
+.object-props { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.object-props label { display: flex; gap: 6px; align-items: center; }
+.object-props input { width: 160px; }
+
+.svg-view { width: 100%; display: block; border-radius: 6px; border: 1px solid #dde0e4; background: #fafafa; }
+.svg-view.thumb { max-width: 260px; }
+.svg-view.faded { opacity: 0.6; }
+.svg-view.clickable { cursor: pointer; }
+.svg-view.selected { outline: 3px solid #2554d9; outline-offset: 2px; }
+.gallery { display: grid; grid-template-columns: 1fr; gap: 10px; }
+figure { margin: 0 0 12px; }
+figcaption { font-size: 12px; color: #666; margin-top: 3px; }
+.chosen-hint { margin-top: 10px; padding: 8px; background: #eef8ee; border-radius: 6px; }
+
+.voice audio { height: 32px; }
+.transcript { margin-top: 8px; padding: 8px; border: 1px dashed #c8ccd2; border-radius: 6px; min-height: 40px; }
+.interim { color: #999; }
+.pulse { color: #c62828; animation: fade 0.8s infinite alternate; }
+
+.styles { display: flex; flex-wrap: wrap; gap: 5px; }
+.breakdown { margin-top: 14px; border-top: 1px solid #eee; padding-top: 10px; }
+.breakdown summary { cursor: pointer; font-weight: 600; }
+.breakdown ul { margin: 4px 0; padding-left: 18px; }
+.kv { margin-top: 6px; }
+.kv b { display: block; font-size: 12px; color: #555; }
+.params { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 8px 0; }
+.param { display: flex; flex-direction: column; gap: 2px; }
+.bar { height: 5px; background: #eee; border-radius: 3px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: #2554d9; }
+pre { white-space: pre-wrap; font-size: 12px; background: #f6f7f9; padding: 8px; border-radius: 6px; }
+
+.overlay-canvas { width: 100%; display: block; border-radius: 6px; border: 1px solid #c8ccd2; touch-action: none; user-select: none; }
+.crosshair { cursor: crosshair; }

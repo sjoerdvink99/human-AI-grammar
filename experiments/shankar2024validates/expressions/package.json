@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build and align evaluation assertions for an LLM pipeline (implementation of design.json)",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check server/ops.js && node --check server/metrics.js && node --check server/executor.js && node --check server/report.js && node --check server/model.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

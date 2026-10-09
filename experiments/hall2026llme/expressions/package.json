@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Human-AI resume alignment app implemented from design.json",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/steps.js && node --check server/model.js && node --check server/tools.js && node --check public/app.js && node --check public/tools.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,29 @@
+{
+  "note": "Stand-in building-block catalog. Keys are normalized structure strings that the match tool treats as available starting material.",
+  "available": [
+    "CCO",
+    "CO",
+    "CC(=O)O",
+    "CC(=O)Cl",
+    "CCOC(C)=O",
+    "c1ccccc1",
+    "c1ccccc1O",
+    "c1ccccc1N",
+    "c1ccccc1C(=O)O",
+    "c1ccccc1Br",
+    "c1ccccc1Cl",
+    "c1ccncc1",
+    "C1CCCCC1",
+    "C1CCNCC1",
+    "C1CCOC1",
+    "NCCO",
+    "NCC(=O)O",
+    "BrCCBr",
+    "ClCCl",
+    "CC#N",
+    "CS(=O)(=O)O",
+    "OB(O)c1ccccc1",
+    "MOCK-A",
+    "MOCK-B"
+  ]
+}

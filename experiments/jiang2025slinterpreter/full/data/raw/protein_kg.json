@@ -1,0 +1,6027 @@
+{
+ "nodes": [
+  {
+   "id": "BRCA1",
+   "name": "BRCA1",
+   "type": "Gene"
+  },
+  {
+   "id": "BRCA2",
+   "name": "BRCA2",
+   "type": "Gene"
+  },
+  {
+   "id": "PALB2",
+   "name": "PALB2",
+   "type": "Gene"
+  },
+  {
+   "id": "RAD51",
+   "name": "RAD51",
+   "type": "Gene"
+  },
+  {
+   "id": "RAD51C",
+   "name": "RAD51C",
+   "type": "Gene"
+  },
+  {
+   "id": "RAD51D",
+   "name": "RAD51D",
+   "type": "Gene"
+  },
+  {
+   "id": "BARD1",
+   "name": "BARD1",
+   "type": "Gene"
+  },
+  {
+   "id": "BRIP1",
+   "name": "BRIP1",
+   "type": "Gene"
+  },
+  {
+   "id": "RAD52",
+   "name": "RAD52",
+   "type": "Gene"
+  },
+  {
+   "id": "XRCC2",
+   "name": "XRCC2",
+   "type": "Gene"
+  },
+  {
+   "id": "XRCC3",
+   "name": "XRCC3",
+   "type": "Gene"
+  },
+  {
+   "id": "PARP1",
+   "name": "PARP1",
+   "type": "Gene"
+  },
+  {
+   "id": "PARP2",
+   "name": "PARP2",
+   "type": "Gene"
+  },
+  {
+   "id": "XRCC1",
+   "name": "XRCC1",
+   "type": "Gene"
+  },
+  {
+   "id": "POLB",
+   "name": "POLB",
+   "type": "Gene"
+  },
+  {
+   "id": "LIG3",
+   "name": "LIG3",
+   "type": "Gene"
+  },
+  {
+   "id": "APEX1",
+   "name": "APEX1",
+   "type": "Gene"
+  },
+  {
+   "id": "OGG1",
+   "name": "OGG1",
+   "type": "Gene"
+  },
+  {
+   "id": "MUTYH",
+   "name": "MUTYH",
+   "type": "Gene"
+  },
+  {
+   "id": "UNG",
+   "name": "UNG",
+   "type": "Gene"
+  },
+  {
+   "id": "MLH1",
+   "name": "MLH1",
+   "type": "Gene"
+  },
+  {
+   "id": "MSH2",
+   "name": "MSH2",
+   "type": "Gene"
+  },
+  {
+   "id": "MSH6",
+   "name": "MSH6",
+   "type": "Gene"
+  },
+  {
+   "id": "PMS2",
+   "name": "PMS2",
+   "type": "Gene"
+  },
+  {
+   "id": "MSH3",
+   "name": "MSH3",
+   "type": "Gene"
+  },
+  {
+   "id": "EXO1",
+   "name": "EXO1",
+   "type": "Gene"
+  },
+  {
+   "id": "XRCC5",
+   "name": "XRCC5",
+   "type": "Gene"
+  },
+  {
+   "id": "XRCC6",
+   "name": "XRCC6",
+   "type": "Gene"
+  },
+  {
+   "id": "PRKDC",
+   "name": "PRKDC",
+   "type": "Gene"
+  },
+  {
+   "id": "LIG4",
+   "name": "LIG4",
+   "type": "Gene"
+  },
+  {
+   "id": "DCLRE1C",
+   "name": "DCLRE1C",
+   "type": "Gene"
+  },
+  {
+   "id": "NHEJ1",
+   "name": "NHEJ1",
+   "type": "Gene"
+  },
+  {
+   "id": "ATM",
+   "name": "ATM",
+   "type": "Gene"
+  },
+  {
+   "id": "ATR",
+   "name": "ATR",
+   "type": "Gene"
+  },
+  {
+   "id": "CHEK1",
+   "name": "CHEK1",
+   "type": "Gene"
+  },
+  {
+   "id": "CHEK2",
+   "name": "CHEK2",
+   "type": "Gene"
+  },
+  {
+   "id": "WEE1",
+   "name": "WEE1",
+   "type": "Gene"
+  },
+  {
+   "id": "TP53",
+   "name": "TP53",
+   "type": "Gene"
+  },
+  {
+   "id": "MDM2",
+   "name": "MDM2",
+   "type": "Gene"
+  },
+  {
+   "id": "CDKN1A",
+   "name": "CDKN1A",
+   "type": "Gene"
+  },
+  {
+   "id": "CDK1",
+   "name": "CDK1",
+   "type": "Gene"
+  },
+  {
+   "id": "CDK2",
+   "name": "CDK2",
+   "type": "Gene"
+  },
+  {
+   "id": "CDK4",
+   "name": "CDK4",
+   "type": "Gene"
+  },
+  {
+   "id": "CDK6",
+   "name": "CDK6",
+   "type": "Gene"
+  },
+  {
+   "id": "CCND1",
+   "name": "CCND1",
+   "type": "Gene"
+  },
+  {
+   "id": "CCNE1",
+   "name": "CCNE1",
+   "type": "Gene"
+  },
+  {
+   "id": "RB1",
+   "name": "RB1",
+   "type": "Gene"
+  },
+  {
+   "id": "E2F1",
+   "name": "E2F1",
+   "type": "Gene"
+  },
+  {
+   "id": "PLK1",
+   "name": "PLK1",
+   "type": "Gene"
+  },
+  {
+   "id": "AURKA",
+   "name": "AURKA",
+   "type": "Gene"
+  },
+  {
+   "id": "KRAS",
+   "name": "KRAS",
+   "type": "Gene"
+  },
+  {
+   "id": "NRAS",
+   "name": "NRAS",
+   "type": "Gene"
+  },
+  {
+   "id": "HRAS",
+   "name": "HRAS",
+   "type": "Gene"
+  },
+  {
+   "id": "BRAF",
+   "name": "BRAF",
+   "type": "Gene"
+  },
+  {
+   "id": "RAF1",
+   "name": "RAF1",
+   "type": "Gene"
+  },
+  {
+   "id": "MAP2K1",
+   "name": "MAP2K1",
+   "type": "Gene"
+  },
+  {
+   "id": "MAPK1",
+   "name": "MAPK1",
+   "type": "Gene"
+  },
+  {
+   "id": "NF1",
+   "name": "NF1",
+   "type": "Gene"
+  },
+  {
+   "id": "EGFR",
+   "name": "EGFR",
+   "type": "Gene"
+  },
+  {
+   "id": "SOS1",
+   "name": "SOS1",
+   "type": "Gene"
+  },
+  {
+   "id": "PIK3CA",
+   "name": "PIK3CA",
+   "type": "Gene"
+  },
+  {
+   "id": "PTEN",
+   "name": "PTEN",
+   "type": "Gene"
+  },
+  {
+   "id": "AKT1",
+   "name": "AKT1",
+   "type": "Gene"
+  },
+  {
+   "id": "MTOR",
+   "name": "MTOR",
+   "type": "Gene"
+  },
+  {
+   "id": "TSC1",
+   "name": "TSC1",
+   "type": "Gene"
+  },
+  {
+   "id": "TSC2",
+   "name": "TSC2",
+   "type": "Gene"
+  },
+  {
+   "id": "PIK3R1",
+   "name": "PIK3R1",
+   "type": "Gene"
+  },
+  {
+   "id": "STK11",
+   "name": "STK11",
+   "type": "Gene"
+  },
+  {
+   "id": "ARID1A",
+   "name": "ARID1A",
+   "type": "Gene"
+  },
+  {
+   "id": "ARID1B",
+   "name": "ARID1B",
+   "type": "Gene"
+  },
+  {
+   "id": "SMARCA4",
+   "name": "SMARCA4",
+   "type": "Gene"
+  },
+  {
+   "id": "SMARCA2",
+   "name": "SMARCA2",
+   "type": "Gene"
+  },
+  {
+   "id": "SMARCB1",
+   "name": "SMARCB1",
+   "type": "Gene"
+  },
+  {
+   "id": "EZH2",
+   "name": "EZH2",
+   "type": "Gene"
+  },
+  {
+   "id": "KMT2D",
+   "name": "KMT2D",
+   "type": "Gene"
+  },
+  {
+   "id": "KDM6A",
+   "name": "KDM6A",
+   "type": "Gene"
+  },
+  {
+   "id": "FANCA",
+   "name": "FANCA",
+   "type": "Gene"
+  },
+  {
+   "id": "FANCD2",
+   "name": "FANCD2",
+   "type": "Gene"
+  },
+  {
+   "id": "FANCC",
+   "name": "FANCC",
+   "type": "Gene"
+  },
+  {
+   "id": "FANCG",
+   "name": "FANCG",
+   "type": "Gene"
+  },
+  {
+   "id": "FANCM",
+   "name": "FANCM",
+   "type": "Gene"
+  },
+  {
+   "id": "BCL2",
+   "name": "BCL2",
+   "type": "Gene"
+  },
+  {
+   "id": "BCL2L1",
+   "name": "BCL2L1",
+   "type": "Gene"
+  },
+  {
+   "id": "MCL1",
+   "name": "MCL1",
+   "type": "Gene"
+  },
+  {
+   "id": "BAX",
+   "name": "BAX",
+   "type": "Gene"
+  },
+  {
+   "id": "BAK1",
+   "name": "BAK1",
+   "type": "Gene"
+  },
+  {
+   "id": "CASP3",
+   "name": "CASP3",
+   "type": "Gene"
+  },
+  {
+   "id": "XIAP",
+   "name": "XIAP",
+   "type": "Gene"
+  },
+  {
+   "id": "IDH1",
+   "name": "IDH1",
+   "type": "Gene"
+  },
+  {
+   "id": "IDH2",
+   "name": "IDH2",
+   "type": "Gene"
+  },
+  {
+   "id": "MTAP",
+   "name": "MTAP",
+   "type": "Gene"
+  },
+  {
+   "id": "PRMT5",
+   "name": "PRMT5",
+   "type": "Gene"
+  },
+  {
+   "id": "SDHB",
+   "name": "SDHB",
+   "type": "Gene"
+  },
+  {
+   "id": "FH",
+   "name": "FH",
+   "type": "Gene"
+  },
+  {
+   "id": "VHL",
+   "name": "VHL",
+   "type": "Gene"
+  },
+  {
+   "id": "HIF1A",
+   "name": "HIF1A",
+   "type": "Gene"
+  },
+  {
+   "id": "CUL3",
+   "name": "CUL3",
+   "type": "Gene"
+  },
+  {
+   "id": "KEAP1",
+   "name": "KEAP1",
+   "type": "Gene"
+  },
+  {
+   "id": "NFE2L2",
+   "name": "NFE2L2",
+   "type": "Gene"
+  },
+  {
+   "id": "PW:HR",
+   "name": "Homologous recombination",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:BER",
+   "name": "Base excision repair",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:MMR",
+   "name": "Mismatch repair",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:NHEJ",
+   "name": "Non-homologous end joining",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:CHK",
+   "name": "DNA damage checkpoint",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:CC",
+   "name": "Cell cycle",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:RAS",
+   "name": "RAS-MAPK signaling",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:PI3K",
+   "name": "PI3K-AKT-mTOR signaling",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:SWI",
+   "name": "SWI/SNF chromatin remodeling",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:FA",
+   "name": "Fanconi anemia pathway",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:APO",
+   "name": "Apoptosis",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:MET",
+   "name": "Cancer metabolism",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:OX",
+   "name": "Oxygen and oxidative stress sensing",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:Pathways_in_cancer",
+   "name": "Pathways in cancer",
+   "type": "Pathway"
+  },
+  {
+   "id": "PW:Metabolic_pathways",
+   "name": "Metabolic pathways",
+   "type": "Pathway"
+  },
+  {
+   "id": "BP:double_strand_break_repair_via_homologous_recombination",
+   "name": "double-strand break repair via homologous recombination",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:response_to_DNA_damage",
+   "name": "response to DNA damage",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "MF:protein_binding",
+   "name": "protein binding",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "CC:nucleus",
+   "name": "nucleus",
+   "type": "CellularComponent"
+  },
+  {
+   "id": "CC:chromosome",
+   "name": "chromosome",
+   "type": "CellularComponent"
+  },
+  {
+   "id": "MF:DNA_binding",
+   "name": "DNA binding",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "BP:base_excision_repair",
+   "name": "base-excision repair",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:mismatch_repair",
+   "name": "mismatch repair",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "MF:ATP_binding",
+   "name": "ATP binding",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "name": "double-strand break repair via nonhomologous end joining",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:DNA_damage_checkpoint_signaling",
+   "name": "DNA damage checkpoint signaling",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:regulation_of_cell_cycle",
+   "name": "regulation of cell cycle",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "MF:kinase_activity",
+   "name": "kinase activity",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "BP:cell_population_proliferation",
+   "name": "cell population proliferation",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "CC:cytoplasm",
+   "name": "cytoplasm",
+   "type": "CellularComponent"
+  },
+  {
+   "id": "MF:GTPase_activity",
+   "name": "GTPase activity",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "CC:plasma_membrane",
+   "name": "plasma membrane",
+   "type": "CellularComponent"
+  },
+  {
+   "id": "BP:signal_transduction",
+   "name": "signal transduction",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:regulation_of_cell_growth",
+   "name": "regulation of cell growth",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:chromatin_remodeling",
+   "name": "chromatin remodeling",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:regulation_of_transcription",
+   "name": "regulation of transcription",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:interstrand_cross_link_repair",
+   "name": "interstrand cross-link repair",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:apoptotic_process",
+   "name": "apoptotic process",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:regulation_of_apoptotic_process",
+   "name": "regulation of apoptotic process",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "CC:mitochondrion",
+   "name": "mitochondrion",
+   "type": "CellularComponent"
+  },
+  {
+   "id": "BP:metabolic_process",
+   "name": "metabolic process",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:methylation",
+   "name": "methylation",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "MF:oxidoreductase_activity",
+   "name": "oxidoreductase activity",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "MF:methyltransferase_activity",
+   "name": "methyltransferase activity",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "BP:response_to_oxidative_stress",
+   "name": "response to oxidative stress",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:response_to_hypoxia",
+   "name": "response to hypoxia",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "BP:protein_ubiquitination",
+   "name": "protein ubiquitination",
+   "type": "BiologicalProcess"
+  },
+  {
+   "id": "MF:ubiquitin_ligase_activity",
+   "name": "ubiquitin ligase activity",
+   "type": "MolecularFunction"
+  },
+  {
+   "id": "DR:Olaparib",
+   "name": "Olaparib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Talazoparib",
+   "name": "Talazoparib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Ceralasertib",
+   "name": "Ceralasertib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Adavosertib",
+   "name": "Adavosertib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Palbociclib",
+   "name": "Palbociclib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Sotorasib",
+   "name": "Sotorasib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Alpelisib",
+   "name": "Alpelisib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Venetoclax",
+   "name": "Venetoclax",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Tazemetostat",
+   "name": "Tazemetostat",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Everolimus",
+   "name": "Everolimus",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Prexasertib",
+   "name": "Prexasertib",
+   "type": "Drug"
+  },
+  {
+   "id": "DR:Trametinib",
+   "name": "Trametinib",
+   "type": "Drug"
+  }
+ ],
+ "edges": [
+  {
+   "id": "participates_in|BRCA1|PW:HR",
+   "source": "BRCA1",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BRCA1|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "BRCA1",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BRCA1|BP:response_to_DNA_damage",
+   "source": "BRCA1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BRCA1|MF:protein_binding",
+   "source": "BRCA1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BRCA1|CC:nucleus",
+   "source": "BRCA1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BRCA1|CC:chromosome",
+   "source": "BRCA1",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|BRCA2|PW:HR",
+   "source": "BRCA2",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BRCA2|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "BRCA2",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BRCA2|BP:response_to_DNA_damage",
+   "source": "BRCA2",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BRCA2|MF:DNA_binding",
+   "source": "BRCA2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BRCA2|CC:nucleus",
+   "source": "BRCA2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BRCA2|CC:chromosome",
+   "source": "BRCA2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|BRCA2|PW:Pathways_in_cancer",
+   "source": "BRCA2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PALB2|PW:HR",
+   "source": "PALB2",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PALB2|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "PALB2",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PALB2|MF:DNA_binding",
+   "source": "PALB2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PALB2|CC:nucleus",
+   "source": "PALB2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|PALB2|CC:chromosome",
+   "source": "PALB2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PALB2|PW:Pathways_in_cancer",
+   "source": "PALB2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|RAD51|PW:HR",
+   "source": "RAD51",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|RAD51|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "RAD51",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|RAD51|BP:response_to_DNA_damage",
+   "source": "RAD51",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|RAD51|MF:protein_binding",
+   "source": "RAD51",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RAD51|CC:nucleus",
+   "source": "RAD51",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|RAD51|CC:chromosome",
+   "source": "RAD51",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAD51C|PW:HR",
+   "source": "RAD51C",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|RAD51C|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "RAD51C",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|RAD51C|BP:response_to_DNA_damage",
+   "source": "RAD51C",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|RAD51C|MF:DNA_binding",
+   "source": "RAD51C",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|RAD51C|MF:protein_binding",
+   "source": "RAD51C",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RAD51C|CC:nucleus",
+   "source": "RAD51C",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|RAD51C|CC:chromosome",
+   "source": "RAD51C",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAD51C|PW:Pathways_in_cancer",
+   "source": "RAD51C",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|RAD51D|PW:HR",
+   "source": "RAD51D",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|RAD51D|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "RAD51D",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|RAD51D|BP:response_to_DNA_damage",
+   "source": "RAD51D",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|RAD51D|MF:protein_binding",
+   "source": "RAD51D",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RAD51D|CC:nucleus",
+   "source": "RAD51D",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|RAD51D|CC:chromosome",
+   "source": "RAD51D",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAD51D|PW:Pathways_in_cancer",
+   "source": "RAD51D",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|RAD51D|PW:Metabolic_pathways",
+   "source": "RAD51D",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|RAD51D|PW:MET",
+   "source": "RAD51D",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|BARD1|PW:HR",
+   "source": "BARD1",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BARD1|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "BARD1",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BARD1|BP:response_to_DNA_damage",
+   "source": "BARD1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BARD1|MF:DNA_binding",
+   "source": "BARD1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|BARD1|MF:protein_binding",
+   "source": "BARD1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BARD1|CC:nucleus",
+   "source": "BARD1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BARD1|CC:chromosome",
+   "source": "BARD1",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|BRIP1|PW:HR",
+   "source": "BRIP1",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BRIP1|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "BRIP1",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BRIP1|MF:DNA_binding",
+   "source": "BRIP1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|BRIP1|MF:protein_binding",
+   "source": "BRIP1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BRIP1|CC:nucleus",
+   "source": "BRIP1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BRIP1|CC:chromosome",
+   "source": "BRIP1",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAD52|PW:HR",
+   "source": "RAD52",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "has_function|RAD52|MF:DNA_binding",
+   "source": "RAD52",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RAD52|CC:nucleus",
+   "source": "RAD52",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|RAD52|CC:chromosome",
+   "source": "RAD52",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAD52|PW:Pathways_in_cancer",
+   "source": "RAD52",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|XRCC2|PW:HR",
+   "source": "XRCC2",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XRCC2|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "XRCC2",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XRCC2|MF:DNA_binding",
+   "source": "XRCC2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XRCC2|CC:nucleus",
+   "source": "XRCC2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|XRCC2|CC:chromosome",
+   "source": "XRCC2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|XRCC3|PW:HR",
+   "source": "XRCC3",
+   "target": "PW:HR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XRCC3|BP:double_strand_break_repair_via_homologous_recombination",
+   "source": "XRCC3",
+   "target": "BP:double_strand_break_repair_via_homologous_recombination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|XRCC3|BP:response_to_DNA_damage",
+   "source": "XRCC3",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XRCC3|MF:DNA_binding",
+   "source": "XRCC3",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XRCC3|CC:nucleus",
+   "source": "XRCC3",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|XRCC3|CC:chromosome",
+   "source": "XRCC3",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|XRCC3|PW:Pathways_in_cancer",
+   "source": "XRCC3",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|BRCA1|RAD51",
+   "source": "BRCA1",
+   "target": "RAD51",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRCA1|XRCC2",
+   "source": "BRCA1",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRCA2|RAD51C",
+   "source": "BRCA2",
+   "target": "RAD51C",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRCA2|BARD1",
+   "source": "BRCA2",
+   "target": "BARD1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PALB2|RAD52",
+   "source": "PALB2",
+   "target": "RAD52",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51|RAD51D",
+   "source": "RAD51",
+   "target": "RAD51D",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51|XRCC2",
+   "source": "RAD51",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51|XRCC3",
+   "source": "RAD51",
+   "target": "XRCC3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51C|BRIP1",
+   "source": "RAD51C",
+   "target": "BRIP1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51C|RAD52",
+   "source": "RAD51C",
+   "target": "RAD52",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51C|XRCC2",
+   "source": "RAD51C",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51C|XRCC3",
+   "source": "RAD51C",
+   "target": "XRCC3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51D|BARD1",
+   "source": "RAD51D",
+   "target": "BARD1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51D|XRCC2",
+   "source": "RAD51D",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51D|XRCC3",
+   "source": "RAD51D",
+   "target": "XRCC3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|PARP1|PW:BER",
+   "source": "PARP1",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PARP1|BP:base_excision_repair",
+   "source": "PARP1",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PARP1|BP:response_to_DNA_damage",
+   "source": "PARP1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PARP1|MF:DNA_binding",
+   "source": "PARP1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PARP1|MF:protein_binding",
+   "source": "PARP1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PARP1|CC:nucleus",
+   "source": "PARP1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PARP1|PW:Pathways_in_cancer",
+   "source": "PARP1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PARP2|PW:BER",
+   "source": "PARP2",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PARP2|BP:base_excision_repair",
+   "source": "PARP2",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PARP2|BP:response_to_DNA_damage",
+   "source": "PARP2",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PARP2|MF:DNA_binding",
+   "source": "PARP2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PARP2|MF:protein_binding",
+   "source": "PARP2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "participates_in|PARP2|PW:Pathways_in_cancer",
+   "source": "PARP2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|XRCC1|PW:BER",
+   "source": "XRCC1",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XRCC1|BP:base_excision_repair",
+   "source": "XRCC1",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|XRCC1|BP:response_to_DNA_damage",
+   "source": "XRCC1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XRCC1|MF:protein_binding",
+   "source": "XRCC1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XRCC1|CC:nucleus",
+   "source": "XRCC1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|XRCC1|PW:Pathways_in_cancer",
+   "source": "XRCC1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|POLB|PW:BER",
+   "source": "POLB",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|POLB|BP:response_to_DNA_damage",
+   "source": "POLB",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "located_in|POLB|CC:nucleus",
+   "source": "POLB",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|POLB|PW:Pathways_in_cancer",
+   "source": "POLB",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|LIG3|PW:BER",
+   "source": "LIG3",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|LIG3|BP:base_excision_repair",
+   "source": "LIG3",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|LIG3|BP:response_to_DNA_damage",
+   "source": "LIG3",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|LIG3|MF:DNA_binding",
+   "source": "LIG3",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|LIG3|MF:protein_binding",
+   "source": "LIG3",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|LIG3|CC:nucleus",
+   "source": "LIG3",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|APEX1|PW:BER",
+   "source": "APEX1",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|APEX1|BP:base_excision_repair",
+   "source": "APEX1",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|APEX1|BP:response_to_DNA_damage",
+   "source": "APEX1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|APEX1|MF:DNA_binding",
+   "source": "APEX1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|APEX1|MF:protein_binding",
+   "source": "APEX1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "participates_in|APEX1|PW:Pathways_in_cancer",
+   "source": "APEX1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|APEX1|PW:FA",
+   "source": "APEX1",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|OGG1|PW:BER",
+   "source": "OGG1",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|OGG1|BP:response_to_DNA_damage",
+   "source": "OGG1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "located_in|OGG1|CC:nucleus",
+   "source": "OGG1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MUTYH|PW:BER",
+   "source": "MUTYH",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MUTYH|BP:base_excision_repair",
+   "source": "MUTYH",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MUTYH|BP:response_to_DNA_damage",
+   "source": "MUTYH",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MUTYH|MF:protein_binding",
+   "source": "MUTYH",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MUTYH|CC:nucleus",
+   "source": "MUTYH",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|UNG|PW:BER",
+   "source": "UNG",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|UNG|BP:base_excision_repair",
+   "source": "UNG",
+   "target": "BP:base_excision_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|UNG|BP:response_to_DNA_damage",
+   "source": "UNG",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|UNG|MF:DNA_binding",
+   "source": "UNG",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|UNG|MF:protein_binding",
+   "source": "UNG",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|UNG|CC:nucleus",
+   "source": "UNG",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "interacts_with|PARP1|XRCC1",
+   "source": "PARP1",
+   "target": "XRCC1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PARP1|POLB",
+   "source": "PARP1",
+   "target": "POLB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PARP1|LIG3",
+   "source": "PARP1",
+   "target": "LIG3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PARP2|LIG3",
+   "source": "PARP2",
+   "target": "LIG3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|POLB",
+   "source": "XRCC1",
+   "target": "POLB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|MUTYH",
+   "source": "XRCC1",
+   "target": "MUTYH",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|UNG",
+   "source": "XRCC1",
+   "target": "UNG",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|POLB|APEX1",
+   "source": "POLB",
+   "target": "APEX1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|POLB|OGG1",
+   "source": "POLB",
+   "target": "OGG1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|POLB|UNG",
+   "source": "POLB",
+   "target": "UNG",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|LIG3|OGG1",
+   "source": "LIG3",
+   "target": "OGG1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|APEX1|OGG1",
+   "source": "APEX1",
+   "target": "OGG1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|OGG1|MUTYH",
+   "source": "OGG1",
+   "target": "MUTYH",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|OGG1|UNG",
+   "source": "OGG1",
+   "target": "UNG",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|MLH1|PW:MMR",
+   "source": "MLH1",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MLH1|BP:mismatch_repair",
+   "source": "MLH1",
+   "target": "BP:mismatch_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MLH1|BP:response_to_DNA_damage",
+   "source": "MLH1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MLH1|MF:DNA_binding",
+   "source": "MLH1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MLH1|MF:ATP_binding",
+   "source": "MLH1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MLH1|CC:nucleus",
+   "source": "MLH1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MSH2|PW:MMR",
+   "source": "MSH2",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MSH2|BP:mismatch_repair",
+   "source": "MSH2",
+   "target": "BP:mismatch_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MSH2|BP:response_to_DNA_damage",
+   "source": "MSH2",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MSH2|MF:DNA_binding",
+   "source": "MSH2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MSH2|MF:ATP_binding",
+   "source": "MSH2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MSH2|CC:nucleus",
+   "source": "MSH2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MSH2|PW:Pathways_in_cancer",
+   "source": "MSH2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MSH6|PW:MMR",
+   "source": "MSH6",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MSH6|BP:response_to_DNA_damage",
+   "source": "MSH6",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MSH6|MF:ATP_binding",
+   "source": "MSH6",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MSH6|CC:nucleus",
+   "source": "MSH6",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MSH6|PW:Pathways_in_cancer",
+   "source": "MSH6",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MSH6|PW:Metabolic_pathways",
+   "source": "MSH6",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PMS2|PW:MMR",
+   "source": "PMS2",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PMS2|BP:mismatch_repair",
+   "source": "PMS2",
+   "target": "BP:mismatch_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PMS2|BP:response_to_DNA_damage",
+   "source": "PMS2",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PMS2|MF:DNA_binding",
+   "source": "PMS2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PMS2|MF:ATP_binding",
+   "source": "PMS2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PMS2|CC:nucleus",
+   "source": "PMS2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PMS2|PW:Pathways_in_cancer",
+   "source": "PMS2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PMS2|PW:FA",
+   "source": "PMS2",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MSH3|PW:MMR",
+   "source": "MSH3",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MSH3|BP:mismatch_repair",
+   "source": "MSH3",
+   "target": "BP:mismatch_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MSH3|BP:response_to_DNA_damage",
+   "source": "MSH3",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MSH3|MF:DNA_binding",
+   "source": "MSH3",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MSH3|CC:nucleus",
+   "source": "MSH3",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MSH3|PW:Pathways_in_cancer",
+   "source": "MSH3",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|EXO1|PW:MMR",
+   "source": "EXO1",
+   "target": "PW:MMR",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|EXO1|BP:mismatch_repair",
+   "source": "EXO1",
+   "target": "BP:mismatch_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|EXO1|BP:response_to_DNA_damage",
+   "source": "EXO1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|EXO1|MF:DNA_binding",
+   "source": "EXO1",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|EXO1|MF:ATP_binding",
+   "source": "EXO1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|EXO1|CC:nucleus",
+   "source": "EXO1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|EXO1|PW:Pathways_in_cancer",
+   "source": "EXO1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|MLH1|MSH6",
+   "source": "MLH1",
+   "target": "MSH6",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MLH1|EXO1",
+   "source": "MLH1",
+   "target": "EXO1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MSH2|PMS2",
+   "source": "MSH2",
+   "target": "PMS2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MSH2|MSH3",
+   "source": "MSH2",
+   "target": "MSH3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MSH2|EXO1",
+   "source": "MSH2",
+   "target": "EXO1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MSH6|PMS2",
+   "source": "MSH6",
+   "target": "PMS2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|XRCC5|PW:NHEJ",
+   "source": "XRCC5",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XRCC5|BP:response_to_DNA_damage",
+   "source": "XRCC5",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XRCC5|MF:DNA_binding",
+   "source": "XRCC5",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|XRCC5|MF:protein_binding",
+   "source": "XRCC5",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XRCC5|CC:nucleus",
+   "source": "XRCC5",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|XRCC5|PW:Pathways_in_cancer",
+   "source": "XRCC5",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|XRCC6|PW:NHEJ",
+   "source": "XRCC6",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XRCC6|BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "source": "XRCC6",
+   "target": "BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|XRCC6|BP:response_to_DNA_damage",
+   "source": "XRCC6",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XRCC6|MF:DNA_binding",
+   "source": "XRCC6",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|XRCC6|MF:protein_binding",
+   "source": "XRCC6",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XRCC6|CC:nucleus",
+   "source": "XRCC6",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PRKDC|PW:NHEJ",
+   "source": "PRKDC",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PRKDC|BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "source": "PRKDC",
+   "target": "BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PRKDC|BP:response_to_DNA_damage",
+   "source": "PRKDC",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PRKDC|MF:DNA_binding",
+   "source": "PRKDC",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PRKDC|CC:nucleus",
+   "source": "PRKDC",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|LIG4|PW:NHEJ",
+   "source": "LIG4",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|LIG4|BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "source": "LIG4",
+   "target": "BP:double_strand_break_repair_via_nonhomologous_end_joining",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|LIG4|BP:response_to_DNA_damage",
+   "source": "LIG4",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|LIG4|MF:DNA_binding",
+   "source": "LIG4",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|LIG4|CC:nucleus",
+   "source": "LIG4",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|DCLRE1C|PW:NHEJ",
+   "source": "DCLRE1C",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|DCLRE1C|BP:response_to_DNA_damage",
+   "source": "DCLRE1C",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|DCLRE1C|MF:protein_binding",
+   "source": "DCLRE1C",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|DCLRE1C|CC:nucleus",
+   "source": "DCLRE1C",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|NHEJ1|PW:NHEJ",
+   "source": "NHEJ1",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|NHEJ1|BP:response_to_DNA_damage",
+   "source": "NHEJ1",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|NHEJ1|MF:protein_binding",
+   "source": "NHEJ1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|NHEJ1|CC:nucleus",
+   "source": "NHEJ1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|NHEJ1|PW:Pathways_in_cancer",
+   "source": "NHEJ1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|NHEJ1|PW:Metabolic_pathways",
+   "source": "NHEJ1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|XRCC5|PRKDC",
+   "source": "XRCC5",
+   "target": "PRKDC",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC5|LIG4",
+   "source": "XRCC5",
+   "target": "LIG4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC6|PRKDC",
+   "source": "XRCC6",
+   "target": "PRKDC",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC6|NHEJ1",
+   "source": "XRCC6",
+   "target": "NHEJ1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PRKDC|NHEJ1",
+   "source": "PRKDC",
+   "target": "NHEJ1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|LIG4|DCLRE1C",
+   "source": "LIG4",
+   "target": "DCLRE1C",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|DCLRE1C|NHEJ1",
+   "source": "DCLRE1C",
+   "target": "NHEJ1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|ATM|PW:CHK",
+   "source": "ATM",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|ATM|BP:DNA_damage_checkpoint_signaling",
+   "source": "ATM",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|ATM|BP:regulation_of_cell_cycle",
+   "source": "ATM",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|ATM|MF:kinase_activity",
+   "source": "ATM",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|ATM|MF:ATP_binding",
+   "source": "ATM",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|ATM|CC:nucleus",
+   "source": "ATM",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|ATR|PW:CHK",
+   "source": "ATR",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|ATR|BP:DNA_damage_checkpoint_signaling",
+   "source": "ATR",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|ATR|BP:regulation_of_cell_cycle",
+   "source": "ATR",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|ATR|MF:kinase_activity",
+   "source": "ATR",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|ATR|MF:protein_binding",
+   "source": "ATR",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|ATR|CC:nucleus",
+   "source": "ATR",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CHEK1|PW:CHK",
+   "source": "CHEK1",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CHEK1|BP:DNA_damage_checkpoint_signaling",
+   "source": "CHEK1",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CHEK1|BP:regulation_of_cell_cycle",
+   "source": "CHEK1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CHEK1|MF:kinase_activity",
+   "source": "CHEK1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CHEK1|MF:ATP_binding",
+   "source": "CHEK1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "participates_in|CHEK1|PW:Pathways_in_cancer",
+   "source": "CHEK1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CHEK2|PW:CHK",
+   "source": "CHEK2",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CHEK2|BP:DNA_damage_checkpoint_signaling",
+   "source": "CHEK2",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CHEK2|BP:regulation_of_cell_cycle",
+   "source": "CHEK2",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CHEK2|MF:kinase_activity",
+   "source": "CHEK2",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CHEK2|MF:protein_binding",
+   "source": "CHEK2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CHEK2|MF:ATP_binding",
+   "source": "CHEK2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CHEK2|CC:nucleus",
+   "source": "CHEK2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CHEK2|PW:Pathways_in_cancer",
+   "source": "CHEK2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CHEK2|PW:Metabolic_pathways",
+   "source": "CHEK2",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|WEE1|PW:CHK",
+   "source": "WEE1",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|WEE1|BP:regulation_of_cell_cycle",
+   "source": "WEE1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|WEE1|MF:kinase_activity",
+   "source": "WEE1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|WEE1|MF:protein_binding",
+   "source": "WEE1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|WEE1|MF:ATP_binding",
+   "source": "WEE1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|WEE1|CC:nucleus",
+   "source": "WEE1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|WEE1|PW:Metabolic_pathways",
+   "source": "WEE1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|TP53|PW:CHK",
+   "source": "TP53",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|TP53|BP:DNA_damage_checkpoint_signaling",
+   "source": "TP53",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|TP53|MF:kinase_activity",
+   "source": "TP53",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|TP53|MF:protein_binding",
+   "source": "TP53",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|TP53|CC:nucleus",
+   "source": "TP53",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|TP53|PW:Pathways_in_cancer",
+   "source": "TP53",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MDM2|PW:CHK",
+   "source": "MDM2",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MDM2|BP:DNA_damage_checkpoint_signaling",
+   "source": "MDM2",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MDM2|BP:regulation_of_cell_cycle",
+   "source": "MDM2",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MDM2|MF:kinase_activity",
+   "source": "MDM2",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MDM2|MF:protein_binding",
+   "source": "MDM2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MDM2|MF:ATP_binding",
+   "source": "MDM2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MDM2|CC:nucleus",
+   "source": "MDM2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MDM2|PW:Pathways_in_cancer",
+   "source": "MDM2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CDKN1A|PW:CHK",
+   "source": "CDKN1A",
+   "target": "PW:CHK",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CDKN1A|BP:DNA_damage_checkpoint_signaling",
+   "source": "CDKN1A",
+   "target": "BP:DNA_damage_checkpoint_signaling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CDKN1A|BP:regulation_of_cell_cycle",
+   "source": "CDKN1A",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CDKN1A|MF:kinase_activity",
+   "source": "CDKN1A",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CDKN1A|MF:protein_binding",
+   "source": "CDKN1A",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CDKN1A|CC:nucleus",
+   "source": "CDKN1A",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "interacts_with|ATM|ATR",
+   "source": "ATM",
+   "target": "ATR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATM|CHEK1",
+   "source": "ATM",
+   "target": "CHEK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATM|CHEK2",
+   "source": "ATM",
+   "target": "CHEK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATM|MDM2",
+   "source": "ATM",
+   "target": "MDM2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATR|CHEK2",
+   "source": "ATR",
+   "target": "CHEK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATR|WEE1",
+   "source": "ATR",
+   "target": "WEE1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATR|CDKN1A",
+   "source": "ATR",
+   "target": "CDKN1A",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CHEK1|CHEK2",
+   "source": "CHEK1",
+   "target": "CHEK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CHEK2|CDKN1A",
+   "source": "CHEK2",
+   "target": "CDKN1A",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|CDK1|PW:CC",
+   "source": "CDK1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CDK1|BP:regulation_of_cell_cycle",
+   "source": "CDK1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CDK1|BP:cell_population_proliferation",
+   "source": "CDK1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CDK1|MF:protein_binding",
+   "source": "CDK1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CDK1|CC:nucleus",
+   "source": "CDK1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|CDK1|CC:cytoplasm",
+   "source": "CDK1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CDK2|PW:CC",
+   "source": "CDK2",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CDK2|BP:regulation_of_cell_cycle",
+   "source": "CDK2",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CDK2|MF:kinase_activity",
+   "source": "CDK2",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CDK2|MF:protein_binding",
+   "source": "CDK2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CDK2|MF:ATP_binding",
+   "source": "CDK2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CDK2|CC:nucleus",
+   "source": "CDK2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|CDK2|CC:cytoplasm",
+   "source": "CDK2",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CDK2|PW:Pathways_in_cancer",
+   "source": "CDK2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CDK2|PW:SWI",
+   "source": "CDK2",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CDK4|PW:CC",
+   "source": "CDK4",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CDK4|BP:regulation_of_cell_cycle",
+   "source": "CDK4",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CDK4|BP:cell_population_proliferation",
+   "source": "CDK4",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CDK4|MF:ATP_binding",
+   "source": "CDK4",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "participates_in|CDK6|PW:CC",
+   "source": "CDK6",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CDK6|BP:regulation_of_cell_cycle",
+   "source": "CDK6",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CDK6|MF:protein_binding",
+   "source": "CDK6",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CDK6|MF:ATP_binding",
+   "source": "CDK6",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CDK6|CC:nucleus",
+   "source": "CDK6",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|CDK6|CC:cytoplasm",
+   "source": "CDK6",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CCND1|PW:CC",
+   "source": "CCND1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CCND1|BP:regulation_of_cell_cycle",
+   "source": "CCND1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CCND1|BP:cell_population_proliferation",
+   "source": "CCND1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CCND1|MF:kinase_activity",
+   "source": "CCND1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CCND1|MF:protein_binding",
+   "source": "CCND1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CCND1|MF:ATP_binding",
+   "source": "CCND1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CCND1|CC:nucleus",
+   "source": "CCND1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|CCND1|CC:cytoplasm",
+   "source": "CCND1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CCNE1|PW:CC",
+   "source": "CCNE1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CCNE1|BP:regulation_of_cell_cycle",
+   "source": "CCNE1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CCNE1|BP:cell_population_proliferation",
+   "source": "CCNE1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CCNE1|MF:kinase_activity",
+   "source": "CCNE1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|CCNE1|MF:protein_binding",
+   "source": "CCNE1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CCNE1|CC:cytoplasm",
+   "source": "CCNE1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RB1|PW:CC",
+   "source": "RB1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|RB1|BP:regulation_of_cell_cycle",
+   "source": "RB1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|RB1|BP:cell_population_proliferation",
+   "source": "RB1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|RB1|MF:kinase_activity",
+   "source": "RB1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|RB1|MF:protein_binding",
+   "source": "RB1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|RB1|MF:ATP_binding",
+   "source": "RB1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RB1|CC:nucleus",
+   "source": "RB1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|RB1|CC:cytoplasm",
+   "source": "RB1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RB1|PW:Pathways_in_cancer",
+   "source": "RB1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|RB1|PW:APO",
+   "source": "RB1",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|E2F1|PW:CC",
+   "source": "E2F1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|E2F1|BP:regulation_of_cell_cycle",
+   "source": "E2F1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|E2F1|BP:cell_population_proliferation",
+   "source": "E2F1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|E2F1|MF:kinase_activity",
+   "source": "E2F1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|E2F1|MF:ATP_binding",
+   "source": "E2F1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|E2F1|CC:nucleus",
+   "source": "E2F1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|E2F1|CC:cytoplasm",
+   "source": "E2F1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|E2F1|PW:Metabolic_pathways",
+   "source": "E2F1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PLK1|PW:CC",
+   "source": "PLK1",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PLK1|BP:regulation_of_cell_cycle",
+   "source": "PLK1",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PLK1|BP:cell_population_proliferation",
+   "source": "PLK1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PLK1|MF:kinase_activity",
+   "source": "PLK1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PLK1|MF:protein_binding",
+   "source": "PLK1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PLK1|CC:cytoplasm",
+   "source": "PLK1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PLK1|PW:Pathways_in_cancer",
+   "source": "PLK1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|AURKA|PW:CC",
+   "source": "AURKA",
+   "target": "PW:CC",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|AURKA|BP:regulation_of_cell_cycle",
+   "source": "AURKA",
+   "target": "BP:regulation_of_cell_cycle",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|AURKA|BP:cell_population_proliferation",
+   "source": "AURKA",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|AURKA|MF:kinase_activity",
+   "source": "AURKA",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|AURKA|MF:protein_binding",
+   "source": "AURKA",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|AURKA|MF:ATP_binding",
+   "source": "AURKA",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|AURKA|CC:nucleus",
+   "source": "AURKA",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|AURKA|CC:cytoplasm",
+   "source": "AURKA",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "interacts_with|CDK1|CDK6",
+   "source": "CDK1",
+   "target": "CDK6",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK1|CCND1",
+   "source": "CDK1",
+   "target": "CCND1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK1|PLK1",
+   "source": "CDK1",
+   "target": "PLK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK1|AURKA",
+   "source": "CDK1",
+   "target": "AURKA",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK2|CDK4",
+   "source": "CDK2",
+   "target": "CDK4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK2|RB1",
+   "source": "CDK2",
+   "target": "RB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK4|RB1",
+   "source": "CDK4",
+   "target": "RB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK4|E2F1",
+   "source": "CDK4",
+   "target": "E2F1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK4|AURKA",
+   "source": "CDK4",
+   "target": "AURKA",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CCND1|E2F1",
+   "source": "CCND1",
+   "target": "E2F1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CCND1|PLK1",
+   "source": "CCND1",
+   "target": "PLK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RB1|PLK1",
+   "source": "RB1",
+   "target": "PLK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RB1|AURKA",
+   "source": "RB1",
+   "target": "AURKA",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|E2F1|PLK1",
+   "source": "E2F1",
+   "target": "PLK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|KRAS|PW:RAS",
+   "source": "KRAS",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|KRAS|BP:cell_population_proliferation",
+   "source": "KRAS",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|KRAS|MF:GTPase_activity",
+   "source": "KRAS",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|KRAS|MF:kinase_activity",
+   "source": "KRAS",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|KRAS|MF:protein_binding",
+   "source": "KRAS",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|KRAS|CC:plasma_membrane",
+   "source": "KRAS",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|KRAS|CC:cytoplasm",
+   "source": "KRAS",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|KRAS|PW:Pathways_in_cancer",
+   "source": "KRAS",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|KRAS|PW:Metabolic_pathways",
+   "source": "KRAS",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|NRAS|PW:RAS",
+   "source": "NRAS",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|NRAS|BP:signal_transduction",
+   "source": "NRAS",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|NRAS|BP:cell_population_proliferation",
+   "source": "NRAS",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|NRAS|MF:GTPase_activity",
+   "source": "NRAS",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|NRAS|CC:plasma_membrane",
+   "source": "NRAS",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|HRAS|PW:RAS",
+   "source": "HRAS",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|HRAS|BP:signal_transduction",
+   "source": "HRAS",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|HRAS|BP:cell_population_proliferation",
+   "source": "HRAS",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|HRAS|MF:protein_binding",
+   "source": "HRAS",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|HRAS|CC:plasma_membrane",
+   "source": "HRAS",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|HRAS|CC:cytoplasm",
+   "source": "HRAS",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|HRAS|PW:Pathways_in_cancer",
+   "source": "HRAS",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|HRAS|PW:Metabolic_pathways",
+   "source": "HRAS",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|BRAF|PW:RAS",
+   "source": "BRAF",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BRAF|BP:signal_transduction",
+   "source": "BRAF",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BRAF|BP:cell_population_proliferation",
+   "source": "BRAF",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BRAF|MF:GTPase_activity",
+   "source": "BRAF",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|BRAF|MF:kinase_activity",
+   "source": "BRAF",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BRAF|CC:plasma_membrane",
+   "source": "BRAF",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BRAF|CC:cytoplasm",
+   "source": "BRAF",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAF1|PW:RAS",
+   "source": "RAF1",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|RAF1|BP:signal_transduction",
+   "source": "RAF1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|RAF1|BP:cell_population_proliferation",
+   "source": "RAF1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|RAF1|MF:protein_binding",
+   "source": "RAF1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|RAF1|CC:plasma_membrane",
+   "source": "RAF1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|RAF1|PW:Metabolic_pathways",
+   "source": "RAF1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MAP2K1|PW:RAS",
+   "source": "MAP2K1",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MAP2K1|BP:signal_transduction",
+   "source": "MAP2K1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MAP2K1|BP:cell_population_proliferation",
+   "source": "MAP2K1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MAP2K1|MF:GTPase_activity",
+   "source": "MAP2K1",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MAP2K1|MF:kinase_activity",
+   "source": "MAP2K1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MAP2K1|CC:plasma_membrane",
+   "source": "MAP2K1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|MAP2K1|CC:cytoplasm",
+   "source": "MAP2K1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MAPK1|PW:RAS",
+   "source": "MAPK1",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "has_function|MAPK1|MF:GTPase_activity",
+   "source": "MAPK1",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MAPK1|MF:kinase_activity",
+   "source": "MAPK1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MAPK1|MF:protein_binding",
+   "source": "MAPK1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MAPK1|CC:plasma_membrane",
+   "source": "MAPK1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|NF1|PW:RAS",
+   "source": "NF1",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|NF1|BP:signal_transduction",
+   "source": "NF1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|NF1|BP:cell_population_proliferation",
+   "source": "NF1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|NF1|MF:GTPase_activity",
+   "source": "NF1",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|NF1|MF:kinase_activity",
+   "source": "NF1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|NF1|MF:protein_binding",
+   "source": "NF1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|NF1|CC:plasma_membrane",
+   "source": "NF1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|NF1|CC:cytoplasm",
+   "source": "NF1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|NF1|PW:NHEJ",
+   "source": "NF1",
+   "target": "PW:NHEJ",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|EGFR|PW:RAS",
+   "source": "EGFR",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|EGFR|BP:cell_population_proliferation",
+   "source": "EGFR",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|EGFR|MF:protein_binding",
+   "source": "EGFR",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|EGFR|CC:plasma_membrane",
+   "source": "EGFR",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|EGFR|CC:cytoplasm",
+   "source": "EGFR",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SOS1|PW:RAS",
+   "source": "SOS1",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|SOS1|BP:signal_transduction",
+   "source": "SOS1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|SOS1|BP:cell_population_proliferation",
+   "source": "SOS1",
+   "target": "BP:cell_population_proliferation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|SOS1|MF:GTPase_activity",
+   "source": "SOS1",
+   "target": "MF:GTPase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SOS1|MF:kinase_activity",
+   "source": "SOS1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SOS1|MF:protein_binding",
+   "source": "SOS1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|SOS1|CC:plasma_membrane",
+   "source": "SOS1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|SOS1|CC:cytoplasm",
+   "source": "SOS1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SOS1|PW:Pathways_in_cancer",
+   "source": "SOS1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|KRAS|HRAS",
+   "source": "KRAS",
+   "target": "HRAS",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KRAS|BRAF",
+   "source": "KRAS",
+   "target": "BRAF",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KRAS|RAF1",
+   "source": "KRAS",
+   "target": "RAF1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KRAS|MAPK1",
+   "source": "KRAS",
+   "target": "MAPK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KRAS|NF1",
+   "source": "KRAS",
+   "target": "NF1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NRAS|HRAS",
+   "source": "NRAS",
+   "target": "HRAS",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NRAS|MAP2K1",
+   "source": "NRAS",
+   "target": "MAP2K1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NRAS|NF1",
+   "source": "NRAS",
+   "target": "NF1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|HRAS|MAPK1",
+   "source": "HRAS",
+   "target": "MAPK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRAF|EGFR",
+   "source": "BRAF",
+   "target": "EGFR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAF1|NF1",
+   "source": "RAF1",
+   "target": "NF1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MAP2K1|MAPK1",
+   "source": "MAP2K1",
+   "target": "MAPK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|EGFR|SOS1",
+   "source": "EGFR",
+   "target": "SOS1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|PIK3CA|PW:PI3K",
+   "source": "PIK3CA",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PIK3CA|BP:signal_transduction",
+   "source": "PIK3CA",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PIK3CA|BP:regulation_of_cell_growth",
+   "source": "PIK3CA",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PIK3CA|MF:kinase_activity",
+   "source": "PIK3CA",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PIK3CA|MF:protein_binding",
+   "source": "PIK3CA",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PIK3CA|CC:cytoplasm",
+   "source": "PIK3CA",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|PIK3CA|CC:plasma_membrane",
+   "source": "PIK3CA",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PIK3CA|PW:Metabolic_pathways",
+   "source": "PIK3CA",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PTEN|PW:PI3K",
+   "source": "PTEN",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PTEN|BP:signal_transduction",
+   "source": "PTEN",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PTEN|BP:regulation_of_cell_growth",
+   "source": "PTEN",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PTEN|MF:kinase_activity",
+   "source": "PTEN",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PTEN|MF:protein_binding",
+   "source": "PTEN",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PTEN|CC:cytoplasm",
+   "source": "PTEN",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|PTEN|CC:plasma_membrane",
+   "source": "PTEN",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PTEN|PW:Pathways_in_cancer",
+   "source": "PTEN",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PTEN|PW:Metabolic_pathways",
+   "source": "PTEN",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|AKT1|PW:PI3K",
+   "source": "AKT1",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|AKT1|BP:signal_transduction",
+   "source": "AKT1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|AKT1|BP:regulation_of_cell_growth",
+   "source": "AKT1",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|AKT1|MF:kinase_activity",
+   "source": "AKT1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|AKT1|MF:protein_binding",
+   "source": "AKT1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|AKT1|CC:cytoplasm",
+   "source": "AKT1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|AKT1|CC:plasma_membrane",
+   "source": "AKT1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|AKT1|PW:Pathways_in_cancer",
+   "source": "AKT1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MTOR|PW:PI3K",
+   "source": "MTOR",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MTOR|BP:signal_transduction",
+   "source": "MTOR",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MTOR|BP:regulation_of_cell_growth",
+   "source": "MTOR",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MTOR|MF:kinase_activity",
+   "source": "MTOR",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MTOR|CC:cytoplasm",
+   "source": "MTOR",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|MTOR|CC:plasma_membrane",
+   "source": "MTOR",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MTOR|PW:Pathways_in_cancer",
+   "source": "MTOR",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|TSC1|PW:PI3K",
+   "source": "TSC1",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|TSC1|BP:signal_transduction",
+   "source": "TSC1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|TSC1|BP:regulation_of_cell_growth",
+   "source": "TSC1",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|TSC1|MF:kinase_activity",
+   "source": "TSC1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|TSC1|MF:protein_binding",
+   "source": "TSC1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|TSC1|CC:cytoplasm",
+   "source": "TSC1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|TSC1|CC:plasma_membrane",
+   "source": "TSC1",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|TSC1|PW:Pathways_in_cancer",
+   "source": "TSC1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|TSC1|PW:Metabolic_pathways",
+   "source": "TSC1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|TSC2|PW:PI3K",
+   "source": "TSC2",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|TSC2|BP:signal_transduction",
+   "source": "TSC2",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|TSC2|BP:regulation_of_cell_growth",
+   "source": "TSC2",
+   "target": "BP:regulation_of_cell_growth",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|TSC2|MF:kinase_activity",
+   "source": "TSC2",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|TSC2|MF:protein_binding",
+   "source": "TSC2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|TSC2|CC:cytoplasm",
+   "source": "TSC2",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|TSC2|PW:SWI",
+   "source": "TSC2",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PIK3R1|PW:PI3K",
+   "source": "PIK3R1",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PIK3R1|BP:signal_transduction",
+   "source": "PIK3R1",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PIK3R1|MF:kinase_activity",
+   "source": "PIK3R1",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PIK3R1|MF:protein_binding",
+   "source": "PIK3R1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PIK3R1|CC:cytoplasm",
+   "source": "PIK3R1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|STK11|PW:PI3K",
+   "source": "STK11",
+   "target": "PW:PI3K",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|STK11|BP:signal_transduction",
+   "source": "STK11",
+   "target": "BP:signal_transduction",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|STK11|MF:kinase_activity",
+   "source": "STK11",
+   "target": "MF:kinase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|STK11|MF:protein_binding",
+   "source": "STK11",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|STK11|CC:cytoplasm",
+   "source": "STK11",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|STK11|CC:plasma_membrane",
+   "source": "STK11",
+   "target": "CC:plasma_membrane",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|STK11|PW:Metabolic_pathways",
+   "source": "STK11",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|PIK3CA|MTOR",
+   "source": "PIK3CA",
+   "target": "MTOR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|AKT1|MTOR",
+   "source": "AKT1",
+   "target": "MTOR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|AKT1|TSC2",
+   "source": "AKT1",
+   "target": "TSC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PIK3R1|STK11",
+   "source": "PIK3R1",
+   "target": "STK11",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|ARID1A|PW:SWI",
+   "source": "ARID1A",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|ARID1A|BP:chromatin_remodeling",
+   "source": "ARID1A",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|ARID1A|MF:DNA_binding",
+   "source": "ARID1A",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|ARID1A|CC:nucleus",
+   "source": "ARID1A",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|ARID1A|CC:chromosome",
+   "source": "ARID1A",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|ARID1A|PW:Pathways_in_cancer",
+   "source": "ARID1A",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|ARID1A|PW:RAS",
+   "source": "ARID1A",
+   "target": "PW:RAS",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|ARID1B|PW:SWI",
+   "source": "ARID1B",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|ARID1B|BP:chromatin_remodeling",
+   "source": "ARID1B",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|ARID1B|BP:regulation_of_transcription",
+   "source": "ARID1B",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|ARID1B|MF:DNA_binding",
+   "source": "ARID1B",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|ARID1B|MF:ATP_binding",
+   "source": "ARID1B",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|ARID1B|MF:protein_binding",
+   "source": "ARID1B",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|ARID1B|CC:nucleus",
+   "source": "ARID1B",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|ARID1B|CC:chromosome",
+   "source": "ARID1B",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|ARID1B|PW:Pathways_in_cancer",
+   "source": "ARID1B",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|SMARCA4|PW:SWI",
+   "source": "SMARCA4",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|SMARCA4|BP:chromatin_remodeling",
+   "source": "SMARCA4",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|SMARCA4|BP:regulation_of_transcription",
+   "source": "SMARCA4",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|SMARCA4|MF:DNA_binding",
+   "source": "SMARCA4",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SMARCA4|MF:ATP_binding",
+   "source": "SMARCA4",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SMARCA4|MF:protein_binding",
+   "source": "SMARCA4",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|SMARCA4|CC:nucleus",
+   "source": "SMARCA4",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|SMARCA4|CC:chromosome",
+   "source": "SMARCA4",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SMARCA2|PW:SWI",
+   "source": "SMARCA2",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|SMARCA2|BP:chromatin_remodeling",
+   "source": "SMARCA2",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|SMARCA2|BP:regulation_of_transcription",
+   "source": "SMARCA2",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|SMARCA2|MF:DNA_binding",
+   "source": "SMARCA2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SMARCA2|MF:protein_binding",
+   "source": "SMARCA2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|SMARCA2|CC:chromosome",
+   "source": "SMARCA2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SMARCA2|PW:Pathways_in_cancer",
+   "source": "SMARCA2",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|SMARCB1|PW:SWI",
+   "source": "SMARCB1",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "has_function|SMARCB1|MF:ATP_binding",
+   "source": "SMARCB1",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SMARCB1|MF:protein_binding",
+   "source": "SMARCB1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|SMARCB1|CC:nucleus",
+   "source": "SMARCB1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|SMARCB1|CC:chromosome",
+   "source": "SMARCB1",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SMARCB1|PW:Pathways_in_cancer",
+   "source": "SMARCB1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|SMARCB1|PW:Metabolic_pathways",
+   "source": "SMARCB1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|EZH2|PW:SWI",
+   "source": "EZH2",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|EZH2|BP:chromatin_remodeling",
+   "source": "EZH2",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|EZH2|BP:regulation_of_transcription",
+   "source": "EZH2",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|EZH2|MF:DNA_binding",
+   "source": "EZH2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|EZH2|MF:ATP_binding",
+   "source": "EZH2",
+   "target": "MF:ATP_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|EZH2|CC:nucleus",
+   "source": "EZH2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|EZH2|CC:chromosome",
+   "source": "EZH2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|KMT2D|PW:SWI",
+   "source": "KMT2D",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|KMT2D|BP:chromatin_remodeling",
+   "source": "KMT2D",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|KMT2D|BP:regulation_of_transcription",
+   "source": "KMT2D",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|KMT2D|MF:protein_binding",
+   "source": "KMT2D",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|KMT2D|CC:nucleus",
+   "source": "KMT2D",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|KMT2D|CC:chromosome",
+   "source": "KMT2D",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|KMT2D|PW:Pathways_in_cancer",
+   "source": "KMT2D",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|KDM6A|PW:SWI",
+   "source": "KDM6A",
+   "target": "PW:SWI",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|KDM6A|BP:chromatin_remodeling",
+   "source": "KDM6A",
+   "target": "BP:chromatin_remodeling",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|KDM6A|BP:regulation_of_transcription",
+   "source": "KDM6A",
+   "target": "BP:regulation_of_transcription",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|KDM6A|MF:DNA_binding",
+   "source": "KDM6A",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|KDM6A|MF:protein_binding",
+   "source": "KDM6A",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|KDM6A|CC:nucleus",
+   "source": "KDM6A",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|KDM6A|CC:chromosome",
+   "source": "KDM6A",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|KDM6A|PW:Pathways_in_cancer",
+   "source": "KDM6A",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|ARID1A|SMARCA4",
+   "source": "ARID1A",
+   "target": "SMARCA4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ARID1A|KMT2D",
+   "source": "ARID1A",
+   "target": "KMT2D",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ARID1A|KDM6A",
+   "source": "ARID1A",
+   "target": "KDM6A",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ARID1B|SMARCB1",
+   "source": "ARID1B",
+   "target": "SMARCB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCA2|SMARCB1",
+   "source": "SMARCA2",
+   "target": "SMARCB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCA2|EZH2",
+   "source": "SMARCA2",
+   "target": "EZH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCB1|EZH2",
+   "source": "SMARCB1",
+   "target": "EZH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCB1|KDM6A",
+   "source": "SMARCB1",
+   "target": "KDM6A",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|FANCA|PW:FA",
+   "source": "FANCA",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FANCA|BP:interstrand_cross_link_repair",
+   "source": "FANCA",
+   "target": "BP:interstrand_cross_link_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|FANCA|BP:response_to_DNA_damage",
+   "source": "FANCA",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FANCA|MF:DNA_binding",
+   "source": "FANCA",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FANCA|CC:nucleus",
+   "source": "FANCA",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|FANCA|CC:chromosome",
+   "source": "FANCA",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FANCD2|PW:FA",
+   "source": "FANCD2",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FANCD2|BP:interstrand_cross_link_repair",
+   "source": "FANCD2",
+   "target": "BP:interstrand_cross_link_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|FANCD2|BP:response_to_DNA_damage",
+   "source": "FANCD2",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FANCD2|MF:DNA_binding",
+   "source": "FANCD2",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|FANCD2|MF:protein_binding",
+   "source": "FANCD2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FANCD2|CC:nucleus",
+   "source": "FANCD2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|FANCD2|CC:chromosome",
+   "source": "FANCD2",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FANCD2|PW:MET",
+   "source": "FANCD2",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|FANCC|PW:FA",
+   "source": "FANCC",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FANCC|BP:response_to_DNA_damage",
+   "source": "FANCC",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FANCC|MF:DNA_binding",
+   "source": "FANCC",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|FANCC|MF:protein_binding",
+   "source": "FANCC",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FANCC|CC:nucleus",
+   "source": "FANCC",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|FANCC|CC:chromosome",
+   "source": "FANCC",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FANCC|PW:Pathways_in_cancer",
+   "source": "FANCC",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|FANCG|PW:FA",
+   "source": "FANCG",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FANCG|BP:response_to_DNA_damage",
+   "source": "FANCG",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FANCG|MF:DNA_binding",
+   "source": "FANCG",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FANCG|CC:nucleus",
+   "source": "FANCG",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|FANCG|CC:chromosome",
+   "source": "FANCG",
+   "target": "CC:chromosome",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FANCG|PW:Pathways_in_cancer",
+   "source": "FANCG",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|FANCG|PW:Metabolic_pathways",
+   "source": "FANCG",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|FANCM|PW:FA",
+   "source": "FANCM",
+   "target": "PW:FA",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FANCM|BP:interstrand_cross_link_repair",
+   "source": "FANCM",
+   "target": "BP:interstrand_cross_link_repair",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|FANCM|BP:response_to_DNA_damage",
+   "source": "FANCM",
+   "target": "BP:response_to_DNA_damage",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FANCM|MF:DNA_binding",
+   "source": "FANCM",
+   "target": "MF:DNA_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|FANCM|MF:protein_binding",
+   "source": "FANCM",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FANCM|CC:nucleus",
+   "source": "FANCM",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FANCM|PW:Pathways_in_cancer",
+   "source": "FANCM",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|FANCA|FANCC",
+   "source": "FANCA",
+   "target": "FANCC",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCA|FANCG",
+   "source": "FANCA",
+   "target": "FANCG",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCA|FANCM",
+   "source": "FANCA",
+   "target": "FANCM",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCD2|FANCC",
+   "source": "FANCD2",
+   "target": "FANCC",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCC|FANCG",
+   "source": "FANCC",
+   "target": "FANCG",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|BCL2|PW:APO",
+   "source": "BCL2",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BCL2|BP:apoptotic_process",
+   "source": "BCL2",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BCL2|BP:regulation_of_apoptotic_process",
+   "source": "BCL2",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BCL2|MF:protein_binding",
+   "source": "BCL2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BCL2|CC:mitochondrion",
+   "source": "BCL2",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BCL2|CC:cytoplasm",
+   "source": "BCL2",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|BCL2L1|PW:APO",
+   "source": "BCL2L1",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BCL2L1|BP:apoptotic_process",
+   "source": "BCL2L1",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BCL2L1|BP:regulation_of_apoptotic_process",
+   "source": "BCL2L1",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BCL2L1|MF:protein_binding",
+   "source": "BCL2L1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BCL2L1|CC:mitochondrion",
+   "source": "BCL2L1",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|BCL2L1|CC:cytoplasm",
+   "source": "BCL2L1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MCL1|PW:APO",
+   "source": "MCL1",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MCL1|BP:apoptotic_process",
+   "source": "MCL1",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MCL1|BP:regulation_of_apoptotic_process",
+   "source": "MCL1",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MCL1|MF:protein_binding",
+   "source": "MCL1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MCL1|CC:mitochondrion",
+   "source": "MCL1",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|MCL1|CC:cytoplasm",
+   "source": "MCL1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MCL1|PW:Pathways_in_cancer",
+   "source": "MCL1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|BAX|PW:APO",
+   "source": "BAX",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BAX|BP:apoptotic_process",
+   "source": "BAX",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BAX|BP:regulation_of_apoptotic_process",
+   "source": "BAX",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BAX|MF:protein_binding",
+   "source": "BAX",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BAX|CC:cytoplasm",
+   "source": "BAX",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|BAX|PW:Pathways_in_cancer",
+   "source": "BAX",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|BAK1|PW:APO",
+   "source": "BAK1",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|BAK1|BP:apoptotic_process",
+   "source": "BAK1",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|BAK1|BP:regulation_of_apoptotic_process",
+   "source": "BAK1",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|BAK1|MF:protein_binding",
+   "source": "BAK1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|BAK1|CC:mitochondrion",
+   "source": "BAK1",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CASP3|PW:APO",
+   "source": "CASP3",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CASP3|BP:apoptotic_process",
+   "source": "CASP3",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CASP3|BP:regulation_of_apoptotic_process",
+   "source": "CASP3",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CASP3|MF:protein_binding",
+   "source": "CASP3",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CASP3|CC:mitochondrion",
+   "source": "CASP3",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|CASP3|CC:cytoplasm",
+   "source": "CASP3",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|XIAP|PW:APO",
+   "source": "XIAP",
+   "target": "PW:APO",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|XIAP|BP:apoptotic_process",
+   "source": "XIAP",
+   "target": "BP:apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|XIAP|BP:regulation_of_apoptotic_process",
+   "source": "XIAP",
+   "target": "BP:regulation_of_apoptotic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|XIAP|MF:protein_binding",
+   "source": "XIAP",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|XIAP|CC:mitochondrion",
+   "source": "XIAP",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|XIAP|CC:cytoplasm",
+   "source": "XIAP",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "interacts_with|BCL2|MCL1",
+   "source": "BCL2",
+   "target": "MCL1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|MCL1",
+   "source": "BCL2L1",
+   "target": "MCL1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|BAX",
+   "source": "BCL2L1",
+   "target": "BAX",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|BAK1",
+   "source": "BCL2L1",
+   "target": "BAK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|CASP3",
+   "source": "BCL2L1",
+   "target": "CASP3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BAX|CASP3",
+   "source": "BAX",
+   "target": "CASP3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BAX|XIAP",
+   "source": "BAX",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BAK1|CASP3",
+   "source": "BAK1",
+   "target": "CASP3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BAK1|XIAP",
+   "source": "BAK1",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CASP3|XIAP",
+   "source": "CASP3",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|IDH1|PW:MET",
+   "source": "IDH1",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|IDH1|BP:metabolic_process",
+   "source": "IDH1",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|IDH1|BP:methylation",
+   "source": "IDH1",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|IDH1|MF:oxidoreductase_activity",
+   "source": "IDH1",
+   "target": "MF:oxidoreductase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|IDH1|MF:methyltransferase_activity",
+   "source": "IDH1",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|IDH1|MF:protein_binding",
+   "source": "IDH1",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|IDH1|CC:mitochondrion",
+   "source": "IDH1",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|IDH1|CC:cytoplasm",
+   "source": "IDH1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|IDH1|PW:Pathways_in_cancer",
+   "source": "IDH1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|IDH1|PW:Metabolic_pathways",
+   "source": "IDH1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|IDH2|PW:MET",
+   "source": "IDH2",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|IDH2|BP:metabolic_process",
+   "source": "IDH2",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|IDH2|BP:methylation",
+   "source": "IDH2",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|IDH2|MF:oxidoreductase_activity",
+   "source": "IDH2",
+   "target": "MF:oxidoreductase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|IDH2|MF:methyltransferase_activity",
+   "source": "IDH2",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|IDH2|MF:protein_binding",
+   "source": "IDH2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|IDH2|CC:mitochondrion",
+   "source": "IDH2",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|IDH2|CC:cytoplasm",
+   "source": "IDH2",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|IDH2|PW:Metabolic_pathways",
+   "source": "IDH2",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|MTAP|PW:MET",
+   "source": "MTAP",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|MTAP|BP:metabolic_process",
+   "source": "MTAP",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|MTAP|BP:methylation",
+   "source": "MTAP",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|MTAP|MF:oxidoreductase_activity",
+   "source": "MTAP",
+   "target": "MF:oxidoreductase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MTAP|MF:methyltransferase_activity",
+   "source": "MTAP",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|MTAP|MF:protein_binding",
+   "source": "MTAP",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|MTAP|CC:mitochondrion",
+   "source": "MTAP",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|MTAP|CC:cytoplasm",
+   "source": "MTAP",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|MTAP|PW:Metabolic_pathways",
+   "source": "MTAP",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PRMT5|PW:MET",
+   "source": "PRMT5",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|PRMT5|BP:metabolic_process",
+   "source": "PRMT5",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|PRMT5|BP:methylation",
+   "source": "PRMT5",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|PRMT5|MF:oxidoreductase_activity",
+   "source": "PRMT5",
+   "target": "MF:oxidoreductase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|PRMT5|MF:methyltransferase_activity",
+   "source": "PRMT5",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|PRMT5|CC:mitochondrion",
+   "source": "PRMT5",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|PRMT5|CC:cytoplasm",
+   "source": "PRMT5",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|PRMT5|PW:Pathways_in_cancer",
+   "source": "PRMT5",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PRMT5|PW:Metabolic_pathways",
+   "source": "PRMT5",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|PRMT5|PW:BER",
+   "source": "PRMT5",
+   "target": "PW:BER",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|SDHB|PW:MET",
+   "source": "SDHB",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|SDHB|BP:metabolic_process",
+   "source": "SDHB",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|SDHB|BP:methylation",
+   "source": "SDHB",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|SDHB|MF:methyltransferase_activity",
+   "source": "SDHB",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|SDHB|MF:protein_binding",
+   "source": "SDHB",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|SDHB|CC:mitochondrion",
+   "source": "SDHB",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|SDHB|CC:cytoplasm",
+   "source": "SDHB",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|SDHB|PW:Metabolic_pathways",
+   "source": "SDHB",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|FH|PW:MET",
+   "source": "FH",
+   "target": "PW:MET",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|FH|BP:metabolic_process",
+   "source": "FH",
+   "target": "BP:metabolic_process",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|FH|BP:methylation",
+   "source": "FH",
+   "target": "BP:methylation",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|FH|MF:oxidoreductase_activity",
+   "source": "FH",
+   "target": "MF:oxidoreductase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|FH|MF:methyltransferase_activity",
+   "source": "FH",
+   "target": "MF:methyltransferase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|FH|MF:protein_binding",
+   "source": "FH",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|FH|CC:mitochondrion",
+   "source": "FH",
+   "target": "CC:mitochondrion",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|FH|CC:cytoplasm",
+   "source": "FH",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|FH|PW:Metabolic_pathways",
+   "source": "FH",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|IDH1|IDH2",
+   "source": "IDH1",
+   "target": "IDH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|IDH1|MTAP",
+   "source": "IDH1",
+   "target": "MTAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|IDH2|SDHB",
+   "source": "IDH2",
+   "target": "SDHB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MTAP|SDHB",
+   "source": "MTAP",
+   "target": "SDHB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PRMT5|SDHB",
+   "source": "PRMT5",
+   "target": "SDHB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "participates_in|VHL|PW:OX",
+   "source": "VHL",
+   "target": "PW:OX",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|VHL|BP:response_to_oxidative_stress",
+   "source": "VHL",
+   "target": "BP:response_to_oxidative_stress",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|VHL|BP:response_to_hypoxia",
+   "source": "VHL",
+   "target": "BP:response_to_hypoxia",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|VHL|BP:protein_ubiquitination",
+   "source": "VHL",
+   "target": "BP:protein_ubiquitination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|VHL|MF:protein_binding",
+   "source": "VHL",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|VHL|MF:ubiquitin_ligase_activity",
+   "source": "VHL",
+   "target": "MF:ubiquitin_ligase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|VHL|CC:cytoplasm",
+   "source": "VHL",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|VHL|CC:nucleus",
+   "source": "VHL",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|VHL|PW:Metabolic_pathways",
+   "source": "VHL",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|HIF1A|PW:OX",
+   "source": "HIF1A",
+   "target": "PW:OX",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|HIF1A|BP:response_to_oxidative_stress",
+   "source": "HIF1A",
+   "target": "BP:response_to_oxidative_stress",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|HIF1A|BP:response_to_hypoxia",
+   "source": "HIF1A",
+   "target": "BP:response_to_hypoxia",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|HIF1A|BP:protein_ubiquitination",
+   "source": "HIF1A",
+   "target": "BP:protein_ubiquitination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|HIF1A|MF:protein_binding",
+   "source": "HIF1A",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|HIF1A|MF:ubiquitin_ligase_activity",
+   "source": "HIF1A",
+   "target": "MF:ubiquitin_ligase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|HIF1A|CC:nucleus",
+   "source": "HIF1A",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|HIF1A|PW:Pathways_in_cancer",
+   "source": "HIF1A",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CUL3|PW:OX",
+   "source": "CUL3",
+   "target": "PW:OX",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|CUL3|BP:response_to_oxidative_stress",
+   "source": "CUL3",
+   "target": "BP:response_to_oxidative_stress",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CUL3|BP:response_to_hypoxia",
+   "source": "CUL3",
+   "target": "BP:response_to_hypoxia",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|CUL3|BP:protein_ubiquitination",
+   "source": "CUL3",
+   "target": "BP:protein_ubiquitination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|CUL3|MF:protein_binding",
+   "source": "CUL3",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|CUL3|CC:nucleus",
+   "source": "CUL3",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|CUL3|PW:Pathways_in_cancer",
+   "source": "CUL3",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|CUL3|PW:Metabolic_pathways",
+   "source": "CUL3",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|KEAP1|PW:OX",
+   "source": "KEAP1",
+   "target": "PW:OX",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|KEAP1|BP:response_to_oxidative_stress",
+   "source": "KEAP1",
+   "target": "BP:response_to_oxidative_stress",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|KEAP1|BP:response_to_hypoxia",
+   "source": "KEAP1",
+   "target": "BP:response_to_hypoxia",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|KEAP1|BP:protein_ubiquitination",
+   "source": "KEAP1",
+   "target": "BP:protein_ubiquitination",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|KEAP1|MF:ubiquitin_ligase_activity",
+   "source": "KEAP1",
+   "target": "MF:ubiquitin_ligase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|KEAP1|CC:cytoplasm",
+   "source": "KEAP1",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|KEAP1|CC:nucleus",
+   "source": "KEAP1",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|KEAP1|PW:Pathways_in_cancer",
+   "source": "KEAP1",
+   "target": "PW:Pathways_in_cancer",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|KEAP1|PW:Metabolic_pathways",
+   "source": "KEAP1",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "participates_in|NFE2L2|PW:OX",
+   "source": "NFE2L2",
+   "target": "PW:OX",
+   "relation": "participates_in"
+  },
+  {
+   "id": "involved_in|NFE2L2|BP:response_to_oxidative_stress",
+   "source": "NFE2L2",
+   "target": "BP:response_to_oxidative_stress",
+   "relation": "involved_in"
+  },
+  {
+   "id": "involved_in|NFE2L2|BP:response_to_hypoxia",
+   "source": "NFE2L2",
+   "target": "BP:response_to_hypoxia",
+   "relation": "involved_in"
+  },
+  {
+   "id": "has_function|NFE2L2|MF:protein_binding",
+   "source": "NFE2L2",
+   "target": "MF:protein_binding",
+   "relation": "has_function"
+  },
+  {
+   "id": "has_function|NFE2L2|MF:ubiquitin_ligase_activity",
+   "source": "NFE2L2",
+   "target": "MF:ubiquitin_ligase_activity",
+   "relation": "has_function"
+  },
+  {
+   "id": "located_in|NFE2L2|CC:cytoplasm",
+   "source": "NFE2L2",
+   "target": "CC:cytoplasm",
+   "relation": "located_in"
+  },
+  {
+   "id": "located_in|NFE2L2|CC:nucleus",
+   "source": "NFE2L2",
+   "target": "CC:nucleus",
+   "relation": "located_in"
+  },
+  {
+   "id": "participates_in|NFE2L2|PW:Metabolic_pathways",
+   "source": "NFE2L2",
+   "target": "PW:Metabolic_pathways",
+   "relation": "participates_in"
+  },
+  {
+   "id": "interacts_with|VHL|NFE2L2",
+   "source": "VHL",
+   "target": "NFE2L2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|HIF1A|KEAP1",
+   "source": "HIF1A",
+   "target": "KEAP1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CUL3|NFE2L2",
+   "source": "CUL3",
+   "target": "NFE2L2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CASP3|XRCC2",
+   "source": "CASP3",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MAP2K1|LIG4",
+   "source": "MAP2K1",
+   "target": "LIG4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|MAPK1",
+   "source": "XRCC1",
+   "target": "MAPK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|CDK1",
+   "source": "BCL2L1",
+   "target": "CDK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PIK3R1|KEAP1",
+   "source": "PIK3R1",
+   "target": "KEAP1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PLK1|XRCC2",
+   "source": "PLK1",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCA2|RB1",
+   "source": "SMARCA2",
+   "target": "RB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2L1|VHL",
+   "source": "BCL2L1",
+   "target": "VHL",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PRKDC|XIAP",
+   "source": "PRKDC",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MAP2K1|SMARCA4",
+   "source": "MAP2K1",
+   "target": "SMARCA4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NFE2L2|NHEJ1",
+   "source": "NFE2L2",
+   "target": "NHEJ1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51D|STK11",
+   "source": "RAD51D",
+   "target": "STK11",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCA|CHEK1",
+   "source": "FANCA",
+   "target": "CHEK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NFE2L2|MLH1",
+   "source": "NFE2L2",
+   "target": "MLH1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51|RAD51C",
+   "source": "RAD51",
+   "target": "RAD51C",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|APEX1|SMARCA4",
+   "source": "APEX1",
+   "target": "SMARCA4",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|ATM|EGFR",
+   "source": "ATM",
+   "target": "EGFR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|POLB|KMT2D",
+   "source": "POLB",
+   "target": "KMT2D",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BCL2|XRCC3",
+   "source": "BCL2",
+   "target": "XRCC3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|EZH2",
+   "source": "XRCC1",
+   "target": "EZH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CCNE1|PTEN",
+   "source": "CCNE1",
+   "target": "PTEN",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|OGG1|PRMT5",
+   "source": "OGG1",
+   "target": "PRMT5",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MCL1|RAD52",
+   "source": "MCL1",
+   "target": "RAD52",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KMT2D|KDM6A",
+   "source": "KMT2D",
+   "target": "KDM6A",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRCA1|PRMT5",
+   "source": "BRCA1",
+   "target": "PRMT5",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|EZH2|CDK6",
+   "source": "EZH2",
+   "target": "CDK6",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PALB2|MSH2",
+   "source": "PALB2",
+   "target": "MSH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PRKDC|MSH2",
+   "source": "PRKDC",
+   "target": "MSH2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NRAS|CDK2",
+   "source": "NRAS",
+   "target": "CDK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAF1|SOS1",
+   "source": "RAF1",
+   "target": "SOS1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NHEJ1|NRAS",
+   "source": "NHEJ1",
+   "target": "NRAS",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MAPK1|XIAP",
+   "source": "MAPK1",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|EXO1|SMARCB1",
+   "source": "EXO1",
+   "target": "SMARCB1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|IDH1|APEX1",
+   "source": "IDH1",
+   "target": "APEX1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SOS1|RAD51",
+   "source": "SOS1",
+   "target": "RAD51",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XIAP|TP53",
+   "source": "XIAP",
+   "target": "TP53",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRCA1|ATR",
+   "source": "BRCA1",
+   "target": "ATR",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|EZH2|SOS1",
+   "source": "EZH2",
+   "target": "SOS1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XIAP|APEX1",
+   "source": "XIAP",
+   "target": "APEX1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|XRCC1|ATM",
+   "source": "XRCC1",
+   "target": "ATM",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|SMARCA4|XIAP",
+   "source": "SMARCA4",
+   "target": "XIAP",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK1|SDHB",
+   "source": "CDK1",
+   "target": "SDHB",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRAF|LIG3",
+   "source": "BRAF",
+   "target": "LIG3",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NHEJ1|CDK2",
+   "source": "NHEJ1",
+   "target": "CDK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NF1|CHEK2",
+   "source": "NF1",
+   "target": "CHEK2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRAF|IDH1",
+   "source": "BRAF",
+   "target": "IDH1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|FANCD2|EXO1",
+   "source": "FANCD2",
+   "target": "EXO1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|RAD51|NFE2L2",
+   "source": "RAD51",
+   "target": "NFE2L2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CDK6|XRCC2",
+   "source": "CDK6",
+   "target": "XRCC2",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|NF1|BAK1",
+   "source": "NF1",
+   "target": "BAK1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MLH1|ATM",
+   "source": "MLH1",
+   "target": "ATM",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|KMT2D|BRCA1",
+   "source": "KMT2D",
+   "target": "BRCA1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|VHL|BRIP1",
+   "source": "VHL",
+   "target": "BRIP1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|MSH6|XRCC1",
+   "source": "MSH6",
+   "target": "XRCC1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|PLK1|RAD51D",
+   "source": "PLK1",
+   "target": "RAD51D",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|TSC1|RAD52",
+   "source": "TSC1",
+   "target": "RAD52",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|CHEK2|PTEN",
+   "source": "CHEK2",
+   "target": "PTEN",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "interacts_with|BRAF|KEAP1",
+   "source": "BRAF",
+   "target": "KEAP1",
+   "relation": "interacts_with"
+  },
+  {
+   "id": "targets|DR:Olaparib|PARP1",
+   "source": "DR:Olaparib",
+   "target": "PARP1",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Olaparib|PARP2",
+   "source": "DR:Olaparib",
+   "target": "PARP2",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Talazoparib|PARP1",
+   "source": "DR:Talazoparib",
+   "target": "PARP1",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Talazoparib|PARP2",
+   "source": "DR:Talazoparib",
+   "target": "PARP2",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Ceralasertib|ATR",
+   "source": "DR:Ceralasertib",
+   "target": "ATR",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Adavosertib|WEE1",
+   "source": "DR:Adavosertib",
+   "target": "WEE1",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Palbociclib|CDK4",
+   "source": "DR:Palbociclib",
+   "target": "CDK4",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Palbociclib|CDK6",
+   "source": "DR:Palbociclib",
+   "target": "CDK6",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Sotorasib|KRAS",
+   "source": "DR:Sotorasib",
+   "target": "KRAS",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Alpelisib|PIK3CA",
+   "source": "DR:Alpelisib",
+   "target": "PIK3CA",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Venetoclax|BCL2",
+   "source": "DR:Venetoclax",
+   "target": "BCL2",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Tazemetostat|EZH2",
+   "source": "DR:Tazemetostat",
+   "target": "EZH2",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Everolimus|MTOR",
+   "source": "DR:Everolimus",
+   "target": "MTOR",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Prexasertib|CHEK1",
+   "source": "DR:Prexasertib",
+   "target": "CHEK1",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Prexasertib|CHEK2",
+   "source": "DR:Prexasertib",
+   "target": "CHEK2",
+   "relation": "targets"
+  },
+  {
+   "id": "targets|DR:Trametinib|MAP2K1",
+   "source": "DR:Trametinib",
+   "target": "MAP2K1",
+   "relation": "targets"
+  }
+ ]
+}

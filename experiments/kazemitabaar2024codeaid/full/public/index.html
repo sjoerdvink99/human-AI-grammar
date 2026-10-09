@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — C Programming Assistant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span class="muted">C programming assistant</span></div>
+    <div class="version-switch" role="radiogroup" aria-label="System version">
+      <button data-version="v2" class="active" role="radio" aria-checked="true">Redesigned (V2)</button>
+      <button data-version="v1" role="radio" aria-checked="false">Initial (V1)</button>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="modes" aria-label="Assistance type">
+      <button data-mode="general" class="active">General Question</button>
+      <button data-mode="context">Question from Code</button>
+      <button data-mode="write">Help Write Code</button>
+      <button data-mode="explain">Explain Code</button>
+      <button data-mode="fix">Help Fix Code</button>
+      <p class="hint">The assistant never shows generated solution code. It gives answers, pseudocode, and line-by-line hints instead.</p>
+    </nav>
+    <main>
+      <div id="gate" class="gate hidden">Rate how useful the last response was before asking something new.</div>
+      <form id="request" class="panel"></form>
+      <section id="history" aria-live="polite"></section>
+    </main>
+  </div>
+  <div id="popover" class="popover hidden" role="tooltip"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

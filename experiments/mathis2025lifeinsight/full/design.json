@@ -1,0 +1,22 @@
+{
+  "name": "System X",
+  "goal": "Visual querying from captured image and spoken question to audio response.",
+  "description": "An AI-powered assistive wearable that allows blind and low vision people to ask spoken questions about their physical surroundings and receive brief, goal-oriented audio responses. It combines a wearable camera, microphone, single-click interface, and multimodal language model. Actors: model = multimodal large language model; tool_1 = speech recognition library; tool_2 = face detection and image blurring; tool_3 = text-to-speech library.",
+  "processes": [
+    {
+      "name": "Visual querying",
+      "description": "The wearer positions the camera, presses a button to capture their surroundings, and asks a spoken question. Speech recognition transcribes the question, a privacy filter blurs faces in the image, model generates a brief answer, and text-to-speech reads it aloud. The wearer can initiate another query to clarify or verify the answer.",
+      "rawExpression": "(snapshot_1: artifact visual) + (system_prompt_1: instruction language)\n-> [human specify]\n-> (snapshot_1: artifact visual) + (system_prompt_1: instruction language) + (spoken_question_1: instruction audio)\n-> [tool_1 translate]\n-> (snapshot_1: artifact visual) + (system_prompt_1: instruction language) + (question_1: instruction language)\n-> [tool_2 modify]\n-> (snapshot_2: artifact visual) + (system_prompt_1: instruction language) + (question_1: instruction language)\n-> [model generate]~\n-> (answer_1: artifact language)\n-> [tool_3 translate]\n-> (spoken_answer_1: artifact audio)"
+    }
+  ],
+  "representations": {
+    "snapshot": "a photo of the wearer's surroundings from the wearable camera",
+    "system_prompt": "instructions asking for brief, goal-oriented answers for a blind user",
+    "spoken_question": "the wearer's spoken question about the surroundings",
+    "question": "the transcribed text of the question",
+    "answer": "a brief text answer to the question about the photo",
+    "spoken_answer": "the answer read aloud as synthesized speech"
+  },
+  "references": [],
+  "images": []
+}

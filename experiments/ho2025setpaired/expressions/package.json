@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parent, child and a reading robot share a picture book with generated learning contents (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && for f in server/*.js server/data/*.js public/*.js public/shared/*.js; do node --check $f || exit 1; done",
+    "test": "MODEL_PROVIDER=mock node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

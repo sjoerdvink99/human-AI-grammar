@@ -1,0 +1,12 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ask a picture out loud: voice question about an image, spoken answer (from design.json).",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "test:e2e": "E2E=1 node --test test/"
+  },
+  "engines": { "node": ">=18" }
+}

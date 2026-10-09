@@ -1,0 +1,97 @@
+{
+  "name": "System X",
+  "goal": "Interactive thematic coding, pattern synthesis, code recommendations and feedback, pattern repair, codebook evolution, and data exploration.",
+  "description": "the system is a human-AI collaborative qualitative coding tool that learns interpretable text patterns from user annotations to recommend thematic codes. Users can inspect and correct learned patterns, revise their codebooks, and explore data through grouping, ranking, and filtering. Actors: tool_1 = symbolic program synthesis and rule selection engine; tool_2 = natural language processing and pattern matching library; tool_3 = data clustering and ranking algorithms; model_1 = linear classification model; model_2 = pre-trained sentence embedding model; model_3 = pre-trained language model.",
+  "processes": [
+    {
+      "name": "Initial code development",
+      "description": "The user loads a dataset of text items, creates thematic codes, and manually assigns codes to relevant items. These annotations provide the initial positive and negative examples for subsequent pattern learning.",
+      "rawExpression": "(reviews_1: artifact tabular)\n-> [human generate]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record)\n-> [human assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*"
+    },
+    {
+      "name": "Iterative pattern learning and code recommendations",
+      "description": "As the user annotates data, tool_2 extracts linguistic features and the system synthesizes candidate rules, selects up to five patterns per code, and trains a linear model to recommend codes. Matched text spans explain the recommendations, which the user can accept or reject. This repeats as the user continues coding, with retraining after every ten new annotations or on demand, until coding is finished.",
+      "rawExpression": "(reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*\n-> [tool_2 extract]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (linguistic_features_1: artifact record)*\n-> [tool_1 generate]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)*\n-> [tool_1 select]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric) + (code_predictions_1: label record)*\n-> [tool_2 match]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)* + (linear_weights_1: artifact numeric) + (code_predictions_1: label record)* + (matched_spans_1: selection language)*\n-> [human assign]\n-> (reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)*"
+    },
+    {
+      "name": "Curate prediction patterns",
+      "description": "After the system synthesizes candidate patterns, the user can pin relevant patterns or remove irrelevant ones from the prediction set. The linear model uses the revised selection to update its code recommendations.",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (prediction_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (curated_prediction_set_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (curated_prediction_set_1: artifact formal)* + (curated_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (curated_prediction_set_1: artifact formal)* + (curated_code_predictions_1: label record)*"
+    },
+    {
+      "name": "Correct pattern learning with text selections",
+      "description": "When reviewing an annotation or recommendation, the user highlights the text span that explains why an item should or should not receive a code. the system uses that span to constrain its rule search and synthesize patterns that better reflect the user's reasoning.",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (candidate_patterns_1: artifact formal)* + (evidence_span_1: selection language)\n-> [tool_1 generate]\n-> (candidate_patterns_2: artifact formal)*"
+    },
+    {
+      "name": "Edit soft matches",
+      "description": "The user inspects a learned pattern and changes which synonymous words its soft-match component should recognize. the system applies the revised pattern when matching text.",
+      "rawExpression": "(reviews_1: artifact tabular) + (prediction_patterns_1: artifact formal)*\n-> [human modify]\n-> (reviews_1: artifact tabular) + (prediction_patterns_2: artifact formal)*\n-> [tool_2 match]\n-> (prediction_patterns_2: artifact formal)* + (revised_matches_1: selection spatial)*"
+    },
+    {
+      "name": "Inspect pattern matches",
+      "description": "The user selects a synthesized pattern to inspect which data items it matches. the system filters the dataset to the matching items, helping the user understand and validate what the system has learned.",
+      "rawExpression": "(reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)*\n-> [human select]\n-> (reviews_1: artifact tabular) + (selected_pattern_1: selection formal)\n-> [tool_2 match]\n-> (matching_items_1: selection tabular)"
+    },
+    {
+      "name": "Revise the codebook",
+      "description": "The user revises the codebook by renaming, merging, deleting, or splitting themes, including moving associated patterns when splitting a theme. the system propagates the changes to relevant annotations, retrains its pattern-based classifier, and updates code predictions for the revised themes.",
+      "rawExpression": "(reviews_1: artifact tabular) + (codebook_1: artifact record) + (annotations_1: label record)* + (prediction_patterns_1: artifact formal)*\n-> [human modify]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_1: label record)* + (reassigned_patterns_1: artifact formal)*\n-> [tool_1 assign]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (reassigned_patterns_1: artifact formal)*\n-> [tool_1 generate]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (codebook_candidate_patterns_1: artifact formal)*\n-> [tool_1 select]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (annotations_2: label record)* + (codebook_prediction_patterns_1: artifact formal)*\n-> [model_1 train]\n-> (reviews_1: artifact tabular) + (codebook_2: artifact record) + (codebook_prediction_patterns_1: artifact formal)* + (codebook_weights_1: artifact numeric)\n-> [model_1 assign]\n-> (codebook_2: artifact record) + (revised_code_predictions_1: label record)*"
+    },
+    {
+      "name": "Group data by semantic similarity",
+      "description": "The user chooses semantic similarity grouping to explore related text items. The model_2 model converts the items into embeddings, and agglomerative clustering organizes semantically similar items into groups.",
+      "rawExpression": "(reviews_1: artifact tabular)\n-> [human specify]\n-> (reviews_1: artifact tabular) + (semantic_group_mode_1: instruction categorical)\n-> [model_2 translate]\n-> (reviews_1: artifact tabular) + (review_embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (reviews_1: artifact tabular) + (semantic_groups_1: label record)*"
+    },
+    {
+      "name": "Group data by model-predicted codes",
+      "description": "After the user has annotated some data, they can choose prediction-based grouping. A model_3 text classifier uses the current annotations to predict codes and organizes items with the same predicted code into groups.",
+      "rawExpression": "(reviews_1: artifact tabular) + (annotations_1: label record)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (annotations_1: label record)* + (prediction_group_mode_1: instruction categorical)\n-> [model_3 assign]\n-> (reviews_1: artifact tabular) + (prediction_groups_1: label record)*"
+    },
+    {
+      "name": "Group data by learned patterns",
+      "description": "The user chooses pattern-based grouping after the system has synthesized rules. the system matches each pattern against the dataset and groups items according to the patterns they satisfy, allowing the user to examine recurring textual characteristics.",
+      "rawExpression": "(reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (candidate_patterns_1: artifact formal)* + (pattern_group_mode_1: instruction categorical)\n-> [tool_2 match]\n-> (reviews_1: artifact tabular) + (pattern_matches_1: label record)*\n-> [tool_3 assign]\n-> (reviews_1: artifact tabular) + (pattern_groups_1: label record)*"
+    },
+    {
+      "name": "Rank data by prediction confidence",
+      "description": "The user selects whether to see items with the most confident positive predictions, the most confident negative predictions, or the least confident predictions. the system orders the items using the linear model's prediction confidence to support exploration and annotation.",
+      "rawExpression": "(reviews_1: artifact tabular) + (code_predictions_1: label record)*\n-> [human specify]\n-> (reviews_1: artifact tabular) + (code_predictions_1: label record)* + (ranking_strategy_1: instruction categorical)\n-> [tool_3 rank]\n-> (ranked_reviews_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "reviews": "the dataset of short text items to be coded",
+    "codebook": "the user's set of thematic codes",
+    "annotations": "codes the user assigns to text items, as positive or negative examples",
+    "linguistic_features": "tokens, lemmas, parts of speech and entities extracted from the text",
+    "candidate_patterns": "interpretable text-matching rules synthesized from the annotations",
+    "prediction_patterns": "up to five selected rules per code used for prediction",
+    "linear_weights": "weights of a linear model over rule matches",
+    "code_predictions": "codes recommended for unannotated items",
+    "matched_spans": "text spans matched by rules, explaining a recommendation",
+    "curated_prediction_set": "the rule set after the user pins or removes rules",
+    "curated_weights": "linear model weights retrained on the curated rules",
+    "curated_code_predictions": "recommendations from the curated rules",
+    "evidence_span": "a text span the user highlights as the reason for a code",
+    "revised_matches": "rule matches after the user edits a rule's synonym list",
+    "selected_pattern": "a rule the user selects to inspect",
+    "matching_items": "the text items a selected rule matches",
+    "reassigned_patterns": "rules moved to new themes when the codebook changes",
+    "codebook_candidate_patterns": "rules re-synthesized for the revised codebook",
+    "codebook_prediction_patterns": "selected rules for the revised codebook",
+    "codebook_weights": "linear model weights retrained for the revised codebook",
+    "revised_code_predictions": "recommendations for the revised themes",
+    "semantic_group_mode": "the user's choice to group items by meaning",
+    "review_embeddings": "sentence embeddings of the text items",
+    "semantic_groups": "clusters of semantically similar items",
+    "prediction_group_mode": "the user's choice to group items by predicted code",
+    "prediction_groups": "items grouped by a text classifier's predicted code",
+    "pattern_group_mode": "the user's choice to group items by matched rules",
+    "pattern_matches": "which rules each item satisfies",
+    "pattern_groups": "items grouped by the rules they satisfy",
+    "ranking_strategy": "the confidence ordering the user chooses for items",
+    "ranked_reviews": "text items ordered by prediction confidence"
+  },
+  "references": [],
+  "images": []
+}

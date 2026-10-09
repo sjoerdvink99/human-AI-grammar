@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(materials_1: artifact spatial)*\n-> [human compose]\n-> (physical_model_1: artifact spatial)\n-> [tool_1 translate]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual)\n-> [human specify]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (spoken_requirements_1: instruction audio)\n-> [tool_2 translate]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (requirements_1: instruction language)\n-> [human select]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (requirements_1: instruction language) + (style_1: selection categorical)\n-> [tool_3 extract]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (global_prompt_1: instruction language) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (style_1: selection categorical)\n-> [tool_3 compose]\n-> (physical_model_1: artifact spatial) + (captured_image_1: artifact visual) + (styled_prompt_1: instruction language) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (control_weights_1: instruction numeric)\n-> [model_1 generate]~\n-> (physical_model_1: artifact spatial) + (initial_scheme_1: artifact visual) + (local_prompts_1: instruction language)* + (color_masks_1: selection spatial)* + (control_weights_1: instruction numeric)\n-> [model_2 modify]~\n-> (physical_model_1: artifact spatial) + (candidate_schemes_1: artifact visual)*\n-> [human select]\n-> (physical_model_1: artifact spatial) + (scheme_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scheme_1: artifact visual)\n-> [human select]\n-> (scheme_1: artifact visual) + (masked_region_1: selection spatial)\n-> [human specify]\n-> (scheme_1: artifact visual) + (masked_region_1: selection spatial) + (local_edit_1: instruction language)\n-> [model_2 modify]~\n-> (regenerated_scheme_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scheme_1: artifact visual)\n-> [human select]\n-> (scheme_1: artifact visual) + (anchors_1: selection spatial)*\n-> [human specify]\n-> (scheme_1: artifact visual) + (anchors_1: selection spatial)* + (displacements_1: instruction spatial)*\n-> [model_3 modify]~\n-> (adjusted_scheme_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(physical_model_1: artifact spatial) + (scheme_1: artifact visual)\n-> [human modify]\n-> (physical_model_2: artifact spatial) + (scheme_1: artifact visual)\n-> [tool_1 translate]\n-> (physical_model_2: artifact spatial) + (captured_image_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

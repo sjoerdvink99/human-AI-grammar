@@ -1,0 +1,42 @@
+{
+  "name": "System X",
+  "goal": "The end-to-end interaction for a single artwork, including initial AI analysis, description-style selection, audio recording and transcription, and context-aware regeneration.",
+  "description": "the system is an accessible mobile application that uses model to generate descriptive and creative interpretations of children's artwork alongside questions for family discussion. Family members can record the child's explanation and use its transcript to regenerate the descriptions and questions with the child's own context. Actors: model = multimodal language model; tool = speech recognition framework.",
+  "processes": [
+    {
+      "name": "Generate artwork descriptions",
+      "description": "After a family member photographs a child's artwork, a prompt-engineered model model analyzes the image and generates a detailed descriptive account, a more imaginative creative account, an artwork title, and three questions to encourage discussion. The descriptive account is displayed by default and can be read aloud using the phone's screen reader.",
+      "rawExpression": "(artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language)\n-> [model generate]~\n-> (artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (title_1: artifact language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)*"
+    },
+    {
+      "name": "Switch description style",
+      "description": "After the initial analysis, the family member can toggle between the already-generated descriptive and creative accounts of the artwork. They can switch styles again without making another AI request.",
+      "rawExpression": "(descriptive_description_1: artifact language) + (creative_description_1: artifact language)\n-> [human_1 select]\n-> (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (description_style_1: selection categorical)"
+    },
+    {
+      "name": "Record artwork explanation",
+      "description": "While exploring the artwork, the family member starts an audio recording so the child can explain their artwork, potentially as part of a conversation with the family member. the system captures the recording and uses tool to transcribe it into text that can subsequently provide additional context to the AI.",
+      "rawExpression": "(artwork_photo_1: artifact visual)\n-> [human_1 specify]\n-> (artwork_photo_1: artifact visual) + (recording_request_1: instruction categorical)\n-> [human_2 generate]\n-> (artwork_photo_1: artifact visual) + (audio_recording_1: artifact audio)\n-> [tool translate]\n-> (artwork_photo_1: artifact visual) + (audio_recording_1: artifact audio) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "Update descriptions with child context",
+      "description": "After recording the child's explanation, the family member chooses to use the recording to improve the artwork description. the system sends its transcript, the previously stored image, and existing descriptions to model, which updates both description styles and the three discussion questions to incorporate the child's perspective.",
+      "rawExpression": "(artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)* + (transcript_1: artifact language)\n-> [human_1 select]\n-> (artwork_photo_1: artifact visual) + (artwork_prompt_1: instruction language) + (descriptive_description_1: artifact language) + (creative_description_1: artifact language) + (questions_1: artifact language)* + (transcript_1: artifact language) + (use_recording_1: selection categorical)\n-> [model modify]~\n-> (artwork_photo_1: artifact visual) + (transcript_1: artifact language) + (descriptive_description_2: artifact language) + (creative_description_2: artifact language) + (questions_2: artifact language)*"
+    }
+  ],
+  "representations": {
+    "artwork_photo": "a photo of the child's artwork",
+    "artwork_prompt": "the instructions telling the model how to analyze artwork",
+    "title": "a generated title for the artwork",
+    "descriptive_description": "a detailed, literal description of the artwork",
+    "creative_description": "a more imaginative interpretation of the artwork",
+    "questions": "questions to spark family discussion about the artwork",
+    "description_style": "which of the two description styles is shown",
+    "recording_request": "the family member's tap to start recording",
+    "audio_recording": "the child's spoken explanation of their artwork",
+    "transcript": "the text transcription of the recording",
+    "use_recording": "the family member's choice to use the recording as context"
+  },
+  "references": [],
+  "images": []
+}

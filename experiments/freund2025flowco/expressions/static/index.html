@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System X — graph analysis builder</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <span class="sub">compose an analysis graph · the model implements it · inspect, question, check, test</span>
+  <span id="versions"></span>
+  <span id="busy" hidden><span class="spinner"></span><span id="busy-text">working…</span></span>
+  <button id="reset" class="ghost">Reset</button>
+</header>
+<div id="error" hidden></div>
+<main>
+  <section id="left" class="panel">
+    <h2>Dataset</h2>
+    <div class="row">
+      <select id="sample-select"></select>
+      <button id="load-sample">Load sample</button>
+    </div>
+    <label class="upload">or upload CSV <input type="file" id="upload" accept=".csv,text/csv"></label>
+    <div id="dataset-info" class="muted"></div>
+    <div id="dataset-table" class="table-wrap"></div>
+  </section>
+
+  <section id="center" class="panel">
+    <div class="toolbar">
+      <button id="add-node">+ Node</button>
+      <button id="generate" class="primary" title="P2: model writes requirements, output types and code, then runs">Generate pipeline</button>
+      <button id="sync" class="primary" title="P6: update code to your direct edits, then run" disabled>Update code &amp; run</button>
+      <button id="rerun" title="Execute the pipeline again">Run</button>
+      <span class="hint">Drag nodes · drag from the ● port onto a node to connect · double-click canvas to add · select + Delete to remove</span>
+    </div>
+    <svg id="canvas"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7a8599"/></marker></defs><g id="edges"></g><path id="drag-edge" hidden/><g id="nodes"></g></svg>
+  </section>
+
+  <section id="right" class="panel">
+    <h2>Node inspector</h2>
+    <div id="inspector" class="muted">Select a node.</div>
+  </section>
+</main>
+
+<section id="bottom" class="panel">
+  <nav id="tabs">
+    <button data-tab="ask" class="active">Ask about results</button>
+    <button data-tab="edit">Edit by language</button>
+    <button data-tab="checks">Checks</button>
+    <button data-tab="tests">Tests</button>
+    <button data-tab="visual">Visual check</button>
+    <button data-tab="repairs">Repairs</button>
+    <button data-tab="log">Log &amp; versions</button>
+  </nav>
+  <div id="tab-ask" class="tab">
+    <form id="ask-form" class="inline"><input id="question" placeholder="e.g. Why did the cleaning step drop so many rows?"><button class="primary">Ask</button></form>
+    <div id="qa"></div>
+  </div>
+  <div id="tab-edit" class="tab" hidden>
+    <form id="edit-form" class="inline"><input id="edit-request" placeholder="e.g. Add a step that computes price per square foot and plot it by city"><button class="primary">Apply edit</button></form>
+    <div id="edits"></div>
+  </div>
+  <div id="tab-checks" class="tab" hidden>
+    <p class="muted">One check per line: properties the results must satisfy.</p>
+    <form id="checks-form"><textarea id="checks-input" rows="3" placeholder="No negative prices remain after cleaning&#10;Every city appears in the summary"></textarea><button class="primary">Expand, translate &amp; run checks</button></form>
+    <div id="checks"></div>
+  </div>
+  <div id="tab-tests" class="tab" hidden>
+    <p class="muted">One test case per line, about how a node's code should behave.</p>
+    <form id="tests-form"><textarea id="tests-input" rows="3" placeholder="The cleaning node removes rows with missing sqft&#10;The summary node works on an empty table"></textarea><button class="primary">Expand, generate &amp; run tests</button></form>
+    <div id="tests"></div>
+  </div>
+  <div id="tab-visual" class="tab" hidden>
+    <form id="visual-form" class="inline"><input id="visual-check" placeholder="e.g. Every chart has labelled axes and a title"><button class="primary">Check plots</button></form>
+    <div id="visual"></div>
+  </div>
+  <div id="tab-repairs" class="tab" hidden><div id="repairs"></div></div>
+  <div id="tab-log" class="tab" hidden><div id="log"></div></div>
+</section>
+<script src="/app.js"></script>
+</body>
+</html>

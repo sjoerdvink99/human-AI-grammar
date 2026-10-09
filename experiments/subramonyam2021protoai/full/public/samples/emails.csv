@@ -1,0 +1,21 @@
+sender,subject,body,true_label
+promo@luckywinner.biz,You WON a $1000 gift card!!!,Click here within 24 hours to claim your prize. Provide your bank details to verify.,spam
+maria.lopez@company.com,Q3 budget review,"Hi team, attaching the Q3 budget numbers. Can we meet Thursday to go over them?",not_spam
+security@paypa1-support.com,Account suspended,Your account has been limited. Log in at the link below to restore access immediately.,spam
+noreply@github.com,[repo] New pull request #412,A new pull request was opened by devkim: Fix race condition in scheduler.,not_spam
+deals@shopmart.com,Flash sale: 70% off everything,"Our biggest sale of the year starts now. Free shipping on orders over $50. Unsubscribe anytime.",not_spam
+john.doe1987@gmail.com,hey,check this out http://bit.ly/3xYz,spam
+hr@company.com,Action required: update your benefits,Open enrollment closes Friday. Please log in to the HR portal to confirm your benefits selection.,not_spam
+prince.adebayo@mail.ng,Confidential business proposal,"I am a prince seeking a trusted partner to transfer $25,000,000. You will receive 30%.",spam
+dad@family.net,Photos from the weekend,Here are the pictures from grandma's birthday. Call me later!,not_spam
+it-helpdesk@company-it.co,Password expires today,Your mailbox password expires today. Keep the same password by verifying here.,spam
+newsletter@nytimes.com,The Morning: what you need to know,"Good morning. Here is the news for today, plus a crossword.",not_spam
+win@cryptoboost.io,Double your Bitcoin in 1 hour,Send any amount of BTC and receive double back. Limited offer from Elon.,spam
+anna@company.com,Re: lunch?,Sure! 12:30 at the usual place?,not_spam
+billing@netflix.com,Your payment was declined,We couldn't process your payment. Please update your payment method in your account settings.,not_spam
+offers@pharma-cheap.ru,Cheap meds no prescription,Buy V1agra and other meds at 90% discount. Discreet shipping worldwide.,spam
+recruiter@techtalent.io,Exciting opportunity for you,"Hi, I came across your profile and think you'd be a great fit for a senior role at a fast-growing startup.",not_spam
+unknown@invoice-center.com,Invoice #88231 attached,Please see the attached invoice and remit payment today to avoid late fees.,spam
+support@zoom.us,Your meeting recording is ready,The cloud recording for Weekly Sync is now available to view.,not_spam
+lottery@intl-lotto.org,Final notice,Your email was selected in our international draw. Reply with your full name and address.,spam
+ceo@company.com,Quick favor,Are you at your desk? I need you to buy some gift cards for a client. Keep this between us.,spam

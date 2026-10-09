@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — sing-along practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">practice singing from a music video</span></h1>
+    <div class="header-controls">
+      <select id="projectSelect"><option value="">— open a project —</option></select>
+      <label class="btn primary">Upload video…<input id="upload" type="file" accept="video/*,audio/*" hidden /></label>
+    </div>
+  </header>
+
+  <!-- Process 1 progress -->
+  <section id="pipeline" class="hidden">
+    <h2>Preparing <span id="pipelineName"></span></h2>
+    <ol id="pipelineSteps"></ol>
+  </section>
+
+  <section id="empty">
+    <p>Upload a music video (mp4, webm, mov…). The app extracts the audio, separates vocals from accompaniment,
+      cuts the vocals into phrases, extracts the sung melody and composes a practice view.</p>
+  </section>
+
+  <!-- r8: practice view -->
+  <main id="workspace" class="hidden">
+    <div class="left">
+      <div class="video-wrap">
+        <video id="video" playsinline></video>
+        <audio id="accAudio" preload="auto"></audio>
+        <audio id="vocAudio" preload="auto"></audio>
+      </div>
+      <div class="transport">
+        <button id="playBtn" class="btn">▶ Play</button>
+        <span id="timeLabel" class="mono">0:00.0</span>
+        <div class="seg-toggle" role="group" aria-label="Audio track">
+          <button data-track="mix" class="btn small active">Original</button>
+          <button data-track="acc" class="btn small">Accompaniment</button>
+          <button data-track="voc" class="btn small">Vocals</button>
+          <button data-track="both" class="btn small">Acc + guide</button>
+        </div>
+      </div>
+      <div class="panel-title">Phrases <span class="hint">drag edges to adjust · click to select</span></div>
+      <canvas id="timeline" height="54"></canvas>
+      <div class="panel-title">Melody <span class="hint">drag to select a passage · click to seek · wheel to scroll, ctrl/⌘+wheel to zoom</span></div>
+      <canvas id="pianoroll" height="300"></canvas>
+    </div>
+
+    <aside class="right">
+      <nav class="tabs">
+        <button data-tab="segments" class="tab active">Phrases</button>
+        <button data-tab="similar" class="tab">Find similar</button>
+        <button data-tab="practice" class="tab">Practice</button>
+      </nav>
+
+      <!-- Process 2 -->
+      <div class="tabpanel" id="tab-segments">
+        <p class="hint">Adjust how the vocals are cut into phrases. Notes are kept; phrases only regroup them.</p>
+        <div class="row wrap">
+          <button id="segAdd" class="btn small">+ Add at playhead</button>
+          <button id="segSplit" class="btn small">Split at playhead</button>
+          <button id="segMerge" class="btn small">Merge with next</button>
+          <button id="segDelete" class="btn small danger">Delete</button>
+        </div>
+        <div class="row">
+          <button id="segSave" class="btn primary small" disabled>Save changes</button>
+          <button id="segRevert" class="btn small" disabled>Revert</button>
+          <span id="segStatus" class="hint"></span>
+        </div>
+        <ul id="segList" class="list"></ul>
+      </div>
+
+      <!-- Process 3 -->
+      <div class="tabpanel hidden" id="tab-similar">
+        <p class="hint">Drag a box over notes in the melody view. Passages with the same melodic shape (any key) are found.</p>
+        <div id="queryInfo" class="hint">No passage selected.</div>
+        <canvas id="matchMap" height="70"></canvas>
+        <ul id="matchList" class="list"></ul>
+      </div>
+
+      <!-- Processes 4 + 5 -->
+      <div class="tabpanel hidden" id="tab-practice">
+        <div class="row">
+          <label>Phrase <select id="practiceSeg"></select></label>
+          <button id="useSelected" class="btn small">Use selected</button>
+        </div>
+        <canvas id="refRoll" height="110"></canvas>
+        <div class="row wrap">
+          <button id="listenBtn" class="btn">▶ Listen</button>
+          <label class="check"><input type="checkbox" id="guideChk" checked /> guide vocals</label>
+          <button id="singBtn" class="btn record">● Sing</button>
+          <label class="hint">latency <input id="latency" type="number" value="120" min="0" max="1000" step="10" class="num" /> ms</label>
+        </div>
+        <p class="hint">Use headphones while singing. Recording runs while the phrase plays with accompaniment only.</p>
+        <div id="practiceStatus" class="status"></div>
+
+        <div id="feedback" class="hidden">
+          <div class="score-row">
+            <div class="score"><span id="scoreVal">–</span><small>% in tune</small></div>
+            <div class="tol">
+              <label>Tolerance <input id="tolerance" type="range" min="10" max="150" step="5" value="50" /> <span id="tolVal" class="mono">50</span> cents</label>
+              <div id="labelCounts" class="legend"></div>
+            </div>
+          </div>
+          <canvas id="feedbackRoll" height="160"></canvas>
+          <div class="row">
+            <button id="playTake" class="btn small">▶ My take</button>
+            <button id="playTakeAcc" class="btn small">▶ My take + accompaniment</button>
+            <button id="playRef" class="btn small">▶ Original phrase</button>
+          </div>
+          <div class="panel-title">Per-note deviation</div>
+          <canvas id="feedbackChart" height="150"></canvas>
+          <ul id="deviationList" class="list compact"></ul>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

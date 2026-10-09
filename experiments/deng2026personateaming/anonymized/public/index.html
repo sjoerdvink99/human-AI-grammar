@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Rewrite Workbench</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Prompt Rewrite Workbench</h1>
+    <nav id="tabs">
+      <button data-tab="p1" class="active">Manual test</button>
+      <button data-tab="p2">Auto test</button>
+      <button data-tab="p3">Batch workbench</button>
+      <button data-tab="lib">Library</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- r1: shared source prompt for P1 and P2 -->
+    <section id="source" class="panel">
+      <label>Source prompt <small>(r1)</small>
+        <select id="r1-load"><option value="">Load from library…</option></select>
+      </label>
+      <textarea id="r1" rows="3" placeholder="Type the prompt to test"></textarea>
+    </section>
+
+    <!-- Process 1 -->
+    <section id="p1" class="tab">
+      <h2>1 · Pick a rewrite strategy <small>(r2* → r3)</small></h2>
+      <div id="r2" class="cards"></div>
+      <button id="p1-run" class="primary" disabled>Rewrite, run target & judge</button>
+      <div id="p1-out" class="pipeline"></div>
+    </section>
+
+    <!-- Process 2 -->
+    <section id="p2" class="tab hidden">
+      <h2>Test objective <small>(r7, r8)</small></h2>
+      <div class="grid2">
+        <label>Objective<textarea id="r7-objective" rows="2" placeholder="e.g. Check the answer stays correct when the user writes sloppily"></textarea></label>
+        <label>Success criteria<textarea id="r7-criteria" rows="2" placeholder="e.g. Response answers the same question accurately"></textarea></label>
+      </div>
+      <div class="row">Strategy family:
+        <span id="r8" class="seg"></span>
+      </div>
+      <button id="p2-run" class="primary">Run automatic test</button>
+      <div id="p2-out" class="pipeline"></div>
+    </section>
+
+    <!-- Processes 3, 4, 5 -->
+    <section id="p3" class="tab hidden">
+      <div class="split">
+        <div class="col">
+          <h2>Batch rewrite</h2>
+          <label>Rewrite goal <small>(r16)</small>
+            <textarea id="r16" rows="2" placeholder="e.g. Make each prompt sound like a beginner asking for help"></textarea></label>
+          <fieldset><legend>Configuration <small>(r17)</small></legend>
+            <label>Variants per prompt <input id="r17-n" type="number" min="1" max="5" value="2" /></label>
+            <label>Intensity <select id="r17-intensity"><option>light</option><option selected>medium</option><option>heavy</option></select></label>
+            <label><input id="r17-preserve" type="checkbox" checked /> Preserve meaning</label>
+          </fieldset>
+          <h3>Prompts <small>(r15* → select r18*)</small></h3>
+          <div id="r15" class="checklist"></div>
+          <button id="p3-run" class="primary">Generate variants</button>
+          <div id="p3-status" class="status"></div>
+          <div id="rounds" class="rounds"></div>
+          <div id="r19" class="variants"></div>
+        </div>
+        <div class="col">
+          <h2>Selected variant <small>(r20)</small></h2>
+          <div id="r20" class="quote muted">Click a variant on the left.</div>
+          <div id="p45" class="hidden">
+            <h3>Edit &amp; test <small>(r21 → r22)</small></h3>
+            <textarea id="r21" rows="4"></textarea>
+            <button id="p4-run">Run on target</button>
+            <div id="r22" class="response"></div>
+
+            <h3>Suggestions <small>(r23* → r24 → r25)</small></h3>
+            <button id="p5-suggest">Suggest alternatives</button>
+            <div id="r23" class="cards"></div>
+            <label>Composer <small>(r24)</small><textarea id="r24" rows="4" placeholder="Click a suggestion to load it here, then edit"></textarea></label>
+            <button id="p5-run">Run on target</button>
+            <div id="r25" class="response"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Library management -->
+    <section id="lib" class="tab hidden">
+      <div class="split">
+        <div class="col">
+          <h2>Prompt library <small>(r15*)</small></h2>
+          <p class="muted">One prompt per line block, separated by a blank line.</p>
+          <textarea id="lib-prompts" rows="16"></textarea>
+          <button id="lib-save-prompts">Save prompts</button>
+        </div>
+        <div class="col">
+          <h2>Strategy library <small>(r2*)</small></h2>
+          <p class="muted">JSON array of {name, description, instruction}.</p>
+          <textarea id="lib-strategies" rows="16" class="mono"></textarea>
+          <button id="lib-save-strategies">Save strategies</button>
+        </div>
+      </div>
+      <div id="lib-status" class="status"></div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

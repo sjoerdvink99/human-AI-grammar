@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — literature explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>System X <span class="sub">literature explorer</span></h1>
+  <div class="controls">
+    <label>Projection
+      <select id="projection">
+        <option value="specter">SPECTER-role (document)</option>
+        <option value="glove">GloVe-role (word)</option>
+      </select>
+    </label>
+    <label>Colour by
+      <select id="colorBy"><option value="venue">venue</option><option value="year">year</option></select>
+    </label>
+    <span id="status"></span>
+  </div>
+</header>
+
+<main>
+  <!-- left: filters_1 (instruction record) + meta_view_1 -->
+  <aside id="left">
+    <section>
+      <h2>Filters</h2>
+      <form id="filters">
+        <input name="text" placeholder="Title or abstract contains…" />
+        <input name="author" placeholder="Author contains…" />
+        <input name="keyword" placeholder="Keyword contains…" />
+        <div class="row">
+          <input name="yearMin" type="number" placeholder="from year" />
+          <input name="yearMax" type="number" placeholder="to year" />
+        </div>
+        <fieldset id="venueBoxes"><legend>Venues</legend></fieldset>
+        <button type="reset">Reset filters</button>
+      </form>
+    </section>
+    <section>
+      <h2>Overview <span id="metaCount" class="muted"></span></h2>
+      <div id="meta"></div>
+    </section>
+  </aside>
+
+  <!-- centre: canvas_1 -->
+  <section id="centre">
+    <div class="canvas-bar">
+      <span class="muted">Drag to lasso-select · click a point for details · shift-click to add as seed</span>
+      <button id="clearLasso">Clear selection</button>
+      <button id="clearSim">Clear similarity overlay</button>
+    </div>
+    <div id="canvasWrap">
+      <canvas id="canvas"></canvas>
+      <div id="tooltip" hidden></div>
+    </div>
+    <div id="legend"></div>
+    <div id="detail" class="detail muted">Click a paper to see its abstract.</div>
+  </section>
+
+  <!-- right: tabs -->
+  <section id="right">
+    <nav class="tabs">
+      <button data-tab="collection" class="active">Collection</button>
+      <button data-tab="similarity">Similar papers</button>
+      <button data-tab="abstract">Search by abstract</button>
+    </nav>
+
+    <div class="tab" id="tab-collection">
+      <div class="muted" id="collectionInfo"></div>
+      <div class="tablewrap"><table id="collectionTable"></table></div>
+    </div>
+
+    <div class="tab" id="tab-similarity" hidden>
+      <h3>Seed papers</h3>
+      <ul id="seedList" class="muted"></ul>
+      <form id="similaritySettings" class="settings">
+        <label>Embedding
+          <select name="embedding"><option value="specter">SPECTER-role</option><option value="glove">GloVe-role</option></select>
+        </label>
+        <label>Results <input name="k" type="number" min="1" max="100" value="20" /></label>
+        <button type="submit">Find similar</button>
+        <button type="button" id="clearSeeds">Clear seeds</button>
+      </form>
+      <div id="similarityInfo" class="muted"></div>
+      <div class="tablewrap"><table id="similarityTable"></table></div>
+      <div class="saved">
+        <h3>Saved papers <span id="savedCount" class="muted"></span></h3>
+        <ul id="savedList"></ul>
+        <button id="exportSaved">Download saved as JSON</button>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-abstract" hidden>
+      <form id="workingAbstract" class="settings col">
+        <input name="title" placeholder="Working title (optional)" />
+        <textarea name="abstract" rows="8" placeholder="Paste or write the abstract you are working on…"></textarea>
+        <div class="row">
+          <label>Results <input name="k" type="number" min="1" max="100" value="20" /></label>
+          <button type="submit">Find related papers</button>
+        </div>
+      </form>
+      <div id="abstractInfo" class="muted"></div>
+      <div class="tablewrap"><table id="abstractTable"></table></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (joint_torques_1: artifact numeric)\n-> [human specify]\n-> (robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (hand_motion_1: instruction spatial) + (control_mode_1: instruction categorical)\n-> [tool_1 translate]\n-> (dummy_probe_pose_1: artifact spatial)\n-> [tool_1 translate]\n-> (robot_command_1: instruction record)\n-> [tool_3 execute]\n-> (robot_pose_1: artifact spatial) + (ultrasound_image_1: artifact visual) + (joint_torques_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(joint_torques_1: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_3 translate]\n-> (force_1: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_2 modify]\n-> (force_2: artifact numeric) + (target_force_1: instruction numeric)\n-> [tool_2 translate]\n-> (force_2: artifact numeric) + (force_deviation_1: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(robot_pose_1: artifact spatial) + (screen_markers_1: artifact visual) + (head_pose_1: artifact spatial) + (placement_1: instruction categorical)\n-> [tool_1 translate]\n-> (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric) + (visual_anchor_1: artifact spatial)\n-> [tool_1 translate]\n-> (bar_1: artifact visual) + (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric) + (visual_anchor_1: artifact spatial)\n-> [tool_1 translate]\n-> (arrow_1: artifact visual) + (visual_anchor_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(force_2: artifact numeric) + (force_deviation_1: artifact numeric)\n-> [tool_2 translate]\n-> (vibration_pattern_1: instruction record)\n-> [tool_2 translate]\n-> (drive_signal_1: instruction audio)\n-> [tool_4 execute]\n-> (wrist_vibration_1: artifact haptic)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(force_1: artifact numeric) + (max_force_1: instruction numeric) + (robot_pose_1: artifact spatial)\n-> [tool_3 evaluate]\n-> (force_limit_check_1: evaluation categorical) + (robot_pose_1: artifact spatial)\n-> [tool_3 execute]\n-> (robot_pose_2: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

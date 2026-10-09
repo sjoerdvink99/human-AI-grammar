@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_brief_1: instruction language) + (site_photo_1: artifact visual)\n-> [model extract]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenges_1: label categorical)*\n-> [human evaluate]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenges_1: label categorical)* + (challenge_ratings_1: evaluation numeric)*\n-> [human select]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenge_ratings_1: evaluation numeric)* + (edit_region_1: selection spatial)\n-> [human specify]\n-> (project_brief_1: instruction language) + (site_photo_1: artifact visual) + (challenge_ratings_1: evaluation numeric)* + (edit_region_1: selection spatial) + (edit_prompt_1: instruction language)\n-> [model modify]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual)\n-> [model evaluate]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)*\n-> [model generate]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*\n-> [human specify]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (revision_1: instruction language)\n-> [model modify]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual)\n-> [model evaluate]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual) + (feedback_indicators_2: evaluation categorical)*\n-> [model generate]~\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_2: artifact visual) + (feedback_indicators_2: evaluation categorical)* + (improvement_suggestions_2: artifact language)*\n-> [human select]\n-> (project_brief_1: instruction language) + (challenge_ratings_1: evaluation numeric)* + (proposal_1: artifact visual) + (feedback_indicators_1: evaluation categorical)* + (improvement_suggestions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(proposal_1: artifact visual)\n-> [human specify]\n-> (proposal_1: artifact visual) + (submission_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(submission_1: artifact record) + (community_ideas_1: artifact visual)*\n-> [model assign]\n-> (submission_1: artifact record) + (community_ideas_1: artifact visual)* + (need_categories_1: label categorical)*\n-> [human select]\n-> (selected_idea_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human evaluate]\n-> (selected_idea_1: artifact visual) + (reaction_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human evaluate]\n-> (selected_idea_1: artifact visual) + (comment_1: evaluation language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_idea_1: artifact visual)\n-> [human modify]\n-> (selected_idea_2: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

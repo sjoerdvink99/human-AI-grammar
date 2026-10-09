@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact language)\n-> [model_1 extract]~\n-> (r1_1: artifact language) + (r2_1: artifact record)\n-> [human select]\n-> (r1_1: artifact language) + (r2_1: artifact record) + (r3_1: selection categorical)\n-> [model_1 generate]~\n-> (r1_1: artifact language) + (r3_1: selection categorical) + (r4_1: artifact record)\n-> [human modify]\n-> (r1_1: artifact language) + (r3_1: selection categorical) + (r4_2: artifact record)\n-> [tool compose]\n-> (r4_2: artifact record) + (r5_1: instruction language)\n-> [model_1 generate]~\n-> (r4_2: artifact record) + (r6_1: artifact language)\n-> [model_2 match]\n-> (r4_2: artifact record) + (r6_1: artifact language) + (r7_1: selection language)*\n-> [tool translate]\n-> (r4_2: artifact record) + (r6_1: artifact language) + (r8_1: artifact visual)\n-> [human modify]\n-> (r4_2: artifact record) + (r6_2: artifact language)\n-> [model_2 match]\n-> (r4_2: artifact record) + (r6_2: artifact language) + (r7_2: selection language)*\n-> [tool translate]\n-> (r4_2: artifact record) + (r6_2: artifact language) + (r8_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_2: artifact record) + (r6_2: artifact language)\n-> [model_1 generate]~\n-> (r6_2: artifact language) + (r9_1: artifact record)\n-> [tool compose]\n-> (r6_2: artifact language) + (r9_1: artifact record) + (r10_1: instruction language)*\n-> [model_3 generate]~\n-> (r6_2: artifact language) + (r9_1: artifact record) + (r11_1: artifact visual)* + (r12_1: artifact visual)*\n-> [human modify]\n-> (r6_2: artifact language) + (r9_2: artifact record)\n-> [tool compose]\n-> (r6_2: artifact language) + (r9_2: artifact record) + (r10_2: instruction language)*\n-> [model_3 generate]~\n-> (r6_2: artifact language) + (r9_2: artifact record) + (r11_2: artifact visual)* + (r12_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_2: artifact language) + (r9_2: artifact record) + (r11_2: artifact visual)* + (r12_2: artifact visual)*\n-> [model_1 generate]~\n-> (r6_2: artifact language) + (r9_2: artifact record) + (r13_1: artifact record)*\n-> [tool compose]\n-> (r6_2: artifact language) + (r13_1: artifact record)* + (r14_1: instruction language)*\n-> [model_3 generate]~\n-> (r6_2: artifact language) + (r13_1: artifact record)* + (r15_1: artifact visual)*\n-> [tool compose]\n-> (r16_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,95 @@
+{
+  "name": "System X",
+  "goal": "End-to-end prompt construction, image generation, image organization, and iterative prompt refinement, including preparation of the prompt retrieval corpus.",
+  "description": "tool_1 supports interactive text-to-image generation through steerable subject ideation, retrieval-based style extension, semantic image organization, and image-derived prompt refinement. Actors: model_1 = language model; model_2 = sentence embedding model; model_3 = text-to-image diffusion model; model_4 = multimodal embedding model; model_5 = image captioning model; tool_1 = application logic; tool_2 = cosine similarity retrieval algorithm; tool_3 = dimensionality reduction algorithm; tool_4 = clustering algorithm.",
+  "processes": [
+    {
+      "name": "Subject ideation",
+      "description": "The user enters a short subject description and requests an extension. tool_1 constructs a zero-shot prompt for model_1, which produces three detailed subject suggestions, automatically placing the first in the prompt editor.",
+      "rawExpression": "(atomic_subject_1: instruction language)\n-> [tool_1 compose]\n-> (subject_query_1: instruction language)\n-> [model_1 expand]~\n-> (subject_query_1: instruction language) + (subject_suggestions_1: artifact language)*\n-> [tool_1 compose]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record)\n-> [tool_1 select]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)"
+    },
+    {
+      "name": "Steer subject suggestions",
+      "description": "After receiving subject suggestions, the user can request changes through natural language. model_1 receives the previous conversation and the new instruction to produce revised suggestions, repeating until the user stops steering the subject.",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)\n-> [human specify]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language) + (steering_instruction_1: instruction language)\n-> [tool_1 compose]\n-> (steered_subject_query_1: instruction record)\n-> [model_1 modify]~\n-> (steered_subject_query_1: instruction record) + (subject_suggestions_2: artifact language)*\n-> [tool_1 compose]\n-> (subject_suggestions_2: artifact language)* + (subject_history_2: artifact record)\n-> [tool_1 select]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)"
+    },
+    {
+      "name": "Select subject suggestion",
+      "description": "Once subject suggestions are available, the user can choose an alternative to the automatically inserted suggestion. The chosen subject replaces the current subject in the prompt editor.",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language)\n-> [human select]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_2: instruction language)"
+    },
+    {
+      "name": "Prepare style retrieval corpus",
+      "description": "Before interactive style extension, tool_1 samples and filters DiffusionDB prompts according to their NSFW scores and number of modifiers. model_2 embeds the resulting corpus of 238,584 prompts for similarity-based retrieval.",
+      "rawExpression": "(diffusiondb_1: artifact tabular)\n-> [tool_1 select]\n-> (community_prompts_1: artifact language)*\n-> [model_2 translate]\n-> (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Style extension",
+      "description": "After choosing a subject, the user enters a short style description. model_2 embeds the description, tool_1 retrieves ten similar community prompts, and model_1 uses these examples to extend the subject suggestions with style modifiers.",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (style_embedding_1: artifact numeric) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (retrieved_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (style_queries_1: instruction language)*\n-> [model_1 expand]~\n-> (styled_prompts_1: instruction language)*\n-> [tool_1 select]\n-> (styled_prompts_1: instruction language)* + (image_prompt_1: instruction language)"
+    },
+    {
+      "name": "Select styled prompt",
+      "description": "After style extension, the user can choose another suggested prompt from the suggestion menu. The selected prompt replaces the current prompt in the editor.",
+      "rawExpression": "(styled_prompts_1: instruction language)* + (image_prompt_1: instruction language)\n-> [human select]\n-> (styled_prompts_1: instruction language)* + (image_prompt_2: instruction language)"
+    },
+    {
+      "name": "Manual prompt editing",
+      "description": "After receiving a suggested prompt, the user can manually change its subject or style modifiers before generating images.",
+      "rawExpression": "(image_prompt_1: instruction language)\n-> [human modify]\n-> (image_prompt_3: instruction language)"
+    },
+    {
+      "name": "Generate and iteratively refine images",
+      "description": "The user configures image generation and model_3 produces a batch of images. The user inspects an image, selects a modifier obtained through model_5 captioning and model_4 keyword matching, and model_1 integrates it into the prompt using eight curated examples; the cycle repeats until the user is satisfied with the generated images.",
+      "rawExpression": "(image_prompt_1: instruction language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human specify]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_3 generate]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (images_1: artifact visual)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (images_1: artifact visual)* + (selected_image_1: artifact visual) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_5 generate]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (selected_image_1: artifact visual) + (image_caption_1: artifact language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_4 match]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (image_caption_1: artifact language) + (matched_keywords_1: artifact language)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (image_modifiers_1: artifact language)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (selected_modifier_1: instruction language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (integration_query_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_1 modify]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*"
+    },
+    {
+      "name": "Position images by similarity",
+      "description": "After generating images, the user can request similarity-based positioning. model_4 embeds the images, tool_3 projects the embeddings into two dimensions, and tool_1 scales the resulting coordinates and positions the images on a zoomable canvas.",
+      "rawExpression": "(images_1: artifact visual)*\n-> [model_4 translate]\n-> (images_1: artifact visual)* + (image_embeddings_1: artifact numeric)*\n-> [tool_3 translate]\n-> (images_1: artifact visual)* + (projected_coordinates_1: artifact spatial)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)"
+    },
+    {
+      "name": "Cluster positioned images",
+      "description": "When the user requests clustering, tool_4 groups images according to their canvas positions. tool_1 displays cluster memberships through colored image borders and corresponding colors on the minimap.",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [tool_4 assign]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (cluster_memberships_1: label categorical)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (cluster_memberships_1: label categorical)* + (image_canvas_2: artifact visual) + (minimap_1: artifact visual)"
+    },
+    {
+      "name": "Manually rearrange images",
+      "description": "Once images are positioned on the canvas, the user can drag individual images or groups to reorganize the collection. tool_1 updates their displayed positions.",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [human modify]\n-> (images_1: artifact visual)* + (image_layout_2: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_2: artifact spatial) + (image_canvas_3: artifact visual)"
+    },
+    {
+      "name": "Adjust image spacing",
+      "description": "After images are positioned, the user can change the scale slider to spread them apart or bring them closer together. tool_1 multiplies the image coordinates by the selected scale and updates the canvas.",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [human specify]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (scale_1: instruction numeric)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (image_layout_3: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_3: artifact spatial) + (image_canvas_4: artifact visual)"
+    },
+    {
+      "name": "Extract cluster modifiers",
+      "description": "After images have been clustered, model_5 generates image captions and model_4 Interrogator identifies associated keywords. tool_1 derives modifiers associated with each cluster and modifiers unique to each cluster, making them available alongside individual image modifiers.",
+      "rawExpression": "(images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (modifier_corpus_1: artifact language)*\n-> [model_5 generate]~\n-> (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (image_captions_1: artifact language)* + (modifier_corpus_1: artifact language)*\n-> [model_4 match]\n-> (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (image_captions_1: artifact language)* + (image_keywords_1: artifact language)*\n-> [tool_1 compose]\n-> (cluster_memberships_1: label categorical)* + (image_modifier_sets_1: artifact record)*\n-> [tool_1 extract]\n-> (cluster_memberships_1: label categorical)* + (image_modifier_sets_1: artifact record)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)*"
+    },
+    {
+      "name": "Refine prompt from cluster modifiers",
+      "description": "After cluster modifiers are available, the user can inspect the modifiers associated with an image's cluster and choose a relevant keyword. tool_1 constructs a few-shot prompt for model_1, which integrates the keyword into the current image prompt while avoiding redundant content.",
+      "rawExpression": "(image_prompt_1: instruction language) + (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (inspected_image_1: selection categorical) + (cluster_memberships_1: label categorical)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)* + (integration_examples_1: artifact language)*\n-> [tool_1 extract]\n-> (image_prompt_1: instruction language) + (cluster_modifiers_1: artifact language)* + (unique_cluster_modifiers_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (selected_cluster_modifier_1: instruction language) + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (cluster_integration_query_1: instruction language)\n-> [model_1 modify]~\n-> (image_prompt_4: instruction language)"
+    },
+    {
+      "name": "Manual negative prompt refinement",
+      "description": "After inspecting generated images, the user can manually change the negative prompt to discourage unwanted characteristics in subsequent generations.",
+      "rawExpression": "(images_1: artifact visual)* + (image_prompt_1: instruction language) + (negative_prompt_1: instruction language)\n-> [human modify]\n-> (images_1: artifact visual)* + (image_prompt_1: instruction language) + (negative_prompt_2: instruction language)"
+    },
+    {
+      "name": "Filter images by prompt history",
+      "description": "After generating images using different prompts, the user can toggle previous prompts in the prompt history menu. tool_1 updates the canvas to display the corresponding images.",
+      "rawExpression": "(images_1: artifact visual)* + (image_canvas_1: artifact visual) + (prompt_history_1: artifact language)*\n-> [human select]\n-> (images_1: artifact visual)* + (image_canvas_1: artifact visual) + (prompt_history_1: artifact language)* + (visible_prompts_1: selection categorical)*\n-> [tool_1 select]\n-> (visible_images_1: artifact visual)* + (visible_prompts_1: selection categorical)*\n-> [tool_1 compose]\n-> (visible_images_1: artifact visual)* + (image_canvas_5: artifact visual)"
+    },
+    {
+      "name": "Remove unwanted images",
+      "description": "After reviewing the generated collection, the user can remove images that do not match their preferences. tool_1 updates the remaining image collection and canvas.",
+      "rawExpression": "(images_1: artifact visual)* + (image_canvas_1: artifact visual)\n-> [human select]\n-> (images_1: artifact visual)* + (image_canvas_1: artifact visual) + (unwanted_images_1: selection categorical)*\n-> [tool_1 modify]\n-> (images_2: artifact visual)*\n-> [tool_1 compose]\n-> (images_2: artifact visual)* + (image_canvas_6: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

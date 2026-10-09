@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(topics_1: instruction language)\n-> [model generate]~\n-> (context_candidates_1: artifact language)*\n-> [human select]\n-> (context_1: artifact language)\n-> [model evaluate]~\n-> (context_1: artifact language) + (context_feedback_1: evaluation language)\n-> [human modify]\n-> (context_2: artifact language)\n-> [model generate]~\n-> (context_2: artifact language) + (problem_candidates_1: artifact language)*\n-> [human select]\n-> (context_2: artifact language) + (problem_description_1: artifact language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language)\n-> [model generate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_1: artifact record)*\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)*\n-> [model generate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)*\n-> [human generate]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_1: artifact formal)\n-> [model evaluate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_1: artifact formal) + (code_feedback_1: evaluation language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_2: artifact formal)\n-> [human decompose]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_2: artifact formal) + (solution_steps_1: artifact record)*\n-> [tool compose]\n-> (worked_example_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(peer_examples_1: artifact record)*\n-> [human select]\n-> (peer_example_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(context_2: artifact language)\n-> [model evaluate]~\n-> (context_2: artifact language) + (context_feedback_2: evaluation language)\n-> [human modify]\n-> (context_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal)\n-> [model evaluate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal) + (code_feedback_2: evaluation language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

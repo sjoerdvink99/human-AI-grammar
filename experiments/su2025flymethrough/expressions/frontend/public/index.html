@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — drone facility mapping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="brand">System&nbsp;X <span>drone video → located facilities</span></div>
+    <nav id="tabs">
+      <button data-tab="reconstruct" class="active">1 · Reconstruct</button>
+      <button data-tab="annotate">2 · Annotate</button>
+      <button data-tab="locate">3 · Locate</button>
+      <button data-tab="map">4 · Map</button>
+    </nav>
+    <div class="project-picker">
+      <select id="project-select"><option value="">— no project —</option></select>
+    </div>
+  </header>
+
+  <main>
+    <!-- Process 1 -->
+    <section id="tab-reconstruct" class="tab active">
+      <aside class="panel">
+        <h2>New project</h2>
+        <form id="new-project">
+          <label>Drone video <input type="file" name="video" accept="video/*"></label>
+          <div class="row">
+            <label>Frames <input type="number" name="n_frames" value="24" min="4" max="80"></label>
+            <label title="Used to give the reconstruction metric scale">Flight altitude (m) <input type="number" name="altitude_m" value="60" min="1" step="any"></label>
+          </div>
+          <label title="Focal length as a fraction of image width (0.8 ≈ 64° horizontal field of view)">Focal length / width <input type="number" name="focal_factor" value="0.8" step="0.01" min="0.2" max="3"></label>
+          <div class="row">
+            <button type="submit">Upload &amp; reconstruct</button>
+            <button type="button" id="use-demo" class="secondary">Use demo video</button>
+          </div>
+        </form>
+        <div id="recon-status" class="status"></div>
+        <div class="joblog" id="recon-log"></div>
+      </aside>
+      <div class="main-col">
+        <div class="viewer" id="recon-viewer"></div>
+        <div class="toolbar small">
+          <label><input type="checkbox" id="recon-show-points"> sparse points</label>
+          <label><input type="checkbox" id="recon-show-cams" checked> camera poses</label>
+          <label><input type="checkbox" id="recon-show-mesh" checked> mesh</label>
+          <span id="recon-summary" class="muted"></span>
+        </div>
+        <div class="filmstrip" id="recon-frames"></div>
+      </div>
+    </section>
+
+    <!-- Processes 2 & 3 -->
+    <section id="tab-annotate" class="tab">
+      <aside class="panel">
+        <h2>Object types</h2>
+        <div id="types" class="chips"></div>
+        <form id="type-form" class="row">
+          <input name="t" placeholder="e.g. storage tank" autocomplete="off">
+          <button>Add</button>
+        </form>
+        <h2>Objects in this frame</h2>
+        <div class="row">
+          <select id="new-obj-type"></select>
+          <button id="new-obj">New object</button>
+        </div>
+        <div id="objects"></div>
+        <p class="hint">Click on the frame to add an <b class="pos">include</b> point to the active object;
+          shift-click or right-click adds an <b class="neg">exclude</b> point; click an existing point to remove it.
+          Then press <b>Segment</b>. Changing points after segmenting starts a new round — earlier rounds stay listed.</p>
+      </aside>
+      <div class="main-col">
+        <div class="toolbar">
+          <span class="muted">Select frames to annotate:</span>
+          <span id="sel-count" class="muted"></span>
+        </div>
+        <div class="filmstrip selectable" id="frame-picker"></div>
+        <div class="canvas-wrap"><canvas id="annot-canvas"></canvas><div id="annot-empty" class="empty">Select a frame above, then pick it to annotate.</div></div>
+        <div class="filmstrip compact" id="selected-strip"></div>
+      </div>
+    </section>
+
+    <!-- Process 4 -->
+    <section id="tab-locate" class="tab">
+      <aside class="panel">
+        <h2>Confirm masks</h2>
+        <div class="row small"><button id="confirm-all" class="secondary">Confirm all valid</button><button id="confirm-none" class="secondary">Clear</button></div>
+        <div id="confirm-list"></div>
+        <h2>Propagate &amp; locate</h2>
+        <label>Frames to propagate to <input type="number" id="max-frames" value="8" min="1" max="30"></label>
+        <button id="run-locate">Propagate &amp; locate</button>
+        <div id="locate-status" class="status"></div>
+        <div class="joblog" id="locate-log"></div>
+      </aside>
+      <div class="main-col">
+        <div class="viewer short" id="locate-viewer"></div>
+        <div class="toolbar small">
+          <label><input type="checkbox" id="loc-show-clouds" checked> segmentation clouds</label>
+          <label><input type="checkbox" id="loc-show-inter" checked> mesh intersections</label>
+          <label><input type="checkbox" id="loc-show-boxes" checked> bounding boxes</label>
+          <label><input type="checkbox" id="loc-show-depth"> show depth maps below</label>
+        </div>
+        <div id="locate-frames" class="grid-gallery"></div>
+        <div id="locate-stats"></div>
+      </div>
+    </section>
+
+    <!-- Process 5 -->
+    <section id="tab-map" class="tab">
+      <div class="main-col">
+        <div class="viewer tall" id="map-viewer"></div>
+        <div id="focus-card" class="focus-card hidden"></div>
+      </div>
+      <aside class="panel right">
+        <h2>Facilities</h2>
+        <div id="type-counts" class="chips"></div>
+        <table id="facility-table" class="table"></table>
+        <button id="map-reset" class="secondary">Show all</button>
+      </aside>
+    </section>
+  </main>
+  <div id="toast"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

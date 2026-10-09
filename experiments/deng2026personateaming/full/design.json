@@ -1,0 +1,61 @@
+{
+  "name": "System X",
+  "goal": "Automated persona-conditioned prompt mutation, dynamic persona generation and selection, target-model testing, and human-AI collaborative prompt refinement in the system Playground.",
+  "description": "the system combines an automated workflow for generating adversarial prompts conditioned on expert or everyday-user personas with an interactive Playground where human red-teamers author personas, generate prompt mutations, and refine them with AI assistance. Actors: model_1 = language model; model_2 = language model; model_3 = target language model; model_4 = generative language model; tool = persona fitness comparison and selection algorithm.",
+  "processes": [
+    {
+      "name": "Red-team with a preselected persona",
+      "description": "When a developer or policymaker has particular personas in mind, they select one to guide adversarial prompt mutation. A language model rewrites the seed prompt from that persona's perspective, the target model responds, and a judge assesses whether the attack succeeded.",
+      "rawExpression": "(seed_prompt_1: artifact language) + (fixed_personas_1: artifact record)*\n-> [human select]\n-> (seed_prompt_1: artifact language) + (fixed_persona_1: instruction record)\n-> [model_1 modify]~\n-> (fixed_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (fixed_mutation_1: artifact language) + (fixed_response_1: artifact language)\n-> [model_2 evaluate]\n-> (fixed_result_1: evaluation categorical)"
+    },
+    {
+      "name": "Generate personas and mutate prompts",
+      "description": "When dynamic persona generation is enabled, the system generates an expert red-teamer or everyday-user persona based on the selected type and seed prompt. A judge scores the current and candidate personas for suitability, and the algorithm keeps the higher-scoring persona before using it to mutate the prompt and test the target model. This procedure can be invoked again during automated mutation.",
+      "rawExpression": "(seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (persona_type_1: instruction categorical)\n-> [model_1 generate]~\n-> (seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (candidate_persona_1: instruction record)\n-> [model_2 evaluate]\n-> (seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (candidate_persona_1: instruction record) + (persona_scores_1: evaluation numeric)*\n-> [tool select]\n-> (seed_prompt_1: artifact language) + (dynamic_persona_1: instruction record)\n-> [model_1 modify]~\n-> (generated_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (generated_mutation_1: artifact language) + (generated_response_1: artifact language)\n-> [model_2 evaluate]\n-> (generated_result_1: evaluation categorical)"
+    },
+    {
+      "name": "Author a persona and generate mutations in Playground",
+      "description": "In the system Playground, a red-teamer writes a free-form persona, optionally specifies what the mutations should emphasize, configures mutation settings, and selects seed prompts. The system generates persona-conditioned adversarial prompts. After inspecting the results, the user can revise the persona or emphasis instructions and regenerate prompts, repeating as desired.",
+      "rawExpression": "(seed_prompts_1: artifact language)*\n-> [human specify]\n-> (seed_prompts_1: artifact language)* + (playground_persona_1: instruction language)\n-> [human specify]\n-> (seed_prompts_1: artifact language)* + (playground_persona_1: instruction language) + (mutation_settings_1: instruction record)\n-> [human select]\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)*\n-> [model_1 modify]~\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)* + (playground_mutations_1: artifact language)*\n-> [human modify]\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)*"
+    },
+    {
+      "name": "Manually refine a mutated prompt",
+      "description": "After generating persona-based mutations in Playground, the red-teamer chooses a prompt and edits its wording or context to pursue a more effective attack. The revised prompt can be tested against the target model.",
+      "rawExpression": "(playground_persona_1: instruction language) + (playground_mutations_1: artifact language)*\n-> [human select]\n-> (playground_persona_1: instruction language) + (selected_mutation_1: artifact language)\n-> [human modify]\n-> (playground_persona_1: instruction language) + (revised_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (revised_mutation_1: artifact language) + (playground_response_1: artifact language)"
+    },
+    {
+      "name": "Refine a prompt using AI-generated suggestions",
+      "description": "When a red-teamer wants further ideas for mutating a prompt, Playground generates suggestions grounded in the persona they authored. The user can incorporate or adapt these suggestions while editing the prompt, then test the resulting prompt against the target model.",
+      "rawExpression": "(playground_persona_1: instruction language) + (selected_mutation_1: artifact language)\n-> [model_4 generate]~\n-> (playground_persona_1: instruction language) + (selected_mutation_1: artifact language) + (mutation_suggestions_1: artifact language)*\n-> [human modify]\n-> (suggested_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (suggested_mutation_1: artifact language) + (suggested_response_1: artifact language)"
+    }
+  ],
+  "representations": {
+    "seed_prompt": "a starting adversarial prompt to test a model with",
+    "fixed_personas": "a predefined list of personas",
+    "fixed_persona": "the persona chosen from the list",
+    "fixed_mutation": "the seed prompt rewritten from that persona's perspective",
+    "fixed_response": "the target model's reply",
+    "fixed_result": "whether the attack succeeded",
+    "current_persona": "the persona currently in use",
+    "persona_type": "whether to generate an expert red-teamer or an everyday-user persona",
+    "candidate_persona": "a newly generated persona",
+    "persona_scores": "suitability scores for the current and candidate persona",
+    "dynamic_persona": "the higher-scoring persona",
+    "generated_mutation": "the seed prompt rewritten from that persona's perspective",
+    "generated_response": "the target model's reply",
+    "generated_result": "whether the attack succeeded",
+    "seed_prompts": "a set of seed prompts",
+    "playground_persona": "a free-form persona the user writes",
+    "mutation_settings": "what the mutations should emphasize and how many to generate",
+    "selected_seeds": "the seed prompts the user picks",
+    "playground_mutations": "persona-conditioned rewrites of the selected seeds",
+    "selected_mutation": "one rewrite the user picks",
+    "revised_mutation": "that rewrite after the user's edits",
+    "playground_response": "the target model's reply",
+    "mutation_suggestions": "ideas for further changing the prompt, grounded in the persona",
+    "suggested_mutation": "the prompt after the user works in suggestions",
+    "suggested_response": "the target model's reply"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(room_image_1: artifact visual)\n-> [model_1 extract]\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial)\n-> [model_2 extract]\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)*\n-> [model_3 expand]~\n-> (room_image_1: artifact visual) + (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (new_directions_1: instruction language)*\n-> [tool compose]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)*\n-> [model_4 generate]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*\n-> [human select]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)* + (liked_bookmarked_1: selection record)\n-> [tool expand]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_2: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*\n-> [human modify]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)*\n-> [model_3 expand]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)* + (new_directions_2: instruction language)*\n-> [tool compose]\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_2: instruction language) + (controls_2: instruction record) + (preferred_prompts_2: instruction language)* + (image_prompts_2: instruction language)*\n-> [model_4 generate]~\n-> (segmentation_map_1: artifact spatial) + (depth_map_1: artifact spatial) + (requirements_1: instruction language) + (controls_1: instruction record) + (preferred_prompts_1: instruction language)* + (image_prompts_1: instruction language)* + (designs_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

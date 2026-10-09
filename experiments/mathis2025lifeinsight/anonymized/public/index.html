@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — ask a picture out loud</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <p class="sub">Show a picture, ask about it out loud, hear the answer.</p>
+  </header>
+
+  <main>
+    <!-- r1: artifact visual -->
+    <section class="panel image-panel" aria-labelledby="img-h">
+      <h2 id="img-h">Picture</h2>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose or drop a picture">
+        <img id="r1-view" alt="" hidden />
+        <video id="camera" autoplay playsinline muted hidden></video>
+        <span id="drop-hint">Drop an image here, or use the buttons below</span>
+      </div>
+      <div class="row">
+        <label class="btn">Upload image<input id="file" type="file" accept="image/*" capture="environment" hidden /></label>
+        <button id="cam-btn" class="btn">Use camera</button>
+        <button id="snap-btn" class="btn" hidden>Take photo</button>
+      </div>
+      <details id="r1_2-details">
+        <summary>Image sent to the model (r1_2)</summary>
+        <img id="r1_2-view" alt="Preprocessed image" />
+        <p id="r1_2-info" class="muted"></p>
+      </details>
+    </section>
+
+    <section class="panel ask-panel" aria-labelledby="ask-h">
+      <h2 id="ask-h">Ask</h2>
+
+      <!-- r2: instruction language -->
+      <details id="r2-details">
+        <summary>Assistant instruction (r2)</summary>
+        <textarea id="r2" rows="4"></textarea>
+        <button id="r2-reset" class="btn small">Reset to default</button>
+      </details>
+
+      <!-- [human specify] -> r3: instruction audio -->
+      <button id="mic" class="mic" aria-pressed="false" disabled>
+        <span class="mic-icon" aria-hidden="true">🎤</span>
+        <span id="mic-label">Add a picture first</span>
+      </button>
+      <p class="muted center">Click or press <kbd>Space</kbd> to start, again to stop.</p>
+
+      <div id="r3-wrap" hidden>
+        <span class="tag">Your question (audio, r3)</span>
+        <audio id="r3-audio" controls></audio>
+      </div>
+
+      <!-- r4: instruction language (transcript) -->
+      <label for="r4" class="tag">Transcript (r4) — edit if it misheard you</label>
+      <div class="row">
+        <input id="r4" type="text" placeholder="Your spoken question appears here (or type it)" />
+        <button id="ask-btn" class="btn primary" disabled>Ask</button>
+      </div>
+      <p id="stt-note" class="muted" hidden>Speech recognition is not available in this browser — type your question instead.</p>
+
+      <!-- r5: artifact language, r6: artifact audio -->
+      <div id="answer" class="answer" aria-live="polite">
+        <div id="status" class="status" hidden></div>
+        <p id="r5"></p>
+        <audio id="r6-audio" controls hidden></audio>
+        <div class="row" id="answer-actions" hidden>
+          <button id="regen" class="btn">Regenerate</button>
+          <button id="replay" class="btn">Play again</button>
+          <label class="muted"><input id="autoplay" type="checkbox" checked /> Speak answers automatically</label>
+        </div>
+      </div>
+
+      <h3>Earlier questions</h3>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

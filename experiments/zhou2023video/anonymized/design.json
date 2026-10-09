@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)*\n-> [human_1 select]\n-> (r2_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r3_1: artifact visual) + (r4_1: instruction categorical) + (r2_1: artifact visual)* + (r5_1: artifact visual)*\n-> [model_1 extract]\n-> (r6_1: artifact numeric) + (r7_1: artifact numeric)* + (r3_1: artifact visual) + (r4_1: instruction categorical) + (r5_1: artifact visual)*\n-> [model_2 evaluate]\n-> (r3_1: artifact visual) + (r4_1: instruction categorical) + (r8_1: evaluation categorical) + (r5_1: artifact visual)*\n-> [tool_1 match]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual)\n-> [model_2 extract]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual) + (r10_1: artifact spatial)\n-> [model_3 extract]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual) + (r10_1: artifact spatial) + (r11_1: selection spatial)\n-> [model_4 extract]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual) + (r10_1: artifact spatial) + (r11_1: selection spatial) + (r12_1: artifact spatial)\n-> [model_5 extract]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual) + (r10_1: artifact spatial) + (r11_1: selection spatial) + (r12_1: artifact spatial) + (r13_1: artifact spatial)\n-> [tool_2 select]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r9_1: artifact visual) + (r14_1: selection spatial) + (r15_1: selection spatial)\n-> [tool_3 compose]\n-> (r3_1: artifact visual) + (r8_1: evaluation categorical) + (r16_1: artifact visual)\n-> [human_2 evaluate]\n-> (r17_1: evaluation categorical)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(model_catalog_1: artifact record)* + (persona_data_1: artifact tabular)\n-> [human select]\n-> (model_choice_1: selection categorical) + (persona_data_1: artifact tabular)\n-> [human specify]\n-> (model_choice_1: selection categorical) + (persona_data_1: artifact tabular) + (input_mapping_1: instruction record)\n-> [model evaluate]\n-> (model_data_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(model_data_1: artifact tabular)\n-> [human select]\n-> (model_data_1: artifact tabular) + (instance_1: selection record)\n-> [human compose]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(model_data_1: artifact tabular) + (prototype_1: artifact spatial)\n-> [tool translate]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (previews_1: artifact visual)*\n-> [tool assign]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (previews_1: artifact visual)* + (error_tags_1: label tabular)\n-> [human evaluate]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (diagnosis_1: evaluation language)\n-> [human specify]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial) + (condition_1: instruction record)\n-> [tool execute]\n-> (model_data_2: artifact tabular) + (prototype_1: artifact spatial) + (condition_1: instruction record)\n-> [human modify]\n-> (model_data_1: artifact tabular) + (prototype_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(persona_data_1: artifact tabular)\n-> [human specify]\n-> (persona_data_1: artifact tabular) + (desired_outputs_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — attention debugger</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Attention debugger</h1>
+    <ol id="stepper"></ol>
+  </header>
+  <div id="layout">
+    <aside>
+      <section class="card" id="classifier-card">
+        <h2>Classifier <span class="tag">classifier · artifact numeric</span></h2>
+        <div id="classifier"></div>
+      </section>
+      <section class="card" id="dataset-card">
+        <h2>Dataset <span class="tag">dataset · artifact tabular</span></h2>
+        <div id="dataset-summary"></div>
+        <div class="row">
+          <label>Split <select id="ds-split"><option>all</option><option>train</option><option>test</option></select></label>
+          <label><input type="checkbox" id="ds-wrong" /> errors only</label>
+        </div>
+        <div id="dataset-table"></div>
+        <div class="row pager"><button id="ds-prev">‹</button><span id="ds-page"></span><button id="ds-next">›</button></div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="card" id="settings-card">
+        <h2>1 · Settings <span class="tag">human specify → settings</span></h2>
+        <form id="settings-form"></form>
+        <div class="row">
+          <button id="run-analysis" class="primary">Analyze attention</button>
+          <span id="chain-status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="analysis-card">
+        <h2>2–5 · Analysis <span class="tag">tool_1 translate · model_2 train · model_2 evaluate · tool_2 select</span></h2>
+        <details id="analysis-details" open>
+          <summary>Attention maps, mixture components and scores</summary>
+          <h3>Mixture components <span class="tag">mixture · artifact numeric</span></h3>
+          <div id="mixture" class="grid"></div>
+          <h3>Attention maps <span class="tag">attention_maps · artifact visual *</span>, coloured by component, sorted by score</h3>
+          <div id="maps" class="grid small"></div>
+        </details>
+      </section>
+
+      <section class="card hidden" id="annotate-card">
+        <h2>6 · Mark where the model should and should not look <span class="tag">human select → positive_points + negative_points</span></h2>
+        <p class="hint">Click = <b class="pos">positive point</b> (should look here). Right-click or Shift-click = <b class="neg">negative point</b> (should not look here). Points are optional per view.</p>
+        <div class="row">
+          <label>Click mode
+            <select id="click-mode"><option value="positive">positive</option><option value="negative">negative</option></select></label>
+          <label>Overlay <input type="range" id="overlay-alpha" min="0" max="1" step="0.05" value="0.8" /></label>
+        </div>
+        <div id="views"></div>
+        <div class="row">
+          <button id="done-annotating" class="primary">Done annotating → extract regions &amp; compute loss</button>
+          <span id="annotate-status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="loss-card">
+        <h2>7–8 · Regions and loss <span class="tag">tool_2 extract → negative_regions · tool_2 evaluate → loss</span></h2>
+        <div id="loss"></div>
+        <div id="regions" class="grid"></div>
+      </section>
+
+      <section class="card hidden" id="finetune-card">
+        <h2>9–10 · Fine-tune <span class="tag">human specify → fine_tune_request · model_1 train → classifier</span></h2>
+        <p class="hint">Choose how strongly to fine-tune the classifier with the attention loss. The result becomes a new classifier version; earlier versions stay available.</p>
+        <div class="row">
+          <button data-request="gentle">Gentle</button>
+          <button data-request="standard" class="primary">Standard</button>
+          <button data-request="strong">Strong</button>
+          <button id="discard" class="ghost">Discard annotations</button>
+          <span id="train-status" class="status"></span>
+        </div>
+      </section>
+
+      <section class="card hidden" id="round-card">
+        <h2>Round result</h2>
+        <div id="round"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

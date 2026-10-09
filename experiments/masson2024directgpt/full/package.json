@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate and edit text, code and SVG images with selections, prompt references, reusable commands and undo/redo.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check public/app.js && node --check public/lib/core.js"
+  },
+  "engines": { "node": ">=20" }
+}

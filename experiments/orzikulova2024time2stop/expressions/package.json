@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "App-overuse detection with explanations and interventions, built from design.json",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:local": "MODEL_PROVIDER=local node server/index.js",
+    "check": "for f in server/*.js public/app.js; do node --check $f || exit 1; done",
+    "test": "MODEL_PROVIDER=local STATE_FILE=:memory: node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

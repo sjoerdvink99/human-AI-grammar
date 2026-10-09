@@ -1,0 +1,6 @@
+node_modules
+dist
+data/images
+data/*.cache.json
+.model-cache
+data/diffusiondb.json

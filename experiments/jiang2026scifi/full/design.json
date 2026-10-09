@@ -1,0 +1,48 @@
+{
+  "name": "System X",
+  "goal": "Interactive canvas editing, the two Novelty Generator modes, and the Consistency Generator's automatic generation and verification loop.",
+  "description": "the system helps writers develop science fiction ideas on a visual canvas of worldbuilding and storyline blocks connected by internal and temporal consistency relationships. Two model_1-based generators provide novel worldbuilding inspirations through trope combination or transformation and context-aware storyline suggestions through iterative consistency checking. Actors: model_1 = large language model; model_2 = large language model; tool = back-end semantic retrieval, consistency-relation analysis, and generation orchestration.",
+  "processes": [
+    {
+      "name": "Construct Ideation Canvas",
+      "description": "The writer creates and edits worldbuilding and storyline blocks on a visual canvas. They organize the blocks using vertical links for internal consistency and horizontal links for temporal consistency, optionally applying element and relationship tags.",
+      "rawExpression": "(canvas_1: artifact graph)\n-> [human expand]\n-> (canvas_2: artifact graph)\n-> [human modify]\n-> (canvas_3: artifact graph)"
+    },
+    {
+      "name": "Generate Novel Ideas by Combination",
+      "description": "The writer selects a worldbuilding block and can specify target element categories and requirements. The system matches the block to a seed trope from the trope database, retrieves a moderately similar additive trope, and model_1 extracts their attributes and combines them into new worldbuilding inspirations. The writer can also choose another additive trope. If dissatisfied, they can modify the seed idea or requirements and regenerate until they find a satisfactory inspiration.",
+      "rawExpression": "(canvas_2: artifact graph) + (trope_database_1: artifact tabular)\n-> [human select]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical)\n-> [human specify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical) + (combination_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_1: artifact record) + (trope_database_1: artifact tabular) + (combination_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_1: artifact record) + (additive_trope_1: artifact record) + (combination_settings_1: instruction record)\n-> [model_1 extract]\n-> (trope_attributes_1: artifact record) + (combination_settings_1: instruction record)\n-> [model_1 generate]~\n-> (combination_inspirations_1: artifact record)*\n-> [human modify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical) + (combination_settings_1: instruction record)"
+    },
+    {
+      "name": "Generate Novel Ideas by Transformation",
+      "description": "The writer selects a worldbuilding block and can specify element categories and requirements. The system matches the block to a seed trope from the trope database, and model_1 identifies its implicit constraints, proposes ways to break or extend them, and generates surprising but coherent worldbuilding inspirations. If dissatisfied, the writer can change the seed idea or requirements and regenerate until they find a satisfactory inspiration.",
+      "rawExpression": "(canvas_2: artifact graph) + (trope_database_1: artifact tabular)\n-> [human select]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical)\n-> [human specify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical) + (transformation_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_2: artifact record) + (transformation_settings_1: instruction record)\n-> [model_1 extract]\n-> (implicit_constraints_1: artifact language)* + (transformation_settings_1: instruction record)\n-> [model_1 expand]~\n-> (constraint_changes_1: artifact language)* + (transformation_settings_1: instruction record)\n-> [model_1 generate]~\n-> (transformation_inspirations_1: artifact record)*\n-> [human modify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical) + (transformation_settings_1: instruction record)"
+    },
+    {
+      "name": "Generate Consistent Storyline Ideas",
+      "description": "The writer selects a storyline block on the connected canvas and can provide consistency tags or additional requirements. The system extracts surrounding worldbuilding constraints and preceding and following story events, then model_1 generates storyline suggestions using this context. A second model_1 evaluation module scores internal and temporal consistency on a 1–7 scale and provides justifications. Suggestions scoring below 5 are automatically regenerated until they meet the threshold.",
+      "rawExpression": "(canvas_3: artifact graph)\n-> [human select]\n-> (canvas_3: artifact graph) + (target_story_block_1: selection categorical)\n-> [human specify]\n-> (canvas_3: artifact graph) + (target_story_block_1: selection categorical) + (storyline_settings_1: instruction record)\n-> [tool extract]\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record)\n-> [model_1 generate]~\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record) + (storyline_candidates_1: artifact record)*\n-> [model_2 evaluate]~\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record) + (storyline_candidates_1: artifact record)* + (consistency_assessment_1: evaluation record)\n-> [tool execute]\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record)"
+    }
+  ],
+  "representations": {
+    "canvas": "worldbuilding and storyline blocks linked by internal (vertical) and temporal (horizontal) consistency links",
+    "trope_database": "a collection of known story tropes with descriptions",
+    "target_block": "the worldbuilding block the writer picks",
+    "combination_settings": "element categories and requirements for combining ideas",
+    "seed_trope": "the trope closest to the block",
+    "additive_trope": "a moderately similar trope to combine with it",
+    "trope_attributes": "the key attributes of both tropes",
+    "combination_inspirations": "new worldbuilding ideas combining the two tropes",
+    "transformation_settings": "element categories and requirements for transforming an idea",
+    "implicit_constraints": "unstated assumptions of the seed trope",
+    "constraint_changes": "ways to break or extend those assumptions",
+    "transformation_inspirations": "new worldbuilding ideas from those changes",
+    "target_story_block": "the storyline block the writer picks",
+    "storyline_settings": "consistency tags and extra requirements",
+    "consistency_frame": "the surrounding worldbuilding and the preceding and following events",
+    "storyline_candidates": "suggested storyline ideas",
+    "consistency_assessment": "1-7 scores for internal and temporal consistency with justifications"
+  },
+  "references": [],
+  "images": []
+}

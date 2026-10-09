@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Professional profile builder</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Professional profile builder</h1>
+    <ol class="stepper" id="stepper">
+      <li data-step="1">1 · Inputs &amp; first profile</li>
+      <li data-step="3">2 · Refine statements</li>
+      <li data-step="4">3 · Compare profiles</li>
+    </ol>
+    <button class="ghost" id="reset">Start over</button>
+  </header>
+
+  <main>
+    <!-- Process 1: Create control professional profile -->
+    <section id="p1" class="panel">
+      <h2>Your resume and target job</h2>
+      <div class="two-col">
+        <label>Resume
+          <textarea id="resume" rows="14" placeholder="Paste your resume as plain text…"></textarea>
+          <input type="file" id="resume-file" accept=".txt,.md,text/plain" />
+        </label>
+        <label>Job description
+          <textarea id="job_description" rows="14" placeholder="Paste the job posting you are targeting…"></textarea>
+        </label>
+      </div>
+      <button id="gen-control" class="primary">Generate professional profile</button>
+      <div class="status" id="p1-status"></div>
+
+      <div id="control-block" hidden>
+        <h3>Generated profile</h3>
+        <blockquote id="control_profile" class="profile"></blockquote>
+        <div class="row-actions"><button class="ghost" id="regen-control">Regenerate</button></div>
+        <div class="two-col">
+          <label>What does this profile get right or wrong?
+            <textarea id="control_feedback" rows="5" placeholder="e.g. It captures my data work well, but undersells my leadership…"></textarea>
+          </label>
+          <label>What changes would you prefer?
+            <textarea id="profile_changes" rows="5" placeholder="e.g. Lead with team management, mention healthcare domain…"></textarea>
+          </label>
+        </div>
+        <button id="submit-review" class="primary">Save review &amp; continue to statements</button>
+        <div class="status" id="review-status"></div>
+      </div>
+    </section>
+
+    <!-- Processes 2 + 3: Generate, refine and accept experience statements -->
+    <section id="p3" class="panel" hidden>
+      <h2>Refine your experience statements</h2>
+      <p class="hint">Three statements were written from your resume and the job description. Rate each one, say what to change, and revise until you are satisfied — then accept it.</p>
+      <div class="status" id="p2-status"></div>
+      <div class="row-actions"><button class="ghost" id="regen-statements" hidden>Regenerate all three statements</button></div>
+      <div id="statement-list"></div>
+    </section>
+
+    <!-- Process 4: Synthesize and compare profiles -->
+    <section id="p4" class="panel" hidden>
+      <h2>Compare profiles</h2>
+      <div class="status" id="p4-status"></div>
+      <div class="row-actions">
+        <label class="inline"><input type="checkbox" id="show-diff" checked /> Highlight differences</label>
+        <button class="ghost" id="regen-aligned" hidden>Regenerate aligned profile</button>
+      </div>
+      <div class="compare" id="profile_comparison">
+        <div class="col">
+          <h3>Original profile</h3>
+          <div class="profile" id="cmp-left"></div>
+          <button class="ghost copy" data-target="cmp-left">Copy</button>
+        </div>
+        <div class="col">
+          <h3>Aligned profile <small>(from your accepted statements)</small></h3>
+          <div class="profile" id="cmp-right"></div>
+          <button class="ghost copy" data-target="cmp-right">Copy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

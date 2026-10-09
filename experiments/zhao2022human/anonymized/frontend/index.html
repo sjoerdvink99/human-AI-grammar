@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System X — concept audit of an image classifier</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>System X <span>concept-based classifier audit</span></h1>
+  <div id="job"></div>
+</header>
+
+<main>
+  <!-- P1 + P2: dataset, classifier run, confusion matrix -->
+  <section id="left" class="panel">
+    <h2>1 · Dataset &amp; classifier</h2>
+    <div class="row">
+      <label>Images per class <input id="perClass" type="number" value="12" min="2" max="40"></label>
+      <button id="btnGenerate" class="secondary">Generate synthetic set</button>
+    </div>
+    <details>
+      <summary>Upload your own images</summary>
+      <p class="hint">Classes (comma separated), then pick files; the true label is taken from the
+        file name prefix before "_" or "-" (e.g. <code>cat_01.jpg</code>).</p>
+      <input id="upClasses" placeholder="cat,dog">
+      <input id="upFiles" type="file" multiple accept="image/*">
+      <button id="btnUpload" class="secondary">Upload</button>
+    </details>
+    <p id="datasetInfo" class="hint"></p>
+    <button id="btnProcess1">Run classifier &amp; build patch map</button>
+
+    <h2>2 · Confusion matrix</h2>
+    <div id="confusion"></div>
+    <div id="imageStrip"></div>
+  </section>
+
+  <!-- P1 r7 / P4 r20: patch map -->
+  <section id="center" class="panel">
+    <div class="row between">
+      <h2>Patch map</h2>
+      <div class="seg" id="colorMode">
+        <button data-mode="true">True label</button>
+        <button data-mode="pred">Predicted</button>
+        <button data-mode="correct">Correct?</button>
+        <button data-mode="score">Concept score</button>
+      </div>
+    </div>
+    <p class="hint">Drag on the map to brush a region of patches.</p>
+    <div id="mapWrap"><svg id="map"></svg></div>
+    <div id="legend"></div>
+  </section>
+
+  <!-- P3 + P4: concept definition and training -->
+  <section id="right" class="panel">
+    <h2>3 · Define a concept</h2>
+    <div id="brushed" class="gallery"></div>
+    <p class="hint" id="brushedInfo">Brush the map to list patches here; click patches to pick them.</p>
+    <div class="row">
+      <input id="conceptName" list="conceptList" placeholder="Concept name, e.g. striped texture">
+      <datalist id="conceptList"></datalist>
+    </div>
+    <input id="conceptDesc" placeholder="Optional description">
+    <div class="row">
+      <button id="btnPos" class="pos">Add picked as positive</button>
+      <button id="btnNeg" class="neg">Add picked as negative</button>
+    </div>
+    <h3>Examples <span id="exCount"></span></h3>
+    <div id="examples" class="gallery small"></div>
+
+    <h2>4 · Train &amp; refine</h2>
+    <button id="btnTrain">Train concept</button>
+    <div id="rounds"></div>
+    <div id="refine" hidden>
+      <div class="row">
+        <label>Score range <input id="sMin" type="range" min="0" max="1" step="0.05" value="0.6"> <span id="sMinV"></span></label>
+        <label>to <input id="sMax" type="range" min="0" max="1" step="0.05" value="1"> <span id="sMaxV"></span></label>
+      </div>
+      <div id="filtered" class="gallery"></div>
+      <p class="hint">Use + / − on a patch to add it as a positive or negative example, then retrain.</p>
+      <textarea id="feedback" placeholder="Your verdict on this round: does the concept match what you meant?"></textarea>
+      <button id="btnFeedback" class="secondary">Save feedback</button>
+      <button id="btnRetrain">Retrain with new labels</button>
+    </div>
+  </section>
+</main>
+
+<!-- P5 + P6 -->
+<section id="bottom" class="panel">
+  <div class="tabs">
+    <button data-tab="impact" class="active">5 · Concept impact</button>
+    <button data-tab="compare">6 · Second-model comparison</button>
+  </div>
+  <div id="tab-impact" class="tab">
+    <div class="row">
+      <label>Concept present when score ≥ <input id="threshold" type="number" min="0" max="1" step="0.05" value="0.6"></label>
+      <button id="btnImpact">Analyze impact</button>
+      <span id="impactInfo" class="hint"></span>
+    </div>
+    <div class="cols">
+      <div><div id="impactTable"></div><div id="impactChart"></div></div>
+      <div><h3>Images containing the concept</h3><div id="impactImages" class="gallery"></div></div>
+      <div>
+        <h3>Your insights</h3>
+        <textarea id="impactNotes" placeholder="What does the concept tell you about the classifier?"></textarea>
+        <button id="btnImpactNotes" class="secondary">Save insights</button>
+      </div>
+    </div>
+  </div>
+  <div id="tab-compare" class="tab" hidden>
+    <div class="row">
+      <label>Second model
+        <select id="m3model"><option>sonnet</option><option>haiku</option><option>opus</option></select></label>
+      <input id="m3guidance" placeholder="Optional guidance for the second model, e.g. ignore gray bars">
+      <button id="btnCompare">Run second model on concept images</button>
+    </div>
+    <div class="cols">
+      <div><h3>Per image</h3><div id="cmpTable"></div></div>
+      <div><h3>Summary</h3><div id="cmpSummary"></div><div id="cmpChart"></div></div>
+      <div>
+        <h3>Your conclusions</h3>
+        <textarea id="cmpNotes" placeholder="Which model handles the concept better, and why?"></textarea>
+        <button id="btnCmpNotes" class="secondary">Save conclusions</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

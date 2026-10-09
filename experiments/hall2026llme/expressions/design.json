@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language)\n-> [model generate]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language)\n-> [human evaluate]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language) + (control_feedback_1: evaluation language)\n-> [human specify]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language) + (control_feedback_1: evaluation language) + (profile_changes_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language)\n-> [model generate]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (experience_statements_1: artifact language)* + (rationales_1: evaluation language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language) + (experience_statements_1: artifact language)* + (rationales_1: evaluation language)*\n-> [tool select]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record)\n-> [human evaluate]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record) + (rating_1: evaluation numeric)\n-> [human specify]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record) + (rating_1: evaluation numeric) + (revision_feedback_1: instruction language)\n-> [tool compose]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_2: artifact record) + (regeneration_prompt_1: instruction language)\n-> [model modify]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record)\n-> [human select]\n-> (accepted_statement_1: artifact language)\n-> [tool compose]\n-> (accepted_statements_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(control_profile_1: artifact language) + (accepted_statements_1: artifact language)*\n-> [model compose]~\n-> (control_profile_1: artifact language) + (aligned_profile_1: artifact language)\n-> [tool compose]\n-> (control_profile_1: artifact language) + (aligned_profile_1: artifact language) + (profile_comparison_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

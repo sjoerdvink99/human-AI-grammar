@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language)\n-> [model_1 extract]~\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)*\n-> [model_2 select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)* + (thumbnail_candidates_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language)\n-> [model_1 extract]~\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (objects_1: artifact language)*\n-> [model_3 extract]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(steps_1: artifact record)* + (objects_1: artifact language)*\n-> [tool_1 match]\n-> (steps_1: artifact record)* + (objects_1: artifact language)* + (step_objects_1: artifact record)*\n-> [tool_2 compose]\n-> (steps_1: artifact record)* + (objects_1: artifact language)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_2: artifact record)* + (dependencies_1: artifact graph)\n-> [human select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_1: artifact graph)\n-> [tool_2 compose]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_2: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_3: artifact graph)\n-> [tool_3 translate]\n-> (tutorial_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

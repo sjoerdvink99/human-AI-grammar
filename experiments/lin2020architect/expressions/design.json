@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*\n-> [tool_1 extract]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)*\n-> [model_1 assign]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (object_class_1: label categorical)\n-> [tool_2 match]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (proxy_recommendations_1: artifact visual)*\n-> [human_1 select]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_1: selection visual)\n-> [human_1 specify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_1: selection visual) + (placement_1: instruction spatial)\n-> [tool_3 modify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*\n-> [tool_1 extract]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)*\n-> [human_1 select]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_2: selection visual)\n-> [human_1 specify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)* + (planes_1: artifact spatial)* + (selected_proxy_2: selection visual) + (placement_2: instruction spatial)\n-> [tool_3 modify]\n-> (camera_feed_1: artifact visual) + (virtual_scene_1: artifact spatial) + (proxy_library_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(virtual_scene_1: artifact spatial) + (camera_feed_1: artifact visual)\n-> [tool_4 translate]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record)\n-> [human_2 interact]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial)\n-> [model_2 extract]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial) + (object_boxes_1: artifact spatial)*\n-> [tool_1 translate]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record) + (player_action_1: artifact spatial) + (object_poses_1: artifact spatial)*\n-> [tool_4 execute]\n-> (player_view_1: artifact visual) + (camera_feed_1: artifact visual) + (game_state_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(poly_assets_1: artifact visual)*\n-> [human_1 select]\n-> (selected_assets_1: selection visual)*\n-> [human_1 assign]\n-> (selected_assets_1: selection visual)* + (asset_categories_1: label categorical)*\n-> [human_1 specify]\n-> (selected_assets_1: selection visual)* + (asset_categories_1: label categorical)* + (theme_1: instruction language)\n-> [tool_4 compose]\n-> (sandbox_scene_1: artifact spatial) + (custom_proxy_library_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

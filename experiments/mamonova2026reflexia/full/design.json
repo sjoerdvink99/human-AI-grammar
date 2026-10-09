@@ -1,0 +1,46 @@
+{
+  "name": "System X",
+  "goal": "Watch-history processing, reflective artifact generation, image correction, guided reflection, and optional free-form conversation.",
+  "description": "A mobile application that analyzes users' YouTube watch histories to generate textual summaries and reflective images of their viewing patterns. Users can correct generated images and engage in LLM-guided reflection sessions to examine their experiences and plan future viewing habits. Actors: tool_1 = mobile application and data processing pipeline; tool_2 = video metadata API; model_1 = large language model; model_2 = text-to-image model.",
+  "processes": [
+    {
+      "name": "Generate reflective summaries and images",
+      "description": "After the user uploads a Google Takeout watch-history file, the app extracts video IDs and retrieves video metadata through the tool_2. model_1 summarizes the dominant themes and emotional tones, converts the summary into a descriptive image prompt, and model_2 generates a reflective image.",
+      "rawExpression": "(watch_history_1: artifact record)\n-> [tool_1 extract]\n-> (video_urls_1: artifact language)*\n-> [tool_1 extract]\n-> (video_ids_1: artifact language)*\n-> [tool_2 execute]\n-> (video_metadata_1: artifact record)*\n-> [tool_1 compose]\n-> (weekly_metadata_1: artifact record)\n-> [model_1 generate]~\n-> (summary_1: artifact language)\n-> [model_1 expand]~\n-> (summary_1: artifact language) + (image_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (summary_1: artifact language) + (image_1: artifact visual)"
+    },
+    {
+      "name": "Correct reflective image",
+      "description": "When the user notices missing, distracting, or inaccurate elements in a generated image, they describe the issues in the image editing interface. The system uses this feedback to regenerate a more accurate image.",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (correction_1: instruction language)\n-> [model_2 modify]~\n-> (image_2: artifact visual)"
+    },
+    {
+      "name": "Guided reflection",
+      "description": "When the user starts a reflection session, the app presents prompts and tips for the six sequential stages of Gibbs' Reflective Cycle: Description, Feelings, Evaluation, Analysis, Conclusion, and Action Plan. The user records their thoughts while model_1 asks focused follow-up questions. The exchange continues through the six stages until the session concludes, when model_1 summarizes the key points.",
+      "rawExpression": "(summary_1: artifact language) + (image_1: artifact visual)\n-> [tool_1 select]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_1: artifact language)\n-> [human specify]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_2: artifact language)\n-> [model_1 generate]~\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_2: artifact language) + (followup_1: instruction language)\n-> [human specify]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_3: artifact language)\n-> [tool_1 select]\n-> (summary_1: artifact language) + (image_1: artifact visual) + (stage_guide_1: instruction record) + (reflection_log_1: artifact language)\n-> [model_1 generate]~\n-> (session_summary_1: artifact language)"
+    },
+    {
+      "name": "Free-form reflection chat",
+      "description": "After reviewing the guided reflection session summary, the user can choose to continue exploring their viewing experiences through an open-ended conversation with the model_1 chatbot.",
+      "rawExpression": "(session_summary_1: artifact language)\n-> [human specify]\n-> (session_summary_1: artifact language) + (chat_message_1: instruction language)\n-> [model_1 generate]~\n-> (session_summary_1: artifact language) + (chat_reply_1: artifact language)"
+    }
+  ],
+  "representations": {
+    "watch_history": "the user's exported video watch history",
+    "video_urls": "the links in it",
+    "video_ids": "the video ids",
+    "video_metadata": "titles, channels and categories of the videos",
+    "weekly_metadata": "the metadata grouped by week",
+    "summary": "a summary of themes and emotional tones in the viewing",
+    "image_prompt": "a prompt describing an image for that summary",
+    "image": "the reflective image",
+    "correction": "what the user says is missing or wrong in the image",
+    "stage_guide": "prompts and tips for each reflection stage",
+    "reflection_log": "what the user writes during the session",
+    "followup": "a follow-up question from the model",
+    "session_summary": "the key points of the session",
+    "chat_message": "the user's message in open chat",
+    "chat_reply": "the model's reply"
+  },
+  "references": [],
+  "images": []
+}

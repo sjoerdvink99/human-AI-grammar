@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact graph) + (r2_1: artifact graph) + (r3_1: artifact formal)* + (r4_1: artifact language)*\n-> [tool_1 compose]\n-> (r5_1: artifact graph) + (r3_1: artifact formal)* + (r4_1: artifact language)*\n-> [tool_1 extract]\n-> (r5_1: artifact graph) + (r6_1: artifact numeric)* + (r4_1: artifact language)*\n-> [model_1 translate]\n-> (r5_1: artifact graph) + (r6_1: artifact numeric)* + (r7_1: artifact numeric)*\n-> [tool_1 compose]\n-> (r5_1: artifact graph) + (r8_1: artifact numeric)*\n-> [model_2 train]\n-> (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r9_1: artifact numeric)\n-> [model_2 predict]\n-> (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r9_1: artifact numeric) + (r10_1: artifact tabular) + (r11_1: artifact graph)*\n-> [tool_1 evaluate]\n-> (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r9_1: artifact numeric) + (r10_1: artifact tabular) + (r11_1: artifact graph)* + (r12_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_1: artifact tabular) + (r11_1: artifact graph)* + (r8_1: artifact numeric)*\n-> [tool_2 translate]\n-> (r13_1: artifact visual) + (r10_1: artifact tabular) + (r11_1: artifact graph)*\n-> [human select]\n-> (r14_1: selection categorical) + (r13_1: artifact visual) + (r10_1: artifact tabular) + (r11_1: artifact graph)*\n-> [tool_2 select]\n-> (r15_1: artifact visual) + (r10_1: artifact tabular) + (r11_1: artifact graph)*\n-> [human select]\n-> (r16_1: selection categorical) + (r10_1: artifact tabular) + (r11_1: artifact graph)*\n-> [tool_2 select]\n-> (r17_1: artifact tabular) + (r11_1: artifact graph)*\n-> [human select]\n-> (r18_1: selection categorical) + (r17_1: artifact tabular) + (r11_1: artifact graph)*\n-> [tool_2 translate]\n-> (r19_1: artifact graph)* + (r20_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact graph) + (r8_1: artifact numeric)* + (r10_1: artifact tabular) + (r11_1: artifact graph)* + (r12_1: evaluation tabular)\n-> [tool_2 translate]\n-> (r21_1: artifact visual) + (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r10_1: artifact tabular) + (r11_1: artifact graph)* + (r12_1: evaluation tabular)\n-> [human select]\n-> (r22_1: selection graph) + (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r10_1: artifact tabular) + (r11_1: artifact graph)* + (r12_1: evaluation tabular)\n-> [tool_2 translate]\n-> (r23_1: artifact visual) + (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r12_1: evaluation tabular)\n-> [human specify]\n-> (r24_1: instruction record) + (r25_1: evaluation language) + (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r12_1: evaluation tabular)\n-> [tool_1 modify]\n-> (r5_2: artifact graph) + (r8_1: artifact numeric)* + (r12_1: evaluation tabular)\n-> [model_2 train]\n-> (r5_2: artifact graph) + (r8_1: artifact numeric)* + (r9_2: artifact numeric) + (r12_1: evaluation tabular)\n-> [model_2 predict]\n-> (r5_2: artifact graph) + (r8_1: artifact numeric)* + (r9_2: artifact numeric) + (r10_2: artifact tabular) + (r11_2: artifact graph)* + (r12_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (r5_2: artifact graph) + (r8_1: artifact numeric)* + (r9_2: artifact numeric) + (r10_2: artifact tabular) + (r11_2: artifact graph)* + (r12_1: evaluation tabular) + (r12_2: evaluation tabular)\n-> [tool_2 translate]\n-> (r5_2: artifact graph) + (r8_1: artifact numeric)* + (r9_2: artifact numeric) + (r10_2: artifact tabular) + (r11_2: artifact graph)* + (r26_1: artifact visual)\n-> [human select]\n-> (r5_1: artifact graph) + (r8_1: artifact numeric)* + (r10_1: artifact tabular) + (r11_1: artifact graph)* + (r12_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_2: artifact tabular) + (r11_2: artifact graph)* + (r8_1: artifact numeric)*\n-> [tool_2 translate]\n-> (r27_1: artifact visual) + (r10_2: artifact tabular) + (r11_2: artifact graph)*\n-> [human select]\n-> (r28_1: selection categorical)* + (r27_1: artifact visual) + (r11_2: artifact graph)*\n-> [tool_2 select]\n-> (r29_1: artifact graph)* + (r30_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

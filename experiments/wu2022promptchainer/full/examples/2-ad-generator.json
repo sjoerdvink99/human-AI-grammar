@@ -1,0 +1,223 @@
+{
+  "id": "ad_generator",
+  "name": "Advertisement generator",
+  "description": "Process 9: classify review attributes, then route to a specialised description prompt.",
+  "plan": {
+    "goal": "Generate an advert whose tone fits the kind of product.",
+    "subtasks": [
+      "Classify the product from review attributes",
+      "Write a description in the fitting style"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "review_attributes",
+      "type": "input",
+      "title": "Review attributes",
+      "x": 40,
+      "y": 190,
+      "breakpoint": false,
+      "inputs": []
+    },
+    {
+      "id": "review_class",
+      "type": "llm",
+      "title": "Product class (model_1 assign)",
+      "x": 290,
+      "y": 190,
+      "breakpoint": false,
+      "prompt": "These attributes come from customer reviews of a product. Classify the product: \"discount\" (cheap, good value), \"high_end\" (premium, luxury) or \"generic\" (neither).\n\nAttributes: {{attributes}}",
+      "categories": [
+        "discount",
+        "high_end",
+        "generic"
+      ],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "attributes"
+      ]
+    },
+    {
+      "id": "gate_discount",
+      "type": "filter",
+      "title": "If discount",
+      "x": 540,
+      "y": 40,
+      "breakpoint": false,
+      "allowed": [
+        "discount"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "gate_high_end",
+      "type": "filter",
+      "title": "If high_end",
+      "x": 540,
+      "y": 190,
+      "breakpoint": false,
+      "allowed": [
+        "high_end"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "gate_generic",
+      "type": "filter",
+      "title": "If generic",
+      "x": 540,
+      "y": 340,
+      "breakpoint": false,
+      "allowed": [
+        "generic"
+      ],
+      "inputs": [
+        "value",
+        "label"
+      ]
+    },
+    {
+      "id": "ad_discount",
+      "type": "llm",
+      "title": "Bargain ad (model_1 generate)",
+      "x": 790,
+      "y": 40,
+      "breakpoint": false,
+      "prompt": "Write a punchy two-sentence editorial ad for a budget product that stresses value for money, using these review attributes: {{attributes}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "attributes"
+      ]
+    },
+    {
+      "id": "ad_high_end",
+      "type": "llm",
+      "title": "Luxury ad (model_1 generate)",
+      "x": 790,
+      "y": 190,
+      "breakpoint": false,
+      "prompt": "Write an elegant two-sentence editorial description for a premium product, evoking craftsmanship and exclusivity, using these review attributes: {{attributes}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "attributes"
+      ]
+    },
+    {
+      "id": "ad_generic",
+      "type": "llm",
+      "title": "Everyday ad (model_1 generate)",
+      "x": 790,
+      "y": 340,
+      "breakpoint": false,
+      "prompt": "Write a friendly two-sentence editorial description for an everyday product, using these review attributes: {{attributes}}",
+      "categories": [],
+      "samples": 1,
+      "map": true,
+      "inputs": [
+        "attributes"
+      ]
+    },
+    {
+      "id": "advertisement",
+      "type": "output",
+      "title": "Advertisement",
+      "x": 1040,
+      "y": 190,
+      "breakpoint": false,
+      "inputs": [
+        "value"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_review_attributes_review_class_attributes",
+      "from": "review_attributes",
+      "to": "review_class",
+      "toHandle": "attributes"
+    },
+    {
+      "id": "e_review_attributes_gate_discount_value",
+      "from": "review_attributes",
+      "to": "gate_discount",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_review_class_gate_discount_label",
+      "from": "review_class",
+      "to": "gate_discount",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_discount_ad_discount_attributes",
+      "from": "gate_discount",
+      "to": "ad_discount",
+      "toHandle": "attributes"
+    },
+    {
+      "id": "e_ad_discount_advertisement_value",
+      "from": "ad_discount",
+      "to": "advertisement",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_review_attributes_gate_high_end_value",
+      "from": "review_attributes",
+      "to": "gate_high_end",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_review_class_gate_high_end_label",
+      "from": "review_class",
+      "to": "gate_high_end",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_high_end_ad_high_end_attributes",
+      "from": "gate_high_end",
+      "to": "ad_high_end",
+      "toHandle": "attributes"
+    },
+    {
+      "id": "e_ad_high_end_advertisement_value",
+      "from": "ad_high_end",
+      "to": "advertisement",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_review_attributes_gate_generic_value",
+      "from": "review_attributes",
+      "to": "gate_generic",
+      "toHandle": "value"
+    },
+    {
+      "id": "e_review_class_gate_generic_label",
+      "from": "review_class",
+      "to": "gate_generic",
+      "toHandle": "label"
+    },
+    {
+      "id": "e_gate_generic_ad_generic_attributes",
+      "from": "gate_generic",
+      "to": "ad_generic",
+      "toHandle": "attributes"
+    },
+    {
+      "id": "e_ad_generic_advertisement_value",
+      "from": "ad_generic",
+      "to": "advertisement",
+      "toHandle": "value"
+    }
+  ]
+}

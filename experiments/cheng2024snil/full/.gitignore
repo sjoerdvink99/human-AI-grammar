@@ -1,0 +1,6 @@
+node_modules
+dist
+data/stories
+data/clips
+*.log
+walkthrough-*.png

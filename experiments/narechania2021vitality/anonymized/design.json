@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [tool_1 select]\n-> (r2_1: artifact tabular)\n-> [tool_2 extract]\n-> (r3_1: artifact tabular)\n-> [tool_3 modify]\n-> (r4_1: artifact tabular)\n-> [model_1 translate]\n-> (r4_1: artifact tabular) + (r5_1: artifact numeric)*\n-> [model_2 translate]\n-> (r4_1: artifact tabular) + (r5_1: artifact numeric)* + (r6_1: artifact numeric)*\n-> [tool_4 translate]\n-> (r4_1: artifact tabular) + (r5_1: artifact numeric)* + (r6_1: artifact numeric)* + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact tabular) + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*\n-> [tool_5 translate]\n-> (r9_1: artifact tabular) + (r10_1: artifact visual) + (r11_1: artifact tabular)\n-> [human specify]\n-> (r9_1: artifact tabular) + (r10_1: artifact visual) + (r11_1: artifact tabular) + (r12_1: instruction record)\n-> [tool_5 select]\n-> (r13_1: selection record)*\n-> [tool_5 translate]\n-> (r14_1: artifact tabular) + (r15_1: artifact visual) + (r16_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact tabular) + (r5_1: artifact numeric)* + (r6_1: artifact numeric)* + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*\n-> [human select]\n-> (r17_1: selection record)* + (r5_1: artifact numeric)* + (r6_1: artifact numeric)* + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*\n-> [human specify]\n-> (r17_1: selection record)* + (r18_1: instruction record) + (r5_1: artifact numeric)* + (r6_1: artifact numeric)* + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*\n-> [tool_6 match]\n-> (r19_1: artifact record)* + (r20_1: evaluation numeric)* + (r7_1: artifact spatial)* + (r8_1: artifact spatial)*\n-> [tool_5 translate]\n-> (r21_1: artifact tabular) + (r22_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact tabular) + (r5_1: artifact numeric)*\n-> [human specify]\n-> (r4_1: artifact tabular) + (r5_1: artifact numeric)* + (r23_1: instruction record)\n-> [model_1 translate]\n-> (r5_1: artifact numeric)* + (r24_1: artifact numeric)\n-> [tool_6 match]\n-> (r25_1: artifact record)* + (r26_1: evaluation numeric)*\n-> [tool_5 translate]\n-> (r27_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_1: artifact visual) + (r9_1: artifact tabular)\n-> [human select]\n-> (r28_1: selection spatial)* + (r9_1: artifact tabular)\n-> [tool_5 match]\n-> (r29_1: selection record)* + (r9_1: artifact tabular)\n-> [tool_5 translate]\n-> (r30_1: artifact tabular) + (r31_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r21_1: artifact tabular)\n-> [human select]\n-> (r32_1: selection record)*\n-> [tool_7 translate]\n-> (r33_1: artifact record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

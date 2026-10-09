@@ -1,0 +1,84 @@
+{
+  "name": "System X",
+  "goal": "Context collection and filtering, theme recommendation, image generation, conversational image editing, creative advice, photo-guided creation, and preference-based personalization.",
+  "description": "the system is a mobile human-AI image co-creation assistant that uses contextual information, including location, screen content, facial expression, weather, and music, to suggest creative themes. Users collaborate with LLM-based agents to develop image ideas, generate and edit images through diffusion models, and refine results through conversation. Actors: tool_1 = context sensing and retrieval APIs; model_1 = language model; model_2 = language model; model_3 = language model; model_4 = language model; model_5 = language model; model_6 = diffusion model; model_7 = conditional diffusion image editing model; model_8 = vision-language model.",
+  "processes": [
+    {
+      "name": "Context-Aware Theme Recommendation",
+      "description": "When the user requests painting recommendations, the system collects contextual data through APIs. The model_1 context selector identifies relevant information using standard and alternative relevance vectors, and the model_2 topic agent proposes three creative themes.",
+      "rawExpression": "(request_1: instruction language)\n-> [tool_1 extract]\n-> (request_1: instruction language) + (context_1: artifact record)\n-> [model_1 assign]\n-> (request_1: instruction language) + (context_1: artifact record) + (standard_vector_1: label numeric) + (vice_vector_1: label numeric)\n-> [model_1 select]\n-> (selected_context_1: selection record) + (alternate_context_1: selection record)\n-> [model_2 generate]~\n-> (themes_1: artifact language)*"
+    },
+    {
+      "name": "Theme Selection and Image Generation",
+      "description": "After receiving three recommended themes, the user chooses one. The model_2 topic agent elaborates the theme, the model_3 artist agent develops its creative description, and the user requests an image. The model_4 tool manager prepares diffusion prompts, model_6 generates the image, and model_8 describes the result.",
+      "rawExpression": "(themes_1: artifact language)*\n-> [human select]\n-> (topic_1: selection language)\n-> [model_2 expand]~\n-> (topic_idea_1: artifact language)\n-> [model_3 expand]~\n-> (image_ideation_1: artifact language)\n-> [human specify]\n-> (image_ideation_1: artifact language) + (paint_request_1: instruction language)\n-> [model_4 translate]~\n-> (positive_prompt_1: instruction language) + (negative_prompt_1: instruction language)\n-> [model_6 generate]~\n-> (image_1: artifact visual)\n-> [model_8 translate]~\n-> (image_1: artifact visual) + (image_caption_1: artifact language)"
+    },
+    {
+      "name": "Conversational Image Editing",
+      "description": "After an image is created, the user provides short editing instructions through the conversation. The model_3 artist agent develops a revised image description, the model_4 tool manager selects an appropriate model_7 editing method and prepares a prompt, and the image model produces a revised image. This repeats until the user is satisfied.",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (edit_instruction_1: instruction language)\n-> [model_3 expand]~\n-> (image_1: artifact visual) + (revision_idea_1: artifact language)\n-> [model_4 select]\n-> (image_1: artifact visual) + (revision_idea_1: artifact language) + (editing_model_1: selection categorical)\n-> [model_4 translate]~\n-> (image_1: artifact visual) + (editing_model_1: selection categorical) + (edit_prompt_1: instruction language)\n-> [model_7 modify]~\n-> (image_1: artifact visual)"
+    },
+    {
+      "name": "Creative Advice",
+      "description": "After an image has been generated, the user can request additional creative suggestions using the Advice shortcut or a conversational message. The model_3 artist agent proposes possible additions or changes to the image without immediately applying them.",
+      "rawExpression": "(image_1: artifact visual) + (image_caption_1: artifact language)\n-> [human specify]\n-> (image_1: artifact visual) + (image_caption_1: artifact language) + (advice_request_1: instruction language)\n-> [model_3 generate]~\n-> (suggestions_1: artifact language)*"
+    },
+    {
+      "name": "Photo-Guided Creation",
+      "description": "When the user uploads a photograph and asks for suggestions, model_8 describes the photograph and the system collects the current context. The model_1 context selector filters relevant information, the topic agent (model_2) recommends possible adaptations, and the user chooses one. The artist agent (model_3) and tool manager (model_4) prepare the change, which is applied using a model_7 image editing model.",
+      "rawExpression": "(photo_1: artifact visual) + (photo_request_1: instruction language)\n-> [tool_1 extract]\n-> (photo_1: artifact visual) + (photo_request_1: instruction language) + (context_2: artifact record)\n-> [model_8 translate]~\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (photo_request_1: instruction language) + (context_2: artifact record)\n-> [model_1 assign]\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (standard_vector_2: label numeric) + (vice_vector_2: label numeric) + (context_2: artifact record)\n-> [model_1 select]\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (selected_context_2: selection record)\n-> [model_2 generate]~\n-> (photo_1: artifact visual) + (photo_suggestions_1: artifact language)*\n-> [human select]\n-> (photo_1: artifact visual) + (photo_topic_1: selection language)\n-> [model_3 expand]~\n-> (photo_1: artifact visual) + (photo_ideation_1: artifact language)\n-> [model_4 select]\n-> (photo_1: artifact visual) + (photo_ideation_1: artifact language) + (photo_editing_model_1: selection categorical)\n-> [model_4 translate]~\n-> (photo_1: artifact visual) + (photo_editing_model_1: selection categorical) + (photo_edit_prompt_1: instruction language)\n-> [model_7 modify]~\n-> (photo_edit_1: artifact visual)"
+    },
+    {
+      "name": "Preference Extraction",
+      "description": "After the user finishes an image co-creation conversation, the model_5 personalization agent summarizes the conversation history into preferences for subjects, styles, and themes. These preferences are stored for subsequent interactions.",
+      "rawExpression": "(conversation_history_1: artifact language)\n-> [model_5 extract]~\n-> (preferences_1: artifact record)"
+    },
+    {
+      "name": "Personalized Theme Recommendation",
+      "description": "When a returning user starts another creation, the system combines newly collected contextual data with preferences summarized from earlier conversations. The model_1 context selector identifies relevant context, the topic agent (model_2) recommends personalized themes, and the artist agent (model_3) can develop the user's chosen theme into a detailed image idea.",
+      "rawExpression": "(preferences_1: artifact record) + (future_request_1: instruction language)\n-> [tool_1 extract]\n-> (preferences_1: artifact record) + (future_request_1: instruction language) + (future_context_1: artifact record)\n-> [model_1 select]\n-> (preferences_1: artifact record) + (future_selected_context_1: selection record)\n-> [model_2 generate]~\n-> (preferences_1: artifact record) + (future_themes_1: artifact language)*\n-> [human select]\n-> (preferences_1: artifact record) + (future_topic_1: selection language)\n-> [model_3 expand]~\n-> (future_ideation_1: artifact language)"
+    }
+  ],
+  "representations": {
+    "request": "the user's request for painting ideas",
+    "context": "collected context such as location, screen content, expression, weather and music",
+    "standard_vector": "relevance scores of each context item for a typical choice",
+    "vice_vector": "relevance scores of each context item for an alternative choice",
+    "selected_context": "the context items judged most relevant",
+    "alternate_context": "context items chosen for a less obvious alternative",
+    "themes": "recommended creative themes for an image",
+    "topic": "the theme the user chooses",
+    "topic_idea": "an elaborated version of the chosen theme",
+    "image_ideation": "a detailed creative description of the image to make",
+    "paint_request": "the user's request to generate the image",
+    "positive_prompt": "the diffusion prompt describing what to include",
+    "negative_prompt": "the diffusion prompt describing what to avoid",
+    "image": "the generated image",
+    "image_caption": "a generated description of the image",
+    "edit_instruction": "the user's short conversational editing instruction",
+    "revision_idea": "a revised image description following the edit",
+    "editing_model": "the chosen conditional image editing method",
+    "edit_prompt": "the prompt for the chosen editing method",
+    "advice_request": "the user's request for creative suggestions",
+    "suggestions": "proposed additions or changes to the image",
+    "photo": "a photograph the user uploads",
+    "photo_request": "the user's request for ideas based on the photo",
+    "photo_description": "a generated description of the photo",
+    "photo_suggestions": "suggested creative adaptations of the photo",
+    "photo_topic": "the adaptation the user chooses",
+    "photo_ideation": "a detailed description of the chosen photo adaptation",
+    "photo_editing_model": "the editing method chosen for the photo",
+    "photo_edit_prompt": "the prompt for editing the photo",
+    "photo_edit": "the edited photo",
+    "conversation_history": "the full co-creation conversation",
+    "preferences": "summarized preferred subjects, styles and themes",
+    "future_request": "a returning user's new request for ideas",
+    "future_context": "newly collected context for the returning user",
+    "future_selected_context": "relevant context items for the returning user",
+    "future_themes": "personalized theme recommendations",
+    "future_topic": "the personalized theme the user chooses",
+    "future_ideation": "a detailed image idea from the chosen personalized theme"
+  },
+  "references": [],
+  "images": []
+}

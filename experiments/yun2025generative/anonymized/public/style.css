@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; color: #1d1d1f; background: #f4f5f7; }
+header { display: flex; align-items: center; gap: 24px; padding: 10px 20px; background: #fff; border-bottom: 1px solid #e3e3e8; position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 18px; margin: 0; }
+nav { display: flex; gap: 4px; }
+#status { margin-left: auto; font-size: 12px; }
+.tab { background: none; color: #444; border: none; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 10px; }
+.tab.active { color: #1d1d1f; border-bottom-color: #4E79A7; font-weight: 600; }
+.tabpane { display: grid; gap: 14px; padding: 14px; height: calc(100vh - 54px); }
+.tabpane[hidden] { display: none; }
+.three { grid-template-columns: minmax(280px, 1fr) minmax(420px, 1.8fr) minmax(300px, 1.1fr); }
+.two { grid-template-columns: minmax(320px, 1fr) minmax(460px, 1.6fr); }
+.panel { background: #fff; border: 1px solid #e3e3e8; border-radius: 10px; padding: 14px; overflow: auto; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+h3 { font-size: 13px; margin: 14px 0 6px; }
+.muted { color: #777; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.sep { flex: 1; }
+button, .button { font: inherit; background: #4E79A7; color: #fff; border: 1px solid #4E79A7; border-radius: 6px; padding: 6px 12px; cursor: pointer; display: inline-block; }
+button.secondary, .button.secondary { background: #fff; color: #4E79A7; }
+button.small { padding: 3px 8px; font-size: 12px; }
+button:disabled { opacity: .55; cursor: default; }
+button.loading { opacity: 1; background: #888; border-color: #888; }
+input, textarea, select { font: inherit; border: 1px solid #ccc; border-radius: 6px; padding: 6px 8px; }
+input[type=number] { width: 70px; }
+textarea { width: 100%; margin-bottom: 6px; }
+.ask { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.ask h3 { width: 100%; margin: 0; }
+.ask input { flex: 1; min-width: 160px; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: #333; }
+.doc-list, .rec-list { list-style: none; padding: 0; margin: 0; }
+.doc-list li, .rec-list li { border-bottom: 1px solid #eee; padding: 8px 2px; }
+.doc-list li.selected { background: #f0f5fb; }
+.doc-list li.flash { background: #fff8e1; }
+.doc-head { cursor: pointer; }
+.summary { margin: 4px 0 0 22px; font-size: 13px; }
+.fulltext { white-space: pre-wrap; font-size: 13px; }
+.tag { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; background: #eef2f7; color: #4E79A7; padding: 1px 5px; border-radius: 4px; }
+mark { background: #ffe58a; }
+.answer { background: #f8f9fb; border: 1px solid #e6e8ee; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.answer .q { font-weight: 600; margin-top: 0; }
+a.cite { font-size: 11px; background: #eef2f7; padding: 0 4px; border-radius: 4px; text-decoration: none; }
+.cites, .topics, .clusters { padding-left: 0; list-style: none; }
+.cites li, .topics li, .clusters li { margin-bottom: 8px; }
+.passages li { margin-bottom: 6px; font-size: 13px; }
+.passages p { margin: 2px 0; }
+#map-wrap { border: 1px solid #eee; border-radius: 8px; background: #fcfcfd; }
+.map { width: 100%; height: auto; display: block; }
+.tlabel { font-size: 15px; font-weight: 600; fill: #222; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.docpt { cursor: pointer; }
+.docpt:hover circle { stroke: #111; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.versions button.ver { background: #fff; color: #4E79A7; padding: 2px 8px; font-size: 12px; }
+.versions button.ver.active { background: #4E79A7; color: #fff; }
+.empty { padding: 30px; text-align: center; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border-bottom: 1px solid #eee; padding: 4px 6px; text-align: left; vertical-align: top; }
+.pivot td:not(:first-child), .pivot th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.chart svg { width: 100%; height: auto; }

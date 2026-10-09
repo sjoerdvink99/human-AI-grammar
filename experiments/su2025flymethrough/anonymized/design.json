@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)\n-> [tool_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact visual)*\n-> [tool_2 execute]\n-> (r2_1: artifact visual)* + (r3_1: artifact spatial) + (r4_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact visual)*\n-> [human select]\n-> (r2_1: artifact visual)* + (r5_1: artifact visual)*\n-> [human specify]\n-> (r2_1: artifact visual)* + (r5_1: artifact visual)* + (r6_1: label language)*\n-> [human select]\n-> (r2_1: artifact visual)* + (r5_1: artifact visual)* + (r6_1: label language)* + (r7_1: selection spatial)*\n-> [model_1 extract]\n-> (r2_1: artifact visual)* + (r5_1: artifact visual)* + (r6_1: label language)* + (r7_1: selection spatial)* + (r8_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r5_1: artifact visual)* + (r7_1: selection spatial)* + (r8_1: selection spatial)*\n-> [human modify]\n-> (r5_1: artifact visual)* + (r7_2: selection spatial)*\n-> [model_1 extract]\n-> (r5_1: artifact visual)* + (r7_1: selection spatial)* + (r8_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact visual)* + (r6_1: label language)* + (r8_1: selection spatial)* + (r3_1: artifact spatial) + (r4_1: artifact spatial)\n-> [human select]\n-> (r2_1: artifact visual)* + (r6_1: label language)* + (r9_1: selection spatial)* + (r3_1: artifact spatial) + (r4_1: artifact spatial)\n-> [model_1 extract]\n-> (r2_1: artifact visual)* + (r6_1: label language)* + (r10_1: selection spatial)* + (r3_1: artifact spatial) + (r4_1: artifact spatial)\n-> [model_2 translate]\n-> (r6_1: label language)* + (r10_1: selection spatial)* + (r11_1: artifact spatial)* + (r3_1: artifact spatial) + (r4_1: artifact spatial)\n-> [tool_3 translate]\n-> (r6_1: label language)* + (r12_1: artifact spatial)* + (r4_1: artifact spatial)\n-> [tool_3 execute]\n-> (r6_1: label language)* + (r13_1: artifact spatial)*\n-> [tool_3 extract]\n-> (r6_1: label language)* + (r14_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact spatial) + (r14_1: artifact spatial)* + (r6_1: label language)*\n-> [tool_4 compose]\n-> (r15_1: artifact visual) + (r16_1: artifact record)*\n-> [human select]\n-> (r15_1: artifact visual) + (r17_1: selection record)\n-> [tool_4 modify]\n-> (r18_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

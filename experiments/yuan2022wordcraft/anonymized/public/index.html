@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — writing assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">AI-assisted writing editor</span>
+    <div class="spacer"></div>
+    <span id="version" class="muted"></span>
+    <button id="undo" class="ghost" title="Restore previous document version">Undo</button>
+  </header>
+
+  <main>
+    <!-- r4: the document (artifact language) -->
+    <section class="editor">
+      <textarea id="r4" spellcheck="true" placeholder="Start writing here, or generate a first draft in the Start tab…"></textarea>
+      <div id="selinfo" class="muted">No selection.</div>
+    </section>
+
+    <aside>
+      <nav class="tabs">
+        <button data-tab="start" class="active">Start</button>
+        <button data-tab="selection">Selection</button>
+        <button data-tab="ask">Ask</button>
+        <button data-tab="suggest">Suggest</button>
+      </nav>
+
+      <!-- P1 -->
+      <div class="panel" data-panel="start">
+        <h2>Generate a first draft</h2>
+        <label for="r1">Brief</label>
+        <textarea id="r1" rows="5" placeholder="e.g. A short story about a lighthouse keeper who finds a message in a bottle, wistful tone, ~300 words"></textarea>
+        <button id="p1-run" class="primary">Generate draft</button>
+        <div id="p1-out" class="out"></div>
+      </div>
+
+      <!-- P2, P3, P4, P5, P6 -->
+      <div class="panel hidden" data-panel="selection">
+        <h2>Work on the selection</h2>
+        <blockquote id="sel-preview" class="muted">Select text in the editor (or place the cursor to continue from there).</blockquote>
+        <div class="row">
+          <button id="p2-run" title="Generate continuations after the selection / cursor">Continue</button>
+          <button id="p3-run" title="Rewrite the selected text">Rewrite</button>
+          <button id="p5-run" title="Elaborate on the selected text">Expand</button>
+        </div>
+        <label for="r16">Rewrite with an instruction</label>
+        <div class="row">
+          <input id="r16" placeholder="e.g. make it more formal, add dialogue…" />
+          <button id="p6-run">Rewrite</button>
+        </div>
+        <div id="sel-out" class="out"></div>
+        <!-- P4: r11 editable chosen rewrite -->
+        <div id="p4" class="hidden apply-box">
+          <label for="r11">Chosen rewrite — edit before applying</label>
+          <textarea id="r11" rows="5"></textarea>
+          <div class="row">
+            <button id="p4-apply" class="primary">Replace selection in document</button>
+            <button id="p4-cancel" class="ghost">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- P7 -->
+      <div class="panel hidden" data-panel="ask">
+        <h2>Ask about the document</h2>
+        <label for="r19">Request</label>
+        <textarea id="r19" rows="4" placeholder="e.g. Write a closing paragraph / Summarize the argument / What is unclear?"></textarea>
+        <button id="p7-run" class="primary">Send</button>
+        <div id="p7-out" class="out"></div>
+      </div>
+
+      <!-- P8 -->
+      <div class="panel hidden" data-panel="suggest">
+        <h2>What next?</h2>
+        <button id="p8-run" class="primary">Suggest next steps</button>
+        <div id="p8-suggestions" class="chips"></div>
+        <div id="p8-out" class="out"></div>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Huge, bright trance-style supersaw lead with reverb and delay
+patch "Supersaw Lead"
+osc1 wave=saw octave=0 detune=-15 level=0.6
+osc2 wave=saw octave=0 detune=15 level=0.6
+noise level=0.03
+filter type=lowpass cutoff=8000 resonance=0.1 keytrack=0.5
+amp attack=0.02 decay=0.4 sustain=0.8 release=0.5
+fx drive=0.1 delay=0.25 delaytime=0.375 reverb=0.35
+note pitch=64 length=1.5

@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact language)\n-> [human specify]\n-> (r1_1: artifact language) + (r2_1: instruction language)\n-> [model_1 generate]~\n-> (r1_1: artifact language) + (r2_1: instruction language) + (r3_1: artifact language)\n-> [human modify]\n-> (r1_2: artifact language) + (r2_1: instruction language) + (r3_1: artifact language)\n-> [tool_1 extract]\n-> (r1_2: artifact language) + (r4_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_2: artifact language) + (r4_1: artifact graph) + (r5_1: instruction categorical)\n-> [tool_2 select]\n-> (r1_2: artifact language) + (r5_1: instruction categorical) + (r6_1: artifact graph)\n-> [model_2 assign]\n-> (r1_2: artifact language) + (r5_1: instruction categorical) + (r6_1: artifact graph) + (r7_1: label categorical)*\n-> [tool_2 assign]\n-> (r1_2: artifact language) + (r6_1: artifact graph) + (r8_1: label categorical)*\n-> [tool_2 compose]\n-> (r1_2: artifact language) + (r9_1: artifact graph)\n-> [tool_3 translate]\n-> (r9_1: artifact graph) + (r10_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact graph) + (r10_1: artifact visual)\n-> [human select]\n-> (r9_1: artifact graph) + (r10_1: artifact visual) + (r11_1: selection spatial)\n-> [tool_3 extract]\n-> (r10_1: artifact visual) + (r2_1: instruction language)\n-> [tool_3 translate]\n-> (r10_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact graph) + (r10_1: artifact visual)\n-> [human select]\n-> (r9_1: artifact graph) + (r10_1: artifact visual) + (r12_1: selection spatial)\n-> [tool_3 extract]\n-> (r10_1: artifact visual) + (r3_1: artifact language)\n-> [tool_3 translate]\n-> (r10_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact graph) + (r10_1: artifact visual)\n-> [human select]\n-> (r9_1: artifact graph) + (r10_1: artifact visual) + (r13_1: selection spatial)\n-> [human generate]\n-> (r9_1: artifact graph) + (r10_1: artifact visual) + (r13_1: selection spatial) + (r14_1: artifact language)\n-> [tool_2 modify]\n-> (r9_2: artifact graph) + (r10_1: artifact visual)\n-> [tool_3 translate]\n-> (r10_4: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

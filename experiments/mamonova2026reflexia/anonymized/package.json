@@ -1,0 +1,16 @@
+{
+  "name": "system-x-storybook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Implementation of the 'System X' Human-AI grammar design as a personalised illustrated reading storybook.",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/tools.js && node --check server/models.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

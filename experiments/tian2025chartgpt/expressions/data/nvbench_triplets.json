@@ -1,0 +1,22 @@
+[
+  {"id":"nv-01","table":"cars","utterance":"Show a bar chart of the number of cars for each origin.","vql":"Visualize BAR SELECT Origin , COUNT(Origin) FROM cars GROUP BY Origin"},
+  {"id":"nv-02","table":"cars","utterance":"Plot the average MPG for each origin in a bar chart, sorted from high to low.","vql":"Visualize BAR SELECT Origin , AVG(MPG) FROM cars GROUP BY Origin ORDER BY AVG(MPG) DESC"},
+  {"id":"nv-03","table":"cars","utterance":"Draw a scatter plot of horsepower versus MPG.","vql":"Visualize SCATTER SELECT Horsepower , MPG FROM cars"},
+  {"id":"nv-04","table":"cars","utterance":"Show a line chart of the average horsepower by year.","vql":"Visualize LINE SELECT Year , AVG(Horsepower) FROM cars GROUP BY Year ORDER BY Year ASC"},
+  {"id":"nv-05","table":"cars","utterance":"What is the proportion of cars by number of cylinders? Show a pie chart.","vql":"Visualize PIE SELECT Cylinders , COUNT(Cylinders) FROM cars GROUP BY Cylinders"},
+  {"id":"nv-06","table":"cars","utterance":"Bar chart of the maximum weight for each make for cars made after 1975.","vql":"Visualize BAR SELECT Make , MAX(Weight) FROM cars WHERE Year > 1975 GROUP BY Make"},
+  {"id":"nv-07","table":"cars","utterance":"Show the top 5 makes by total horsepower in a bar chart.","vql":"Visualize BAR SELECT Make , SUM(Horsepower) FROM cars GROUP BY Make ORDER BY SUM(Horsepower) DESC LIMIT 5"},
+  {"id":"nv-08","table":"cars","utterance":"Scatter plot of weight and MPG for cars from Japan.","vql":"Visualize SCATTER SELECT Weight , MPG FROM cars WHERE Origin = 'Japan'"},
+  {"id":"nv-09","table":"sales","utterance":"Show the total revenue by region as a bar chart.","vql":"Visualize BAR SELECT Region , SUM(Revenue) FROM sales GROUP BY Region"},
+  {"id":"nv-10","table":"sales","utterance":"Line chart of total units sold per month.","vql":"Visualize LINE SELECT Month , SUM(Units) FROM sales GROUP BY Month ORDER BY Month ASC"},
+  {"id":"nv-11","table":"sales","utterance":"Pie chart of total revenue for each product.","vql":"Visualize PIE SELECT Product , SUM(Revenue) FROM sales GROUP BY Product"},
+  {"id":"nv-12","table":"sales","utterance":"Show the total units of laptops sold in each region with a bar chart, descending.","vql":"Visualize BAR SELECT Region , SUM(Units) FROM sales WHERE Product = 'Laptop' GROUP BY Region ORDER BY SUM(Units) DESC"},
+  {"id":"nv-13","table":"sales","utterance":"Area chart of the revenue per month in the West region.","vql":"Visualize AREA SELECT Month , SUM(Revenue) FROM sales WHERE Region = 'West' GROUP BY Month ORDER BY Month ASC"},
+  {"id":"nv-14","table":"employees","utterance":"Show the average salary of each department in a bar chart.","vql":"Visualize BAR SELECT Department , AVG(Salary) FROM employees GROUP BY Department"},
+  {"id":"nv-15","table":"employees","utterance":"How many employees work in each city? Show a bar chart sorted ascending.","vql":"Visualize BAR SELECT City , COUNT(City) FROM employees GROUP BY City ORDER BY COUNT(City) ASC"},
+  {"id":"nv-16","table":"employees","utterance":"Scatter plot of age against salary.","vql":"Visualize SCATTER SELECT Age , Salary FROM employees"},
+  {"id":"nv-17","table":"employees","utterance":"Line chart of the number of hires per hire year.","vql":"Visualize LINE SELECT HireYear , COUNT(HireYear) FROM employees GROUP BY HireYear ORDER BY HireYear ASC"},
+  {"id":"nv-18","table":"employees","utterance":"Pie chart of the number of employees in each department for employees older than 40.","vql":"Visualize PIE SELECT Department , COUNT(Department) FROM employees WHERE Age > 40 GROUP BY Department"},
+  {"id":"nv-19","table":"employees","utterance":"Bar chart showing the 3 cities with the highest total salary.","vql":"Visualize BAR SELECT City , SUM(Salary) FROM employees GROUP BY City ORDER BY SUM(Salary) DESC LIMIT 3"},
+  {"id":"nv-20","table":"cars","utterance":"Show the minimum MPG per number of cylinders for American cars as a bar chart.","vql":"Visualize BAR SELECT Cylinders , MIN(MPG) FROM cars WHERE Origin = 'USA' GROUP BY Cylinders"}
+]

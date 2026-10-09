@@ -1,0 +1,7 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+data/color_embedding.json
+.pytest_cache/
+.shots/

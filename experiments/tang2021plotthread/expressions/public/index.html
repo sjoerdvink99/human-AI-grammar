@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — Storyline co-creation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span id="story-title"></span></h1>
+    <nav id="modes">
+      <button data-mode="edit" class="active">1 · Edit layout</button>
+      <button data-mode="agent">2 · AI co-creation</button>
+      <button data-mode="refine">3 · Refine &amp; finish</button>
+    </nav>
+  </header>
+  <main>
+    <aside id="left">
+      <section>
+        <h2>Story script</h2>
+        <textarea id="script-editor" spellcheck="false"></textarea>
+        <div class="row">
+          <button id="apply-script" class="primary">Lay out story</button>
+          <button id="load-sample">Sample</button>
+          <label class="file">Upload JSON<input type="file" id="upload" accept=".json,application/json" hidden /></label>
+        </div>
+        <div id="script-errors" class="errors"></div>
+      </section>
+      <section>
+        <h2>Layout constraints <small id="cons-target"></small></h2>
+        <ul id="constraints" class="cons"></ul>
+        <h2>Sketched bends</h2>
+        <ul id="sketches" class="cons"></ul>
+      </section>
+    </aside>
+    <section id="center">
+      <div id="toolbar"></div>
+      <div id="canvas-wrap"><div id="canvas"></div></div>
+      <div id="status"></div>
+    </section>
+    <aside id="right"></aside>
+  </main>
+  <div id="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

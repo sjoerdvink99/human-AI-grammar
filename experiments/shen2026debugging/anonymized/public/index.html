@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — brief → designs → refine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>System X</h1>
+    <span class="sub">Describe a page, explore generated designs, mark what to change, iterate.</span>
+  </header>
+
+  <main>
+    <!-- Process 1 -->
+    <section class="panel" id="p1">
+      <h2><span class="step">1</span> Brief</h2>
+      <div class="grid2">
+        <div>
+          <label for="request">Request <code>r1</code></label>
+          <textarea id="request" rows="4" placeholder="e.g. A landing page for a small specialty coffee roaster that sells subscriptions"></textarea>
+          <label for="refImages">Reference images <code>r3*</code></label>
+          <input id="refImages" type="file" accept="image/*" multiple />
+          <div id="refThumbs" class="thumbs"></div>
+        </div>
+        <div>
+          <label for="startCode">Existing code (optional) <code>r2</code></label>
+          <textarea id="startCode" rows="8" class="mono" placeholder="Paste HTML/CSS to start from"></textarea>
+        </div>
+      </div>
+      <button id="btnTranslate" class="primary">Translate to brief</button>
+      <div id="briefBox" hidden>
+        <label for="brief">Design brief <code>r4</code> — edit freely before generating</label>
+        <textarea id="brief" rows="8"></textarea>
+        <button id="btnGenerate" class="primary">Generate designs</button>
+      </div>
+    </section>
+
+    <!-- Processes 2 and 4 -->
+    <section class="panel" id="rounds" hidden>
+      <h2><span class="step">2</span> Design rounds</h2>
+      <nav id="roundTabs" class="tabs"></nav>
+      <div id="roundView"></div>
+    </section>
+
+    <!-- Processes 3, 4 (refine) and 5 (code) -->
+    <section class="panel" id="workspace" hidden>
+      <h2><span class="step">3</span> Selected design <small id="selLabel"></small></h2>
+      <nav class="tabs">
+        <button class="tab active" data-tab="feedback">Mark &amp; refine</button>
+        <button class="tab" data-tab="code">Edit code</button>
+      </nav>
+
+      <div id="tab-feedback" class="tabpane">
+        <div class="grid2 wide-left">
+          <div>
+            <p class="hint">Drag on the screenshot to mark regions <code>r12</code>. Click a box to remove it.</p>
+            <div id="markWrap" class="markwrap"><img id="markImg" alt="selected design" /><div id="markLayer"></div></div>
+          </div>
+          <div>
+            <label for="comment">What should change? <code>r13</code></label>
+            <textarea id="comment" rows="4" placeholder="e.g. Make this header calmer and move the CTA up"></textarea>
+            <button id="btnRevision" class="primary">Compose revision</button>
+            <div id="revisionBox" hidden>
+              <label for="revision">Revision instruction <code>r14</code> — edit before continuing</label>
+              <textarea id="revision" rows="7"></textarea>
+              <button id="btnNextRound" class="primary">Start next round</button>
+            </div>
+            <details id="recordBox" hidden><summary>Instruction record <code>r15</code></summary><pre id="recordJson"></pre></details>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-code" class="tabpane" hidden>
+        <div class="grid2">
+          <div>
+            <label for="codeEditor">Code <code>r10</code></label>
+            <textarea id="codeEditor" rows="28" class="mono" spellcheck="false"></textarea>
+            <div class="row">
+              <button id="btnRun" class="primary">Run</button>
+              <button id="btnRevert">Revert to generated</button>
+            </div>
+          </div>
+          <div>
+            <label>Render report <code>r20</code></label>
+            <div id="report" class="report"></div>
+            <label>Preview <code>r11</code></label>
+            <div class="preview"><img id="codePreview" alt="rendered code" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>System X — library/task link prediction</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>System X</h1>
+      <p class="subtitle">
+        A graph model predicts which software library fits which development task. Four processes:
+        build and train, explore predictions, edit the graph and retrain, compare scenarios.
+      </p>
+      <div id="status" class="status">loading…</div>
+    </header>
+
+    <nav id="tabs">
+      <button data-process="1" class="active">1 · Build &amp; train</button>
+      <button data-process="2" disabled>2 · Explore predictions</button>
+      <button data-process="3" disabled>3 · Edit &amp; retrain</button>
+      <button data-process="4" disabled>4 · Scenario explorer</button>
+    </nav>
+
+    <main>
+      <section id="process-1" class="process"></section>
+      <section id="process-2" class="process hidden"></section>
+      <section id="process-3" class="process hidden"></section>
+      <section id="process-4" class="process hidden"></section>
+    </main>
+
+    <script src="/vendor/d3/d3.min.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

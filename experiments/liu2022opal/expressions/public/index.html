@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — article illustration explorer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">from article to illustration</span>
+    <nav id="tabs">
+      <button data-tab="article" class="active">1 · Article</button>
+      <button data-tab="explorer">2 · Style explorer</button>
+      <button data-tab="custom">3 · Custom</button>
+    </nav>
+    <button id="reset" class="ghost" title="Clear all work stored in this browser">Reset</button>
+  </header>
+
+  <main>
+    <section id="work">
+      <!-- ============ Article tab: P1–P7, P16, P17 ============ -->
+      <div class="tab" id="tab-article">
+        <div class="card">
+          <h2>Article</h2>
+          <label>Headline
+            <input id="headline" placeholder="Headline of the article" />
+          </label>
+          <label>Article text
+            <textarea id="article" rows="9" placeholder="Paste the article body here…"></textarea>
+          </label>
+          <div class="row">
+            <button id="analyze" class="primary">Find keywords &amp; tones</button>
+            <button id="illustrate-headline">Illustrate headline</button>
+            <span class="status" id="analyze-status"></span>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h2>Keywords</h2>
+            <p class="hint">Click to select for generation. <b>⤵ icons</b> expands one keyword into drawable icons.</p>
+            <div id="keywords" class="chips"></div>
+            <div class="row"><button data-generate="keyword_images">Generate selected keywords</button></div>
+          </div>
+          <div class="card">
+            <h2>Tones</h2>
+            <p class="hint">Click to select for generation. <b>⤵ icons</b> expands one tone into drawable icons.</p>
+            <div id="tones" class="chips"></div>
+            <div class="row"><button data-generate="tone_images">Generate selected tones</button></div>
+          </div>
+          <div class="card">
+            <h2>Keyword icons</h2>
+            <div id="keyword-icons"></div>
+            <div class="row"><button data-generate="keyword_icon_images">Generate selected keyword icons</button></div>
+          </div>
+          <div class="card">
+            <h2>Tone icons</h2>
+            <div id="tone-icons"></div>
+            <div class="row"><button data-generate="tone_icon_images">Generate selected tone icons</button></div>
+          </div>
+        </div>
+        <div class="card slim">
+          <span class="label">Default generation styles</span>
+          <span class="default-styles chips static"></span>
+        </div>
+        <div class="card slim">
+          <span class="label">Subject palette</span>
+          <span id="palette-preview" class="chips static"></span>
+        </div>
+      </div>
+
+      <!-- ============ Style explorer tab: P9–P13 ============ -->
+      <div class="tab hidden" id="tab-explorer">
+        <div class="card slim">
+          <span class="label">Subject palette</span>
+          <span class="palette-note chips static"></span>
+          <span class="status" id="kb-status"></span>
+        </div>
+
+        <div class="card">
+          <h2>Search styles</h2>
+          <p class="hint">Describe the look you want; styles are matched from the style knowledge base.</p>
+          <div class="row">
+            <input id="style-query" placeholder="e.g. gritty and urgent, like a protest poster" />
+            <button id="search-styles">Search</button>
+          </div>
+          <div id="style-recs" class="recs"></div>
+          <div class="row">
+            <label class="inline">Subject <select class="subject-select" id="searched-subject"></select></label>
+            <button data-generate="searched_style_images">Generate in selected styles</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Styles for a subject</h2>
+          <div class="row">
+            <label class="inline">Subject <select class="subject-select" id="style-subject"></select></label>
+            <button id="recommend-for-subject">Recommend styles</button>
+          </div>
+          <div id="subject-recs" class="recs"></div>
+          <div class="row"><button data-generate="subject_style_images">Generate in selected styles</button></div>
+        </div>
+
+        <div class="card">
+          <h2>Default styles</h2>
+          <div id="explorer-styles" class="chips"></div>
+          <div class="row">
+            <label class="inline">Subject <select class="subject-select" id="default-subject"></select></label>
+            <button data-generate="default_style_images">Generate in selected styles</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Custom tab: P14, P15 ============ -->
+      <div class="tab hidden" id="tab-custom">
+        <div class="card">
+          <h2>Custom subject</h2>
+          <p class="hint">Rendered once in each default generation style: <span class="default-styles"></span></p>
+          <div class="row">
+            <input id="custom-subject" placeholder="e.g. a lighthouse in a storm" />
+            <button data-generate="custom_subject_images">Generate</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Custom prompt</h2>
+          <p class="hint">Sent to the image model as written.</p>
+          <textarea id="custom-prompt" rows="3" placeholder="Full image prompt…"></textarea>
+          <div class="row"><button data-generate="custom_image">Generate</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Gallery: P18, P19 ============ -->
+    <aside id="gallery-pane">
+      <div class="gallery-head">
+        <h2>Gallery <span id="gallery-count"></span></h2>
+        <div class="row">
+          <button id="discard" class="danger" disabled>Discard selected</button>
+          <button id="clear-marks" class="ghost">Clear selection</button>
+        </div>
+      </div>
+      <p class="hint">Click images to select them for discarding.</p>
+      <div id="gallery"></div>
+    </aside>
+  </main>
+  <div id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

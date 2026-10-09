@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "AI-assisted drafting, manual variation management, in-place comparison, and creation and reuse of AI command buttons.",
+  "description": "tool is a model-powered writing editor that lets users create, store, compare, and revise multiple alternatives for selected text segments without overwriting previous versions. It also supports reusable AI modification commands and direct generation of text within a document. Actors: model = large language model; tool = rich-text editing interface.",
+  "processes": [
+    {
+      "name": "Draft Text with AI",
+      "description": "The writer types an @ai instruction at a position in the document, and model generates a text suggestion that appears in the editor. The writer can revise the prompt and regenerate the suggestion until they are ready to accept or discard it.",
+      "rawExpression": "(document_1: artifact language)\n-> [human specify]\n-> (document_1: artifact language) + (draft_prompt_1: instruction language)\n-> [model generate]~\n-> (document_1: artifact language) + (draft_prompt_1: instruction language) + (draft_candidate_1: artifact language)\n-> [human modify]\n-> (document_1: artifact language) + (draft_prompt_1: instruction language)"
+    },
+    {
+      "name": "Insert AI-Drafted Text",
+      "description": "When the writer accepts an AI-generated suggestion, tool inserts that text at the chosen position in the document. The writer can alternatively discard the suggestion without changing the document.",
+      "rawExpression": "(document_1: artifact language) + (draft_candidate_1: artifact language)\n-> [human select]\n-> (document_1: artifact language) + (accepted_text_1: selection language)\n-> [tool compose]\n-> (document_2: artifact language)"
+    },
+    {
+      "name": "Create and Manually Edit Variations",
+      "description": "The writer selects a text segment and creates a variation segment that preserves its original wording. They can clone the original into additional alternatives and edit each copy independently without losing the others.",
+      "rawExpression": "(document_2: artifact language)\n-> [human select]\n-> (document_2: artifact language) + (selected_text_1: selection language)\n-> [tool modify]\n-> (document_3: artifact language) + (original_variation_1: artifact language)\n-> [tool expand]\n-> (document_3: artifact language) + (variations_1: artifact language)*\n-> [human modify]\n-> (document_4: artifact language) + (variations_2: artifact language)*"
+    },
+    {
+      "name": "Compare and Select Variations",
+      "description": "The writer previews alternatives in context by hovering over the pop-up toolbar or browses them in the variations sidebar. Clicking an alternative makes it the active version displayed in the document.",
+      "rawExpression": "(document_4: artifact language) + (variations_2: artifact language)*\n-> [human select]\n-> (document_4: artifact language) + (variations_2: artifact language)* + (chosen_variation_1: selection language)\n-> [tool modify]\n-> (document_5: artifact language) + (variations_2: artifact language)*"
+    },
+    {
+      "name": "Create an AI command button",
+      "description": "The writer selects a variation segment and types an instruction describing how its text should change. model produces a new alternative and generates a descriptive label for the instruction, which tool turns into a reusable AI command button.",
+      "rawExpression": "(document_5: artifact language) + (variations_2: artifact language)*\n-> [human select]\n-> (document_5: artifact language) + (variations_2: artifact language)* + (target_text_1: selection language)\n-> [human specify]\n-> (document_5: artifact language) + (variations_2: artifact language)* + (target_text_1: selection language) + (modifier_instruction_1: instruction language)\n-> [model modify]~\n-> (document_5: artifact language) + (variations_2: artifact language)* + (generated_variation_1: artifact language) + (modifier_instruction_1: instruction language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_instruction_1: instruction language)\n-> [model generate]~\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_instruction_1: instruction language) + (modifier_label_1: label language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record)"
+    },
+    {
+      "name": "Reuse an AI command button",
+      "description": "The writer selects a variation segment and clicks a previously created AI command button. model applies the saved instruction to the selected text, and tool adds the generated alternative to the field without replacing existing variations.",
+      "rawExpression": "(document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record)\n-> [human select]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record) + (target_text_2: selection language)\n-> [model modify]~\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record) + (generated_variation_2: artifact language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_4: artifact language)* + (modifier_1: instruction record)"
+    },
+    {
+      "name": "Edit an AI command button",
+      "description": "The writer opens an existing AI command button and edits its descriptive label or underlying instruction. The updated button can then be used for subsequent text revisions.",
+      "rawExpression": "(modifier_1: instruction record)\n-> [human modify]\n-> (modifier_2: instruction record)"
+    }
+  ],
+  "representations": {
+    "document": "the text document the writer is composing in the editor",
+    "draft_prompt": "an inline instruction asking the model to write text at a position",
+    "draft_candidate": "model-generated text suggested for insertion at that position",
+    "accepted_text": "the suggestion the writer accepts for insertion",
+    "selected_text": "a text segment the writer selects to explore alternatives for",
+    "original_variation": "the original wording of the selected segment, kept as the first alternative",
+    "variations": "the set of alternative wordings stored for one segment",
+    "chosen_variation": "the alternative the writer picks to show in the document",
+    "target_text": "the alternative text a revision command is applied to",
+    "modifier_instruction": "a natural-language instruction describing how to revise the text",
+    "generated_variation": "a new alternative wording produced by the model",
+    "modifier_label": "a short descriptive label generated for a revision instruction",
+    "modifier": "a saved reusable revision command: label plus instruction, shown as a button"
+  },
+  "references": [],
+  "images": []
+}

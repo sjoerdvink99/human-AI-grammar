@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/tools.js && node --check server/models.js && node --check server/llm.js && node --check server/store.js && node --check public/app.js && node --check public/write.js && node --check public/annotated.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

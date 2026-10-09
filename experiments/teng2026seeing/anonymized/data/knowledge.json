@@ -1,0 +1,84 @@
+[
+  {
+    "id": "kb-espresso-descale",
+    "title": "Descale an espresso machine",
+    "kind": "procedure",
+    "text": "Descaling removes mineral build-up from the boiler and water lines of an espresso or coffee machine. Do it every 1–3 months or when the descale light is on.",
+    "steps": [
+      "Empty the drip tray and remove the water filter from the water tank.",
+      "Fill the water tank with descaling solution mixed with water as the label says.",
+      "Place a large container under the steam wand and the brew head.",
+      "Start the descale programme or run water through the brew head and steam wand alternately until the tank is half empty.",
+      "Let the machine rest for 15 minutes, then run the rest of the solution through.",
+      "Rinse the tank and run two full tanks of clean water through the machine."
+    ]
+  },
+  {
+    "id": "kb-espresso-safety",
+    "title": "Espresso machine safety",
+    "kind": "safety",
+    "text": "The steam wand, brew head and portafilter get very hot. Never point the steam wand at skin. Switch the machine off and unplug it before opening any panel. Let it cool before cleaning the group head.",
+    "steps": []
+  },
+  {
+    "id": "kb-bike-flat",
+    "title": "Fix a flat bicycle tyre",
+    "kind": "procedure",
+    "text": "Repair or replace an inner tube when a bicycle tyre is flat. You need tyre levers, a pump, and a patch kit or spare tube.",
+    "steps": [
+      "Open the brake quick release if the bike has rim brakes, then open the wheel quick release or axle nuts and remove the wheel.",
+      "Let any remaining air out of the valve.",
+      "Hook two tyre levers under the tyre bead and lever one side of the tyre off the rim.",
+      "Pull out the inner tube and find the hole by inflating it and listening for air.",
+      "Run your fingers carefully inside the tyre to find and remove the thorn or glass that caused the puncture.",
+      "Patch the hole or fit a new tube, slightly inflated, starting at the valve.",
+      "Push the tyre bead back onto the rim with your thumbs and inflate to the pressure printed on the tyre sidewall."
+    ]
+  },
+  {
+    "id": "kb-bike-chain",
+    "title": "Bicycle chain keeps slipping",
+    "kind": "troubleshooting",
+    "text": "A slipping chain is usually caused by a dry or worn chain, a worn cassette, or a misaligned rear derailleur. Clean and lubricate the chain first; check chain stretch with a chain checker; adjust derailleur cable tension with the barrel adjuster a quarter turn at a time.",
+    "steps": []
+  },
+  {
+    "id": "kb-plant-repot",
+    "title": "Repot a house plant",
+    "kind": "procedure",
+    "text": "Repot when roots grow out of the drainage holes or circle the pot. Choose a new pot 2–5 cm wider with drainage holes and fresh potting soil.",
+    "steps": [
+      "Water the plant an hour before repotting so the root ball holds together.",
+      "Put a layer of fresh potting soil in the bottom of the new pot.",
+      "Tip the old pot sideways, support the stem, and slide the plant out.",
+      "Loosen circling roots gently with your fingers and trim dead roots.",
+      "Set the plant in the new pot so the top of the root ball sits 2 cm below the rim.",
+      "Fill around the root ball with soil, press lightly, and water until it drains."
+    ]
+  },
+  {
+    "id": "kb-router-reset",
+    "title": "Restart or reset a Wi-Fi router",
+    "kind": "troubleshooting",
+    "text": "If the internet light is red or off, first power-cycle the router: unplug the power cable, wait 30 seconds, plug it back in and wait two minutes for the lights to settle. Only as a last resort hold the recessed reset button for 10 seconds with a paperclip; this erases the Wi-Fi name and password.",
+    "steps": [
+      "Check that the cable from the wall socket is firmly in the WAN or internet port.",
+      "Unplug the router's power cable and wait 30 seconds.",
+      "Plug the power back in and wait two minutes until the power and internet lights are steady.",
+      "If the internet light is still red, contact the provider before pressing the reset button."
+    ]
+  },
+  {
+    "id": "kb-smoke-alarm",
+    "title": "Replace a smoke alarm battery",
+    "kind": "procedure",
+    "text": "A smoke alarm that chirps every minute needs a new battery, usually a 9V or AA.",
+    "steps": [
+      "Twist the alarm anticlockwise to remove it from its ceiling base.",
+      "Open the battery compartment and remove the old battery.",
+      "Insert the new battery matching the + and − markings.",
+      "Press and hold the test button until the alarm sounds.",
+      "Twist the alarm back onto its base."
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "Voice input, context-aware 3D object generation, online 3D asset retrieval, and object placement and manipulation within VR.",
+  "description": "the system is a VR system that lets users create and place 3D objects in immersive environments using natural-language requests. Users can generate objects through a context-aware text-to-image and image-to-3D pipeline or retrieve existing objects from an online 3D model library, then manipulate them directly in VR. Actors: model_1 = text-to-image diffusion model; model_2 = image-to-3D generative reconstruction model; tool_1 = prompt augmentation and request orchestration; tool_2 = image background removal tool; tool_3 = VR application engine; tool_4 = 3D model search and retrieval API; tool_5 = VR speech-to-text interface.",
+  "processes": [
+    {
+      "name": "Voice prompt input",
+      "description": "When the user dictates an object request instead of typing it on the virtual keyboard, the VR speech-to-text interface converts the spoken request into a text prompt. The resulting prompt can be used in either content creation mode.",
+      "rawExpression": "(spoken_prompt_1: instruction audio)\n-> [tool_5 translate]\n-> (prompt_1: instruction language)"
+    },
+    {
+      "name": "Context-aware 3D object generation",
+      "description": "After the user enters a prompt and chooses GenAI mode, the server combines the request with the current VR environment to construct a context-aware prompt. model_1 generates four candidate images, the user selects one, and tool_2 removes its background before model_2 generates a 3D model. The model is placed in the VR scene, where the user can move, rotate, resize, or delete it. The user can run the process again with another prompt.",
+      "rawExpression": "(prompt_1: instruction language) + (environment_1: artifact categorical) + (vr_scene_1: artifact spatial)\n-> [tool_1 compose]\n-> (augmented_prompt_1: instruction language) + (vr_scene_1: artifact spatial)\n-> [model_1 generate]~\n-> (images_1: artifact visual)* + (vr_scene_1: artifact spatial)\n-> [human select]\n-> (image_1: artifact visual) + (vr_scene_1: artifact spatial)\n-> [tool_2 modify]\n-> (image_2: artifact visual) + (vr_scene_1: artifact spatial)\n-> [model_2 generate]~\n-> (generated_model_1: artifact spatial) + (vr_scene_1: artifact spatial)\n-> [tool_3 compose]\n-> (genai_scene_1: artifact spatial)\n-> [human modify]\n-> (genai_scene_2: artifact spatial)"
+    },
+    {
+      "name": "Context-aware 3D asset retrieval",
+      "description": "After the user enters a prompt and chooses library retrieval mode, the server combines the request with the current environment to search the online 3D model library. The API returns thumbnails of four matching 3D assets, the user selects one, and the corresponding model is downloaded and placed in the VR scene. The user can then move, rotate, resize, or delete it, and can repeat the search with another prompt.",
+      "rawExpression": "(prompt_1: instruction language) + (environment_1: artifact categorical) + (vr_scene_1: artifact spatial)\n-> [tool_1 compose]\n-> (search_query_1: instruction language) + (vr_scene_1: artifact spatial)\n-> [tool_4 execute]\n-> (thumbnails_1: artifact visual)* + (vr_scene_1: artifact spatial)\n-> [human select]\n-> (thumbnail_1: artifact visual) + (vr_scene_1: artifact spatial)\n-> [tool_4 execute]\n-> (retrieved_model_1: artifact spatial) + (vr_scene_1: artifact spatial)\n-> [tool_3 compose]\n-> (sketchfab_scene_1: artifact spatial)\n-> [human modify]\n-> (sketchfab_scene_2: artifact spatial)"
+    }
+  ],
+  "representations": {
+    "spoken_prompt": "the user's spoken object request",
+    "prompt": "the text request for an object",
+    "environment": "the type of virtual environment the user is in",
+    "vr_scene": "the current 3D virtual scene",
+    "augmented_prompt": "the request enriched with the environment context",
+    "images": "four candidate images of the requested object",
+    "image": "the candidate image the user picks, later with background removed",
+    "generated_model": "a 3D model reconstructed from the chosen image",
+    "genai_scene": "the scene with the generated object placed in it",
+    "search_query": "a context-aware search query for an online 3D model library",
+    "thumbnails": "previews of four matching existing 3D models",
+    "thumbnail": "the preview the user picks",
+    "retrieved_model": "the downloaded existing 3D model",
+    "sketchfab_scene": "the scene with the retrieved object placed in it"
+  },
+  "references": [],
+  "images": []
+}

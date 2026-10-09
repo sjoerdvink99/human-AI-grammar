@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System X — resume alignment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <p>Tailor your experience to a job, one statement at a time.</p>
+    <button class="link" data-act="reset">Reset session</button>
+  </header>
+  <main>
+    <section class="col inputs">
+      <h2>1 · Inputs</h2>
+      <label>Resume<textarea id="resume" rows="14" placeholder="Paste your resume…"></textarea></label>
+      <label>Job description<textarea id="jobDescription" rows="10" placeholder="Paste the job description…"></textarea></label>
+      <button id="start" class="primary" data-act="start">Start</button>
+    </section>
+    <section class="col middle">
+      <div class="panel">
+        <h2>2 · Control profile</h2>
+        <div id="control"></div>
+      </div>
+      <div class="panel">
+        <h2>3 · Review experience statements</h2>
+        <div id="review"></div>
+      </div>
+    </section>
+    <section class="col right">
+      <div class="panel">
+        <h2>Accepted statements</h2>
+        <div id="accepted"></div>
+      </div>
+      <div class="panel">
+        <h2>4 · Aligned profile</h2>
+        <div id="aligned"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

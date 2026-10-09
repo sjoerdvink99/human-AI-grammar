@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "Qualitative coding, model-assisted theme recommendations, explanation inspection, and user feedback in the implemented tool platform.",
+  "description": "tool helps beginner sensemakers assign themes from a predefined codebook to community conversation snippets. It provides optional AI-generated theme recommendations with highlighted textual rationales and lets users accept, reject, or correct the suggestions. Actors: model_1 = word embedding model; model_2 = recurrent neural network rationale extraction model; tool = web-based qualitative coding platform.",
+  "processes": [
+    {
+      "name": "Manual theme coding",
+      "description": "The user selects a community story from the collection and assigns one or more relevant themes using checkboxes in the codebook. The user can code independently of the AI suggestions.",
+      "rawExpression": "(snippets_1: artifact language)* + (codebook_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (codebook_1: artifact record)\n-> [human assign]\n-> (snippet_1: artifact language) + (codebook_1: artifact record) + (human_themes_1: label categorical)*"
+    },
+    {
+      "name": "Inspect code definitions",
+      "description": "While coding a story, the user clicks a theme in the codebook to inspect its definition and an example without leaving the interface.",
+      "rawExpression": "(snippet_1: artifact language) + (codebook_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (codebook_1: artifact record) + (code_1: selection categorical)\n-> [tool extract]\n-> (snippet_1: artifact language) + (code_definition_1: artifact language) + (code_example_1: artifact language)"
+    },
+    {
+      "name": "Generate theme recommendations",
+      "description": "For a community story, model_1 converts the text into word embeddings, and nine theme-specific rationale extraction models identify relevant words and predict whether each theme applies. tool assembles the recommended themes and their rationales, ordering suggestions by classification confidence.",
+      "rawExpression": "(snippet_1: artifact language)\n-> [model_1 translate]\n-> (snippet_1: artifact language) + (embeddings_1: artifact numeric)\n-> [model_2 extract]\n-> (snippet_1: artifact language) + (rationales_1: selection language)*\n-> [model_2 assign]\n-> (snippet_1: artifact language) + (rationales_1: selection language)* + (theme_predictions_1: label categorical)* + (confidence_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (snippet_1: artifact language) + (recommendations_1: artifact record)*"
+    },
+    {
+      "name": "Review theme recommendations",
+      "description": "The user expands the initially hidden AI recommendations for a story and navigates between them using a tab bar. For each recommendation, the user can approve it, reject it, or mark it as unsure.",
+      "rawExpression": "(snippet_1: artifact language) + (recommendations_1: artifact record)*\n-> [human select]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record)\n-> [human evaluate]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)"
+    },
+    {
+      "name": "Apply approved recommendation",
+      "description": "When the user approves an AI recommendation, tool assigns the recommended theme to the selected story.",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)\n-> [tool assign]\n-> (snippet_1: artifact language) + (accepted_theme_1: label categorical)"
+    },
+    {
+      "name": "Inspect model rationale",
+      "description": "The user clicks View Reason for a recommendation. tool reveals the model-selected words in the original story using bold text, allowing the user to inspect the evidence for the suggested theme.",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record) + (visible_rationale_1: selection language)\n-> [tool translate]\n-> (visible_rationale_1: selection language) + (rationale_view_1: artifact visual)"
+    },
+    {
+      "name": "Correct model rationale",
+      "description": "After inspecting a model rationale, the user opens the highlighting interface and selects or deselects words to correct the explanation. The corrected highlighting is submitted as feedback without retraining the model.",
+      "rawExpression": "(snippet_1: artifact language) + (visible_rationale_1: selection language)\n-> [human modify]\n-> (snippet_1: artifact language) + (corrected_rationale_1: selection language)\n-> [tool compose]\n-> (rationale_feedback_1: artifact record)"
+    },
+    {
+      "name": "Answer rationale feedback questions",
+      "description": "After rejecting a recommendation, the user can answer up to five optional yes-or-no questions about whether particular phrases in the model's rationale relate to the suggested theme. tool collects these answers as feedback.",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)\n-> [tool compose]\n-> (recommendation_1: artifact record) + (questions_1: artifact language)*\n-> [human evaluate]\n-> (recommendation_1: artifact record) + (answers_1: evaluation categorical)*"
+    },
+    {
+      "name": "Provide rationale for a missed theme",
+      "description": "When the user assigns a theme that the AI did not recommend, they can open the highlighting interface and select words in the story that support that theme. tool collects the selected text as feedback.",
+      "rawExpression": "(snippet_1: artifact language) + (human_themes_1: label categorical)* + (recommendations_1: artifact record)*\n-> [human select]\n-> (snippet_1: artifact language) + (missed_theme_1: label categorical)\n-> [human select]\n-> (snippet_1: artifact language) + (missed_theme_1: label categorical) + (missed_theme_rationale_1: selection language)\n-> [tool compose]\n-> (missed_theme_feedback_1: artifact record)"
+    }
+  ],
+  "representations": {
+    "snippets": "the collection of conversation excerpts to code",
+    "codebook": "a predefined list of themes with definitions and examples",
+    "snippet": "the conversation excerpt the user is currently coding",
+    "human_themes": "themes the user assigns to an excerpt",
+    "code": "a theme the user clicks in the codebook",
+    "code_definition": "the definition of the clicked theme",
+    "code_example": "an example excerpt for the clicked theme",
+    "embeddings": "word embeddings of the excerpt text",
+    "rationales": "words a model selects as evidence for a theme",
+    "theme_predictions": "per-theme predictions of whether each theme applies",
+    "confidence_scores": "the classification confidence of each predicted theme",
+    "recommendations": "suggested themes with rationales, ordered by confidence",
+    "recommendation": "the suggested theme the user is reviewing",
+    "recommendation_decision": "the user's approve, reject or unsure decision",
+    "accepted_theme": "an approved theme assigned to the excerpt",
+    "visible_rationale": "the rationale words revealed in the excerpt",
+    "rationale_view": "the excerpt with rationale words shown in bold",
+    "corrected_rationale": "the user's corrected selection of evidence words",
+    "rationale_feedback": "collected user feedback about model rationales",
+    "questions": "yes-or-no questions about whether rationale phrases fit the theme",
+    "answers": "the user's yes or no answers",
+    "missed_theme": "a theme the user assigns that was not recommended",
+    "missed_theme_rationale": "words the user highlights as evidence for the missed theme",
+    "missed_theme_feedback": "feedback recorded for a missed theme"
+  },
+  "references": [],
+  "images": []
+}

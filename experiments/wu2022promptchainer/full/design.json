@@ -1,0 +1,117 @@
+{
+  "name": "System X",
+  "goal": "Visual chain authoring, node configuration, local and end-to-end debugging, and representative execution workflows constructed in tool_1.",
+  "description": "tool_1 is a visual programming interface for constructing and debugging workflows that connect multiple language model prompts, data transformations, classifiers, and external services. Users assemble node-based chains, configure and test individual nodes, inspect intermediate outputs, and execute complete workflows. Actors: model_1 = language model; model_2 = text toxicity classification model; tool_1 = visual programming and chain execution interface; tool_2 = data transformation and custom JavaScript functions; tool_3 = external service API.",
+  "processes": [
+    {
+      "name": "Author a visual chain",
+      "description": "Starting from an application idea, the designer decomposes the task into steps and assembles them as connected nodes in the chain view. Users can begin with placeholder nodes or construct and configure one node at a time.",
+      "rawExpression": "(application_goal_1: instruction language)\n-> [human decompose]\n-> (subtasks_1: instruction language)*\n-> [human compose]\n-> (chain_1: artifact graph)"
+    },
+    {
+      "name": "Configure an LLM node",
+      "description": "After adding a node to the chain, the designer writes its prompt in the node view. tool_1 extracts named input placeholders from the prompt and synchronizes the corresponding input handles in the visual chain.",
+      "rawExpression": "(chain_1: artifact graph)\n-> [human specify]\n-> (chain_1: artifact graph) + (node_prompt_1: instruction language)\n-> [tool_1 extract]\n-> (chain_1: artifact graph) + (node_prompt_1: instruction language) + (input_handles_1: artifact record)\n-> [tool_1 modify]\n-> (chain_2: artifact graph) + (node_prompt_1: instruction language)"
+    },
+    {
+      "name": "Test and refine an individual node",
+      "description": "The designer enters a test input for an LLM node, and tool_1 inserts it into the node's prompt before executing model_1. The designer inspects the result and can revise the prompt and test again until the node behaves as intended.",
+      "rawExpression": "(node_prompt_1: instruction language) + (test_input_1: artifact language)\n-> [tool_1 compose]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (filled_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (test_output_1: artifact language)\n-> [human evaluate]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language) + (node_feedback_1: evaluation language)\n-> [human modify]\n-> (node_prompt_1: instruction language) + (test_input_1: artifact language)"
+    },
+    {
+      "name": "Execute and inspect a complete chain",
+      "description": "The designer runs a configured chain with an input. tool_1 executes its connected nodes, records their intermediate outputs, and displays the final result and execution logs so the designer can identify problems.",
+      "rawExpression": "(chain_2: artifact graph) + (chain_input_1: instruction language)\n-> [tool_1 execute]\n-> (chain_output_1: artifact language) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language)\n-> [human evaluate]\n-> (chain_output_1: artifact language) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language) + (chain_feedback_1: evaluation language)"
+    },
+    {
+      "name": "Debug downstream nodes with a breakpoint",
+      "description": "After inspecting a chain execution, the designer can directly edit an intermediate node output at a breakpoint. tool_1 then runs subsequent nodes using the edited output, allowing downstream behavior to be tested independently of earlier errors.",
+      "rawExpression": "(chain_2: artifact graph) + (execution_trace_1: artifact record) + (intermediate_output_1: artifact language)\n-> [human modify]\n-> (chain_2: artifact graph) + (execution_trace_1: artifact record) + (intermediate_output_2: artifact language)\n-> [tool_1 execute]\n-> (downstream_output_1: artifact language) + (downstream_trace_1: artifact record)"
+    },
+    {
+      "name": "Answer music information questions",
+      "description": "In the example music chatbot, model_1 first classifies whether a question concerns music and then determines its intent. For a factual music question, model_1 generates an answer such as a numbered list of artists, which a JavaScript helper splits into individual items.",
+      "rawExpression": "(artist_question_1: instruction language)\n-> [model_1 assign]\n-> (artist_question_1: instruction language) + (music_relevance_1: label categorical)\n-> [model_1 assign]\n-> (artist_question_1: instruction language) + (music_intent_1: label categorical)\n-> [model_1 generate]~\n-> (artist_list_1: artifact language)\n-> [tool_2 decompose]\n-> (artists_1: artifact language)*"
+    },
+    {
+      "name": "Search for music through an external API",
+      "description": "When the music chatbot receives a music search request, model_1 classifies the message and extracts the relevant artist or song references. JavaScript helpers parse and format the information for the tool_3, retrieve matching results, and assemble a response.",
+      "rawExpression": "(music_play_request_1: instruction language)\n-> [model_1 assign]\n-> (music_play_request_1: instruction language) + (play_relevance_1: label categorical)\n-> [model_1 assign]\n-> (music_play_request_1: instruction language) + (play_intent_1: label categorical)\n-> [model_1 extract]\n-> (entities_text_1: artifact language)\n-> [tool_2 decompose]\n-> (artists_or_songs_1: artifact language)*\n-> [tool_2 translate]\n-> (youtube_query_1: instruction record)\n-> [tool_3 execute]\n-> (youtube_matches_1: artifact record)*\n-> [tool_2 compose]\n-> (search_reply_1: artifact language)"
+    },
+    {
+      "name": "Generate and filter conversational responses",
+      "description": "For a non-music message, the example chatbot routes the input to model_1 to generate a conversational reply. A separate model_2 categorizes the generated text, and the filtering node forwards responses that satisfy its criteria.",
+      "rawExpression": "(chat_message_1: instruction language)\n-> [model_1 assign]\n-> (chat_message_1: instruction language) + (chat_relevance_1: label categorical)\n-> [model_1 generate]~\n-> (draft_reply_1: artifact language)\n-> [model_2 assign]\n-> (draft_reply_1: artifact language) + (toxicity_label_1: label categorical)\n-> [tool_1 select]\n-> (allowed_reply_1: artifact language)"
+    },
+    {
+      "name": "Generate advertising descriptions from review attributes",
+      "description": "In the advertisement generator built by a study participant, model_1 classifies product review attributes into categories such as discount, high-end, or generic. The classification determines which specialized model_1 prompt generates the final editorial description.",
+      "rawExpression": "(review_attributes_1: artifact language)\n-> [model_1 assign]\n-> (review_attributes_1: artifact language) + (review_class_1: label categorical)\n-> [model_1 generate]~\n-> (advertisement_1: artifact language)"
+    },
+    {
+      "name": "Generate descriptions for imaginary vacation photos",
+      "description": "In the image query generator example, model_1 proposes vacation activities and destinations. JavaScript helpers split generated lists, an LLM classifier filters activities suitable for summer, and a description generator combines activities and destinations into text describing imaginary photographs.",
+      "rawExpression": "(vacation_theme_1: instruction language)\n-> [model_1 generate]~\n-> (vacation_theme_1: instruction language) + (activities_text_1: artifact language)\n-> [tool_2 decompose]\n-> (vacation_theme_1: instruction language) + (activities_1: artifact language)*\n-> [model_1 assign]\n-> (vacation_theme_1: instruction language) + (activities_1: artifact language)* + (activity_labels_1: label categorical)*\n-> [tool_2 select]\n-> (vacation_theme_1: instruction language) + (summer_activities_1: artifact language)*\n-> [model_1 generate]~\n-> (vacation_theme_1: instruction language) + (summer_activities_1: artifact language)* + (destinations_text_1: artifact language)\n-> [tool_2 decompose]\n-> (summer_activities_1: artifact language)* + (destinations_1: artifact language)*\n-> [model_1 generate]~\n-> (photo_descriptions_1: artifact language)*"
+    },
+    {
+      "name": "Generate a story from a character description",
+      "description": "In the story-writing assistant built by a study participant, model_1 proposes story outlines and a person chooses one. A JavaScript helper splits the outline into points, model_1 writes paragraphs for the individual points, and JavaScript helpers join them into a story and append the ending text.",
+      "rawExpression": "(character_description_1: instruction language)\n-> [model_1 generate]~\n-> (story_spines_1: artifact language)*\n-> [human select]\n-> (story_spine_1: artifact language)\n-> [tool_2 decompose]\n-> (story_points_1: artifact language)*\n-> [model_1 expand]~\n-> (story_paragraphs_1: artifact language)*\n-> [tool_2 compose]\n-> (story_1: artifact language)\n-> [tool_2 modify]\n-> (story_2: artifact language)"
+    }
+  ],
+  "representations": {
+    "application_goal": "the designer's idea for an application built from model calls",
+    "subtasks": "the steps the designer breaks the application into",
+    "chain": "a graph of connected nodes, each a prompt, helper function or service call",
+    "node_prompt": "the prompt template written for one model node",
+    "input_handles": "named input placeholders found in the prompt template",
+    "test_input": "a sample input the designer enters to try one node",
+    "filled_prompt": "the prompt template with the test input inserted",
+    "test_output": "the model's output for the test input",
+    "node_feedback": "the designer's judgment of the node's output",
+    "chain_input": "an input given to run the whole chain",
+    "chain_output": "the final result of running the chain",
+    "execution_trace": "logs of each node's inputs and outputs during a run",
+    "intermediate_output": "the output of one node in the middle of the chain",
+    "chain_feedback": "the designer's judgment of the chain run and where it fails",
+    "downstream_output": "the final result after rerunning from an edited intermediate output",
+    "downstream_trace": "logs of the nodes rerun after the edited node",
+    "artist_question": "a user's chat question asking for music facts",
+    "music_relevance": "whether the message is about music",
+    "music_intent": "what kind of music request the message is",
+    "artist_list": "a generated numbered list of artists",
+    "artists": "the individual artists split from the list",
+    "music_play_request": "a user's chat message asking to play some music",
+    "play_relevance": "whether the play request is about music",
+    "play_intent": "the classified intent of the play request",
+    "entities_text": "the artist or song names extracted from the message",
+    "artists_or_songs": "the individual artist or song names",
+    "youtube_query": "a formatted search request for an online video service",
+    "youtube_matches": "the search results returned by the video service",
+    "search_reply": "the chatbot reply listing the found music",
+    "chat_message": "a user's general chat message",
+    "chat_relevance": "whether the chat message is about music",
+    "draft_reply": "a generated conversational reply",
+    "toxicity_label": "whether the reply is judged toxic",
+    "allowed_reply": "a reply that passes the filter",
+    "review_attributes": "attributes taken from product reviews",
+    "review_class": "the product category, such as discount, high-end or generic",
+    "advertisement": "the generated advertising description",
+    "vacation_theme": "the vacation topic the generator starts from",
+    "activities_text": "a generated list of vacation activities",
+    "activities": "the individual activities split from the list",
+    "activity_labels": "whether each activity suits a given season",
+    "summer_activities": "the activities that suit summer",
+    "destinations_text": "a generated list of destinations",
+    "destinations": "the individual destinations split from the list",
+    "photo_descriptions": "text describing imaginary vacation photos",
+    "character_description": "a description of a story's main character",
+    "story_spines": "several generated story outlines",
+    "story_spine": "the story outline the person picks",
+    "story_points": "the outline split into individual plot points",
+    "story_paragraphs": "a written paragraph for each plot point",
+    "story": "the paragraphs joined into one story; later with an ending appended"
+  },
+  "references": [],
+  "images": []
+}

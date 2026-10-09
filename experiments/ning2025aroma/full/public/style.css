@@ -1,0 +1,51 @@
+:root {
+  --bg: #0b0b0b; --fg: #f5f5f0; --muted: #b8b8b0; --card: #171717; --line: #3a3a3a;
+  --accent: #ffd400; --alert: #ff6b5b; --ok: #7ee08a; --focus: #4cc2ff;
+  font-size: 20px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: .75rem 1.25rem; border-bottom: 2px solid var(--line); }
+h1 { font-size: 1.4rem; margin: 0; } h1 .sub { font-weight: 400; color: var(--muted); font-size: .9rem; }
+h2 { font-size: 1.3rem; } h3 { font-size: 1.1rem; margin-top: 0; }
+main { padding: 1rem 1.25rem; max-width: 1200px; margin: 0 auto; }
+button, select, input { font: inherit; color: var(--fg); background: #222; border: 2px solid var(--line); border-radius: 10px; padding: .45rem .8rem; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--fg); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+button.big { font-size: 1.1rem; padding: .8rem 1.1rem; min-height: 3.2rem; }
+button.primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+button[aria-pressed="true"] { background: var(--ok); color: #000; border-color: var(--ok); }
+button.listening { background: var(--alert) !important; color: #000; border-color: var(--alert); }
+kbd { font-size: .75em; border: 1px solid currentColor; border-radius: 4px; padding: 0 .3em; margin-left: .3em; opacity: .8; }
+nav[role=tablist] button[aria-selected="true"] { background: var(--fg); color: #000; }
+label { display: block; margin-top: .6rem; font-weight: 600; }
+input[type=text], select { width: 100%; max-width: 40rem; }
+.hint { color: var(--muted); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--accent); color: #000; padding: .5rem; z-index: 9; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.status { font-size: 1.3rem; font-weight: 700; padding: .7rem 1rem; border-left: 8px solid var(--accent); background: var(--card); margin-bottom: 1rem; }
+.status.alert { border-color: var(--alert); color: var(--alert); }
+.controls { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1rem; }
+.type-form { display: grid; grid-template-columns: auto 16rem 1fr auto; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.type-form label { margin: 0; } .type-form input { max-width: none; }
+@media (max-width: 800px) { .type-form { grid-template-columns: 1fr; } }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 1rem; margin-bottom: 1rem; }
+video { width: 100%; max-height: 300px; background: #000; border-radius: 8px; }
+dl.now dt { font-weight: 700; color: var(--muted); margin-top: .4rem; } dl.now dd { margin: 0; }
+.log { list-style: none; padding: 0; margin: 0; max-height: 420px; overflow-y: auto; }
+.log li { padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+.log li .who { font-weight: 700; margin-right: .4rem; }
+.log li.alert { border-left: 6px solid var(--alert); }
+.log li.cook .who { color: var(--focus); } .log li.assistant .who { color: var(--accent); }
+.log li .meta { color: var(--muted); font-size: .8rem; display: block; }
+.log li details { color: var(--muted); font-size: .85rem; }
+.steps li { margin-bottom: .5rem; } .steps li.current { color: var(--accent); font-weight: 700; }
+.pipeline li { margin: .3rem 0; } .pipeline li[data-s="run"]::after { content: " … working"; color: var(--accent); }
+.pipeline li[data-s="done"]::after { content: " ✓ done"; color: var(--ok); } .pipeline li[data-s="err"]::after { content: " ✗ failed"; color: var(--alert); }
+table.recipe { border-collapse: collapse; width: 100%; font-size: .85rem; }
+table.recipe td, table.recipe th { border: 1px solid var(--line); padding: .4rem; vertical-align: top; text-align: left; }
+table.recipe img { width: 160px; border-radius: 6px; }
