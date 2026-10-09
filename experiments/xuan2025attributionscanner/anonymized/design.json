@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: label categorical)* + (r3_1: artifact numeric)\n-> [model extract]\n-> (r1_1: artifact visual)* + (r2_1: label categorical)* + (r4_1: artifact numeric)*\n-> [model assign]\n-> (r4_1: artifact numeric)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)*\n-> [tool_1 extract]\n-> (r4_1: artifact numeric)* + (r7_1: artifact spatial)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)*\n-> [tool_1 compose]\n-> (r8_1: artifact numeric)* + (r7_1: artifact spatial)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (r8_1: artifact numeric)* + (r9_1: artifact spatial)* + (r7_1: artifact spatial)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)*\n-> [tool_3 assign]\n-> (r10_1: label categorical)* + (r8_1: artifact numeric)* + (r9_1: artifact spatial)* + (r7_1: artifact spatial)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r10_1: label categorical)* + (r8_1: artifact numeric)* + (r9_1: artifact spatial)* + (r5_1: label categorical)* + (r6_1: evaluation numeric)* + (r2_1: label categorical)*\n-> [tool_5 evaluate]\n-> (r11_1: evaluation tabular) + (r10_1: label categorical)* + (r8_1: artifact numeric)* + (r9_1: artifact spatial)*\n-> [tool_4 extract]\n-> (r12_1: artifact spatial)* + (r11_1: evaluation tabular) + (r10_1: label categorical)* + (r8_1: artifact numeric)*\n-> [tool_4 translate]\n-> (r13_1: artifact visual)* + (r12_1: artifact spatial)* + (r11_1: evaluation tabular)\n-> [tool_5 compose]\n-> (r14_1: artifact visual) + (r15_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual) + (r15_1: artifact tabular) + (r10_1: label categorical)* + (r1_1: artifact visual)* + (r7_1: artifact spatial)*\n-> [human select]\n-> (r16_1: selection categorical) + (r10_1: label categorical)* + (r1_1: artifact visual)* + (r7_1: artifact spatial)*\n-> [tool_5 select]\n-> (r16_1: selection categorical) + (r17_1: artifact visual)* + (r18_1: artifact spatial)*\n-> [tool_5 translate]\n-> (r16_1: selection categorical) + (r17_1: artifact visual)* + (r19_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r16_1: selection categorical) + (r17_1: artifact visual)* + (r19_1: artifact visual)* + (r9_1: artifact spatial)* + (r14_1: artifact visual)\n-> [human assign]\n-> (r20_1: label record)* + (r9_1: artifact spatial)* + (r14_1: artifact visual)\n-> [tool_6 evaluate]\n-> (r20_1: label record)* + (r9_1: artifact spatial)* + (r14_1: artifact visual) + (r21_1: evaluation numeric)*\n-> [human modify]\n-> (r20_1: label record)* + (r9_1: artifact spatial)* + (r14_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: label categorical)* + (r3_1: artifact numeric) + (r7_1: artifact spatial)* + (r10_1: label categorical)* + (r20_1: label record)* + (r21_1: evaluation numeric)*\n-> [tool_7 select]\n-> (r22_1: selection categorical)* + (r1_1: artifact visual)* + (r2_1: label categorical)* + (r7_1: artifact spatial)* + (r3_1: artifact numeric)\n-> [tool_7 modify]\n-> (r23_1: artifact visual)* + (r2_1: label categorical)* + (r3_1: artifact numeric)\n-> [tool_7 train]\n-> (r3_2: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

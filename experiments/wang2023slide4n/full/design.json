@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "Notebook exploration, AI-assisted slide generation, manual slide creation, interactive refinement, and linked-slide updating.",
+  "description": "tool is a JupyterLab extension that helps data scientists create presentation slides from computational notebooks. It identifies related notebook cells, generates titles and bullet points using neural models, arranges content into slide layouts, and supports manual refinement and synchronization with source cells. Actors: tool = notebook analysis, relevance computation, clustering, layout, and rendering pipeline; model_1 = graph neural network for code documentation generation; model_2 = fine-tuned text-to-text transformer for title generation; model_3 = code documentation generation model.",
+  "processes": [
+    {
+      "name": "Locate relevant notebook cells",
+      "description": "After opening a notebook, tool extracts code features, computes relationships between cells based on shared identifiers, and visualizes their relevance in a notebook overview. The user explores the overview and selects cells to include on a slide.",
+      "rawExpression": "(notebook_1: artifact multimodal)\n-> [tool extract]\n-> (notebook_1: artifact multimodal) + (cell_features_1: artifact record)*\n-> [tool match]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph)\n-> [tool translate]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (notebook_overview_1: artifact visual)\n-> [human select]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record)"
+    },
+    {
+      "name": "Generate an AI-assisted slide",
+      "description": "After selecting cells, the user configures the slide topic, automatic cell merging, and level of detail. tool obtains template-based and optional Markdown-based titles, uses model_1 and a fine-tuned model_2 model to generate additional title candidates, and uses model_3 to generate bullet points. The back-end groups related cells, organizes their text and outputs into a narrative backbone, and renders a slide with an appropriate layout.",
+      "rawExpression": "(notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record)\n-> [human specify]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record) + (slide_settings_1: instruction record)\n-> [tool extract]\n-> (selected_code_1: artifact formal)* + (selected_markdown_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record)\n-> [tool match]\n-> (selected_code_1: artifact formal)* + (selected_markdown_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)*\n-> [tool extract]\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language)\n-> [model_1 generate]~\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language) + (gnn_title_1: artifact language)\n-> [model_2 generate]~\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language) + (gnn_title_1: artifact language) + (t5_title_1: artifact language)\n-> [tool compose]\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (title_candidates_1: artifact language)*\n-> [tool compose]\n-> (code_groups_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [model_3 generate]~\n-> (code_groups_1: artifact formal)* + (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [tool assign]\n-> (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_groups_1: label categorical)* + (title_candidates_1: artifact language)*\n-> [tool compose]\n-> (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (narrative_backbone_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [tool translate]\n-> (slide_1: artifact visual) + (title_candidates_1: artifact language)*"
+    },
+    {
+      "name": "Refine a generated slide",
+      "description": "After generating a slide, the user can choose a suggested title and edit the slide directly. They can rewrite or add bullet points, insert or remove plots and tables, and drag or resize elements to customize the layout.",
+      "rawExpression": "(slide_1: artifact visual) + (title_candidates_1: artifact language)*\n-> [human select]\n-> (slide_1: artifact visual) + (title_choice_1: selection language)\n-> [human modify]\n-> (slide_2: artifact visual)"
+    },
+    {
+      "name": "Create a slide manually",
+      "description": "Instead of using automatic generation, the user chooses one of five predefined slide templates and manually adds and arranges the slide contents.",
+      "rawExpression": "(slide_templates_1: artifact spatial)*\n-> [human select]\n-> (template_choice_1: selection categorical)\n-> [tool translate]\n-> (manual_slide_1: artifact visual)\n-> [human modify]\n-> (manual_slide_2: artifact visual)"
+    },
+    {
+      "name": "Update a linked slide",
+      "description": "After modifying notebook code, the user can update the corresponding slide using its existing association with the source cells. tool refreshes the slide from the changed notebook content.",
+      "rawExpression": "(notebook_1: artifact multimodal) + (slide_2: artifact visual) + (cell_selection_1: selection record)\n-> [human modify]\n-> (notebook_2: artifact multimodal) + (slide_2: artifact visual) + (cell_selection_1: selection record)\n-> [tool modify]\n-> (notebook_2: artifact multimodal) + (slide_3: artifact visual) + (cell_selection_1: selection record)"
+    }
+  ],
+  "representations": {
+    "notebook": "the computational notebook with its code, markdown and output cells",
+    "cell_features": "code features extracted from each cell, such as defined and used identifiers",
+    "cell_relevance": "relationships between cells based on shared identifiers",
+    "notebook_overview": "a visual overview of the notebook's cells and their relevance",
+    "cell_selection": "the notebook cells the user picks for a slide",
+    "slide_settings": "the slide topic, cell-merging option and level of detail",
+    "selected_code": "the code of the selected cells",
+    "selected_markdown": "the markdown text of the selected cells",
+    "selected_outputs": "the outputs of the selected cells, such as plots and tables",
+    "template_titles": "slide titles filled in from predefined title templates",
+    "markdown_title": "a slide title taken from the selected markdown",
+    "gnn_title": "a title generated from the code by a graph neural network",
+    "t5_title": "a title generated by a fine-tuned text-to-text transformer",
+    "title_candidates": "all candidate titles offered for the slide",
+    "code_groups": "the selected code grouped into related chunks",
+    "bullet_points": "generated bullet points summarizing each code chunk",
+    "cell_groups": "group labels assigning content to parts of the slide",
+    "narrative_backbone": "the ordered structure linking bullet points and outputs into a story",
+    "slide": "the rendered presentation slide",
+    "title_choice": "the suggested title the user picks",
+    "slide_templates": "the predefined slide layout templates",
+    "template_choice": "the layout template the user picks",
+    "manual_slide": "a slide the user builds by hand from a template"
+  },
+  "references": [],
+  "images": []
+}

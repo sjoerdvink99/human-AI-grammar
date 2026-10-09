@@ -1,0 +1,15 @@
+{
+  "name": "system-x-concept-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Implementation of the 'System X' Human-AI grammar design (design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/*.js public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

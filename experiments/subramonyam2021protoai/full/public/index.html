@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System X — model-informed prototyping</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span>model-informed prototyping</span></div>
+    <nav id="tabs"></nav>
+    <div class="project-actions">
+      <button id="export-project" class="ghost">Export project</button>
+      <label class="ghost button">Import project<input id="import-project" type="file" accept=".json" hidden></label>
+      <button id="reset-project" class="ghost danger">Reset</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <div id="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

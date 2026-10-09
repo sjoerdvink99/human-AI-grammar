@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dblp_records_1: artifact tabular)\n-> [tool_1 select]\n-> (venue_records_1: artifact tabular)\n-> [tool_2 extract]\n-> (augmented_records_1: artifact tabular)\n-> [tool_3 modify]\n-> (paper_corpus_1: artifact tabular)\n-> [model_1 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)*\n-> [tool_4 translate]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_5 translate]\n-> (collection_table_1: artifact tabular) + (canvas_1: artifact visual) + (meta_view_1: artifact tabular)\n-> [human specify]\n-> (collection_table_1: artifact tabular) + (canvas_1: artifact visual) + (meta_view_1: artifact tabular) + (filters_1: instruction record)\n-> [tool_5 select]\n-> (visible_papers_1: selection record)*\n-> [tool_5 translate]\n-> (filtered_table_1: artifact tabular) + (filtered_canvas_1: artifact visual) + (filtered_meta_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [human select]\n-> (seed_papers_1: selection record)* + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [human specify]\n-> (seed_papers_1: selection record)* + (similarity_settings_1: instruction record) + (specter_embeddings_1: artifact numeric)* + (glove_embeddings_1: artifact numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_6 match]\n-> (similar_papers_1: artifact record)* + (similarity_scores_1: evaluation numeric)* + (specter_projection_1: artifact spatial)* + (glove_projection_1: artifact spatial)*\n-> [tool_5 translate]\n-> (similarity_table_1: artifact tabular) + (similarity_canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (paper_corpus_1: artifact tabular) + (specter_embeddings_1: artifact numeric)* + (working_abstract_1: instruction record)\n-> [model_1 translate]\n-> (specter_embeddings_1: artifact numeric)* + (query_embedding_1: artifact numeric)\n-> [tool_6 match]\n-> (abstract_matches_1: artifact record)* + (abstract_scores_1: evaluation numeric)*\n-> [tool_5 translate]\n-> (abstract_results_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact visual) + (collection_table_1: artifact tabular)\n-> [human select]\n-> (canvas_selection_1: selection spatial)* + (collection_table_1: artifact tabular)\n-> [tool_5 match]\n-> (selected_papers_1: selection record)* + (collection_table_1: artifact tabular)\n-> [tool_5 translate]\n-> (highlighted_collection_1: artifact tabular) + (highlighted_canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(similarity_table_1: artifact tabular)\n-> [human select]\n-> (saved_papers_1: selection record)*\n-> [tool_7 translate]\n-> (saved_papers_json_1: artifact record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,10 @@
+@name boom_bap
+@tags hiphop rap boombap urban gritty headnod beat
+@tempo 90
+@key A
+@mode minor
+@meter 4/4
+track keys wave=sine vel=0.5: [A3,C4,E4,G4]:4 | [D4,F4,A4,C5]:4 | [A3,C4,E4,G4]:4 | [E3,G#3,B3,D4]:4 |
+track bass wave=triangle vel=0.75: A1:1.5 A1:0.5 r:1 E2:1 | D2:1.5 D2:0.5 r:1 A1:1 | A1:1.5 A1:0.5 r:1 C2:1 | E2:2 E2:1 G#1:1 |
+track drums wave=drums vel=0.8: k:0.75 k:0.25 s:1 r:0.5 k:0.5 s:1 | k:0.75 k:0.25 s:1 r:0.5 k:0.5 s:1 | k:0.75 k:0.25 s:1 r:0.5 k:0.5 s:1 | k:0.75 k:0.25 s:1 r:0.5 k:0.5 s:1 |
+track hats wave=drums vel=0.4: h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 | h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 | h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 | h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 h:0.5 |

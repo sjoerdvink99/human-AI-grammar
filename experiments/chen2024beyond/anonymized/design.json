@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction language) + (r2_1: instruction record) + (r3_1: artifact language)*\n-> [tool compose]\n-> (r4_1: instruction language)\n-> [model_1 generate]~\n-> (r5_1: artifact record)*\n-> [model_1 modify]~\n-> (r5_2: artifact record)*\n-> [model_1 modify]~\n-> (r5_3: artifact record)*\n-> [tool execute]\n-> (r6_1: artifact record)*\n-> [tool compose]\n-> (r7_1: artifact language)*\n-> [model_1 modify]~\n-> (r7_2: artifact language)*\n-> [tool evaluate]\n-> (r7_2: artifact language)* + (r8_1: evaluation numeric)*\n-> [tool rank]\n-> (r9_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact language)*\n-> [human specify]\n-> (r9_1: artifact language)* + (r10_1: instruction record)\n-> [tool evaluate]\n-> (r9_1: artifact language)* + (r8_2: evaluation numeric)*\n-> [tool rank]\n-> (r9_2: artifact language)*\n-> [human select]\n-> (r11_1: artifact language)\n-> [human modify]\n-> (r11_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_2: artifact language)\n-> [model_1 generate]~\n-> (r12_1: artifact language) + (r13_1: artifact record)\n-> [human modify]\n-> (r12_1: artifact language) + (r13_2: artifact record)\n-> [human select]\n-> (r14_1: selection language)*\n-> [tool compose]\n-> (r15_1: instruction language)*\n-> [model_2 generate]~\n-> (r16_1: artifact visual)*\n-> [human compose]\n-> (r17_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

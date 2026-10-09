@@ -1,0 +1,64 @@
+{
+  "name": "System X",
+  "goal": "Reference analysis, mood-board interaction, keyword recommendation, recombination generation with or without a selected arrangement, and generation of additional sketches.",
+  "description": "the system helps graphic designers develop ideas by extracting conceptual keywords and arrangements from reference images, recommending related keywords, and generating alternative combinations as text descriptions and low-fidelity sketches. Designers select and organize reference elements on a mood board and choose which elements to recombine. Actors: model_1 = image captioning model; model_2 = large language model; model_3 = image segmentation model; model_4 = large language model; model_5 = layout-conditioned diffusion image generation model; model_6 = U-Net structured style transfer model; tool_1 = image partitioning preprocessing; tool_2 = prominent segment selection and bounding-box extraction; tool_3 = bounding-box layout variation and similarity ranking; tool_4 = interactive reference and keyword canvas.",
+  "processes": [
+    {
+      "name": "Extract and organize reference elements",
+      "description": "When the designer imports a reference image, model_1 captions the image and its nine regions, model_2 extracts conceptual keywords, and model_3 helps recover the image arrangement. The designer chooses useful keywords, which appear alongside the image on a mood board where references can be rearranged. This process can be run again for additional reference images.",
+      "rawExpression": "(reference_image_1: artifact visual)\n-> [tool_1 decompose]\n-> (reference_image_1: artifact visual) + (image_patches_1: artifact visual)*\n-> [model_1 translate]~\n-> (reference_image_1: artifact visual) + (captions_1: artifact language)*\n-> [model_2 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)*\n-> [model_3 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)* + (segments_1: artifact spatial)*\n-> [tool_2 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)* + (arrangement_1: artifact spatial)\n-> [human select]\n-> (reference_image_1: artifact visual) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)\n-> [tool_4 compose]\n-> (mood_board_1: artifact spatial) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)\n-> [human modify]\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)"
+    },
+    {
+      "name": "Recommend related keywords",
+      "description": "After collecting keywords on the mood board, the designer can request suggestions based on all collected keywords or a selected subset. model_2 generates related keywords, and the designer chooses which recommendations to add to the board.",
+      "rawExpression": "(mood_board_2: artifact spatial) + (selected_keywords_1: selection language)*\n-> [model_2 expand]~\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (recommended_keywords_1: artifact language)*\n-> [human select]\n-> (mood_board_2: artifact spatial) + (selected_keywords_2: selection language)*\n-> [tool_4 compose]\n-> (mood_board_3: artifact spatial) + (selected_keywords_2: selection language)*"
+    },
+    {
+      "name": "Add keywords manually",
+      "description": "Instead of relying only on extracted or recommended keywords, the designer can type a new keyword note for a reference. The keyword is added to the mood board alongside the existing selections.",
+      "rawExpression": "(mood_board_2: artifact spatial) + (selected_keywords_1: selection language)*\n-> [human specify]\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (manual_keyword_1: artifact language)\n-> [tool_4 compose]\n-> (mood_board_4: artifact spatial) + (selected_keywords_3: selection language)*"
+    },
+    {
+      "name": "Generate recombinations with a reference arrangement",
+      "description": "The designer selects keywords and an arrangement from the mood board, then requests a merge. model_4 generates three distinct descriptions and their object lists; the tool_3 creates similar arrangements, model_4 assigns objects to positions, model_5 generates images, and a style transfer model converts them into sketches.",
+      "rawExpression": "(mood_board_3: artifact spatial) + (selected_keywords_2: selection language)* + (arrangement_1: artifact spatial)\n-> [human select]\n-> (merge_keywords_1: selection language)* + (selected_arrangement_1: selection spatial)\n-> [model_4 generate]~\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (selected_arrangement_1: selection spatial)\n-> [tool_3 expand]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)*\n-> [model_4 match]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (placed_objects_1: artifact spatial)*\n-> [model_5 generate]~\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (images_1: artifact visual)*\n-> [model_6 translate]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (sketches_1: artifact visual)*"
+    },
+    {
+      "name": "Generate recombinations without a reference arrangement",
+      "description": "When the designer merges selected keywords without choosing a reference arrangement, model_4 generates three alternative descriptions and object lists, followed by appropriate object layouts. model_5 renders the resulting compositions, and a style transfer model converts the images into sketches.",
+      "rawExpression": "(mood_board_3: artifact spatial) + (selected_keywords_2: selection language)*\n-> [human select]\n-> (merge_keywords_2: selection language)*\n-> [model_4 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)*\n-> [model_4 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (generated_layouts_1: artifact spatial)*\n-> [model_5 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (images_2: artifact visual)*\n-> [model_6 translate]\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (sketches_2: artifact visual)*"
+    },
+    {
+      "name": "Generate more sketches for a concept",
+      "description": "After viewing the generated drafts, the designer can choose a description and request More Sketches. The system uses alternative arrangements and the same description to generate five additional sketch variations, preserving the concept while changing its visual composition.",
+      "rawExpression": "(descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (sketches_1: artifact visual)*\n-> [human select]\n-> (chosen_description_1: selection language) + (chosen_objects_1: selection record) + (layout_variants_1: artifact spatial)*\n-> [tool_3 select]\n-> (chosen_description_1: selection language) + (chosen_objects_1: selection record) + (alternate_layouts_1: artifact spatial)*\n-> [model_4 match]\n-> (chosen_description_1: selection language) + (placed_objects_2: artifact spatial)*\n-> [model_5 generate]~\n-> (chosen_description_1: selection language) + (images_3: artifact visual)*\n-> [model_6 translate]\n-> (chosen_description_1: selection language) + (more_sketches_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "reference_image": "a reference image the designer imports",
+    "image_patches": "the reference image split into a grid of regions",
+    "captions": "generated captions for the whole image and each region",
+    "keywords": "conceptual keywords extracted from the captions",
+    "segments": "segmented regions of prominent objects in the image",
+    "arrangement": "the bounding-box layout of main elements in the reference",
+    "selected_keywords": "the extracted keywords the designer keeps",
+    "mood_board": "a canvas holding reference images with their keywords",
+    "recommended_keywords": "suggested keywords related to collected ones",
+    "manual_keyword": "a keyword note the designer types by hand",
+    "merge_keywords": "the keywords the designer picks to recombine",
+    "selected_arrangement": "the reference layout the designer picks for recombination",
+    "descriptions": "short text descriptions of alternative design ideas",
+    "object_lists": "the objects that each idea description contains",
+    "layout_variants": "bounding-box layouts varied from the chosen arrangement",
+    "placed_objects": "objects assigned to positions in a layout",
+    "images": "images generated from placed objects and descriptions",
+    "sketches": "low-fidelity sketch versions of the generated images",
+    "generated_layouts": "object layouts generated when no arrangement is chosen",
+    "chosen_description": "the idea description the designer wants more of",
+    "chosen_objects": "the object list of the chosen description",
+    "alternate_layouts": "additional layouts for the chosen description",
+    "more_sketches": "extra sketch variations of the chosen idea"
+  },
+  "references": [],
+  "images": []
+}

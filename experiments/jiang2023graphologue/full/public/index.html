@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System X — answers as diagrams</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">System&nbsp;X <span class="muted">answers as text + diagrams</span></div>
+    <form id="ask-form" class="ask">
+      <textarea id="question" rows="2" placeholder="Ask a question… (Ctrl/⌘+Enter to send)" aria-label="Question"></textarea>
+      <button id="ask-btn" type="submit">Ask</button>
+    </form>
+    <div class="examples">Try:
+      <button type="button" class="example">How does the water cycle work?</button>
+      <button type="button" class="example">What causes inflation?</button>
+      <button type="button" class="example">How do vaccines train the immune system?</button>
+    </div>
+  </header>
+
+  <nav id="controls" class="controls" hidden>
+    <div class="seg" role="group" aria-label="Diagram layout">
+      <button data-toggle="mode" data-value="split">Split diagrams</button>
+      <button data-toggle="mode" data-value="merged">Merged diagram</button>
+    </div>
+    <div class="seg" role="group" aria-label="Relationship filter">
+      <button data-toggle="saliency" data-value="all">All relationships</button>
+      <button data-toggle="saliency" data-value="high">High saliency only</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="annot-toggle"> Show inline annotations</label>
+    <span class="hint">Hover text or nodes to link them · click a node for actions · drag a node onto another to merge them</span>
+  </nav>
+
+  <main id="response"></main>
+  <div id="flash" class="flash" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

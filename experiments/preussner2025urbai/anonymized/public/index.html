@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — brief-driven design editor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <nav id="tabs">
+      <button data-tab="edit" class="active">1 · Edit</button>
+      <button data-tab="spec">2 · Spec &amp; pick</button>
+      <button data-tab="review">3 · Review</button>
+    </nav>
+    <div id="status" aria-live="polite"></div>
+    <button id="reset" class="ghost" title="Start a new project (library is kept)">New project</button>
+  </header>
+
+  <!-- ===================== Processes 1 and 2 ===================== -->
+  <main id="tab-edit" class="tab active">
+    <aside class="panel steps">
+      <section>
+        <h2><span class="num">1</span> Brief <small>r1</small></h2>
+        <textarea id="brief" rows="4" placeholder="What is the image for? e.g. A poster for a small summer jazz festival, relaxed and warm."></textarea>
+      </section>
+      <section>
+        <h2><span class="num">2</span> Starting image <small>r2</small></h2>
+        <div id="source-name" class="muted"></div>
+        <label class="file">Upload SVG / PNG / JPEG<input type="file" id="source-file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp,image/gif" /></label>
+        <details>
+          <summary>…or pick from the library</summary>
+          <div id="source-library" class="thumbs"></div>
+        </details>
+        <button id="from-current" class="ghost" hidden>Start a new region edit from the current design</button>
+      </section>
+      <section>
+        <h2><span class="num">3</span> Attributes <small>r3 → r4</small></h2>
+        <button id="extract">Extract attributes</button>
+        <p class="hint">Rate how important it is to keep each attribute (1 = free to change, 5 = must keep).</p>
+        <ul id="ratings" class="ratings"></ul>
+      </section>
+      <section>
+        <h2><span class="num">4</span> Region <small>r5</small></h2>
+        <p class="hint">Drag a rectangle on the starting image.</p>
+        <div id="region-info" class="muted"></div>
+      </section>
+      <section>
+        <h2><span class="num">5</span> Edit request <small>r6</small></h2>
+        <textarea id="edit-request" rows="3" placeholder="e.g. Replace the trumpet with a saxophone"></textarea>
+        <button id="modify" class="primary">Apply edit to region</button>
+        <div id="modify-why" class="hint"></div>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div id="stage-title"></div>
+        <div class="seg" id="view-toggle">
+          <button data-view="source">Starting image</button>
+          <button data-view="design">Current design</button>
+        </div>
+      </div>
+      <div id="job" class="job" hidden></div>
+      <div id="source-view" class="canvas-wrap">
+        <div id="source-canvas" class="canvas"></div>
+      </div>
+      <div id="design-view" hidden></div>
+    </section>
+
+    <aside class="panel history">
+      <h2>Versions <small>r7</small></h2>
+      <ol id="versions" class="versions"></ol>
+    </aside>
+  </main>
+
+  <!-- ===================== Processes 3 and 4 ===================== -->
+  <main id="tab-spec" class="tab">
+    <aside class="panel steps">
+      <section>
+        <h2>Current design <small>r7</small></h2>
+        <div id="spec-design" class="preview"></div>
+      </section>
+      <section>
+        <h2>Design spec <small>r11</small></h2>
+        <form id="spec-form" class="form">
+          <label>Title<input name="title" required /></label>
+          <label>Purpose<select name="purpose"></select></label>
+          <label>Format<select name="format"></select></label>
+          <label>Audience<input name="audience" /></label>
+          <label>Key attributes <span class="muted">(comma separated)</span><input name="keyAttributes" /></label>
+          <label>Notes<textarea name="notes" rows="3"></textarea></label>
+          <button type="submit">Save spec</button>
+        </form>
+      </section>
+    </aside>
+    <section class="library-pane">
+      <div class="stage-head">
+        <h2>Library <small>r12 · fit labels r13</small></h2>
+        <div class="row">
+          <label class="file small">Add image<input type="file" id="library-file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp,image/gif" /></label>
+          <select id="fit-filter">
+            <option value="">All labels</option>
+            <option>strong fit</option><option>partial fit</option><option>poor fit</option>
+          </select>
+          <button id="assign" class="primary">Label fit to spec</button>
+        </div>
+      </div>
+      <div id="job-assign" class="job" hidden></div>
+      <div id="library" class="grid"></div>
+      <div class="row end"><button id="pick-final" class="primary" disabled>Pick selected as final design</button></div>
+    </section>
+  </main>
+
+  <!-- ===================== Processes 5, 6 and 7 ===================== -->
+  <main id="tab-review" class="tab">
+    <section class="stage review-stage">
+      <div class="stage-head">
+        <div id="final-title"></div>
+        <div class="row" id="editor-tools">
+          <span class="muted">Click an element to select it; drag to move.</span>
+          <label>Fill <input type="color" id="ed-fill" /></label>
+          <label>Text <input id="ed-text" size="16" /></label>
+          <button id="ed-delete" class="ghost">Delete</button>
+          <button id="ed-save">Save edit</button>
+          <button id="ed-undo" class="ghost">Undo saved edit</button>
+          <a id="ed-download" class="button ghost" download="design.svg">Download</a>
+        </div>
+      </div>
+      <div id="final-canvas" class="canvas editor"></div>
+    </section>
+    <aside class="panel steps">
+      <section>
+        <h2>Verdict <small>r15</small></h2>
+        <div class="seg" id="verdict">
+          <button data-v="approve">Approve</button>
+          <button data-v="revise">Revise</button>
+          <button data-v="reject">Reject</button>
+        </div>
+      </section>
+      <section>
+        <h2>Comments <small>r16</small></h2>
+        <textarea id="comments" rows="8" placeholder="Written feedback on the final design"></textarea>
+        <button id="save-comments">Save comments</button>
+      </section>
+      <section>
+        <h2>Edit history <small>r14</small></h2>
+        <ol id="final-versions" class="versions small"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

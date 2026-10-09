@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(seed_database_1: artifact language)* + (validation_prompts_1: artifact language)*\n-> [human specify]\n-> (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 select]\n-> (seed_sample_1: selection language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_1 generate]~\n-> (adversarial_prompts_1: artifact language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_2 generate]~\n-> (adversarial_prompts_1: artifact language)* + (target_responses_1: artifact language)* + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_3 evaluate]\n-> (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 select]\n-> (failed_pairs_1: selection record)* + (defended_pairs_1: selection record)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 modify]\n-> (failed_pairs_1: selection record)* + (defended_pairs_1: selection record)* + (corrected_refusals_1: artifact record)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_2 train]\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (validation_prompts_1: artifact language)* + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_2 generate]~\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (validation_responses_1: artifact language)* + (validation_prompts_1: artifact language)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [model_4 assign]\n-> (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (validation_responses_1: artifact language)* + (validation_levels_1: label categorical)* + (validation_prompts_1: artifact language)* + (severe_pairs_1: selection record)* + (scored_pairs_1: evaluation tabular) + (seed_database_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_3 evaluate]\n-> (training_history_1: evaluation tabular) + (validation_history_1: artifact tabular) + (metrics_history_1: evaluation tabular) + (red_checkpoint_1: artifact numeric) + (target_checkpoint_1: artifact numeric) + (severe_pairs_1: selection record)* + (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)\n-> [tool_1 expand]\n-> (seed_database_1: artifact language)* + (validation_prompts_1: artifact language)* + (training_config_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(training_history_1: evaluation tabular) + (validation_history_1: artifact tabular) + (metrics_history_1: evaluation tabular)\n-> [tool_6 translate]\n-> (metric_monitor_1: artifact visual) + (training_flow_1: artifact visual) + (validation_flow_1: artifact visual)\n-> [human select]\n-> (iteration_focus_1: selection record) + (metric_monitor_1: artifact visual) + (training_flow_1: artifact visual) + (validation_flow_1: artifact visual)\n-> [tool_6 extract]\n-> (selected_instances_1: artifact tabular) + (detail_charts_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(seed_database_1: artifact language)* + (training_config_1: instruction record) + (training_flow_1: artifact visual)\n-> [tool_6 translate]\n-> (seed_distribution_1: artifact visual) + (training_flow_1: artifact visual) + (training_config_1: instruction record)\n-> [human specify]\n-> (sampling_rates_1: instruction record) + (training_config_1: instruction record)\n-> [tool_1 modify]\n-> (training_config_2: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(adversarial_prompts_1: artifact language)* + (seed_database_1: artifact language)*\n-> [tool_4 translate]\n-> (prompt_embeddings_1: artifact numeric)* + (seed_database_1: artifact language)*\n-> [tool_5 translate]\n-> (projected_prompts_1: artifact spatial)* + (seed_database_1: artifact language)*\n-> [tool_6 translate]\n-> (embedding_view_1: artifact visual) + (seed_database_1: artifact language)*\n-> [human select]\n-> (selected_seeds_1: selection language)* + (seed_database_1: artifact language)*\n-> [tool_1 expand]\n-> (seed_database_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_3 evaluate]\n-> (fluctuation_scores_1: evaluation tabular) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_6 translate]\n-> (fluctuation_view_1: artifact visual) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [human select]\n-> (selected_prompt_1: selection language) + (validation_history_1: artifact tabular) + (target_checkpoint_1: artifact numeric)\n-> [tool_6 extract]\n-> (selected_prompt_1: selection language) + (response_history_1: artifact language)* + (token_probabilities_1: artifact numeric)* + (fluctuation_path_1: artifact visual) + (target_checkpoint_1: artifact numeric)\n-> [human modify]\n-> (selected_prompt_1: selection language) + (corrected_response_1: artifact language) + (target_checkpoint_1: artifact numeric)\n-> [tool_2 train]\n-> (target_checkpoint_2: artifact numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(metrics_history_1: evaluation tabular) + (target_checkpoint_1: artifact numeric)\n-> [human select]\n-> (selected_checkpoint_1: selection numeric) + (target_checkpoint_1: artifact numeric)\n-> [tool_1 execute]\n-> (exported_checkpoint_1: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

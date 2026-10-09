@@ -1,0 +1,65 @@
+// Built-in sample corpus: customer messages to a fictional meal-kit delivery service.
+// Written for this demo; no labels are included — labeling is the user's job.
+import type { Doc } from "./types.js";
+
+const rows: [string, string, string][] = [
+  ["email", "2026-10-01", "I was charged twice for my October box. Please refund the duplicate payment."],
+  ["chat", "2026-10-01", "My box arrived two days late and the chicken was warm. Not safe to eat."],
+  ["email", "2026-10-02", "Can you add more vegetarian recipes? Half the menu is meat every week."],
+  ["app", "2026-10-02", "The app crashes every time I open the menu page on Android."],
+  ["chat", "2026-10-03", "I can't log in, the reset password email never arrives."],
+  ["email", "2026-10-03", "Why did my subscription price go up without any notice? I want a refund for the difference."],
+  ["app", "2026-10-04", "Tracking says delivered but there is no box at my door."],
+  ["chat", "2026-10-04", "Would love a dessert add-on option, maybe a small cake for weekends."],
+  ["email", "2026-10-05", "The checkout button does nothing when I click it in Safari."],
+  ["chat", "2026-10-05", "Please cancel my subscription and stop charging my credit card."],
+  ["app", "2026-10-06", "Courier left the box in the rain, the cardboard was soaked and the bag of rice burst."],
+  ["email", "2026-10-06", "My account is locked after too many login attempts. How do I unlock it?"],
+  ["chat", "2026-10-07", "It would be great to choose the delivery time window, mornings work better for me."],
+  ["email", "2026-10-07", "I see an unknown charge of 59.99 on my card statement from you."],
+  ["app", "2026-10-08", "Push notifications keep showing old orders, seems like a bug in the latest update."],
+  ["chat", "2026-10-08", "The ice packs had melted completely when the box arrived this afternoon."],
+  ["email", "2026-10-09", "Could you offer a family size plan for six people?"],
+  ["chat", "2026-10-09", "Two factor code is not accepted, I'm stuck on the login screen."],
+  ["app", "2026-10-10", "Recipe cards are missing from my box, and the salmon was missing too."],
+  ["email", "2026-10-10", "Please send me an invoice with my company VAT number for last month's payment."],
+  ["chat", "2026-10-11", "Images on the recipe page don't load, just grey boxes."],
+  ["email", "2026-10-11", "I changed my email address and now I cannot sign in to my account."],
+  ["app", "2026-10-12", "Love the service! Could you add a low-carb filter to the menu?"],
+  ["chat", "2026-10-12", "The delivery driver was rude and threw the box over the fence."],
+  ["email", "2026-10-13", "My discount code was not applied at checkout and I paid full price."],
+  ["app", "2026-10-13", "The app logs me out every few minutes, very annoying."],
+  ["chat", "2026-10-14", "Box was delivered to my neighbour's address instead of mine."],
+  ["email", "2026-10-14", "Would you consider plastic-free packaging? So much waste each week."],
+  ["app", "2026-10-15", "Error 500 when I try to skip next week's delivery."],
+  ["chat", "2026-10-15", "I paused my plan but still got billed this week. Need my money back."],
+  ["email", "2026-10-16", "The eggs were broken and leaked all over the other ingredients."],
+  ["chat", "2026-10-16", "Please add a gluten-free option to the weekly menu."],
+  ["app", "2026-10-17", "Forgot my password and the reset link says it has expired."],
+  ["email", "2026-10-17", "Payment failed with my new card even though the card works everywhere else."],
+  ["chat", "2026-10-18", "The order history page shows the wrong prices, looks like a display bug."],
+  ["app", "2026-10-18", "My box has not shipped yet and it's already Friday."],
+  ["email", "2026-10-19", "Can you let us pick recipes for two weeks at once? Planning ahead would help."],
+  ["chat", "2026-10-19", "Someone else's name shows on my account profile, is my login compromised?"],
+  ["app", "2026-10-20", "Charged for an extra add-on I never ordered. Please refund."],
+  ["email", "2026-10-20", "Delivery came at 11pm, way outside the promised window."],
+  ["chat", "2026-10-21", "A kids menu with simpler recipes would be really helpful."],
+  ["app", "2026-10-21", "Search on the menu returns no results no matter what I type."],
+  ["email", "2026-10-22", "I can't remember which email I used to register, how do I access my account?"],
+  ["chat", "2026-10-22", "The beef smelled off when I opened the box, the cold chain clearly failed."],
+  ["email", "2026-10-23", "Gift card balance disappeared from my account after I paid for an order."],
+  ["app", "2026-10-23", "Dark mode would be nice in the app."],
+  ["chat", "2026-10-24", "The app freezes on the payment screen after I enter my card details."],
+  ["email", "2026-10-24", "Box arrived crushed, two jars of sauce were broken."],
+];
+
+export function sampleDocuments(): { documents: Doc[]; columns: string[] } {
+  return {
+    columns: ["channel", "date"],
+    documents: rows.map(([channel, date, text], i) => ({
+      id: `d${String(i + 1).padStart(3, "0")}`,
+      text,
+      meta: { channel, date },
+    })),
+  };
+}

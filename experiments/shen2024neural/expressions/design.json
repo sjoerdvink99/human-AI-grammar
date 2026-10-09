@@ -1,0 +1,105 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [human generate]\n-> (scene_2: artifact spatial) + (sketch_1: artifact spatial)\n-> [human select]\n-> (scene_2: artifact spatial) + (sketch_1: artifact spatial) + (stroke_1: selection spatial) + (target_canvas_1: selection spatial)\n-> [tool translate]\n-> (scene_3: artifact spatial) + (sketch_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (text_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial) + (sketch_2: artifact spatial)\n-> [human select]\n-> (scene_3: artifact spatial) + (sketch_2: artifact spatial) + (canvas_selection_1: selection spatial)\n-> [tool translate]\n-> (canvas_render_1: artifact visual)\n-> [human specify]\n-> (canvas_render_1: artifact visual) + (canvas_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (sketch_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human select]\n-> (scene_3: artifact spatial) + (camera_view_1: selection record)\n-> [tool translate]\n-> (view_render_1: artifact visual)\n-> [human specify]\n-> (view_render_1: artifact visual) + (view_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (view_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human generate]\n-> (scene_4: artifact spatial) + (overlay_sketch_1: artifact spatial)\n-> [tool translate]\n-> (overlay_render_1: artifact visual) + (background_render_1: artifact visual)\n-> [human specify]\n-> (overlay_render_1: artifact visual) + (background_render_1: artifact visual) + (reference_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (referenced_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial) + (view_image_1: artifact visual)\n-> [human select]\n-> (scene_3: artifact spatial) + (view_image_1: artifact visual) + (image_target_1: selection spatial)\n-> [tool translate]\n-> (scene_7: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial) + (sketch_2: artifact spatial) + (sketch_image_1: artifact visual)\n-> [tool decompose]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_groups_1: artifact spatial)*\n-> [tool translate]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_masks_1: artifact spatial)*\n-> [model_3 extract]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (stroke_masks_1: artifact spatial)* + (image_segments_1: artifact spatial)*\n-> [tool match]\n-> (scene_3: artifact spatial) + (sketch_image_1: artifact visual) + (matched_segments_1: selection spatial)*\n-> [tool translate]\n-> (scene_5: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial) + (text_image_1: artifact visual)\n-> [human select]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (region_1: selection spatial) + (segment_target_1: selection spatial)\n-> [model_3 extract]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (region_1: selection spatial) + (segment_target_1: selection spatial) + (image_segments_2: artifact spatial)*\n-> [tool select]\n-> (scene_3: artifact spatial) + (text_image_1: artifact visual) + (segment_target_1: selection spatial) + (chosen_segments_1: selection spatial)*\n-> [tool translate]\n-> (scene_6: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human select]\n-> (text_image_1: artifact visual) + (region_2: selection spatial)\n-> [model_3 extract]\n-> (text_image_1: artifact visual) + (region_2: selection spatial) + (image_segments_3: artifact spatial)*\n-> [tool select]\n-> (extracted_assets_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human select]\n-> (text_image_1: artifact visual) + (inpaint_region_1: selection spatial)\n-> [tool translate]\n-> (text_image_1: artifact visual) + (inpaint_mask_1: artifact spatial)\n-> [model_1 modify]~\n-> (text_image_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_4 expand]~\n-> (text_image_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_2 modify]~\n-> (text_image_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human specify]\n-> (text_image_1: artifact visual) + (style_prompt_1: instruction language)\n-> [model_1 modify]~\n-> (text_image_5: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_7 translate]~\n-> (converted_sketch_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [model_8 extract]\n-> (contour_sketch_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human generate]\n-> (scene_3: artifact spatial) + (semantic_map_1: label spatial)\n-> [model_6 generate]~\n-> (semantic_image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(text_image_1: artifact visual)\n-> [human specify]\n-> (text_image_1: artifact visual) + (layer_count_1: instruction numeric)\n-> [model_5 extract]\n-> (text_image_1: artifact visual) + (layer_count_1: instruction numeric) + (depth_map_1: artifact spatial)\n-> [tool assign]\n-> (image_layers_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human specify]\n-> (scene_3: artifact spatial) + (sky_prompt_1: instruction language)\n-> [model_9 generate]~\n-> (scene_3: artifact spatial) + (sky_texture_1: artifact visual)\n-> [tool translate]\n-> (scene_8: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_3: artifact spatial)\n-> [human specify]\n-> (scene_3: artifact spatial) + (camera_bookmarks_1: artifact record)*\n-> [tool translate]\n-> (scene_3: artifact spatial) + (camera_path_1: artifact spatial)\n-> [tool execute]\n-> (tour_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

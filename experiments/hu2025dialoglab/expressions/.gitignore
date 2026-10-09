@@ -1,0 +1,4 @@
+node_modules
+dist
+server/data/runs/*.json
+server/data/designs/*.json

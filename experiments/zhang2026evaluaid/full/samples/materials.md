@@ -1,0 +1,7 @@
+Building a thesis. A strong thesis makes a claim that a reasonable person could disagree with. Avoid announcing a topic ("This essay is about cars") and instead commit to a position with a reason ("Cities should ban private cars from their centres because doing so improves public health and local business"). Revisit your thesis after drafting: every body paragraph should advance it.
+
+Using evidence. Evidence is persuasive when it is specific, credible and explained. Prefer figures with a source and year, named case studies, or expert testimony over generalisations such as "everyone knows". After each piece of evidence, add one or two sentences that explain how it supports your claim; evidence never speaks for itself. When you cite a city such as Oslo, Madrid or Ghent, state what was done and what changed.
+
+Handling counterarguments. Identify the strongest objection a thoughtful opponent would raise, not a weak one. State it fairly, then respond: concede what is true, and show why your position still holds, or how the concern can be mitigated. Common objections to car-free centres include harm to businesses, reduced access for disabled people, and the burden on commuters from outlying areas.
+
+Organising paragraphs. Each paragraph should have one main idea, introduced by a topic sentence. Use transitions that show logical relationships (however, as a result, for example) rather than simple sequence words (first, also, next). A conclusion should do more than repeat the thesis: show why the argument matters.

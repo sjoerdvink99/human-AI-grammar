@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>System X — AR proxy mapping for VR</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span class="muted">AR → VR proxy builder</span></div>
+    <nav class="tabs">
+      <button data-mode="build">Build (AR)</button>
+      <button data-mode="play">Play (VR)</button>
+      <button data-mode="sandbox">Sandbox</button>
+    </nav>
+  </header>
+  <main>
+    <section id="view-build" class="view build"></section>
+    <section id="view-play" class="view play" hidden></section>
+    <section id="view-sandbox" class="view sandbox" hidden></section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

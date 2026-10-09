@@ -1,0 +1,6 @@
+node_modules
+dist
+server/data/tmp
+.shots
+server/data/*.json
+server/data/*.bak

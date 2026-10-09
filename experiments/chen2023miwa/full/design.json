@@ -1,0 +1,56 @@
+{
+  "name": "System X",
+  "goal": "User-facing demonstration, script synthesis, explanation, validation, refinement, and execution. The initial demonstration includes optional uploaded input data for data-driven form filling.",
+  "description": "the system enables users to create web automation scripts by demonstrating actions on websites. It synthesizes scripts, explains their behavior in natural language, and supports visual inspection, step-through debugging, demonstration refinement, and anomaly detection. Actors: tool_1 = browser extension for recording demonstrations, scraping DOM elements, and highlighting web elements; tool_2 = incremental programming-by-demonstration synthesizer; tool_3 = grammar-based program translator; tool_4 = web automation interpreter with step-through debugging; tool_5 = heuristic-based data anomaly detector.",
+  "processes": [
+    {
+      "name": "Demonstrate and synthesize automation",
+      "description": "The user demonstrates actions such as scraping webpage elements, clicking buttons, and entering values from an optional uploaded data file. the system records the demonstration and sample data, synthesizes a web automation script, and translates it into a step-by-step natural language explanation.",
+      "rawExpression": "(webpage_1: artifact visual) + (input_data_1: artifact tabular)\n-> [human specify]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (actions_1: instruction record)*\n-> [tool_1 extract]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular)\n-> [tool_2 generate]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular) + (script_1: artifact formal)\n-> [tool_3 translate]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "Inspect visual correspondence",
+      "description": "After the system generates the explanation, the user hovers over an entity mentioned in it. The browser extension uses the corresponding XPath to locate matching elements on the target website and highlights them so the user can check whether the script targets the intended content.",
+      "rawExpression": "(webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human select]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (description_entity_1: selection language)\n-> [tool_1 match]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (matched_elements_1: selection spatial)\n-> [tool_1 translate]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (highlighted_view_1: artifact visual)"
+    },
+    {
+      "name": "Validate through step-through debugging",
+      "description": "After a script is synthesized, the user clicks a step button to execute one statement at a time. the system updates the debugging view with the current statement, highlighted webpage elements, and intermediate execution results; the user can continue stepping through the script until its behavior is verified or a problem is found.",
+      "rawExpression": "(script_1: artifact formal) + (debug_view_1: artifact visual)\n-> [human specify]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual) + (next_step_1: instruction categorical)\n-> [tool_4 execute]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual) + (step_result_1: artifact record)\n-> [tool_4 modify]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual)"
+    },
+    {
+      "name": "Refine demonstration and resynthesize",
+      "description": "When the user notices an incorrect demonstration or an unexpected script behavior, they undo, redo, edit, or add actions in the demonstration trace. the system incrementally synthesizes a revised script and updates its natural language explanation; the user checks the result and can continue refining until the desired script is obtained.",
+      "rawExpression": "(trace_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human modify]\n-> (trace_2: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [tool_2 generate]\n-> (trace_2: artifact tabular) + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (trace_2: artifact tabular) + (script_2: artifact formal) + (explanation_2: artifact language)\n-> [human evaluate]\n-> (trace_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "Execute full web automation",
+      "description": "Once the user is satisfied with the synthesized script, they click a run-all button. the system executes the script across matching webpage elements, pages, and uploaded input values where applicable, collecting the results into the output table.",
+      "rawExpression": "(script_1: artifact formal) + (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (scraped_data_1: artifact tabular)\n-> [human specify]\n-> (script_1: artifact formal) + (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (scraped_data_1: artifact tabular) + (run_request_1: instruction categorical)\n-> [tool_4 execute]\n-> (script_1: artifact formal) + (scraped_data_2: artifact tabular)"
+    },
+    {
+      "name": "Detect scraping anomalies",
+      "description": "During web automation, the system checks for missing elements, duplicate scraping actions, empty values, and inconsistent data formats. When a potential problem is detected, it presents a warning that helps the user identify the issue and, when appropriate, correct the demonstration trace.",
+      "rawExpression": "(script_1: artifact formal) + (webpage_1: artifact visual) + (scraped_data_2: artifact tabular)\n-> [tool_5 evaluate]\n-> (script_1: artifact formal) + (webpage_1: artifact visual) + (scraped_data_2: artifact tabular) + (alert_1: evaluation language)"
+    }
+  ],
+  "representations": {
+    "webpage": "the website the user automates",
+    "input_data": "an optional uploaded data file of values to enter into forms",
+    "actions": "the user's demonstrated actions such as scraping, clicking and typing",
+    "trace": "the recorded sequence of demonstrated actions",
+    "scraped_data": "data values collected from webpage elements",
+    "script": "a synthesized web automation program",
+    "explanation": "a step-by-step natural-language explanation of the program",
+    "description_entity": "an entity in the explanation the user hovers over",
+    "matched_elements": "webpage elements located by the entity's element path",
+    "highlighted_view": "the webpage with the matched elements highlighted",
+    "debug_view": "the current statement, highlighted elements and intermediate results",
+    "next_step": "the user's command to run the next statement",
+    "step_result": "the result of executing one statement",
+    "run_request": "the user's command to run the whole program",
+    "alert": "a warning about a possible scraping problem"
+  },
+  "references": [],
+  "images": []
+}

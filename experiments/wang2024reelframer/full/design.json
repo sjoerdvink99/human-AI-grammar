@@ -1,0 +1,42 @@
+{
+  "name": "System X",
+  "goal": "The interactive workflow from an input news article through script development, character and visual design, and storyboard generation. Recording and editing the final video occur outside tool.",
+  "description": "tool helps journalists transform news articles into scripts and storyboards for short social media videos. It combines AI-generated narrative and visual suggestions with human selection and editing across scriptwriting and storyboarding. Actors: model_1 = large language model; model_2 = BERT-based semantic matching model; model_3 = text-to-image generation model; tool = Flask/Python web application.",
+  "processes": [
+    {
+      "name": "Scriptwriting",
+      "description": "The journalist submits a news article, and model_1 extracts its important people, activities, locations, and information. The journalist chooses a narrative framing and can edit model_1's suggested characters, plot, setting, and key information before generating a script. model_2 matches the chosen information points to passages in the script, which the interface highlights to help the journalist review and edit the draft.",
+      "rawExpression": "(article_1: artifact language)\n-> [model_1 extract]~\n-> (article_1: artifact language) + (news_information_1: artifact record)\n-> [human select]\n-> (article_1: artifact language) + (news_information_1: artifact record) + (framing_1: selection categorical)\n-> [model_1 generate]~\n-> (article_1: artifact language) + (framing_1: selection categorical) + (premise_1: artifact record)\n-> [human modify]\n-> (article_1: artifact language) + (framing_1: selection categorical) + (premise_2: artifact record)\n-> [tool compose]\n-> (premise_2: artifact record) + (script_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (premise_2: artifact record) + (script_1: artifact language)\n-> [model_2 match]\n-> (premise_2: artifact record) + (script_1: artifact language) + (matched_spans_1: selection language)*\n-> [tool translate]\n-> (premise_2: artifact record) + (script_1: artifact language) + (highlighted_script_1: artifact visual)\n-> [human modify]\n-> (premise_2: artifact record) + (script_2: artifact language)\n-> [model_2 match]\n-> (premise_2: artifact record) + (script_2: artifact language) + (matched_spans_2: selection language)*\n-> [tool translate]\n-> (premise_2: artifact record) + (script_2: artifact language) + (highlighted_script_2: artifact visual)"
+    },
+    {
+      "name": "Character and Visual Design",
+      "description": "After developing a script, the journalist requests a character board. model_1 suggests character appearances, costumes, props, and background descriptions, and model_3 generates corresponding character and background images. The journalist can revise the descriptions and regenerate images to establish the visual designs for the reel.",
+      "rawExpression": "(premise_2: artifact record) + (script_2: artifact language)\n-> [model_1 generate]~\n-> (script_2: artifact language) + (visual_details_1: artifact record)\n-> [tool compose]\n-> (script_2: artifact language) + (visual_details_1: artifact record) + (image_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (visual_details_1: artifact record) + (character_images_1: artifact visual)* + (background_images_1: artifact visual)*\n-> [human modify]\n-> (script_2: artifact language) + (visual_details_2: artifact record)\n-> [tool compose]\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (image_prompts_2: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (character_images_2: artifact visual)* + (background_images_2: artifact visual)*"
+    },
+    {
+      "name": "Storyboard Generation",
+      "description": "After establishing the character board, the journalist requests a storyboard. model_1 suggests expressions, gestures, and actions for each dialogue turn, and model_3 generates black-and-white illustrations using the character descriptions and shot details. The system arranges the illustrations with their corresponding dialogue into a storyboard that the journalist can use to plan filming.",
+      "rawExpression": "(script_2: artifact language) + (visual_details_2: artifact record) + (character_images_2: artifact visual)* + (background_images_2: artifact visual)*\n-> [model_1 generate]~\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (shot_descriptions_1: artifact record)*\n-> [tool compose]\n-> (script_2: artifact language) + (shot_descriptions_1: artifact record)* + (shot_image_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (shot_descriptions_1: artifact record)* + (shot_images_1: artifact visual)*\n-> [tool compose]\n-> (storyboard_1: artifact multimodal)"
+    }
+  ],
+  "representations": {
+    "article": "the news article the journalist starts from",
+    "news_information": "key people, activities, locations and facts extracted from the article",
+    "framing": "the narrative framing the journalist chooses for the video",
+    "premise": "suggested characters, plot, setting and key information for the script",
+    "script_prompt": "the instruction asking the model to write the script",
+    "script": "the dialogue script for the short video",
+    "matched_spans": "script passages matched to the chosen information points",
+    "highlighted_script": "the script with matched passages highlighted for review",
+    "visual_details": "described character appearances, costumes, props and backgrounds",
+    "image_prompts": "text prompts for generating character and background images",
+    "character_images": "generated images of each character",
+    "background_images": "generated images of the settings",
+    "shot_descriptions": "expressions, gestures and actions for each dialogue turn",
+    "shot_image_prompts": "text prompts for each shot's illustration",
+    "shot_images": "black-and-white illustrations of each shot",
+    "storyboard": "the shot illustrations arranged with their dialogue"
+  },
+  "references": [],
+  "images": []
+}

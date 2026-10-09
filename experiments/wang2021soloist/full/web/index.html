@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Guitar video tutorials</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">System X <span>guitar lessons → interactive tutorials</span></a>
+    <div class="topbar-right">
+      <span id="provider" class="pill" title="Provider used for model_1 / model_2"></span>
+      <button id="btn-home" class="ghost">All tutorials</button>
+    </div>
+  </header>
+
+  <!-- Home: choose an existing lesson video (video_1) or open a tutorial -->
+  <main id="view-home" class="view">
+    <section class="card narrow">
+      <h2>New tutorial from a guitar lesson video</h2>
+      <form id="upload-form">
+        <label>Video file <input type="file" id="upload-file" accept="video/*,audio/*" required /></label>
+        <label>Title <input type="text" id="upload-title" placeholder="e.g. Blues lick in A" /></label>
+        <button type="submit" class="primary">Generate interactive tutorial</button>
+      </form>
+      <p class="hint">The soundtrack is separated into instructor voice and guitar, demonstration regions are found
+        from guitar loudness, and the guitar's notes are detected. A short demo lesson is in <code>samples/</code>.</p>
+    </section>
+    <section class="card narrow">
+      <h2>Your tutorials</h2>
+      <ul id="tutorial-list" class="tutorial-list"></ul>
+    </section>
+  </main>
+
+  <!-- Process 1 progress -->
+  <main id="view-processing" class="view hidden">
+    <section class="card narrow">
+      <h2 id="proc-title">Generating tutorial…</h2>
+      <ol id="proc-steps" class="steps"></ol>
+      <p id="proc-error" class="error hidden"></p>
+    </section>
+  </main>
+
+  <!-- The interactive tutorial (tutorial_1 / tutorial_2) -->
+  <main id="view-tutorial" class="view hidden">
+    <div class="layout">
+      <section class="left">
+        <h2 id="tut-title"></h2>
+        <video id="video" controls playsinline preload="auto"></video>
+        <div class="row mixer">
+          <span class="muted">Hear:</span>
+          <label><input type="radio" name="mix" value="original" checked /> Original</label>
+          <label><input type="radio" name="mix" value="guitar" /> Guitar track</label>
+          <label><input type="radio" name="mix" value="voice" /> Voice track</label>
+        </div>
+        <div class="timeline card">
+          <div class="track-label">Guitar <span class="muted">— drag on empty space to draw a region; drag or resize regions to adjust them</span></div>
+          <div id="wave"></div>
+          <div class="track-label">Notes</div>
+          <canvas id="notes-strip"></canvas>
+          <div class="track-label">Voice</div>
+          <div id="voice-wave"></div>
+          <div class="legend" id="stage-legend"></div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <section class="card">
+          <div class="card-head">
+            <h3>Practice regions</h3>
+            <span id="save-state" class="muted small"></span>
+          </div>
+          <div class="match-controls">
+            <label class="small">Similarity ≥ <input type="range" id="match-threshold" min="0.3" max="1" step="0.05" value="0.7" /> <span id="match-threshold-val">70%</span></label>
+            <label class="small"><input type="checkbox" id="match-transpose" /> any key</label>
+            <button id="match-clear" class="ghost small hidden">Clear matches</button>
+          </div>
+          <ul id="region-list" class="region-list"></ul>
+        </section>
+
+        <section class="card" id="practice">
+          <h3>Practice</h3>
+          <div id="practice-empty" class="muted">Choose <b>Practice</b> on a region.</div>
+          <div id="practice-body" class="hidden">
+            <div class="row between">
+              <b id="practice-region-name"></b>
+              <span id="practice-stage" class="badge"></span>
+            </div>
+            <canvas id="target-roll" class="roll"></canvas>
+            <div class="row wrap">
+              <button id="btn-play-ref">▶ Play region</button>
+              <label class="small"><input type="checkbox" id="loop-ref" /> loop</label>
+              <button id="btn-record" class="primary">● Record attempt</button>
+              <button id="btn-stop" class="danger hidden">■ Stop</button>
+            </div>
+            <label class="small"><input type="checkbox" id="hear-lesson" /> hear the lesson while recording (use headphones)</label>
+            <label class="small muted">or upload a recording: <input type="file" id="upload-attempt" accept="audio/*,video/*" /></label>
+            <div id="record-status" class="status hidden"></div>
+
+            <div id="feedback" class="hidden">
+              <div class="row between">
+                <div><span id="score" class="score"></span> <span id="score-kind" class="muted small"></span></div>
+                <span id="error-summary" class="small"></span>
+              </div>
+              <canvas id="feedback-roll" class="roll tall"></canvas>
+              <div class="legend small">
+                <span><i style="background:rgba(107,114,128,.45)"></i>reference</span>
+                <span><i style="background:#2f9e5b"></i>played correctly</span>
+                <span><i style="background:#e5534b"></i>wrong / extra</span>
+                <span><i style="background:rgba(229,83,75,.16)"></i>error span</span>
+              </div>
+              <audio id="attempt-audio" controls></audio>
+              <form id="override-form" class="row wrap">
+                <span class="small">Score looks wrong? Your own score:</span>
+                <input type="number" id="override-input" min="0" max="100" step="1" style="width:5em" required />%
+                <button type="submit">Save</button>
+                <button type="button" id="override-reset" class="ghost hidden">Use automatic</button>
+              </form>
+              <div id="attempt-history" class="attempt-history"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Learning progress</h3>
+          <div class="chart"><canvas id="progress-regions"></canvas></div>
+          <div class="small muted" id="progress-attempts-title">Attempts on the practice region</div>
+          <div class="chart"><canvas id="progress-attempts"></canvas></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

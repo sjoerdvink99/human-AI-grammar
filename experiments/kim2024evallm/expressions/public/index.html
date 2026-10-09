@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — prompt evaluation workbench</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">System X <span>prompt evaluation workbench</span></div>
+    <nav id="tabs"></nav>
+    <div class="header-actions">
+      <button data-action="sample-project" class="ghost">Load example project</button>
+      <button data-action="reset" class="ghost danger">Reset</button>
+    </div>
+  </header>
+  <div id="layout">
+    <aside id="sidebar"></aside>
+    <main id="main"></main>
+  </div>
+  <div id="toast"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

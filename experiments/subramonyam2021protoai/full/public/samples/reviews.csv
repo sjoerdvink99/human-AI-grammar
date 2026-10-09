@@ -1,0 +1,21 @@
+customer,product,text,rating,needs_followup
+C-101,Headphones,"Stopped working after two days. Want a refund.",1,yes
+C-102,Headphones,"Great sound, comfortable for long flights.",5,no
+C-103,Coffee maker,"Oh great, another machine that leaks all over my counter. Love it.",2,yes
+C-104,Coffee maker,"Does the job. Nothing special.",3,no
+C-105,Backpack,"The zipper broke on the first trip and support never answered my email.",1,yes
+C-106,Backpack,"Bought it for my son, he loves the colors!",5,no
+C-107,Smart watch,"Battery is fine but the strap is a bit small for me.",4,no
+C-108,Smart watch,"Charged me twice for the same order. Please fix.",1,yes
+C-109,Blender,"Fine.",3,no
+C-110,Blender,"Arrived with a cracked jar. Packaging was terrible.",2,yes
+C-111,Lamp,"Not bad, not great. Would maybe buy again.",3,no
+C-112,Lamp,"Wrong color delivered. I ordered white and got black.",2,yes
+C-113,Desk chair,"Super comfy, assembly took ten minutes.",5,no
+C-114,Desk chair,"I guess it's ok if you like back pain.",2,yes
+C-115,Kettle,"Boils fast, looks nice. The lid is a little stiff.",4,no
+C-116,Kettle,"Where is my order?? It's been three weeks.",1,yes
+C-117,Phone case,"meh",2,no
+C-118,Phone case,"Perfect fit, no complaints at all!",5,no
+C-119,Router,"Keeps dropping connection every evening. Tried resetting, no luck.",2,yes
+C-120,Router,"Setup was easy and the app is nice.",5,no

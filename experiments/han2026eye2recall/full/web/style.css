@@ -1,0 +1,58 @@
+:root {
+  --bg: #1d1b19;
+  --fg: #f4efe6;
+  --muted: #b5ab9c;
+  --accent: #e0a34a;
+  --card: #2a2724;
+  font-size: 22px; /* large base size for older adults */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+  font-family: Georgia, "Iowan Old Style", serif; overflow: hidden; }
+.screen { display: none; position: fixed; inset: 0; }
+.screen.active { display: flex; align-items: center; justify-content: center; }
+.card { background: var(--card); padding: 2.2rem 2.6rem; border-radius: 18px; max-width: 34rem; line-height: 1.5; }
+.card h1 { margin-top: 0; }
+.card label { display: block; margin: 0.6rem 0; }
+.small { font-size: 0.8rem; }
+.muted { color: var(--muted); }
+select { font-size: 0.8rem; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: 14px; padding: 0.6rem 1.2rem;
+  background: #4a443d; color: var(--fg); margin: 0.3rem; }
+button.big { background: var(--accent); color: #231b0f; font-size: 1.2rem; padding: 0.8rem 2.4rem; margin-top: 1rem; }
+button:focus-visible { outline: 3px solid var(--fg); }
+
+/* calibration */
+#calibration { background: #111; }
+#dot { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 6px rgba(224,163,74,.25); }
+#dot::after { content: ""; position: absolute; inset: 11px; background: #111; border-radius: 50%; }
+.hint { position: absolute; top: 40%; width: 100%; text-align: center; color: var(--muted); pointer-events: none; }
+
+/* stage */
+#stage.active { flex-direction: column; justify-content: flex-start; padding: 2vh 0 2vh; }
+.photoWrap { position: relative; flex: 1 1 auto; min-height: 30vh; max-height: 66vh; display: flex; justify-content: center; }
+#photo { height: 100%; max-width: 92vw; object-fit: contain; border-radius: 6px; box-shadow: 0 8px 30px #000a; }
+#gazeLive { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; }
+#viewBar { position: absolute; bottom: -10px; left: 15%; right: 15%; height: 4px; background: #ffffff15; border-radius: 2px; display: none; }
+#viewBar div { height: 100%; width: 0; background: var(--accent); border-radius: 2px; }
+#heatmapInset { position: fixed; right: 1.2rem; top: 1.2rem; margin: 0; width: 16vw; display: none; cursor: zoom-in;
+  background: var(--card); padding: 6px; border-radius: 10px; }
+#heatmapInset img { width: 100%; display: block; border-radius: 6px; }
+#heatmapInset figcaption { font-size: 0.6rem; color: var(--muted); text-align: center; margin-top: 4px; }
+#heatmapInset.enlarged { width: 60vw; right: 20vw; top: 6vh; z-index: 5; cursor: zoom-out; }
+#caption { flex: 0 0 auto; width: min(60rem, 92vw); margin-top: 1.2rem; text-align: center; }
+#speech { font-size: 1.25rem; line-height: 1.45; margin: 0.4rem 0; min-height: 1.5em; }
+.transcript { color: var(--accent); font-style: italic; min-height: 1.2em; }
+.status { color: var(--muted); font-size: 0.85rem; min-height: 1.2em; }
+.status.busy::after { content: " ●"; animation: pulse 1s infinite; }
+.status.listening { color: #8fd18f; }
+@keyframes pulse { 50% { opacity: .2; } }
+textarea { width: 100%; font: inherit; font-size: 1rem; padding: .6rem; border-radius: 10px; background: #fff; color: #222; }
+
+/* researcher panel */
+#panel { position: fixed; left: 0; top: 0; bottom: 0; width: 26rem; background: #000d; overflow: auto; padding: 1rem;
+  font: 13px/1.4 ui-monospace, Menlo, monospace; z-index: 10; }
+#panel h3 { margin-top: 0; font-family: Georgia, serif; }
+#panel pre { white-space: pre-wrap; background: #222; padding: .5rem; border-radius: 6px; }
+#panel img { width: 100%; }

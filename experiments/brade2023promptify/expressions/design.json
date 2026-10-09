@@ -1,0 +1,95 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(atomic_subject_1: instruction language)\n-> [tool_1 compose]\n-> (subject_query_1: instruction language)\n-> [model_1 expand]~\n-> (subject_query_1: instruction language) + (subject_suggestions_1: artifact language)*\n-> [tool_1 compose]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record)\n-> [tool_1 select]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)\n-> [human specify]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language) + (steering_instruction_1: instruction language)\n-> [tool_1 compose]\n-> (steered_subject_query_1: instruction record)\n-> [model_1 modify]~\n-> (steered_subject_query_1: instruction record) + (subject_suggestions_2: artifact language)*\n-> [tool_1 compose]\n-> (subject_suggestions_2: artifact language)* + (subject_history_2: artifact record)\n-> [tool_1 select]\n-> (subject_suggestions_1: artifact language)* + (subject_history_1: artifact record) + (subject_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language)\n-> [human select]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_2: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(diffusiondb_1: artifact tabular)\n-> [tool_1 select]\n-> (community_prompts_1: artifact language)*\n-> [model_2 translate]\n-> (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [human specify]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [model_2 translate]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (style_embedding_1: artifact numeric) + (community_prompts_1: artifact language)* + (community_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (subject_suggestions_1: artifact language)* + (subject_prompt_1: instruction language) + (atomic_style_1: instruction language) + (retrieved_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (style_queries_1: instruction language)*\n-> [model_1 expand]~\n-> (styled_prompts_1: instruction language)*\n-> [tool_1 select]\n-> (styled_prompts_1: instruction language)* + (image_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(styled_prompts_1: instruction language)* + (image_prompt_1: instruction language)\n-> [human select]\n-> (styled_prompts_1: instruction language)* + (image_prompt_2: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_prompt_1: instruction language)\n-> [human modify]\n-> (image_prompt_3: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_prompt_1: instruction language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human specify]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_3 generate]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (images_1: artifact visual)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (images_1: artifact visual)* + (selected_image_1: artifact visual) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_5 generate]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (selected_image_1: artifact visual) + (image_caption_1: artifact language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_4 match]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (image_caption_1: artifact language) + (matched_keywords_1: artifact language)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (image_modifiers_1: artifact language)* + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (selected_modifier_1: instruction language) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (integration_query_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [model_1 modify]~\n-> (image_prompt_1: instruction language) + (negative_prompt_1: instruction language) + (generation_settings_1: instruction record) + (modifier_corpus_1: artifact language)* + (integration_examples_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)*\n-> [model_4 translate]\n-> (images_1: artifact visual)* + (image_embeddings_1: artifact numeric)*\n-> [tool_3 translate]\n-> (images_1: artifact visual)* + (projected_coordinates_1: artifact spatial)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [tool_4 assign]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (cluster_memberships_1: label categorical)*\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (cluster_memberships_1: label categorical)* + (image_canvas_2: artifact visual) + (minimap_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [human modify]\n-> (images_1: artifact visual)* + (image_layout_2: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_2: artifact spatial) + (image_canvas_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_layout_1: artifact spatial) + (image_canvas_1: artifact visual)\n-> [human specify]\n-> (images_1: artifact visual)* + (image_layout_1: artifact spatial) + (scale_1: instruction numeric)\n-> [tool_1 modify]\n-> (images_1: artifact visual)* + (image_layout_3: artifact spatial)\n-> [tool_1 compose]\n-> (images_1: artifact visual)* + (image_layout_3: artifact spatial) + (image_canvas_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (modifier_corpus_1: artifact language)*\n-> [model_5 generate]~\n-> (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (image_captions_1: artifact language)* + (modifier_corpus_1: artifact language)*\n-> [model_4 match]\n-> (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (image_captions_1: artifact language)* + (image_keywords_1: artifact language)*\n-> [tool_1 compose]\n-> (cluster_memberships_1: label categorical)* + (image_modifier_sets_1: artifact record)*\n-> [tool_1 extract]\n-> (cluster_memberships_1: label categorical)* + (image_modifier_sets_1: artifact record)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_prompt_1: instruction language) + (images_1: artifact visual)* + (cluster_memberships_1: label categorical)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (inspected_image_1: selection categorical) + (cluster_memberships_1: label categorical)* + (cluster_modifier_sets_1: artifact record)* + (unique_cluster_modifier_sets_1: artifact record)* + (integration_examples_1: artifact language)*\n-> [tool_1 extract]\n-> (image_prompt_1: instruction language) + (cluster_modifiers_1: artifact language)* + (unique_cluster_modifiers_1: artifact language)* + (integration_examples_1: artifact language)*\n-> [human select]\n-> (image_prompt_1: instruction language) + (selected_cluster_modifier_1: instruction language) + (integration_examples_1: artifact language)*\n-> [tool_1 compose]\n-> (cluster_integration_query_1: instruction language)\n-> [model_1 modify]~\n-> (image_prompt_4: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_prompt_1: instruction language) + (negative_prompt_1: instruction language)\n-> [human modify]\n-> (images_1: artifact visual)* + (image_prompt_1: instruction language) + (negative_prompt_2: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_canvas_1: artifact visual) + (prompt_history_1: artifact language)*\n-> [human select]\n-> (images_1: artifact visual)* + (image_canvas_1: artifact visual) + (prompt_history_1: artifact language)* + (visible_prompts_1: selection categorical)*\n-> [tool_1 select]\n-> (visible_images_1: artifact visual)* + (visible_prompts_1: selection categorical)*\n-> [tool_1 compose]\n-> (visible_images_1: artifact visual)* + (image_canvas_5: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (image_canvas_1: artifact visual)\n-> [human select]\n-> (images_1: artifact visual)* + (image_canvas_1: artifact visual) + (unwanted_images_1: selection categorical)*\n-> [tool_1 modify]\n-> (images_2: artifact visual)*\n-> [tool_1 compose]\n-> (images_2: artifact visual)* + (image_canvas_6: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

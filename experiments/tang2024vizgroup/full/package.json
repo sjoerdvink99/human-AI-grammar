@@ -1,0 +1,19 @@
+{
+  "name": "system-x-classroom-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live monitoring of student coding and group discussion with LLM-recommended trackers and alerts",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node scripts/check.js",
+    "test": "MODEL_PROVIDER=mock node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "d3": "^7.9.2",
+    "express": "^4.22.3"
+  }
+}

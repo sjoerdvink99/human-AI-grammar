@@ -1,0 +1,17 @@
+{
+  "name": "system-x-watch-reflection",
+  "version": "1.0.0",
+  "description": "Reflect on your YouTube watch history: summaries, reflective images, guided reflection (Gibbs' cycle), and free chat.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && for f in src/*.js public/*.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}

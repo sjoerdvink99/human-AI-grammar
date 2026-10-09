@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)*\n-> [tool_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)*\n-> [model_1 assign]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r5_1: label categorical)\n-> [tool_2 match]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r6_1: artifact visual)*\n-> [human_1 select]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r7_1: selection visual)\n-> [human_1 specify]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r7_1: selection visual) + (r8_1: instruction spatial)\n-> [tool_3 modify]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)*\n-> [tool_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)*\n-> [human_1 select]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r7_2: selection visual)\n-> [human_1 specify]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)* + (r4_1: artifact spatial)* + (r7_2: selection visual) + (r8_2: instruction spatial)\n-> [tool_3 modify]\n-> (r1_1: artifact visual) + (r2_1: artifact spatial) + (r3_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact spatial) + (r1_1: artifact visual)\n-> [tool_4 translate]\n-> (r9_1: artifact visual) + (r1_1: artifact visual) + (r10_1: artifact record)\n-> [human_2 interact]\n-> (r9_1: artifact visual) + (r1_1: artifact visual) + (r10_1: artifact record) + (r11_1: artifact spatial)\n-> [model_2 extract]\n-> (r9_1: artifact visual) + (r1_1: artifact visual) + (r10_1: artifact record) + (r11_1: artifact spatial) + (r12_1: artifact spatial)*\n-> [tool_1 translate]\n-> (r9_1: artifact visual) + (r1_1: artifact visual) + (r10_1: artifact record) + (r11_1: artifact spatial) + (r13_1: artifact spatial)*\n-> [tool_4 execute]\n-> (r9_1: artifact visual) + (r1_1: artifact visual) + (r10_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact visual)*\n-> [human_1 select]\n-> (r15_1: selection visual)*\n-> [human_1 assign]\n-> (r15_1: selection visual)* + (r16_1: label categorical)*\n-> [human_1 specify]\n-> (r15_1: selection visual)* + (r16_1: label categorical)* + (r17_1: instruction language)\n-> [tool_4 compose]\n-> (r18_1: artifact spatial) + (r19_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

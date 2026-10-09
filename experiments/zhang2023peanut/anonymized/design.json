@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)\n-> [tool decompose]\n-> (r2_1: artifact visual)* + (r3_1: artifact audio)*\n-> [tool select]\n-> (r4_1: artifact visual) + (r5_1: artifact audio)\n-> [model_1 extract]\n-> (r4_1: artifact visual) + (r5_1: artifact audio) + (r6_1: selection spatial)* + (r7_1: label categorical)*\n-> [model_2 assign]\n-> (r4_1: artifact visual) + (r5_1: artifact audio) + (r6_1: selection spatial)* + (r7_1: label categorical)* + (r8_1: label categorical)*\n-> [model_3 evaluate]\n-> (r4_1: artifact visual) + (r5_1: artifact audio) + (r6_1: selection spatial)* + (r8_1: label categorical)* + (r9_1: evaluation numeric)*\n-> [tool select]\n-> (r4_1: artifact visual) + (r5_1: artifact audio) + (r10_1: selection spatial)* + (r8_1: label categorical)*\n-> [human select]\n-> (r11_1: selection spatial) + (r12_1: label categorical)\n-> [human compose]\n-> (r13_1: artifact record)\n-> [tool compose]\n-> (r14_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact visual) + (r5_1: artifact audio) + (r10_1: selection spatial)* + (r8_1: label categorical)*\n-> [human specify]\n-> (r4_1: artifact visual) + (r15_1: label categorical)\n-> [human select]\n-> (r15_1: label categorical) + (r16_1: selection spatial)\n-> [human compose]\n-> (r13_1: artifact record)\n-> [tool compose]\n-> (r14_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact record)* + (r2_1: artifact visual)* + (r3_1: artifact audio)*\n-> [tool expand]\n-> (r17_1: artifact record)* + (r14_1: artifact record)*\n-> [tool evaluate]\n-> (r18_1: evaluation categorical) + (r14_1: artifact record)*\n-> [tool select]\n-> (r19_1: selection numeric) + (r14_1: artifact record)*\n-> [tool expand]\n-> (r20_1: artifact record)* + (r19_1: selection numeric)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact record) + (r2_1: artifact visual)* + (r3_1: artifact audio)*\n-> [tool expand]\n-> (r21_1: artifact record)\n-> [human evaluate]\n-> (r21_1: artifact record) + (r22_1: evaluation categorical)\n-> [tool compose]\n-> (r20_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact visual)* + (r20_1: artifact record)*\n-> [tool translate]\n-> (r23_1: artifact visual) + (r20_1: artifact record)*\n-> [human select]\n-> (r24_1: selection numeric) + (r20_1: artifact record)*\n-> [human modify]\n-> (r20_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact visual)* + (r3_1: artifact audio)* + (r20_1: artifact record)*\n-> [tool compose]\n-> (r25_1: artifact multimodal) + (r20_1: artifact record)*\n-> [human select]\n-> (r24_2: selection numeric) + (r20_1: artifact record)*\n-> [human modify]\n-> (r20_3: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r14_1: artifact record)* + (r2_1: artifact visual)* + (r3_1: artifact audio)*\n-> [model_3 train]\n-> (r26_1: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

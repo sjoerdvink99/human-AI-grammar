@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — human-in-the-loop neural architecture search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>one-shot evolutionary NAS</span></h1>
+    <div id="status" class="pill">no dataset</div>
+    <div id="error" class="error" hidden></div>
+  </header>
+
+  <!-- Process 1: datasets_1 -> [human select] -> dataset_1 -->
+  <section id="datasets-panel" class="panel">
+    <div class="panel-head">
+      <h2>1 · Dataset</h2>
+      <button id="toggle-datasets" class="link">change</button>
+    </div>
+    <div id="datasets" class="dataset-grid"></div>
+    <div id="dataset-table"></div>
+  </section>
+
+  <main id="workspace" hidden>
+    <!-- Network editor view: template, path fitness/frequency, overlay -->
+    <section class="panel editor">
+      <div class="panel-head">
+        <h2>Network editor <small id="template-version"></small></h2>
+        <button id="add-cell">+ cell</button>
+      </div>
+      <div class="legend-row" id="fitness-legend"></div>
+      <div id="path-actions" class="path-actions">
+        <span id="selected-count">0 paths selected</span>
+        <button data-act="removePaths">Remove ops</button>
+        <button data-act="fixPaths">Fix (keep only selected)</button>
+        <button data-act="restorePaths">Restore edge</button>
+        <button data-act="clear" class="link">clear</button>
+      </div>
+      <div id="cells"></div>
+    </section>
+
+    <!-- Process 3/4: search space view -->
+    <section class="panel space">
+      <div class="panel-head">
+        <h2>Search space <small id="overview-info"></small></h2>
+        <div>
+          <button id="refresh-overview">Update view</button>
+          <button id="clear-region" class="link" hidden>clear region</button>
+        </div>
+      </div>
+      <p class="hint">Hover a point to highlight it in the network editor. Drag a rectangle to steer the search into that region.</p>
+      <div id="scatter-wrap"><svg id="scatter" viewBox="0 0 500 500"></svg><div id="tooltip" class="tooltip" hidden></div></div>
+      <div id="acc-legend" class="legend-row"></div>
+      <div id="region-info" class="region-info"></div>
+    </section>
+
+    <section class="side">
+      <!-- Process 1: [tool train] -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Template training</h2>
+          <div><button id="train-start" class="primary">Train</button><button id="train-stop">Stop</button></div>
+        </div>
+        <div class="kv" id="train-info"></div>
+        <svg id="loss-chart" class="chart" viewBox="0 0 320 120"></svg>
+      </div>
+      <!-- Process 2: evolutionary search -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Evolutionary search</h2>
+          <div>
+            <button id="search-start" class="primary">Search</button>
+            <button id="search-pause">Pause</button>
+            <button id="search-step">Step</button>
+          </div>
+        </div>
+        <div class="kv" id="search-info"></div>
+        <svg id="acc-chart" class="chart" viewBox="0 0 320 120"></svg>
+        <h3>Population <small>(validation accuracy)</small></h3>
+        <div id="population" class="population"></div>
+      </div>
+      <!-- Process 6 -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Final network</h2>
+          <button id="stop-search" class="danger">Stop search &amp; select</button>
+        </div>
+        <div id="final"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

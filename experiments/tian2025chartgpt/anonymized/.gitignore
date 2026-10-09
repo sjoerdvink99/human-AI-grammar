@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+data/uploads/
+data/model/r2.json
+data/train/
+.shots/

@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record)\n-> [model_6 expand]~\n-> (setting_2: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record)\n-> [model_7 generate]~\n-> (setting_1: instruction record) + (portraits_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record)\n-> [human generate]\n-> (setting_1: instruction record) + (user_motion_1: artifact spatial)\n-> [model_1 extract]\n-> (setting_1: instruction record) + (user_motion_1: artifact spatial) + (action_embedding_1: artifact numeric)\n-> [model_2 assign]\n-> (setting_1: instruction record) + (user_motion_1: artifact spatial) + (action_embedding_1: artifact numeric) + (active_character_1: label categorical)\n-> [model_3 generate]\n-> (setting_1: instruction record) + (user_motion_1: artifact spatial) + (action_embedding_1: artifact numeric) + (active_character_1: label categorical) + (proactive_motion_1: artifact spatial)\n-> [model_4 generate]\n-> (setting_1: instruction record) + (user_motion_1: artifact spatial) + (proactive_motion_1: artifact spatial) + (reactive_motion_1: artifact spatial)\n-> [tool compose]\n-> (setting_1: instruction record) + (scene_motion_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record) + (scene_motion_1: artifact spatial)\n-> [model_1 extract]\n-> (setting_1: instruction record) + (scene_motion_1: artifact spatial) + (action_embedding_4: artifact numeric)\n-> [model_2 assign]\n-> (setting_1: instruction record) + (scene_motion_1: artifact spatial) + (action_embedding_4: artifact numeric) + (active_character_4: label categorical)\n-> [tool translate]\n-> (setting_1: instruction record) + (scene_motion_1: artifact spatial) + (active_character_4: label categorical) + (soft_prompt_1: instruction numeric)\n-> [tool compose]\n-> (scene_motion_1: artifact spatial) + (narration_prompt_1: instruction multimodal)\n-> [model_6 generate]~\n-> (scene_motion_1: artifact spatial) + (motion_sentence_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record) + (direction_1: instruction language)\n-> [tool compose]\n-> (sentence_prompt_1: instruction language)\n-> [model_6 generate]~\n-> (setting_1: instruction record) + (story_sentence_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(setting_1: instruction record) + (story_sentence_1: artifact language)\n-> [model_5 translate]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (sentence_embedding_1: artifact numeric)\n-> [tool match]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (nearest_actions_1: selection numeric)*\n-> [tool compose]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (action_embedding_2: artifact numeric)\n-> [model_6 assign]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (action_embedding_2: artifact numeric) + (active_character_2: label categorical)\n-> [model_3 generate]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (action_embedding_2: artifact numeric) + (active_character_2: label categorical) + (proactive_motion_2: artifact spatial)\n-> [model_4 generate]\n-> (setting_1: instruction record) + (story_sentence_1: artifact language) + (proactive_motion_2: artifact spatial) + (reactive_motion_2: artifact spatial)\n-> [tool compose]\n-> (story_sentence_1: artifact language) + (generated_motion_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_sentence_1: artifact language) + (action_embedding_2: artifact numeric) + (active_character_2: label categorical)\n-> [human generate]\n-> (story_sentence_1: artifact language) + (action_embedding_2: artifact numeric) + (active_character_2: label categorical) + (user_motion_2: artifact spatial)\n-> [model_3 generate]\n-> (story_sentence_1: artifact language) + (action_embedding_2: artifact numeric) + (active_character_2: label categorical) + (user_motion_2: artifact spatial) + (proactive_motion_3: artifact spatial)\n-> [model_4 generate]\n-> (story_sentence_1: artifact language) + (user_motion_2: artifact spatial) + (proactive_motion_3: artifact spatial) + (reactive_motion_3: artifact spatial)\n-> [tool compose]\n-> (story_sentence_1: artifact language) + (combined_motion_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_motion_1: artifact spatial) + (motion_sentence_1: artifact language)\n-> [human modify]\n-> (scene_motion_1: artifact spatial) + (motion_sentence_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_motion_1: artifact spatial) + (motion_sentence_1: artifact language)\n-> [human modify]\n-> (scene_motion_2: artifact spatial) + (motion_sentence_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_motion_1: artifact spatial) + (motion_sentence_1: artifact language)\n-> [human modify]\n-> (scene_motion_1: artifact spatial)\n-> [model_1 extract]\n-> (scene_motion_1: artifact spatial) + (action_embedding_5: artifact numeric)\n-> [model_2 assign]\n-> (scene_motion_1: artifact spatial) + (action_embedding_5: artifact numeric) + (active_character_5: label categorical)\n-> [tool translate]\n-> (scene_motion_1: artifact spatial) + (active_character_5: label categorical) + (soft_prompt_2: instruction numeric)\n-> [tool compose]\n-> (scene_motion_1: artifact spatial) + (narration_prompt_2: instruction multimodal)\n-> [model_6 generate]~\n-> (scene_motion_1: artifact spatial) + (regenerated_sentence_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_motion_1: artifact spatial) + (motion_sentence_1: artifact language)\n-> [tool execute]\n-> (playback_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

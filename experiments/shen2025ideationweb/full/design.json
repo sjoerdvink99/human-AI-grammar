@@ -1,0 +1,81 @@
+{
+  "name": "System X",
+  "goal": "Task initialization, AI and human idea creation, analogy-based expansion, visual exploration, and final conceptual solution.",
+  "description": "tool_1 supports conceptual design through structured object-function-behavior-structure ideas, AI generation, and analogy-based branching at adjustable distances. Its graph interface tracks human and AI ideas so designers can explore alternatives, revisit paths, and develop a final concept. Actors: model_1 = large language model; model_2 = text embedding model; tool_1 = interactive graph editor, viewer, and prompt orchestration software; tool_2 = weighted analogical distance computation.",
+  "processes": [
+    {
+      "name": "Initialize design space",
+      "description": "The designer enters a conceptual design task and starts generation. model_1 produces four distinct ideas in the object-function-behavior-structure format, which the interface displays as separate nodes in the design space.",
+      "rawExpression": "(design_task_1: instruction language)\n-> [tool_1 compose]\n-> (design_task_1: instruction language) + (initialization_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (design_task_1: instruction language) + (initial_ideas_1: artifact record)*\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language)"
+    },
+    {
+      "name": "Create standalone AI idea",
+      "description": "After initialization, the designer double-clicks empty canvas space and requests another independent idea. model_1 creates a structured idea as an unconnected node; the designer can do this again until ready to move on.",
+      "rawExpression": "(idea_map_1: artifact graph) + (design_task_1: instruction language)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (new_creation_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (new_creation_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language) + (standalone_ai_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph) + (design_task_1: instruction language)"
+    },
+    {
+      "name": "Create standalone human idea",
+      "description": "The designer double-clicks empty canvas space, switches to human creation, and fills in an object, function, behavior, and structure. The idea becomes an independent node, and the designer can add more until ready to move on.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (human_creation_mode_1: instruction categorical)\n-> [human generate]\n-> (idea_map_1: artifact graph) + (standalone_human_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "Extend an idea with AI analogy",
+      "description": "The designer double-clicks an existing idea and drags to set an analogical distance. model_1 generates a related idea, connected to its source by a weighted directed edge; this can continue from any existing node until the designer stops exploring.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric)\n-> [tool_1 compose]\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric) + (analogy_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (idea_map_1: artifact graph) + (ai_source_1: selection record) + (target_distance_1: instruction numeric) + (derived_ai_idea_1: artifact record)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "Extend an idea with human analogy",
+      "description": "The designer selects a source idea, switches to human reasoning, and enters a related idea in the four-field format. The system embeds both ideas to calculate their analogical distance and adds a weighted edge; the designer can do this again until ready to move on.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (human_reasoning_mode_1: instruction categorical)\n-> [human generate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record)\n-> [model_2 translate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record) + (idea_vectors_1: artifact numeric)*\n-> [tool_2 evaluate]\n-> (idea_map_1: artifact graph) + (human_source_1: selection record) + (derived_human_idea_1: artifact record) + (computed_distance_1: evaluation numeric)\n-> [tool_1 modify]\n-> (idea_map_1: artifact graph)"
+    },
+    {
+      "name": "Review all ideas",
+      "description": "While exploring the design space, the designer clicks empty canvas space to enter overview mode. The viewer displays all ideas in their creation order for comparison and navigation.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human specify]\n-> (idea_map_1: artifact graph) + (overview_mode_1: instruction categorical)\n-> [tool_1 translate]\n-> (overview_view_1: artifact visual)"
+    },
+    {
+      "name": "Review a selected ideation path",
+      "description": "While exploring the design space, the designer clicks an idea node. The interface retrieves the path leading to that idea and displays its ordered history while highlighting the selected idea and path.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (focused_idea_1: selection record)\n-> [tool_1 extract]\n-> (focused_idea_1: selection record) + (focused_path_1: artifact graph)\n-> [tool_1 translate]\n-> (focus_view_1: artifact visual)"
+    },
+    {
+      "name": "Choose final concept",
+      "description": "When satisfied with the exploration, the designer selects a promising idea from the graph as a potential final conceptual solution.",
+      "rawExpression": "(idea_map_1: artifact graph)\n-> [human select]\n-> (idea_map_1: artifact graph) + (chosen_idea_1: selection record)\n-> [tool_1 extract]\n-> (final_solution_1: artifact record)"
+    },
+    {
+      "name": "Refine final concept",
+      "description": "After selecting an idea, the designer can revise it, drawing on useful elements of other explored concepts to form a more complete final solution.",
+      "rawExpression": "(final_solution_1: artifact record) + (idea_map_1: artifact graph)\n-> [human modify]\n-> (final_solution_2: artifact record)"
+    }
+  ],
+  "representations": {
+    "design_task": "the conceptual design problem the designer enters",
+    "initialization_prompt": "a prompt asking for four distinct starting ideas",
+    "initial_ideas": "the first ideas, each with object, function, behavior, and structure",
+    "idea_map": "a graph of all ideas linked by weighted derivation edges",
+    "new_creation_request": "the designer's request for another independent idea",
+    "new_creation_prompt": "a prompt asking for one new independent idea",
+    "standalone_ai_idea": "a generated idea not connected to any other",
+    "human_creation_mode": "the switch to entering an idea by hand",
+    "standalone_human_idea": "an unconnected idea the designer writes in the four fields",
+    "ai_source": "the existing idea chosen as source for a generated analogy",
+    "target_distance": "how far the new idea should be from its source",
+    "analogy_prompt": "a prompt asking for a related idea at the chosen distance",
+    "derived_ai_idea": "a generated idea linked to its source",
+    "human_source": "the existing idea the designer builds on by hand",
+    "human_reasoning_mode": "the switch to writing a derived idea by hand",
+    "derived_human_idea": "a related idea the designer writes in the four fields",
+    "idea_vectors": "embeddings of the source and derived ideas",
+    "computed_distance": "the weighted analogical distance between two ideas",
+    "overview_mode": "the request to see all ideas at once",
+    "overview_view": "all ideas shown in creation order",
+    "focused_idea": "the idea node the designer clicks",
+    "focused_path": "the chain of ideas leading to the clicked idea",
+    "focus_view": "the ordered history of that path with highlights",
+    "chosen_idea": "the idea picked as the potential final concept",
+    "final_solution": "the final conceptual design solution"
+  },
+  "references": [],
+  "images": []
+}

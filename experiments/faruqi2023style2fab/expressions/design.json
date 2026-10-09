@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mesh_1: artifact spatial) + (labeled_examples_1: artifact record)*\n-> [tool_1 modify]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)*\n-> [tool_2 extract]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric)\n-> [tool_2 decompose]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)*\n-> [tool_2 match]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (matches_1: artifact record)*\n-> [tool_2 assign]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (functionality_labels_1: label categorical)*\n-> [human modify]\n-> (mesh_2: artifact spatial) + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)* + (functionality_labels_2: label categorical)*\n-> [human specify]\n-> (mesh_2: artifact spatial) + (segments_1: artifact spatial)* + (functionality_labels_2: label categorical)* + (style_prompt_1: instruction language)\n-> [model modify]~\n-> (mesh_2: artifact spatial) + (mesh_3: artifact spatial)\n-> [tool_3 translate]\n-> (mesh_2: artifact spatial) + (mesh_3: artifact spatial) + (comparison_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_1: instruction numeric) + (segments_1: artifact spatial)*\n-> [human modify]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_2: instruction numeric)\n-> [tool_2 decompose]\n-> (mesh_2: artifact spatial) + (labeled_examples_1: artifact record)* + (segment_count_2: instruction numeric) + (segments_2: artifact spatial)*\n-> [tool_2 match]\n-> (mesh_2: artifact spatial) + (segment_count_2: instruction numeric) + (segments_2: artifact spatial)* + (matches_2: artifact record)*\n-> [tool_2 assign]\n-> (mesh_2: artifact spatial) + (segments_2: artifact spatial)* + (resegmented_labels_1: label categorical)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

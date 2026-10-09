@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chain workbench implementing design.json (System X)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check lib/model.js && node --check lib/operations.js && node --check lib/reviewChain.js && for f in public/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=18" }
+}

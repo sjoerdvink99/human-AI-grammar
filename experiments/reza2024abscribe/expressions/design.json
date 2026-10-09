@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_1: artifact language)\n-> [human specify]\n-> (document_1: artifact language) + (draft_prompt_1: instruction language)\n-> [model generate]~\n-> (document_1: artifact language) + (draft_prompt_1: instruction language) + (draft_candidate_1: artifact language)\n-> [human modify]\n-> (document_1: artifact language) + (draft_prompt_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_1: artifact language) + (draft_candidate_1: artifact language)\n-> [human select]\n-> (document_1: artifact language) + (accepted_text_1: selection language)\n-> [tool compose]\n-> (document_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_2: artifact language)\n-> [human select]\n-> (document_2: artifact language) + (selected_text_1: selection language)\n-> [tool modify]\n-> (document_3: artifact language) + (original_variation_1: artifact language)\n-> [tool expand]\n-> (document_3: artifact language) + (variations_1: artifact language)*\n-> [human modify]\n-> (document_4: artifact language) + (variations_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_4: artifact language) + (variations_2: artifact language)*\n-> [human select]\n-> (document_4: artifact language) + (variations_2: artifact language)* + (chosen_variation_1: selection language)\n-> [tool modify]\n-> (document_5: artifact language) + (variations_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_5: artifact language) + (variations_2: artifact language)*\n-> [human select]\n-> (document_5: artifact language) + (variations_2: artifact language)* + (target_text_1: selection language)\n-> [human specify]\n-> (document_5: artifact language) + (variations_2: artifact language)* + (target_text_1: selection language) + (modifier_instruction_1: instruction language)\n-> [model modify]~\n-> (document_5: artifact language) + (variations_2: artifact language)* + (generated_variation_1: artifact language) + (modifier_instruction_1: instruction language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_instruction_1: instruction language)\n-> [model generate]~\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_instruction_1: instruction language) + (modifier_label_1: label language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record)\n-> [human select]\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record) + (target_text_2: selection language)\n-> [model modify]~\n-> (document_5: artifact language) + (variations_3: artifact language)* + (modifier_1: instruction record) + (generated_variation_2: artifact language)\n-> [tool compose]\n-> (document_5: artifact language) + (variations_4: artifact language)* + (modifier_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(modifier_1: instruction record)\n-> [human modify]\n-> (modifier_2: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reference_image_1: artifact visual) + (description_1: instruction language)\n-> [model_1 generate]~\n-> (views_1: artifact visual)* + (description_1: instruction language)\n-> [model_2 extract]~\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)*\n-> [model_2 decompose]~\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)*\n-> [model_3 evaluate]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)* + (answers_1: evaluation categorical)*\n-> [tool_1 evaluate]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)* + (answers_1: evaluation categorical)* + (scores_1: evaluation numeric)*\n-> [tool_1 compose]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (scores_1: evaluation numeric)* + (meta_prompts_1: instruction language)*\n-> [model_2 modify]~\n-> (views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*\n-> [human select]\n-> (views_1: artifact visual)* + (selected_views_1: selection categorical)* + (optimized_prompts_1: instruction language)*\n-> [human specify]\n-> (views_1: artifact visual)* + (selected_views_1: selection categorical)* + (inpaint_prompt_1: instruction language) + (masks_1: selection spatial)* + (settings_1: instruction record)\n-> [tool_2 compose]\n-> (views_1: artifact visual)* + (image_grid_1: artifact visual) + (grid_mask_1: selection spatial) + (inpaint_prompt_1: instruction language) + (settings_1: instruction record)\n-> [model_4 modify]~\n-> (views_1: artifact visual)* + (edited_grid_1: artifact visual)\n-> [tool_2 decompose]\n-> (views_1: artifact visual)* + (edited_views_1: artifact visual)*\n-> [tool_2 compose]\n-> (views_2: artifact visual)*\n-> [human evaluate]\n-> (views_2: artifact visual)* + (decision_1: evaluation categorical)\n-> [human modify]\n-> (views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(views_2: artifact visual)*\n-> [model_5 translate]\n-> (object_3d_1: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

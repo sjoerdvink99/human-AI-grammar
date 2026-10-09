@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — causal bias workbench</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <span class="subtitle">Find and remove bias in tabular data through its causal model</span>
+  <span id="status" class="status"></span>
+</header>
+
+<main>
+  <!-- Left: inputs (dataset_1, causal_settings_1, evaluation_settings_1) -->
+  <aside id="left">
+    <section class="panel">
+      <h2>1 · Dataset</h2>
+      <div class="row">
+        <label class="button file">Upload CSV<input type="file" id="file" accept=".csv,text/csv" /></label>
+        <button id="use-sample">Use sample data</button>
+      </div>
+      <p id="dataset-info" class="muted">No dataset loaded.</p>
+    </section>
+
+    <section class="panel" id="causal-settings-panel" hidden>
+      <h2>2 · Causal settings</h2>
+      <form id="causal-settings">
+        <table class="vars">
+          <thead><tr><th title="Include in the causal model">Use</th><th>Variable</th><th>Type</th><th title="Exogenous: may only have outgoing edges">Root</th></tr></thead>
+          <tbody id="var-rows"></tbody>
+        </table>
+        <div class="field"><label>Significance α <input type="number" id="alpha" step="any" min="0.001" max="0.5" value="0.05" /></label></div>
+        <div class="field"><label>Max. conditioning set <input type="number" id="max-cond" min="0" max="6" value="3" /></label></div>
+        <button type="submit" class="primary">Discover causal model</button>
+      </form>
+    </section>
+
+    <section class="panel" id="eval-settings-panel" hidden>
+      <h2>Fairness evaluation settings</h2>
+      <form id="eval-settings">
+        <div class="field"><label>Label (outcome) <select id="ev-label"></select></label></div>
+        <div class="field"><label>Positive outcome <select id="ev-positive"></select></label></div>
+        <div class="field"><label>Sensitive attribute <select id="ev-sensitive"></select></label></div>
+        <div class="field"><label>Privileged group <select id="ev-privileged"></select></label></div>
+        <div class="field"><label>Classifier
+          <select id="ev-classifier">
+            <option value="logistic_regression">Logistic regression</option>
+            <option value="naive_bayes">Gaussian naive Bayes</option>
+          </select></label></div>
+        <div class="field"><label>Test share <input type="number" id="ev-test" min="0.1" max="0.5" step="any" value="0.3" /></label></div>
+        <div class="field"><label class="inline"><input type="checkbox" id="ev-drop" checked /> Exclude sensitive attribute from features</label></div>
+        <button type="submit" class="primary">Evaluate original dataset</button>
+      </form>
+    </section>
+  </aside>
+
+  <!-- Center: causal model graph -->
+  <section id="center" class="panel">
+    <div class="graph-header">
+      <div class="modes" id="modes">
+        <button data-mode="refine" class="active">Refine</button>
+        <button data-mode="explore" disabled>Explore</button>
+        <button data-mode="paths" disabled>Paths</button>
+        <button data-mode="debias" disabled>Debias</button>
+      </div>
+      <div id="graph-hint" class="muted"></div>
+    </div>
+    <div id="graph-wrap">
+      <svg id="graph" role="img" aria-label="Causal model"></svg>
+      <div id="graph-empty" class="empty">Load a dataset and discover a causal model.</div>
+    </div>
+    <div class="legend">
+      <span><i class="sw pos"></i> positive effect</span>
+      <span><i class="sw neg"></i> negative effect</span>
+      <span>width = standardized weight</span>
+      <span><i class="sw bic"></i> oriented by BIC (undirected in PC output)</span>
+    </div>
+  </section>
+
+  <!-- Right: mode-specific context -->
+  <aside id="right">
+    <section class="panel" data-for="refine">
+      <h2>Refine the causal model</h2>
+      <p class="muted">Click a node, then another node, to add an edge. Click an edge to delete or reverse it. Every change is scored by its BIC change; keep it or undo it.</p>
+      <div id="edge-actions" class="row" hidden>
+        <span id="edge-selected"></span>
+        <button id="edge-reverse">Reverse</button>
+        <button id="edge-delete" class="danger">Delete</button>
+      </div>
+      <div id="pending" hidden>
+        <div id="pending-text"></div>
+        <div id="bic-change" class="bic"></div>
+        <div class="row">
+          <button id="keep" class="primary">Keep change</button>
+          <button id="undo">Undo change</button>
+        </div>
+      </div>
+      <h3>Model versions</h3>
+      <ol id="history" class="history"></ol>
+      <button id="confirm-model" class="primary" disabled>Confirm refined model</button>
+      <p id="refined-info" class="muted"></p>
+    </section>
+
+    <section class="panel" data-for="explore" hidden>
+      <h2>Explore distributions</h2>
+      <p class="muted">Click a node to see its distribution, or an edge to see how its source relates to its target.</p>
+      <div id="distribution"></div>
+    </section>
+
+    <section class="panel" data-for="paths" hidden>
+      <h2>Causal paths</h2>
+      <p class="muted">Click a source node, then a target node.</p>
+      <div class="row">
+        <label>From <select id="path-source"></select></label>
+        <label>To <select id="path-target"></select></label>
+      </div>
+      <ul id="paths" class="paths"></ul>
+    </section>
+
+    <section class="panel" data-for="debias" hidden>
+      <h2>Debias</h2>
+      <p class="muted">Remove or weaken edges that carry bias, then generate a debiased dataset. Click an edge in the graph or use the list.</p>
+      <ul id="debias-edges" class="debias-edges"></ul>
+      <button id="reset-debias">Reset to refined model</button>
+      <button id="generate" class="primary">Generate debiased dataset</button>
+      <div id="debias-result" class="muted"></div>
+      <div id="evaluate-box" hidden>
+        <h3>Evaluate debiased dataset</h3>
+        <div class="toggle" id="evaluate-choice">
+          <button data-value="debiased_label" class="active">Use debiased labels</button>
+          <button data-value="original_label">Use original labels</button>
+        </div>
+        <button id="evaluate-debiased" class="primary">Evaluate</button>
+      </div>
+      <h3>Rounds</h3>
+      <ol id="rounds" class="history"></ol>
+      <div id="download-box" hidden>
+        <h3>Download debiased dataset</h3>
+        <div class="toggle" id="download-choice">
+          <button data-value="csv" class="active">CSV</button>
+          <button data-value="json">JSON</button>
+        </div>
+        <button id="download" class="primary">Download</button>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Bottom: dashboards and table -->
+  <section id="bottom">
+    <div class="panel" id="dashboard-panel">
+      <h2 id="dashboard-title">Fairness dashboard</h2>
+      <div id="dashboard" class="muted">Set the evaluation settings and evaluate the original dataset.</div>
+    </div>
+    <div class="panel" id="table-panel">
+      <div class="row space">
+        <h2>Data</h2>
+        <div class="toggle" id="table-choice">
+          <button data-value="original" class="active">Original</button>
+          <button data-value="debiased" disabled>Debiased</button>
+        </div>
+      </div>
+      <div id="table" class="table-wrap"></div>
+    </div>
+  </section>
+</main>
+<div id="tooltip" class="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

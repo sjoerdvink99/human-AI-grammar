@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — speak objects into a VR scene</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <aside id="panel">
+      <header>
+        <h1>System X</h1>
+        <p class="sub">Say what you want in the scene. Generate it with AI or find it in a 3D library.</p>
+      </header>
+
+      <section>
+        <h2>Request</h2>
+        <div class="prompt-row">
+          <button id="mic" class="mic" title="Hold to speak (or press and hold Space outside the text field)" aria-label="Hold to speak">🎤</button>
+          <textarea id="prompt" rows="2" placeholder="e.g. “add a red wooden chair”"></textarea>
+        </div>
+        <p id="mic-status" class="hint"></p>
+      </section>
+
+      <section>
+        <h2>Environment</h2>
+        <div id="env" class="chips" role="radiogroup"></div>
+      </section>
+
+      <section class="actions">
+        <button id="btn-generate" class="primary">✨ Generate with AI</button>
+        <button id="btn-search">🔎 Search 3D library</button>
+      </section>
+
+      <section id="composed" hidden>
+        <h3 id="composed-label"></h3>
+        <p id="composed-text" class="mono"></p>
+      </section>
+
+      <section id="results" hidden>
+        <div class="row">
+          <h2 id="results-title">Results</h2>
+          <button id="btn-regenerate" class="small" hidden>↻ Regenerate</button>
+        </div>
+        <p id="results-status" class="hint"></p>
+        <div id="gallery" class="gallery"></div>
+      </section>
+
+      <section id="pipeline" hidden>
+        <h2>From image to 3D</h2>
+        <div class="steps">
+          <figure><div class="frame"><img id="img-selected" alt="" /></div><figcaption>Selected image</figcaption></figure>
+          <span class="arrow">→</span>
+          <figure><div class="frame checker"><img id="img-cutout" alt="" /></div><figcaption>Background removed</figcaption></figure>
+          <span class="arrow">→</span>
+          <figure><div class="frame status" id="model-status">…</div><figcaption>3D model</figcaption></figure>
+        </div>
+        <button id="btn-retry3d" class="small" hidden>↻ Generate 3D model again</button>
+      </section>
+
+      <section>
+        <div class="row">
+          <h2>Scene</h2>
+          <div class="btn-group">
+            <button id="btn-undo" class="small" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button id="btn-export" class="small">Export</button>
+            <label class="small button">Import<input id="file-import" type="file" accept="application/json" hidden /></label>
+          </div>
+        </div>
+        <ul id="objects" class="objects"></ul>
+        <div id="edit-tools" class="edit-tools" hidden>
+          <div class="btn-group" role="radiogroup">
+            <button data-mode="translate" class="small active" title="W">Move</button>
+            <button data-mode="rotate" class="small" title="E">Rotate</button>
+            <button data-mode="scale" class="small" title="R">Scale</button>
+          </div>
+          <button id="btn-delete" class="small danger" title="Delete">Delete</button>
+        </div>
+        <p class="hint">Click an object in the view to select it, then drag the gizmo. In VR, point at an object and hold the trigger to grab it.</p>
+      </section>
+    </aside>
+    <main id="viewport"><div id="toast" hidden></div></main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "name": "System X",
+  "goal": "Preparation of representative action exemplars and the end-to-end workflow from recorded patient action to clinician-verified muscle strength grade. Offline model training, animation dataset construction, and experimental study procedures are excluded.",
+  "description": "A video-based augmented reality system that assists clinicians in assessing muscle strength in children with juvenile dermatomyositis. It predicts a CMAS grade from recorded patient movements and visualizes the corresponding virtual character alongside the patient, allowing clinicians to verify the prediction and make a final assessment. Actors: model_1 = video feature extraction model; model_2 = action quality assessment model; model_3 = video instance tracking and segmentation model; model_4 = semantic segmentation model; model_5 = pose estimation model; tool_1 = animation dataset retrieval; tool_2 = AR placement and attention highlighting algorithm; tool_3 = augmented reality rendering.",
+  "processes": [
+    {
+      "name": "Select reference exemplars",
+      "description": "Before patient assessment, a pediatric specialist selects representative videos from the JDM training dataset for the different action grades. These examples are subsequently used by the assessment model to compare and grade patient movements.",
+      "rawExpression": "(training_videos_1: artifact visual)*\n-> [human_1 select]\n-> (exemplar_videos_1: artifact visual)*"
+    },
+    {
+      "name": "AR-assisted muscle strength assessment",
+      "description": "When a child's CMAS action is recorded, model_1 extracts video features and model_2 compares them with reference exemplars to predict a grade. The system retrieves the corresponding 3D animation, uses scene analysis and pose estimation to align it with the patient, and highlights important joint differences. The clinician compares the original and augmented scenes alongside the machine score and determines the final grade.",
+      "rawExpression": "(patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (exemplar_videos_1: artifact visual)* + (animation_library_1: artifact visual)*\n-> [model_1 extract]\n-> (patient_features_1: artifact numeric) + (exemplar_features_1: artifact numeric)* + (patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (animation_library_1: artifact visual)*\n-> [model_2 evaluate]\n-> (patient_video_1: artifact visual) + (cmas_action_1: instruction categorical) + (machine_grade_1: evaluation categorical) + (animation_library_1: artifact visual)*\n-> [tool_1 match]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual)\n-> [model_2 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial)\n-> [model_3 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial)\n-> [model_4 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial) + (scene_surfaces_1: artifact spatial)\n-> [model_5 extract]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (feature_heatmap_1: artifact spatial) + (patient_mask_1: selection spatial) + (scene_surfaces_1: artifact spatial) + (patient_pose_1: artifact spatial)\n-> [tool_2 select]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (virtual_motion_1: artifact visual) + (ar_placement_1: selection spatial) + (joint_highlights_1: selection spatial)\n-> [tool_3 compose]\n-> (patient_video_1: artifact visual) + (machine_grade_1: evaluation categorical) + (augmented_scene_1: artifact visual)\n-> [human_2 evaluate]\n-> (final_grade_1: evaluation categorical)"
+    }
+  ],
+  "representations": {
+    "training_videos": "recorded videos of patients performing the assessment actions, with known grades",
+    "exemplar_videos": "representative videos chosen as reference examples for each grade",
+    "patient_video": "the recorded video of the child performing an action",
+    "cmas_action": "which standardized assessment action the patient is performing",
+    "animation_library": "3D character animations of each action performed at each grade",
+    "patient_features": "features extracted from the patient video",
+    "exemplar_features": "features extracted from each reference exemplar video",
+    "machine_grade": "the strength grade predicted by the model",
+    "virtual_motion": "the 3D character animation matching the predicted grade",
+    "feature_heatmap": "regions of the video that most influenced the prediction",
+    "patient_mask": "the segmented region of the patient across frames",
+    "scene_surfaces": "segmented surfaces of the scene, such as the floor",
+    "patient_pose": "the estimated body joint positions of the patient",
+    "ar_placement": "where the virtual character is placed beside the patient",
+    "joint_highlights": "body joints highlighted as important differences",
+    "augmented_scene": "the video with the virtual character and highlights overlaid",
+    "final_grade": "the grade the clinician decides on"
+  },
+  "references": [],
+  "images": []
+}

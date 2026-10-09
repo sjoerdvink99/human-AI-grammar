@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Story Studio</h1>
+    <div class="history">
+      <button id="undo" title="Previous version">↶ Undo</button>
+      <button id="redo" title="Next version">↷ Redo</button>
+      <span id="version"></span>
+      <button id="new-story" class="ghost">New story</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- story: artifact language (owned by the main view, directly editable) -->
+    <section class="editor-pane">
+      <textarea id="story" spellcheck="true" placeholder="Start writing, or describe a story on the right and let the assistant write an opening…"></textarea>
+      <div id="status" class="status"></div>
+    </section>
+
+    <aside class="tools">
+      <!-- Process 1: writing_prompt -->
+      <details id="start-box" class="tool" open>
+        <summary>Start from a prompt</summary>
+        <textarea id="writing-prompt" rows="3" placeholder="e.g. A lighthouse keeper finds a message in a bottle addressed to her, dated fifty years in the future."></textarea>
+        <button id="btn-opening" class="primary">Write opening</button>
+      </details>
+
+      <div class="tool">
+        <h2>At the cursor</h2>
+        <!-- Process 2: cursor -> continuations -->
+        <button id="btn-continue" data-needs="cursor">Continue writing</button>
+      </div>
+
+      <div class="tool">
+        <h2>With selected text <span id="sel-hint" class="hint"></span></h2>
+        <div class="row">
+          <!-- Process 3: replacement_span -> alternatives -->
+          <button id="btn-replace" data-needs="span">Replace</button>
+          <!-- Process 5: elaboration_span -> elaborations -->
+          <button id="btn-elaborate" data-needs="span">Elaborate</button>
+        </div>
+        <!-- Process 6: rewrite_span + style_request -> rewrites -->
+        <div class="row">
+          <input id="style-request" type="text" placeholder="Rewrite as… e.g. more suspenseful, in dialogue" />
+          <button id="btn-rewrite" data-needs="span">Rewrite</button>
+        </div>
+      </div>
+
+      <div class="tool">
+        <h2>Ask anything</h2>
+        <!-- Process 7: custom_request -> custom_output -->
+        <div class="row">
+          <input id="custom-request" type="text" placeholder="e.g. Describe the antagonist's hideout" />
+          <button id="btn-custom">Ask</button>
+        </div>
+        <!-- Process 8: meta_prompt -> suggested_requests -> suggested_request -> followup_output -->
+        <button id="btn-suggest" class="ghost">✦ Suggest requests</button>
+        <div id="suggestions" class="chips"></div>
+      </div>
+
+      <!-- Generated collections (continuations, alternatives, elaborations, rewrites, outputs) -->
+      <section id="results" class="results" hidden>
+        <div class="results-head">
+          <h2 id="results-title"></h2>
+          <button id="btn-regenerate" class="ghost small">↻ Regenerate</button>
+        </div>
+        <div id="results-target" class="target"></div>
+        <div id="results-body"></div>
+        <details class="prompt-view"><summary>Prompt sent to the model</summary><pre id="results-prompt"></pre></details>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

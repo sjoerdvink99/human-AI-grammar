@@ -1,0 +1,14 @@
+{
+  "name": "system-x-story-buddy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LLM-assisted storybook learning activities with parent-robot collaboration (built from design.json)",
+  "scripts": {
+    "start": "node server/server.js",
+    "images": "node scripts/make-images.mjs",
+    "check": "node --check server/server.js && for f in server/*.js public/*.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

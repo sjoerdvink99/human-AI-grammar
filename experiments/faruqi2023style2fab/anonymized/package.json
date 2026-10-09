@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "System X: zone recognition and instructed editing of 2D floor layouts",
+  "scripts": {
+    "start": "node server.js",
+    "test": "MODEL_PROVIDER=mock node --test test/",
+    "check": "node --check server.js && for f in src/*.js public/*.js; do node --check $f || exit 1; done"
+  },
+  "engines": { "node": ">=20" }
+}

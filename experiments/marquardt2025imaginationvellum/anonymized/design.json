@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact multimodal)\n-> [human compose]\n-> (r1_2: artifact multimodal)\n-> [human specify]\n-> (r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact multimodal)\n-> [human select]\n-> (r1_3: artifact multimodal) + (r4_1: selection spatial)\n-> [human specify]\n-> (r1_3: artifact multimodal) + (r4_1: selection spatial) + (r5_1: instruction categorical)\n-> [tool compose]\n-> (r6_1: instruction record)\n-> [model_1 generate]~\n-> (r7_1: artifact visual)\n-> [tool compose]\n-> (r8_1: artifact multimodal) + (r7_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)*\n-> [human specify]\n-> (r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r9_1: instruction spatial)\n-> [tool extract]\n-> (r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r9_1: instruction spatial) + (r10_1: artifact numeric)*\n-> [tool compose]\n-> (r1_3: artifact multimodal) + (r9_1: instruction spatial) + (r11_1: instruction language)*\n-> [model_1 generate]~\n-> (r1_3: artifact multimodal) + (r9_1: instruction spatial) + (r12_1: artifact visual)*\n-> [tool compose]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)*\n-> [human select]\n-> (r13_1: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r14_1: selection spatial)\n-> [human specify]\n-> (r13_1: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r14_1: selection spatial) + (r15_1: instruction spatial)\n-> [tool compose]\n-> (r13_1: artifact multimodal) + (r15_1: instruction spatial) + (r16_1: instruction record)*\n-> [model_1 modify]~\n-> (r13_1: artifact multimodal) + (r15_1: instruction spatial) + (r17_1: artifact visual)*\n-> [tool compose]\n-> (r18_1: artifact multimodal) + (r17_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal) + (r12_1: artifact visual)*\n-> [human select]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)* + (r19_1: selection spatial)\n-> [human specify]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)* + (r19_1: selection spatial) + (r20_1: instruction spatial)\n-> [tool translate]\n-> (r13_1: artifact multimodal) + (r20_1: instruction spatial) + (r21_1: instruction record)*\n-> [model_1 modify]~\n-> (r13_1: artifact multimodal) + (r20_1: instruction spatial) + (r22_1: artifact visual)*\n-> [tool compose]\n-> (r23_1: artifact multimodal) + (r22_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal) + (r12_1: artifact visual)*\n-> [human select]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)* + (r24_1: selection spatial)\n-> [human specify]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)* + (r24_1: selection spatial) + (r25_1: instruction spatial)\n-> [tool translate]\n-> (r13_1: artifact multimodal) + (r25_1: instruction spatial) + (r26_1: instruction record)*\n-> [model_1 modify]~\n-> (r13_1: artifact multimodal) + (r25_1: instruction spatial) + (r27_1: artifact visual)*\n-> [tool compose]\n-> (r28_1: artifact multimodal) + (r27_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)*\n-> [human specify]\n-> (r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r29_1: instruction spatial)\n-> [tool compose]\n-> (r1_3: artifact multimodal) + (r29_1: instruction spatial) + (r30_1: instruction language)\n-> [model_1 generate]~\n-> (r1_3: artifact multimodal) + (r29_1: instruction spatial) + (r31_1: artifact visual)\n-> [tool compose]\n-> (r32_1: artifact multimodal) + (r31_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)*\n-> [human select]\n-> (r1_3: artifact multimodal) + (r2_1: instruction language)* + (r3_1: instruction language)* + (r33_1: selection spatial)\n-> [tool compose]\n-> (r34_1: instruction record)\n-> [model_1 modify]~\n-> (r35_1: artifact visual)\n-> [tool compose]\n-> (r36_1: artifact multimodal) + (r35_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal) + (r12_1: artifact visual)*\n-> [human select]\n-> (r13_1: artifact multimodal) + (r12_1: artifact visual)* + (r37_1: selection spatial)*\n-> [human compose]\n-> (r38_1: artifact visual)\n-> [tool compose]\n-> (r38_1: artifact visual) + (r39_1: instruction record)\n-> [model_1 modify]~\n-> (r40_1: artifact visual)\n-> [tool compose]\n-> (r41_1: artifact multimodal) + (r40_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)\n-> [human modify]\n-> (r7_2: artifact visual)\n-> [tool compose]\n-> (r42_1: instruction record)\n-> [model_1 modify]~\n-> (r7_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal)\n-> [tool extract]\n-> (r13_1: artifact multimodal) + (r43_1: artifact record)\n-> [tool translate]\n-> (r43_1: artifact record) + (r44_1: artifact visual)\n-> [human select]\n-> (r43_1: artifact record) + (r45_1: selection numeric)\n-> [tool compose]\n-> (r46_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r13_1: artifact multimodal)\n-> [human select]\n-> (r13_1: artifact multimodal) + (r47_1: selection spatial)\n-> [tool extract]\n-> (r13_1: artifact multimodal) + (r47_1: selection spatial) + (r48_1: artifact graph)\n-> [tool translate]\n-> (r49_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: instruction language)* + (r3_1: instruction language)*\n-> [model_2 expand]~\n-> (r50_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact visual)\n-> [model_3 extract]\n-> (r51_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

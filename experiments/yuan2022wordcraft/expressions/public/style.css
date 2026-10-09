@@ -1,0 +1,53 @@
+:root {
+  --bg: #f7f5f0; --paper: #fffdf8; --ink: #24221f; --muted: #7a756c; --line: #e3ded3;
+  --accent: #5b4bdb; --accent-soft: #eeebff; --err: #b3261e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); height: 100vh; display: flex; flex-direction: column; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; border-bottom: 1px solid var(--line); background: var(--paper); }
+h1 { font-size: 18px; margin: 0; letter-spacing: .02em; }
+h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; font-weight: 600; }
+.history { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+.editor-pane { display: flex; flex-direction: column; padding: 24px 32px; min-height: 0; }
+#story {
+  flex: 1; width: 100%; max-width: 760px; margin: 0 auto; resize: none; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); padding: 32px 40px; font: 18px/1.7 Georgia, "Iowan Old Style", serif; color: var(--ink); outline: none;
+}
+#story:focus { border-color: #c9c2f5; }
+#story::selection { background: #d9d3ff; }
+.status { max-width: 760px; width: 100%; margin: 8px auto 0; font-size: 12px; color: var(--muted); }
+.tools { border-left: 1px solid var(--line); background: var(--paper); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.tool { border-bottom: 1px solid var(--line); padding-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+details.tool summary { cursor: pointer; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; }
+.hint { text-transform: none; letter-spacing: 0; font-weight: 400; }
+input, textarea { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; background: #fff; width: 100%; }
+.tools textarea { resize: vertical; }
+button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 12px; cursor: pointer; color: var(--ink); }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.ghost { background: transparent; }
+button.small { font-size: 12px; padding: 4px 8px; }
+.chips { display: flex; flex-direction: column; gap: 6px; }
+.chip { text-align: left; background: var(--accent-soft); border-color: transparent; font-size: 13px; }
+.results { display: flex; flex-direction: column; gap: 8px; }
+.results-head { display: flex; justify-content: space-between; align-items: center; }
+.results-head h2 { margin: 0; }
+.target { font-size: 12px; color: var(--muted); font-style: italic; }
+#results-body { display: flex; flex-direction: column; gap: 8px; }
+.card { text-align: left; font: 15px/1.55 Georgia, serif; padding: 12px 14px; background: #fff; white-space: pre-wrap; }
+.card.chosen { border-color: var(--accent); background: var(--accent-soft); }
+.apply-box { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px dashed var(--accent); border-radius: 6px; }
+.apply-box label { font-size: 12px; color: var(--muted); }
+.apply-box textarea { font: 15px/1.55 Georgia, serif; }
+.loading { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 13px; padding: 8px 0; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { color: var(--err); font-size: 13px; }
+.prompt-view summary { font-size: 12px; color: var(--muted); cursor: pointer; }
+.prompt-view pre { white-space: pre-wrap; font-size: 11px; background: var(--bg); padding: 8px; border-radius: 4px; max-height: 240px; overflow: auto; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } .tools { border-left: 0; border-top: 1px solid var(--line); } }

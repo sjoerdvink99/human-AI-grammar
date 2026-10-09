@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Prompt Studio</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>prompt &amp; image studio</span></h1>
+    <div id="status" role="status" aria-live="polite"></div>
+  </header>
+  <main>
+    <aside id="left">
+      <!-- Process 1 / 2 start: r1 + (r6) + r2 -->
+      <section class="panel" id="start">
+        <h2>Start</h2>
+        <label for="idea">Your idea <small>(r1)</small></label>
+        <textarea id="idea" rows="4" placeholder="e.g. a lighthouse keeper's cat watching a storm"></textarea>
+        <label>Reference image <small>(optional, r6)</small></label>
+        <div id="upload-zone">
+          <input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/gif" />
+          <div id="upload-preview"></div>
+        </div>
+        <button id="btn-generate" class="primary">Generate prompts &amp; images</button>
+      </section>
+      <!-- r2: instruction numeric* -->
+      <section class="panel" id="settings">
+        <h2>Settings <small>(r2)</small></h2>
+        <label>Variants <output id="out-count">4</output>
+          <input type="range" id="set-count" min="1" max="6" step="1" value="4" /></label>
+        <label>Divergence <output id="out-divergence">0.50</output>
+          <input type="range" id="set-divergence" min="0" max="1" step="0.05" value="0.5" /></label>
+        <label>Detail <output id="out-detail">0.50</output>
+          <input type="range" id="set-detail" min="0" max="1" step="0.05" value="0.5" /></label>
+        <p class="hint">Used by every generate / modify step.</p>
+      </section>
+      <section class="panel" id="history-panel">
+        <h2>History</h2>
+        <div id="history"><p class="hint">Earlier selected images appear here.</p></div>
+      </section>
+    </aside>
+
+    <section id="workspace">
+      <div id="current"></div>
+    </section>
+
+    <aside id="right">
+      <h2>Candidates</h2>
+      <div id="batches"><p class="hint">Generated prompt batches appear here.</p></div>
+    </aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

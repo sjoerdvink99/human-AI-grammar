@@ -1,0 +1,48 @@
+{
+  "name": "System X",
+  "goal": "From resume and job description submission through baseline profile generation, statement-level refinement, and final side-by-side comparison.",
+  "description": "A web-based tool that drafts a professional profile from a resume and target job description, then helps people iteratively refine three AI-written experience statements using ratings, written feedback, and model-generated rationales. It synthesizes accepted statements into an aligned profile that can be compared with the original. Actors: model = language model; tool = web application.",
+  "processes": [
+    {
+      "name": "Create control professional profile",
+      "description": "After the user provides a resume and a target job description, model generates an initial professional profile. The user reviews what it gets right or wrong and describes changes they would prefer.",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language)\n-> [model generate]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language)\n-> [human evaluate]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language) + (control_feedback_1: evaluation language)\n-> [human specify]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (control_profile_1: artifact language) + (control_feedback_1: evaluation language) + (profile_changes_1: instruction language)"
+    },
+    {
+      "name": "Generate experience statements",
+      "description": "After reviewing the control profile, the tool uses the resume and job description to generate three experience statements, each accompanied by a rationale explaining how it represents the user's strengths for the role.",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language)\n-> [model generate]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (experience_statements_1: artifact language)* + (rationales_1: evaluation language)*"
+    },
+    {
+      "name": "Refine and accept experience statements",
+      "description": "The tool presents each of the three statements with its rationale. The user rates its fit, gives specific written feedback, and model revises it using the interaction history until the user is satisfied; the accepted statements are gathered for the final profile.",
+      "rawExpression": "(resume_1: artifact language) + (job_description_1: artifact language) + (experience_statements_1: artifact language)* + (rationales_1: evaluation language)*\n-> [tool select]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record)\n-> [human evaluate]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record) + (rating_1: evaluation numeric)\n-> [human specify]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record) + (rating_1: evaluation numeric) + (revision_feedback_1: instruction language)\n-> [tool compose]\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_2: artifact record) + (regeneration_prompt_1: instruction language)\n-> [model modify]~\n-> (resume_1: artifact language) + (job_description_1: artifact language) + (statement_1: artifact language) + (rationale_1: evaluation language) + (iteration_history_1: artifact record)\n-> [human select]\n-> (accepted_statement_1: artifact language)\n-> [tool compose]\n-> (accepted_statements_1: artifact language)*"
+    },
+    {
+      "name": "Synthesize and compare profiles",
+      "description": "Once all three statements have been accepted, model combines them into an aligned professional profile. tool displays the aligned and original control profiles side by side for comparison.",
+      "rawExpression": "(control_profile_1: artifact language) + (accepted_statements_1: artifact language)*\n-> [model compose]~\n-> (control_profile_1: artifact language) + (aligned_profile_1: artifact language)\n-> [tool compose]\n-> (control_profile_1: artifact language) + (aligned_profile_1: artifact language) + (profile_comparison_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "resume": "the user's resume",
+    "job_description": "the job the user is targeting",
+    "control_profile": "a first professional profile written from the resume and job description",
+    "control_feedback": "what the user says the profile gets right or wrong",
+    "profile_changes": "changes the user would like in the profile",
+    "experience_statements": "three short statements about the user's experience",
+    "rationales": "why each statement shows the user's strengths for the role",
+    "statement": "the statement being refined",
+    "rationale": "its rationale",
+    "iteration_history": "earlier versions, ratings and feedback for the statement",
+    "rating": "how well the user says the statement fits",
+    "revision_feedback": "what the user wants changed",
+    "regeneration_prompt": "the request sent to the model to revise the statement",
+    "accepted_statement": "the statement the user accepts",
+    "accepted_statements": "all accepted statements",
+    "aligned_profile": "a new profile written from the accepted statements",
+    "profile_comparison": "the first and new profiles side by side"
+  },
+  "references": [],
+  "images": []
+}

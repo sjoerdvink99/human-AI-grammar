@@ -1,0 +1,58 @@
+{
+  "name": "System X",
+  "goal": "Arrangement Zones, Recommendation Zones, optional voice input and occlusion-free areas; excludes experimental tasks and measurement.",
+  "description": "An XR window manager with user-configured spatial zones for manual snapping, resizing, and grouping, and LLM-guided application and layout recommendations that users can accept or adjust. Actors: model = large language model; tool_1 = XR interface and spatial interaction engine; tool_2 = speech-to-text service; tool_3 = cost calculation and constrained layout optimization.",
+  "processes": [
+    {
+      "name": "Transcribe a spoken goal",
+      "description": "When the user speaks a workspace goal, tool_2 converts the voice request into text for the recommendation system. The user can instead enter the goal as text.",
+      "rawExpression": "(spoken_goal_1: instruction audio)\n-> [tool_2 translate]\n-> (goal_1: instruction language)"
+    },
+    {
+      "name": "Set up an AI-recommended workspace",
+      "description": "The user places Recommendation Zones and states a work goal. model recommends applications and relevance scores, the cost model estimates interaction costs, model assigns apps to cells, and a local optimizer adjusts zone layouts and sizes; tool_1 shows the proposal for the user to confirm or reject.",
+      "rawExpression": "(goal_1: instruction language) + (zone_templates_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [human select]\n-> (goal_1: instruction language) + (selected_recommendation_templates_1: selection categorical)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [human specify]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record)\n-> [model select]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (interaction_logs_1: artifact record)* + (layout_constraints_1: instruction record) + (recommended_apps_1: selection categorical)* + (relevance_scores_1: evaluation numeric)*\n-> [tool_3 evaluate]\n-> (goal_1: instruction language) + (recommendation_zones_1: artifact spatial)* + (layout_constraints_1: instruction record) + (recommended_apps_1: selection categorical)* + (relevance_scores_1: evaluation numeric)* + (cost_matrix_1: evaluation tabular)\n-> [tool_3 compose]\n-> (recommendation_zones_1: artifact spatial)* + (relevance_scores_1: evaluation numeric)* + (assignment_prompt_1: instruction language)\n-> [model assign]\n-> (recommendation_zones_1: artifact spatial)* + (relevance_scores_1: evaluation numeric)* + (app_assignments_1: artifact record)\n-> [tool_3 execute]\n-> (optimized_zones_1: artifact spatial)* + (app_assignments_1: artifact record)\n-> [tool_1 translate]\n-> (suggested_workspace_1: artifact spatial)\n-> [human select]\n-> (suggested_workspace_1: artifact spatial) + (app_decisions_1: selection categorical)*\n-> [tool_1 modify]\n-> (confirmed_workspace_1: artifact spatial)"
+    },
+    {
+      "name": "Refine an AI-suggested workspace",
+      "description": "If the user wants changes after seeing a proposed layout, they manually update app choices, placement, or zone sizes and then confirm their revised workspace.",
+      "rawExpression": "(suggested_workspace_1: artifact spatial)\n-> [human modify]\n-> (suggested_workspace_2: artifact spatial)\n-> [human select]\n-> (suggested_workspace_2: artifact spatial) + (app_decisions_2: selection categorical)*\n-> [tool_1 modify]\n-> (confirmed_workspace_2: artifact spatial)"
+    },
+    {
+      "name": "Arrange windows manually",
+      "description": "The user chooses spatial layout templates and places Arrangement Zones, then repeatedly drags windows or adjusts zone handles. tool_1 snaps, resizes, reorients, and moves windows together with their zones until the user has the desired layout.",
+      "rawExpression": "(zone_templates_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human select]\n-> (selected_arrangement_templates_1: selection categorical)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (spatial_edit_1: instruction spatial)\n-> [tool_1 modify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*"
+    },
+    {
+      "name": "Keep an occlusion-free area clear",
+      "description": "The user places and sizes a see-through zone. If a window or zone overlaps it, tool_1 warns of the intersection and moves the intruding element aside when it is dropped.",
+      "rawExpression": "(arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)*\n-> [human specify]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (occlusion_zones_1: artifact spatial)*\n-> [tool_1 evaluate]\n-> (arrangement_zones_1: artifact spatial)* + (windows_1: artifact spatial)* + (occlusion_zones_1: artifact spatial)* + (overlap_warning_1: evaluation visual)\n-> [tool_1 modify]\n-> (arrangement_zones_2: artifact spatial)* + (windows_2: artifact spatial)* + (occlusion_zones_1: artifact spatial)*"
+    }
+  ],
+  "representations": {
+    "spoken_goal": "the user's work goal said aloud",
+    "goal": "the work goal as text",
+    "zone_templates": "predefined spatial layouts of zones",
+    "interaction_logs": "how the user has used apps before",
+    "layout_constraints": "limits such as zone sizes and reach",
+    "selected_recommendation_templates": "the templates the user picks for recommended zones",
+    "recommendation_zones": "zones placed in space that the system fills",
+    "recommended_apps": "apps suggested for the goal",
+    "relevance_scores": "how relevant each app is to the goal",
+    "cost_matrix": "the effort of using each app in each zone cell",
+    "assignment_prompt": "the request asking the model to place apps in cells",
+    "app_assignments": "which app goes in which cell",
+    "optimized_zones": "zones with adjusted layout and size",
+    "suggested_workspace": "the proposed arrangement of app windows",
+    "app_decisions": "the apps the user keeps, swaps or removes",
+    "confirmed_workspace": "the workspace the user accepts",
+    "windows": "the open app windows in space",
+    "selected_arrangement_templates": "the templates the user picks for manual zones",
+    "arrangement_zones": "zones that windows snap into",
+    "spatial_edit": "a drag of a window or zone handle",
+    "occlusion_zones": "see-through areas to keep clear",
+    "overlap_warning": "a warning that something overlaps a clear area"
+  },
+  "references": [],
+  "images": []
+}

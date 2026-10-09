@@ -1,0 +1,28 @@
+{
+  "name": "System X",
+  "goal": "End-to-end conversational physical activity decision-making, from gathering personal context to negotiating and summarizing an agreed activity plan.",
+  "description": "the system is a model-based conversational advisor that supports shared decisions about physical activity. It gathers information about users' habits and constraints, presents personalized activity options, and negotiates with users toward a mutually acceptable decision. Actors: model = large language model.",
+  "processes": [
+    {
+      "name": "Collaborative physical activity decision-making",
+      "description": "the system asks the participant successive questions about their physical activity, goals, limitations, and routine until the scripted topics are covered, then summarizes their answers and proposes three activity options. The participant chooses an option and explains their preference; the system suggests an alternative and negotiates as needed until a balanced decision is reached, which it summarizes.",
+      "rawExpression": "(advisor_prompt_1: instruction language)\n-> [model generate]~\n-> (intake_question_1: instruction language)\n-> [human specify]\n-> (activity_context_1: artifact language)\n-> [model generate]~\n-> (activity_context_1: artifact language) + (followup_question_1: instruction language)\n-> [human specify]\n-> (activity_context_1: artifact language)\n-> [model compose]~\n-> (activity_summary_1: artifact language)\n-> [model generate]~\n-> (activity_options_1: artifact language)*\n-> [human select]\n-> (preferred_option_1: selection language)\n-> [human specify]\n-> (preferred_option_1: selection language) + (preference_reason_1: artifact language)\n-> [model generate]~\n-> (counterproposal_1: artifact language)\n-> [human specify]\n-> (counterproposal_1: artifact language) + (negotiation_response_1: artifact language)\n-> [model modify]~\n-> (counterproposal_1: artifact language)\n-> [human select]\n-> (agreed_option_1: selection language)\n-> [model compose]~\n-> (final_decision_1: artifact language)"
+    }
+  ],
+  "representations": {
+    "advisor_prompt": "the instructions defining the advisor's role and scripted topics",
+    "intake_question": "the advisor's opening question about the user's activity",
+    "activity_context": "the user's answers about habits, goals, limits, and routine",
+    "followup_question": "a further question about an uncovered topic",
+    "activity_summary": "a summary of what the user has shared",
+    "activity_options": "three personalized physical activity options",
+    "preferred_option": "the option the user chooses",
+    "preference_reason": "the user's explanation for their choice",
+    "counterproposal": "an alternative the advisor suggests in negotiation",
+    "negotiation_response": "the user's reply to the suggested alternative",
+    "agreed_option": "the option both sides settle on",
+    "final_decision": "a summary of the agreed activity plan"
+  },
+  "references": [],
+  "images": []
+}

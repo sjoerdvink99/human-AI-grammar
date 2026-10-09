@@ -1,0 +1,13 @@
+{
+  "name": "system-x-activity-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Conversational physical activity decision-making advisor, implemented from design.json",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check src/llm.js && node --check src/operations.js && node --check src/validate.js && node --check public/app.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

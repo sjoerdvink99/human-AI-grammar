@@ -1,0 +1,59 @@
+{
+  "name": "System X",
+  "goal": "The therapist-client interaction from recording and deconstructing a nightmare through generating and refining positive dream imagery, guiding meditation, reviewing emotions, and producing a picture book.",
+  "description": "tool is a therapist-led generative AI system that supports nightmare therapy through guided dream recollection, emotional reflection, and positive dream reconstruction. It uses a language model to extract dream elements and generate therapeutic narratives, and a text-to-image model to create revised dream imagery and personalized picture books. Actors: model_1 = language model; model_2 = text-to-image model; tool = iOS application.",
+  "processes": [
+    {
+      "name": "Describe and understand nightmare",
+      "description": "The therapist guides the client in recalling a nightmare and enters its description into tool. model_1 condenses the account and extracts important dream elements, which the client selects from. The client identifies their emotions, and the therapist records associations with past experiences and possible waking-life triggers.",
+      "rawExpression": "(nightmare_text_1: artifact language)\n-> [model_1 modify]~\n-> (nightmare_text_1: artifact language) + (dream_scene_1: artifact language)\n-> [model_1 extract]\n-> (dream_scene_1: artifact language) + (dream_elements_1: artifact language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)*\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language)\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language) + (waking_triggers_1: artifact language)"
+    },
+    {
+      "name": "Reprocess nightmare and generate images",
+      "description": "After exploring the nightmare, model_1 suggests positive words and alternative dream elements. The client chooses ideas for changing the nightmare, and the therapist records the intended changes. model_1 develops a positive dream ending and prepares an image-generation prompt, which model_2 uses to produce four alternative dream images.",
+      "rawExpression": "(dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language) + (waking_triggers_1: artifact language)\n-> [model_1 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (positive_suggestions_1: artifact language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (selected_changes_1: selection language)*\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (selected_changes_1: selection language)* + (reprocess_instruction_1: instruction language)\n-> [model_1 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [model_1 expand]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language) + (image_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language) + (image_prompt_1: instruction language) + (dream_images_1: artifact visual)*"
+    },
+    {
+      "name": "Refine dream images",
+      "description": "When the generated images do not match the client's intended positive dream, the therapist provides feedback informed by the client and the existing images. model_1 revises the image prompt, and model_2 generates new candidates. This can repeat until the client is satisfied with an image.",
+      "rawExpression": "(image_prompt_1: instruction language) + (dream_images_1: artifact visual)*\n-> [human_1 specify]\n-> (image_prompt_1: instruction language) + (dream_images_1: artifact visual)* + (image_feedback_1: evaluation language)\n-> [model_1 modify]~\n-> (image_prompt_2: instruction language)\n-> [model_2 generate]~\n-> (image_prompt_1: instruction language) + (dream_images_1: artifact visual)*"
+    },
+    {
+      "name": "Meditate and review emotions",
+      "description": "After the client chooses a preferred dream image, model_1 generates a personalized meditation narrative using the original nightmare, negative emotions, and desired changes. The therapist reviews the text for positivity and guides the client through meditation using the narrative and selected image. Afterwards, the client selects emotions describing how they now feel about the nightmare.",
+      "rawExpression": "(dream_images_1: artifact visual)* + (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [human_2 select]\n-> (chosen_dream_image_1: artifact visual) + (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [model_1 generate]~\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language)\n-> [human_1 evaluate]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (text_review_1: evaluation language)\n-> [human_1 generate]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (spoken_meditation_1: artifact audio)\n-> [human_2 select]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (review_emotions_1: selection categorical)*"
+    },
+    {
+      "name": "Generate dream picture book",
+      "description": "After the therapeutic session, model_1 divides the revised dream narrative into four to seven scenes and expands them into detailed illustration prompts. model_2 generates the corresponding images, and tool assembles them into a personalized visual storybook that the client can revisit.",
+      "rawExpression": "(meditation_text_1: artifact language)\n-> [model_1 decompose]~\n-> (scene_segments_1: artifact language)*\n-> [model_1 expand]~\n-> (scene_segments_1: artifact language)* + (book_image_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (scene_segments_1: artifact language)* + (book_images_1: artifact visual)*\n-> [tool compose]\n-> (picture_book_1: artifact multimodal)"
+    }
+  ],
+  "representations": {
+    "nightmare_text": "the client's spoken or typed account of a recurring nightmare",
+    "dream_scene": "a condensed summary of the nightmare's storyline",
+    "dream_elements": "key people, places, objects and events extracted from the nightmare",
+    "selected_elements": "the dream elements the client marks as most important",
+    "initial_emotions": "the emotions the client picks to describe the nightmare",
+    "associations": "the therapist's notes linking the dream to past experiences",
+    "waking_triggers": "possible waking-life events that may trigger the nightmare",
+    "positive_suggestions": "suggested positive words and alternative dream elements",
+    "selected_changes": "the changes the client chooses to make to the nightmare",
+    "reprocess_instruction": "the therapist's written description of the intended dream changes",
+    "reprocessed_ending": "a rewritten, positive ending for the dream",
+    "image_prompt": "a text prompt describing the revised dream for image generation",
+    "dream_images": "candidate generated images depicting the revised dream",
+    "image_feedback": "the therapist's comments on how generated images miss the intent",
+    "chosen_dream_image": "the generated dream image the client prefers",
+    "meditation_text": "a personalized guided meditation script based on the revised dream",
+    "text_review": "the therapist's check of the meditation script for positivity",
+    "spoken_meditation": "the meditation script read aloud during the session",
+    "review_emotions": "the emotions the client picks after meditation",
+    "scene_segments": "the revised dream narrative split into a few scenes",
+    "book_image_prompts": "detailed illustration prompts, one per scene",
+    "book_images": "generated illustrations for each scene",
+    "picture_book": "an illustrated storybook of the revised dream for the client to revisit"
+  },
+  "references": [],
+  "images": []
+}

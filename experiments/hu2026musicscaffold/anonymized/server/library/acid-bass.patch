@@ -1,0 +1,8 @@
+# Squelchy resonant acid bass with fast filter envelope and grit
+patch "Acid Bass"
+osc1 wave=saw octave=-1 level=0.9
+filter type=lowpass cutoff=350 resonance=0.8 envamount=0.6 keytrack=0.4
+fenv attack=0.002 decay=0.25 sustain=0.1 release=0.1
+amp attack=0.002 decay=0.3 sustain=0.7 release=0.1
+fx drive=0.45
+note pitch=36 length=0.6

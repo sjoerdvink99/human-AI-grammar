@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — notebook to slides</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>System X</strong>
+    <span class="muted" id="nb-name">No notebook open</span>
+    <span class="spacer"></span>
+    <label class="btn">Open .ipynb<input type="file" id="file" accept=".ipynb,application/json" hidden /></label>
+    <button class="btn" id="load-sample">Load sample notebook</button>
+    <button class="btn ghost" id="reset" title="Clear everything">Reset</button>
+  </header>
+  <main class="panels">
+    <section class="panel" id="overview-panel">
+      <div class="panel-head">
+        <h2>Notebook Overview</h2>
+        <span class="spacer"></span>
+        <button class="btn small" id="select-mode" title="Select cells to create a slide">Select cells → slide</button>
+      </div>
+      <div class="mode-bar" id="mode-bar" hidden></div>
+      <div class="panel-body" id="overview"></div>
+    </section>
+    <section class="panel" id="outline-panel">
+      <div class="panel-head">
+        <h2>Outline</h2>
+        <span class="spacer"></span>
+        <span class="muted small" id="candidates-status"></span>
+      </div>
+      <div class="panel-body" id="outline"></div>
+    </section>
+    <section class="panel wide" id="slides-panel">
+      <div class="panel-head">
+        <h2>Slides</h2>
+        <span class="spacer"></span>
+        <span class="muted small" id="gen-status"></span>
+      </div>
+      <form class="options" id="slide-options"></form>
+      <div class="panel-body" id="slides"></div>
+    </section>
+  </main>
+  <dialog id="cell-dialog"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

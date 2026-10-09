@@ -1,0 +1,17 @@
+[
+  { "bookId": "pip-puddle", "page": 0, "description": "A small yellow duckling stands on green grass under a dark gray cloud. Blue raindrops fall around it. A red barn is in the background." },
+  { "bookId": "pip-puddle", "page": 1, "description": "The yellow duckling splashes in a large blue puddle next to a red barn. Water droplets fly up around it. Light rain still falls." },
+  { "bookId": "pip-puddle", "page": 2, "description": "A big bright yellow sun shines in a clear blue sky. The puddle is smaller with a ring of damp ground around it. The duckling looks at it." },
+  { "bookId": "pip-puddle", "page": 3, "description": "A white goose wearing glasses talks to the duckling beside a dry patch of ground. Wavy lines rise from the ground toward a small white cloud." },
+  { "bookId": "pip-puddle", "page": 4, "description": "A new fluffy gray cloud drifts over the farm and the red barn. The duckling sits on the grass looking up and smiling." },
+  { "bookId": "mila-garden", "page": 0, "description": "A girl with curly black hair kneels by a strip of brown soil with three small holes. She holds a tiny seed. A small shovel lies nearby." },
+  { "bookId": "mila-garden", "page": 1, "description": "The girl pours water from a green watering can onto the soil. A yellow sun shines above. Three small mounds of dirt are in a row." },
+  { "bookId": "mila-garden", "page": 2, "description": "Two small green sprouts with two leaves each grow from the soil. The third spot is empty. The girl has a small frown." },
+  { "bookId": "mila-garden", "page": 3, "description": "The girl and a boy in an orange shirt kneel together and plant a seed in the empty spot. Both are smiling." },
+  { "bookId": "mila-garden", "page": 4, "description": "Three tall sunflowers with big yellow petals stand in a row. The two children hand small paper packets to neighbors on a sidewalk." },
+  { "bookId": "cat-cafe", "page": 0, "description": "A gray cat in a white apron stands in front of a small café with a striped awning and a sign that says CAFÉ. The door is open." },
+  { "bookId": "cat-cafe", "page": 1, "description": "Inside the café there is a blue table with two cups and a yellow table with two cups. The cat holds a tray." },
+  { "bookId": "cat-cafe", "page": 2, "description": "Three small brown mice, one white rabbit, and one red bird come through the door. A bell above the door is ringing." },
+  { "bookId": "cat-cafe", "page": 3, "description": "Six round cookies on a baking tray. Each cookie is cut into two halves. The cat holds a knife and smiles." },
+  { "bookId": "cat-cafe", "page": 4, "description": "The mice, rabbit, and bird stand at a sink washing cups with soap bubbles. The cat smiles with a heart above her head." }
+]

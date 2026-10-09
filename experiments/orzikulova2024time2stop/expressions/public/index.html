@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — app overuse coach</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <small>learns when you overuse apps, explains why, and helps you stop</small></h1>
+    <nav id="tabs">
+      <button data-tab="setup">1 · Setup</button>
+      <button data-tab="monitor">2 · Monitor</button>
+      <button data-tab="history">History</button>
+      <button data-tab="model">Model</button>
+    </nav>
+    <button id="reset" class="ghost" title="Start over with a fresh simulated phone">Reset</button>
+  </header>
+  <div id="toast" hidden></div>
+  <main id="view"></main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

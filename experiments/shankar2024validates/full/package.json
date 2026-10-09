@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evaluation criteria, candidate assertion synthesis, adaptive grading and alignment reporting for LLM pipeline outputs.",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "MOCK_MODEL=1 node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/models.js && node --check server/alignment.js && node --check server/assertions.js && node --check server/data.js && node --check server/session.js && node --check public/app.js && python3 -m py_compile server/pyrunner.py"
+  },
+  "engines": { "node": ">=20" }
+}

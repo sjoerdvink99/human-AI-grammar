@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(article_1: artifact language)\n-> [model_1 extract]~\n-> (article_1: artifact language) + (news_information_1: artifact record)\n-> [human select]\n-> (article_1: artifact language) + (news_information_1: artifact record) + (framing_1: selection categorical)\n-> [model_1 generate]~\n-> (article_1: artifact language) + (framing_1: selection categorical) + (premise_1: artifact record)\n-> [human modify]\n-> (article_1: artifact language) + (framing_1: selection categorical) + (premise_2: artifact record)\n-> [tool compose]\n-> (premise_2: artifact record) + (script_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (premise_2: artifact record) + (script_1: artifact language)\n-> [model_2 match]\n-> (premise_2: artifact record) + (script_1: artifact language) + (matched_spans_1: selection language)*\n-> [tool translate]\n-> (premise_2: artifact record) + (script_1: artifact language) + (highlighted_script_1: artifact visual)\n-> [human modify]\n-> (premise_2: artifact record) + (script_2: artifact language)\n-> [model_2 match]\n-> (premise_2: artifact record) + (script_2: artifact language) + (matched_spans_2: selection language)*\n-> [tool translate]\n-> (premise_2: artifact record) + (script_2: artifact language) + (highlighted_script_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(premise_2: artifact record) + (script_2: artifact language)\n-> [model_1 generate]~\n-> (script_2: artifact language) + (visual_details_1: artifact record)\n-> [tool compose]\n-> (script_2: artifact language) + (visual_details_1: artifact record) + (image_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (visual_details_1: artifact record) + (character_images_1: artifact visual)* + (background_images_1: artifact visual)*\n-> [human modify]\n-> (script_2: artifact language) + (visual_details_2: artifact record)\n-> [tool compose]\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (image_prompts_2: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (character_images_2: artifact visual)* + (background_images_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_2: artifact language) + (visual_details_2: artifact record) + (character_images_2: artifact visual)* + (background_images_2: artifact visual)*\n-> [model_1 generate]~\n-> (script_2: artifact language) + (visual_details_2: artifact record) + (shot_descriptions_1: artifact record)*\n-> [tool compose]\n-> (script_2: artifact language) + (shot_descriptions_1: artifact record)* + (shot_image_prompts_1: instruction language)*\n-> [model_3 generate]~\n-> (script_2: artifact language) + (shot_descriptions_1: artifact record)* + (shot_images_1: artifact visual)*\n-> [tool compose]\n-> (storyboard_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

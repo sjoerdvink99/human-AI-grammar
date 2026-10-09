@@ -1,0 +1,8 @@
+@name folk_acoustic
+@tags folk acoustic guitar warm hopeful pastoral singer-songwriter
+@tempo 100
+@key G
+@mode major
+@meter 4/4
+track guitar wave=triangle vel=0.55: G2:0.5 D3:0.5 G3:0.5 B3:0.5 D4:0.5 B3:0.5 G3:0.5 D3:0.5 | C3:0.5 G3:0.5 C4:0.5 E4:0.5 G4:0.5 E4:0.5 C4:0.5 G3:0.5 | E2:0.5 B2:0.5 E3:0.5 G3:0.5 B3:0.5 G3:0.5 E3:0.5 B2:0.5 | D3:0.5 A3:0.5 D4:0.5 F#4:0.5 A4:0.5 F#4:0.5 D4:0.5 A3:0.5 |
+track melody wave=sine vel=0.7: D5:1 B4:1 G4:2 | E5:1.5 D5:0.5 C5:2 | B4:1 G4:1 E4:2 | F#4:2 A4:2 |

@@ -1,0 +1,12 @@
+{
+  "name": "system-x-scene-and-voice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check server/compose.js && node --check server/model.js && node --check public/app.js && node --check shared/render.js && node --check shared/library.js"
+  },
+  "engines": { "node": ">=20" }
+}

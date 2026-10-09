@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "The final worked-out example creation workflow, covering problem context, problem description, data tables and dummy data, and solution and subgoals, including optional peer-example exploration and iterative AI feedback.",
+  "description": "tool is an AI-assisted learnersourcing system in which students create contextualized worked-out examples for database programming. It provides AI suggestions for problem contexts and descriptions, generates database schemas and sample data, and offers feedback while students develop and explain their own SQL solutions. Actors: model = large language model; tool = web application.",
+  "processes": [
+    {
+      "name": "Create a worked-out example",
+      "description": "The student enters topics and chooses an AI-suggested problem context, which they can refine using AI feedback. model suggests problem descriptions, generates database tables and dummy data, and checks the student's SQL solution. The student reviews and edits these components, writes the SQL solution, and breaks it into explanatory steps with code snippets to complete the worked-out example.",
+      "rawExpression": "(topics_1: instruction language)\n-> [model generate]~\n-> (context_candidates_1: artifact language)*\n-> [human select]\n-> (context_1: artifact language)\n-> [model evaluate]~\n-> (context_1: artifact language) + (context_feedback_1: evaluation language)\n-> [human modify]\n-> (context_2: artifact language)\n-> [model generate]~\n-> (context_2: artifact language) + (problem_candidates_1: artifact language)*\n-> [human select]\n-> (context_2: artifact language) + (problem_description_1: artifact language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language)\n-> [model generate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_1: artifact record)*\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)*\n-> [model generate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)*\n-> [human generate]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_1: artifact formal)\n-> [model evaluate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_1: artifact formal) + (code_feedback_1: evaluation language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_2: artifact formal)\n-> [human decompose]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (table_schemas_2: artifact record)* + (sample_tables_1: artifact tabular)* + (sql_solution_2: artifact formal) + (solution_steps_1: artifact record)*\n-> [tool compose]\n-> (worked_example_1: artifact record)"
+    },
+    {
+      "name": "Explore peer-generated examples",
+      "description": "When seeking inspiration for a problem context, the student browses topic cards containing examples created by previous students. They open a card to inspect its problem contexts and corresponding database tables before developing their own idea.",
+      "rawExpression": "(peer_examples_1: artifact record)*\n-> [human select]\n-> (peer_example_1: artifact record)"
+    },
+    {
+      "name": "Reevaluate problem context",
+      "description": "After revising a problem context, the student can request another AI evaluation of its clarity, appropriateness, and completeness. model provides suggestions that the student can use for further revisions, repeating until they are satisfied with the context.",
+      "rawExpression": "(context_2: artifact language)\n-> [model evaluate]~\n-> (context_2: artifact language) + (context_feedback_2: evaluation language)\n-> [human modify]\n-> (context_2: artifact language)"
+    },
+    {
+      "name": "Iteratively check SQL solution",
+      "description": "After writing and checking an overall SQL solution, the student can use the code check again to request feedback on correctness, logic, and structure. model identifies issues and suggests corrections, and the student revises and rechecks the solution until it is accepted or they stop revising.",
+      "rawExpression": "(context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal)\n-> [model evaluate]~\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal) + (code_feedback_2: evaluation language)\n-> [human modify]\n-> (context_2: artifact language) + (problem_description_2: artifact language) + (sql_solution_2: artifact formal)"
+    }
+  ],
+  "representations": {
+    "topics": "the database topics the student wants the example to cover",
+    "context_candidates": "suggested real-world scenarios to frame a database problem",
+    "context": "the chosen real-world scenario framing the problem",
+    "context_feedback": "comments on the scenario's clarity, appropriateness and completeness",
+    "problem_candidates": "suggested problem statements for the chosen scenario",
+    "problem_description": "the problem statement the student will solve",
+    "table_schemas": "the database table definitions for the problem",
+    "sample_tables": "tables filled with dummy rows for the problem",
+    "sql_solution": "the student's SQL query solving the problem",
+    "code_feedback": "comments on the query's correctness, logic and structure",
+    "solution_steps": "explanatory steps, each with a code snippet of the query",
+    "worked_example": "the complete worked-out example assembled from all parts",
+    "peer_examples": "worked-out examples created earlier by other students, grouped by topic",
+    "peer_example": "the peer example the student opens to inspect"
+  },
+  "references": [],
+  "images": []
+}

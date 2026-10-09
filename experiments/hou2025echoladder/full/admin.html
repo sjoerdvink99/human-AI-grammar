@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>System X — asset library annotation</title>
+  </head>
+  <body class="admin">
+    <header>
+      <h1>System X <span>asset library annotation (offline preparation)</span></h1>
+      <div class="header-actions"><a href="/">← Back to authoring</a></div>
+    </header>
+    <div class="admin-bar">
+      <button id="render" class="primary">1. Render thumbnails</button>
+      <button id="annotate" class="primary">2. Annotate unlabeled</button>
+      <button id="annotate-all">Re-annotate all</button>
+      <span id="progress" class="muted"></span>
+    </div>
+    <p class="muted admin-help">
+      Thumbnails are rendered from the 3D models in the browser and saved on the server. The vision-language model then gives each one a
+      name, category and labels. Check the labels below; re-annotate any row that is wrong.
+    </p>
+    <table id="assets">
+      <thead><tr><th>Asset</th><th>Thumbnail</th><th>Name</th><th>Category</th><th>Labels</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <script type="module" src="/client/admin.ts"></script>
+  </body>
+</html>

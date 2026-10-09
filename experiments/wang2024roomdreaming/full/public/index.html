@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Interior design explorer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X <span>interior design explorer</span></h1>
+    <button id="newRoom" class="ghost" hidden>New room</button>
+  </header>
+
+  <main id="app">
+    <!-- Process 1: room_image -> segmentation_map -> depth_map -->
+    <section id="roomPanel" class="panel">
+      <h2>Room</h2>
+      <label id="drop" class="drop">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+        <strong>Upload a photo of your room</strong>
+        <span>It can be furnished or empty. Drop the file here or click to choose.</span>
+      </label>
+      <div id="roomView" hidden>
+        <div class="layers" id="layers">
+          <img id="roomImg" alt="Room photograph" />
+          <canvas id="depthCanvas" class="overlay" hidden></canvas>
+          <svg id="segSvg" class="overlay" viewBox="0 0 1 1" preserveAspectRatio="none" hidden></svg>
+          <div id="segLabels" class="overlay labels" hidden></div>
+        </div>
+        <div class="seg-toggle" role="group" aria-label="Room layers">
+          <button data-layer="photo" class="on">Photo</button>
+          <button data-layer="seg">Segmentation</button>
+          <button data-layer="depth">Depth</button>
+        </div>
+        <div id="analysisStatus" class="status"></div>
+        <div id="legend" class="legend"></div>
+      </div>
+    </section>
+
+    <!-- human modify: requirements + controls; preferred prompts -->
+    <section id="controlsPanel" class="panel">
+      <h2>Requirements &amp; controls</h2>
+      <label class="field">Design requirements
+        <textarea id="requirements" rows="4" placeholder="e.g. cozy reading corner, warm wood, keep it pet friendly, budget-conscious"></textarea>
+      </label>
+      <label class="field">Room adherence <output id="adherenceOut"></output>
+        <input id="adherence" type="range" min="0" max="1" step="0.05" />
+        <small class="scale"><span>loose inspiration</span><span>keep layout</span></small>
+      </label>
+      <label class="field">New design directions <output id="newRatioOut"></output>
+        <input id="newRatio" type="range" min="0" max="1" step="0.05" />
+        <small class="scale"><span>variations of favourites</span><span>all new</span></small>
+        <small id="ratioHint" class="hint"></small>
+      </label>
+      <label class="field">Designs per batch <output id="batchOut"></output>
+        <input id="batchSize" type="range" min="1" max="8" step="1" />
+      </label>
+      <button id="generate" class="primary" disabled>Generate designs</button>
+      <div id="genStatus" class="status"></div>
+
+      <h3>Preferred prompts <small id="prefCount"></small></h3>
+      <ul id="preferred" class="preferred"><li class="muted">Like ♥ or bookmark ★ a design to add its prompt here.</li></ul>
+
+      <h3>Bookmarks</h3>
+      <div id="bookmarks" class="bookmarks"><span class="muted">None yet.</span></div>
+    </section>
+
+    <!-- designs* across rounds -->
+    <section id="designsPanel" class="panel wide">
+      <h2>Design alternatives</h2>
+      <div id="rounds"><p class="muted">Designs appear here after the room has been analyzed and you press <em>Generate designs</em>.</p></div>
+    </section>
+  </main>
+
+  <dialog id="lightbox">
+    <img id="lbImg" alt="Design enlarged" />
+    <p id="lbPrompt"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "name": "System X",
+  "goal": "From dataset configuration and causal-model construction through structural refinement, bias auditing, iterative data debiasing, and export.",
+  "description": "the system is a visual human-in-the-loop system for identifying and mitigating bias in tabular datasets by editing a causal network. It simulates updated data after causal interventions and lets users inspect fairness, predictive utility, and data distortion before downloading the modified dataset. Actors: tool_1 = causal discovery algorithm; tool_2 = statistical model fitting; tool_3 = causal-model fit scoring; tool_4 = causal path search; tool_5 = causal dataset simulation; tool_6 = fairness, utility, and distortion evaluation; tool_7 = visualization and dataset export.",
+  "processes": [
+    {
+      "name": "Generate causal model",
+      "description": "After choosing a tabular dataset, the user sets the classification label, nominal attributes, and independence-test p-value. The tool_1 discovers a causal graph, and structural equation models estimate the strengths of its directed relationships.",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (causal_settings_1: instruction record)\n-> [tool_1 extract]\n-> (dataset_1: artifact tabular) + (causal_settings_1: instruction record) + (causal_graph_1: artifact graph)\n-> [tool_2 train]\n-> (dataset_1: artifact tabular) + (causal_model_1: artifact graph)"
+    },
+    {
+      "name": "Refine causal model",
+      "description": "After the initial causal model appears, the user corrects causal edges by adding, deleting, orienting, or reversing them, and the system shows the resulting change in tool_3 fit. The user continues until the graph is considered reliable and switches to the debiasing stage.",
+      "rawExpression": "(dataset_1: artifact tabular) + (causal_model_1: artifact graph)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (causal_model_2: artifact graph)\n-> [tool_3 evaluate]\n-> (dataset_1: artifact tabular) + (causal_model_2: artifact graph) + (bic_change_1: evaluation numeric)\n-> [human select]\n-> (dataset_1: artifact tabular) + (causal_model_1: artifact graph)\n-> [human select]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph)"
+    },
+    {
+      "name": "Inspect attribute distributions",
+      "description": "While inspecting the causal network, the user clicks a node or edge. The comparison view displays the selected attribute distribution or relationship as a chart.",
+      "rawExpression": "(dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph)\n-> [human select]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (focus_1: selection record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (focus_1: selection record) + (distribution_view_1: artifact visual)"
+    },
+    {
+      "name": "Trace causal paths",
+      "description": "When auditing potential discrimination, the user chooses a source attribute and an outcome attribute and clicks Find Paths. The system searches the causal network and displays every directed path between them.",
+      "rawExpression": "(refined_causal_model_1: artifact graph)\n-> [human select]\n-> (refined_causal_model_1: artifact graph) + (endpoints_1: selection record)\n-> [tool_4 extract]\n-> (refined_causal_model_1: artifact graph) + (endpoints_1: selection record) + (causal_paths_1: artifact graph)*"
+    },
+    {
+      "name": "Audit group fairness",
+      "description": "The user chooses a sensitive attribute or defines two custom subgroups, chooses an ML classifier, and requests evaluation. The system computes dataset- and classifier-based fairness and utility metrics and shows them alongside the group-outcome comparison.",
+      "rawExpression": "(dataset_1: artifact tabular)\n-> [human specify]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record)\n-> [tool_6 evaluate]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record) + (original_metrics_1: evaluation record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (evaluation_settings_1: instruction record) + (original_metrics_1: evaluation record) + (original_dashboard_1: artifact visual)"
+    },
+    {
+      "name": "Debias and assess interventions",
+      "description": "After switching to Debias mode, the user deletes, weakens, strengthens, or adds causal edges, and the system simulates a revised dataset by regenerating affected attributes. The user requests updated metrics and inspects charts comparing fairness, utility, distributions, and distortion; this repeats until the user is satisfied with the result.",
+      "rawExpression": "(dataset_1: artifact tabular) + (refined_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular)\n-> [human select]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (evaluate_choice_1: selection categorical)\n-> [tool_6 evaluate]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (debiased_metrics_1: evaluation record)\n-> [tool_7 translate]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular) + (debiased_metrics_1: evaluation record) + (comparison_dashboard_1: artifact visual)\n-> [human modify]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_2: artifact graph) + (evaluation_settings_1: instruction record)\n-> [tool_5 execute]\n-> (dataset_1: artifact tabular) + (debiased_causal_model_1: artifact graph) + (evaluation_settings_1: instruction record) + (debiased_dataset_1: artifact tabular)"
+    },
+    {
+      "name": "Export debiased data",
+      "description": "Once satisfied with the debiased data, the user clicks Debiased Data in the generator panel to download the revised tabular dataset for downstream model training.",
+      "rawExpression": "(debiased_dataset_1: artifact tabular)\n-> [human select]\n-> (debiased_dataset_1: artifact tabular) + (download_choice_1: selection categorical)\n-> [tool_7 execute]\n-> (downloaded_dataset_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "dataset": "the tabular dataset the user wants to debias",
+    "causal_settings": "the label attribute, nominal attributes and independence-test p-value",
+    "causal_graph": "a directed graph of causal relations discovered among the attributes",
+    "causal_model": "the causal graph with estimated strengths on each edge",
+    "bic_change": "how much the model's fit score changes after an edge edit",
+    "refined_causal_model": "the causal model the user accepts as reliable",
+    "focus": "the node or edge the user clicks",
+    "distribution_view": "a chart of the selected attribute's distribution or relationship",
+    "endpoints": "the source and outcome attributes chosen for path search",
+    "causal_paths": "every directed path between the chosen source and outcome",
+    "evaluation_settings": "the sensitive attribute or subgroups and the classifier to evaluate",
+    "original_metrics": "fairness and utility metrics of the original dataset",
+    "original_dashboard": "charts of the original metrics and group outcomes",
+    "debiased_causal_model": "the causal model after the user's debiasing edge edits",
+    "debiased_dataset": "a dataset simulated from the edited causal model",
+    "evaluate_choice": "the user's request to compute updated metrics",
+    "debiased_metrics": "fairness, utility and distortion metrics of the debiased dataset",
+    "comparison_dashboard": "charts comparing original and debiased metrics and distributions",
+    "download_choice": "the user's request to download the debiased data",
+    "downloaded_dataset": "the exported debiased dataset file"
+  },
+  "references": [],
+  "images": []
+}

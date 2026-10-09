@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(request_1: instruction language)\n-> [tool_1 extract]\n-> (request_1: instruction language) + (context_1: artifact record)\n-> [model_1 assign]\n-> (request_1: instruction language) + (context_1: artifact record) + (standard_vector_1: label numeric) + (vice_vector_1: label numeric)\n-> [model_1 select]\n-> (selected_context_1: selection record) + (alternate_context_1: selection record)\n-> [model_2 generate]~\n-> (themes_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(themes_1: artifact language)*\n-> [human select]\n-> (topic_1: selection language)\n-> [model_2 expand]~\n-> (topic_idea_1: artifact language)\n-> [model_3 expand]~\n-> (image_ideation_1: artifact language)\n-> [human specify]\n-> (image_ideation_1: artifact language) + (paint_request_1: instruction language)\n-> [model_4 translate]~\n-> (positive_prompt_1: instruction language) + (negative_prompt_1: instruction language)\n-> [model_6 generate]~\n-> (image_1: artifact visual)\n-> [model_8 translate]~\n-> (image_1: artifact visual) + (image_caption_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (edit_instruction_1: instruction language)\n-> [model_3 expand]~\n-> (image_1: artifact visual) + (revision_idea_1: artifact language)\n-> [model_4 select]\n-> (image_1: artifact visual) + (revision_idea_1: artifact language) + (editing_model_1: selection categorical)\n-> [model_4 translate]~\n-> (image_1: artifact visual) + (editing_model_1: selection categorical) + (edit_prompt_1: instruction language)\n-> [model_7 modify]~\n-> (image_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_1: artifact visual) + (image_caption_1: artifact language)\n-> [human specify]\n-> (image_1: artifact visual) + (image_caption_1: artifact language) + (advice_request_1: instruction language)\n-> [model_3 generate]~\n-> (suggestions_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(photo_1: artifact visual) + (photo_request_1: instruction language)\n-> [tool_1 extract]\n-> (photo_1: artifact visual) + (photo_request_1: instruction language) + (context_2: artifact record)\n-> [model_8 translate]~\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (photo_request_1: instruction language) + (context_2: artifact record)\n-> [model_1 assign]\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (standard_vector_2: label numeric) + (vice_vector_2: label numeric) + (context_2: artifact record)\n-> [model_1 select]\n-> (photo_1: artifact visual) + (photo_description_1: artifact language) + (selected_context_2: selection record)\n-> [model_2 generate]~\n-> (photo_1: artifact visual) + (photo_suggestions_1: artifact language)*\n-> [human select]\n-> (photo_1: artifact visual) + (photo_topic_1: selection language)\n-> [model_3 expand]~\n-> (photo_1: artifact visual) + (photo_ideation_1: artifact language)\n-> [model_4 select]\n-> (photo_1: artifact visual) + (photo_ideation_1: artifact language) + (photo_editing_model_1: selection categorical)\n-> [model_4 translate]~\n-> (photo_1: artifact visual) + (photo_editing_model_1: selection categorical) + (photo_edit_prompt_1: instruction language)\n-> [model_7 modify]~\n-> (photo_edit_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_history_1: artifact language)\n-> [model_5 extract]~\n-> (preferences_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(preferences_1: artifact record) + (future_request_1: instruction language)\n-> [tool_1 extract]\n-> (preferences_1: artifact record) + (future_request_1: instruction language) + (future_context_1: artifact record)\n-> [model_1 select]\n-> (preferences_1: artifact record) + (future_selected_context_1: selection record)\n-> [model_2 generate]~\n-> (preferences_1: artifact record) + (future_themes_1: artifact language)*\n-> [human select]\n-> (preferences_1: artifact record) + (future_topic_1: selection language)\n-> [model_3 expand]~\n-> (future_ideation_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

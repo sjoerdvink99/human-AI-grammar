@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — pattern-assisted coding</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <small>pattern-assisted qualitative coding</small></h1>
+    <div class="header-actions">
+      <button id="btn-sample" title="Replace the dataset with the bundled sample reviews">Load sample</button>
+      <label class="button">Upload CSV<input type="file" id="file-csv" accept=".csv,text/csv" hidden /></label>
+      <span class="sep"></span>
+      <button id="btn-run" class="primary" title="Process 2: extract features, synthesise patterns, train model_1, predict codes">Run pattern model</button>
+      <label class="check" title="Re-run the pattern model automatically after you accept or reject predictions"><input type="checkbox" id="auto-run" checked /> auto re-run</label>
+      <span id="run-status" class="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left: codebook (P1, P7) and patterns (P3, P5, P6, P7) -->
+    <aside id="left">
+      <section>
+        <div class="section-head">
+          <h2>Codebook <span id="codebook-version" class="muted"></span></h2>
+          <button id="btn-edit-codebook" class="small">Revise…</button>
+        </div>
+        <form id="form-code" class="inline-form">
+          <input id="code-name" placeholder="New code name" required />
+          <input id="code-desc" placeholder="Description (optional)" />
+          <button>Add</button>
+        </form>
+        <ul id="codebook" class="codes"></ul>
+        <div id="codebook-revision" hidden>
+          <div class="muted small">Pending codebook changes (process 7):</div>
+          <ul id="pending-ops" class="pending"></ul>
+          <div class="row">
+            <button id="btn-apply-revision" class="primary small">Apply &amp; retrain</button>
+            <button id="btn-cancel-revision" class="small">Cancel</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Prediction patterns <span id="pp-version" class="muted"></span></h2>
+        </div>
+        <div id="prediction-patterns" class="patterns"></div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Candidate patterns <span id="cp-version" class="muted"></span></h2>
+        </div>
+        <div id="candidate-patterns" class="patterns"></div>
+      </section>
+    </aside>
+
+    <!-- Center: reviews table (P1 assign, P2 human assign, P4 span select, P8-P11 grouping and ranking) -->
+    <section id="center">
+      <div class="toolbar">
+        <label>Group by
+          <select id="group-kind">
+            <option value="none">nothing</option>
+            <option value="semantic">semantic similarity (model_2)</option>
+            <option value="prediction">model suggestion (model_3)</option>
+            <option value="pattern">pattern matches</option>
+          </select>
+        </label>
+        <select id="group-mode" hidden></select>
+        <label>Rank by
+          <select id="rank-strategy"></select>
+        </label>
+        <input id="filter" type="search" placeholder="Filter text…" />
+        <span id="center-status" class="status"></span>
+      </div>
+      <div id="group-info" class="muted small"></div>
+      <div id="reviews"></div>
+    </section>
+
+    <!-- Right: detail tabs -->
+    <aside id="right">
+      <nav class="tabs">
+        <button data-tab="pattern" class="active">Pattern</button>
+        <button data-tab="curated">Curated model</button>
+        <button data-tab="help">Syntax</button>
+      </nav>
+      <div id="tab-pattern" class="tab"></div>
+      <div id="tab-curated" class="tab" hidden></div>
+      <div id="tab-help" class="tab" hidden>
+        <h3>Pattern syntax</h3>
+        <p>A pattern is a sequence of elements matched against consecutive tokens of a review.</p>
+        <table class="syntax">
+          <tr><td><code>refund</code></td><td>the word itself (case-insensitive)</td></tr>
+          <tr><td><code>[break]</code></td><td>any form of a lemma: break, broke, broken…</td></tr>
+          <tr><td><code>ADJ</code></td><td>a part-of-speech tag (NOUN, VERB, ADJ, ADV, PROPN, NUM, PRON, DET, ADP, AUX…)</td></tr>
+          <tr><td><code>ENT:MONEY</code></td><td>a named-entity type (MONEY, DATE, DURATION, CARDINAL, TIME, PERCENT…)</td></tr>
+          <tr><td><code>*</code></td><td>a gap of 0–3 arbitrary tokens</td></tr>
+          <tr><td><code>a|b</code></td><td>either element, e.g. <code>[slow]|[lag]</code></td></tr>
+        </table>
+        <p>Example: <code>[battery] * [die]|[drain]</code></p>
+        <h3>How to work</h3>
+        <ol>
+          <li>Add codes, then label reviews with the <b>+ code</b> buttons. Select text inside a review to label just that span or to generate patterns from it.</li>
+          <li>Press <b>Run pattern model</b>. Highlights show where prediction patterns match; dashed chips are predictions — accept ✓ or reject ✗ them.</li>
+          <li>Tick patterns and use <b>Curated model</b> to train on your own selection.</li>
+          <li>Click a prediction pattern to edit it; click a candidate to see what it matches.</li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <div id="span-popover" class="popover" hidden>
+    <div class="muted small">Selected: <span id="span-text"></span></div>
+    <select id="span-code"></select>
+    <div class="row">
+      <button id="btn-span-label" class="small" title="Process 1: label the review with this code, keeping the span as evidence">Label span</button>
+      <button id="btn-span-patterns" class="small primary" title="Process 4: generate candidate patterns from this evidence span">Patterns from span</button>
+      <button id="btn-span-close" class="small">×</button>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

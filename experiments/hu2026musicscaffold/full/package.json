@@ -1,0 +1,16 @@
+{
+  "name": "system-x-music-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Music creation for adolescents: intent \u2192 attributes \u2192 symbolic sketch \u2192 full song (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "demo": "SYSTEMX_FAKE_MODEL=1 node server/index.js",
+    "test": "node --test test/",
+    "check": "for f in server/*.js public/*.js test/*.js; do node --check $f || exit 1; done && echo 'syntax ok'"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

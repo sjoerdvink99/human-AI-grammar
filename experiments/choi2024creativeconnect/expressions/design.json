@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(reference_image_1: artifact visual)\n-> [tool_1 decompose]\n-> (reference_image_1: artifact visual) + (image_patches_1: artifact visual)*\n-> [model_1 translate]~\n-> (reference_image_1: artifact visual) + (captions_1: artifact language)*\n-> [model_2 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)*\n-> [model_3 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)* + (segments_1: artifact spatial)*\n-> [tool_2 extract]\n-> (reference_image_1: artifact visual) + (keywords_1: artifact language)* + (arrangement_1: artifact spatial)\n-> [human select]\n-> (reference_image_1: artifact visual) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)\n-> [tool_4 compose]\n-> (mood_board_1: artifact spatial) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)\n-> [human modify]\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (arrangement_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mood_board_2: artifact spatial) + (selected_keywords_1: selection language)*\n-> [model_2 expand]~\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (recommended_keywords_1: artifact language)*\n-> [human select]\n-> (mood_board_2: artifact spatial) + (selected_keywords_2: selection language)*\n-> [tool_4 compose]\n-> (mood_board_3: artifact spatial) + (selected_keywords_2: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mood_board_2: artifact spatial) + (selected_keywords_1: selection language)*\n-> [human specify]\n-> (mood_board_2: artifact spatial) + (selected_keywords_1: selection language)* + (manual_keyword_1: artifact language)\n-> [tool_4 compose]\n-> (mood_board_4: artifact spatial) + (selected_keywords_3: selection language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mood_board_3: artifact spatial) + (selected_keywords_2: selection language)* + (arrangement_1: artifact spatial)\n-> [human select]\n-> (merge_keywords_1: selection language)* + (selected_arrangement_1: selection spatial)\n-> [model_4 generate]~\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (selected_arrangement_1: selection spatial)\n-> [tool_3 expand]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)*\n-> [model_4 match]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (placed_objects_1: artifact spatial)*\n-> [model_5 generate]~\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (images_1: artifact visual)*\n-> [model_6 translate]\n-> (descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (sketches_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mood_board_3: artifact spatial) + (selected_keywords_2: selection language)*\n-> [human select]\n-> (merge_keywords_2: selection language)*\n-> [model_4 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)*\n-> [model_4 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (generated_layouts_1: artifact spatial)*\n-> [model_5 generate]~\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (images_2: artifact visual)*\n-> [model_6 translate]\n-> (descriptions_2: artifact language)* + (object_lists_2: artifact record)* + (sketches_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(descriptions_1: artifact language)* + (object_lists_1: artifact record)* + (layout_variants_1: artifact spatial)* + (sketches_1: artifact visual)*\n-> [human select]\n-> (chosen_description_1: selection language) + (chosen_objects_1: selection record) + (layout_variants_1: artifact spatial)*\n-> [tool_3 select]\n-> (chosen_description_1: selection language) + (chosen_objects_1: selection record) + (alternate_layouts_1: artifact spatial)*\n-> [model_4 match]\n-> (chosen_description_1: selection language) + (placed_objects_2: artifact spatial)*\n-> [model_5 generate]~\n-> (chosen_description_1: selection language) + (images_3: artifact visual)*\n-> [model_6 translate]\n-> (chosen_description_1: selection language) + (more_sketches_1: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

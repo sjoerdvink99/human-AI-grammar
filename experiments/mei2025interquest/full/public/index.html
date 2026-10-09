@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — personalized search</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">personalized conversational search</span></h1>
+    <div class="header-actions">
+      <button id="redo-setup" class="ghost">Redo setup</button>
+      <button id="reset" class="ghost danger">Reset all data</button>
+    </div>
+  </header>
+  <div id="onboarding" hidden></div>
+  <main id="workspace" hidden>
+    <aside id="knowledge-panel"></aside>
+    <section id="search-panel"></section>
+    <aside id="question-panel"></aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

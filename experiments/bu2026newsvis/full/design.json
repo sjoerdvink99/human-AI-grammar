@@ -1,0 +1,112 @@
+{
+  "name": "System X",
+  "goal": "Automatic narrative, image, chart, animation, and layout generation, together with the interface's optional correction and regeneration actions and final video composition.",
+  "description": "An authoring tool that turns fragmented corporate-financial narratives and financial data into illustrated, annotated, narrated data videos. Journalists can inspect and revise the script, chart evidence, animations, and generated imagery before exporting the video. Actors: model_1 = large language model; model_2 = diffusion model; model_3 = saliency detection model; tool_1 = vector database and semantic search; tool_2 = financial data retrieval API; tool_3 = chart specification execution and validation; tool_4 = speech synthesis and word timing; tool_5 = scenegraph binding and animation execution; tool_6 = saliency-aware template selection and annotation placement optimization; tool_7 = video clip rendering and montage.",
+  "processes": [
+    {
+      "name": "Construct financial narrative",
+      "description": "Given fragmented financial news and its local financial knowledge base, model_1 divides the text into event-related chunks, looks up relevant attribute definitions and examples, and tags the chunks. It synthesizes attribute-focused story sections, orders them using the inverted-pyramid principle, and writes a titled JSON script; unrelated passages are marked non-financial.",
+      "rawExpression": "(source_fragments_1: artifact language)* + (financial_knowledge_1: artifact language)*\n-> [model_1 decompose]\n-> (semantic_chunks_1: artifact language)* + (financial_knowledge_1: artifact language)*\n-> [tool_1 match]\n-> (semantic_chunks_1: artifact language)* + (knowledge_matches_1: artifact language)*\n-> [model_1 assign]\n-> (semantic_chunks_1: artifact language)* + (attribute_labels_1: label categorical)*\n-> [model_1 compose]~\n-> (narrative_sections_1: artifact language)*\n-> [model_1 compose]~\n-> (script_1: artifact record)"
+    },
+    {
+      "name": "Correct narrative script",
+      "description": "After the script appears in the news re-presentation view, the journalist can rewrite captions or insert missing narrative content to correct the generated story.",
+      "rawExpression": "(script_1: artifact record)\n-> [human modify]\n-> (script_2: artifact record)"
+    },
+    {
+      "name": "Generate coherent news illustrations",
+      "description": "Using the narrative script and the journalist's image-style settings, model_1 develops a shared visual metaphor and expands each caption into an image prompt using the Five Ws. model_2 produces styled illustrations for the narrative clips.",
+      "rawExpression": "(script_1: artifact record)\n-> [human specify]\n-> (script_1: artifact record) + (image_settings_1: instruction record)\n-> [model_1 generate]~\n-> (visual_metaphor_1: artifact language) + (script_1: artifact record) + (image_settings_1: instruction record)\n-> [model_1 expand]~\n-> (image_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (illustrations_1: artifact visual)*"
+    },
+    {
+      "name": "Regenerate a news illustration",
+      "description": "In the video-generation view, the journalist chooses an illustration, revises its text prompt, and asks model_2 for a replacement image.",
+      "rawExpression": "(illustrations_1: artifact visual)* + (image_prompts_1: instruction language)*\n-> [human select]\n-> (illustration_1: artifact visual) + (image_prompt_1: instruction language)\n-> [human modify]\n-> (image_prompt_2: instruction language)\n-> [model_2 generate]~\n-> (replacement_illustration_1: artifact visual)"
+    },
+    {
+      "name": "Match financial data automatically",
+      "description": "When automatic data matching is used, the journalist selects a time range and the system retrieves financial figures matching the script's attributes from tool_2 such as SEC EDGAR.",
+      "rawExpression": "(script_1: artifact record)\n-> [human specify]\n-> (script_1: artifact record) + (time_range_1: instruction record)\n-> [tool_2 match]\n-> (chart_data_1: artifact tabular)"
+    },
+    {
+      "name": "Filter a supplied financial table",
+      "description": "Alternatively, when the journalist provides a financial table, model_1 filters its relevant rows and columns using the narrative attributes and the selected time range to prepare the data for charts.",
+      "rawExpression": "(script_1: artifact record) + (uploaded_table_1: artifact tabular)\n-> [human specify]\n-> (script_1: artifact record) + (uploaded_table_1: artifact tabular) + (time_range_1: instruction record)\n-> [model_1 select]\n-> (chart_data_1: artifact tabular)"
+    },
+    {
+      "name": "Generate and render styled charts",
+      "description": "When attribute-matched data is ready, model_1 uses the story's visual metaphor and expert examples to write a styled tool_3 chart specification. The system validates the specification and renders a chart; it can repair invalid code or fall back to a template.",
+      "rawExpression": "(chart_data_1: artifact tabular) + (visual_metaphor_1: artifact language)\n-> [model_1 generate]~\n-> (vega_spec_1: artifact formal)\n-> [tool_3 evaluate]\n-> (vega_spec_1: artifact formal) + (spec_check_1: evaluation categorical)\n-> [tool_3 execute]\n-> (chart_1: artifact visual)"
+    },
+    {
+      "name": "Revise financial evidence and chart settings",
+      "description": "After inspecting the recommended visualization, the journalist can adjust table filters, chart type, or other chart settings; the chart is then rendered with the revised choices.",
+      "rawExpression": "(chart_data_1: artifact tabular) + (vega_spec_1: artifact formal)\n-> [human modify]\n-> (chart_data_2: artifact tabular) + (chart_settings_1: instruction record) + (vega_spec_1: artifact formal)\n-> [tool_3 execute]\n-> (chart_2: artifact visual)"
+    },
+    {
+      "name": "Generate narration-linked chart animations",
+      "description": "For a generated chart, model_1 writes annotation, target-element, and effect instructions using the chart code, story context, financial knowledge, and animation library. The system binds instructions to SVG scenegraph elements, uses text-to-speech to obtain narration and word timing, and synchronizes the resulting chart animations.",
+      "rawExpression": "(vega_spec_1: artifact formal) + (script_1: artifact record) + (financial_knowledge_1: artifact language)* + (animation_effects_1: artifact categorical)*\n-> [model_1 generate]~\n-> (animation_plans_1: artifact record)* + (vega_spec_1: artifact formal)\n-> [tool_3 translate]\n-> (scenegraph_1: artifact graph) + (animation_plans_1: artifact record)*\n-> [tool_5 match]\n-> (bound_animations_1: artifact record)*\n-> [tool_4 translate]\n-> (bound_animations_1: artifact record)* + (narration_segments_1: artifact audio)* + (word_timings_1: artifact record)*\n-> [tool_5 execute]\n-> (animated_chart_1: artifact visual)"
+    },
+    {
+      "name": "Adjust annotations and animation effects",
+      "description": "After the proposed chart annotations and animations appear, the journalist can correct annotation wording, visual targets, or effects. the system updates the narration and corresponding animated chart.",
+      "rawExpression": "(animation_plans_1: artifact record)* + (animated_chart_1: artifact visual)\n-> [human modify]\n-> (animation_plans_2: artifact record)*\n-> [tool_4 translate]\n-> (animation_plans_2: artifact record)* + (narration_segments_2: artifact audio)* + (word_timings_2: artifact record)*\n-> [tool_5 execute]\n-> (animated_chart_2: artifact visual)"
+    },
+    {
+      "name": "Lay out narrative clips",
+      "description": "When illustrated script sections are available, model_3 derives image saliency maps. the system finds dominant regions and selects caption-placement and animation templates based on their saliency and aspect ratios, producing narrative video clips.",
+      "rawExpression": "(illustrations_1: artifact visual)* + (script_1: artifact record)\n-> [model_3 extract]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (saliency_maps_1: artifact visual)*\n-> [tool_6 extract]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (salient_regions_1: selection spatial)*\n-> [tool_6 select]\n-> (illustrations_1: artifact visual)* + (script_1: artifact record) + (narrative_layouts_1: artifact spatial)*\n-> [tool_7 compose]\n-> (narrative_clips_1: artifact visual)*"
+    },
+    {
+      "name": "Lay out visualization clips",
+      "description": "For each annotated chart, model_3 supplies the saliency map and the layout optimizer searches candidate annotation boxes around their referenced marks. It chooses placements balancing proximity, non-occlusion, and readability before producing visualization clips.",
+      "rawExpression": "(chart_1: artifact visual) + (animated_chart_1: artifact visual) + (bound_animations_1: artifact record)*\n-> [model_3 extract]\n-> (chart_saliency_1: artifact visual) + (animated_chart_1: artifact visual) + (bound_animations_1: artifact record)*\n-> [tool_6 select]\n-> (annotation_layouts_1: artifact spatial)* + (animated_chart_1: artifact visual)\n-> [tool_7 compose]\n-> (visualization_clips_1: artifact visual)*"
+    },
+    {
+      "name": "Compose and export financial data video",
+      "description": "Once the narrative and visualization clips are prepared, the system assembles them into the completed financial news video; the journalist can preview the clips and download the result.",
+      "rawExpression": "(narrative_clips_1: artifact visual)* + (visualization_clips_1: artifact visual)*\n-> [tool_7 compose]\n-> (data_video_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "source_fragments": "pieces of financial news text about a company",
+    "financial_knowledge": "a local collection of financial attribute definitions and examples",
+    "semantic_chunks": "the news text split into event-related chunks",
+    "knowledge_matches": "knowledge entries retrieved for each chunk",
+    "attribute_labels": "the financial attribute each chunk is about",
+    "narrative_sections": "story sections, one per attribute",
+    "script": "the titled, ordered story script with a caption per clip",
+    "image_settings": "the journalist's illustration style choices",
+    "visual_metaphor": "one visual idea shared by all illustrations of the story",
+    "image_prompts": "a text-to-image prompt per caption",
+    "illustrations": "the generated images for the narrative clips",
+    "illustration": "one illustration the journalist picks to replace",
+    "image_prompt": "the prompt of that illustration",
+    "replacement_illustration": "the newly generated image",
+    "time_range": "the period the financial data should cover",
+    "chart_data": "the financial figures to chart",
+    "uploaded_table": "a financial table supplied by the journalist",
+    "vega_spec": "a chart specification",
+    "spec_check": "whether the specification is valid",
+    "chart": "the rendered chart",
+    "chart_settings": "the journalist's chart type and other chart choices",
+    "animation_effects": "the available animation effects",
+    "animation_plans": "per narration sentence: annotation text, target chart elements and effect",
+    "scenegraph": "the rendered chart's graphical elements",
+    "bound_animations": "animation plans attached to concrete chart elements",
+    "narration_segments": "spoken audio for each annotation",
+    "word_timings": "when each narrated word is spoken",
+    "animated_chart": "the chart animated in sync with the narration",
+    "saliency_maps": "where attention falls in each illustration",
+    "salient_regions": "the dominant region of each illustration",
+    "narrative_layouts": "caption placement and animation template per illustration",
+    "narrative_clips": "video clips of the illustrated story sections",
+    "chart_saliency": "where attention falls in the chart",
+    "annotation_layouts": "positions of annotation boxes near their referenced marks",
+    "visualization_clips": "video clips of the animated, annotated charts",
+    "data_video": "the final narrated video"
+  },
+  "references": [],
+  "images": []
+}

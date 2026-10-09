@@ -1,0 +1,45 @@
+[
+  {
+    "id": "seed_bikeshare",
+    "createdAt": "2026-09-14T10:00:00.000Z",
+    "author": "Student A",
+    "topics": "JOIN, GROUP BY",
+    "context": "A city bike-share service keeps track of its docking stations and every ride members take. Operations staff use the data to decide where to add bikes during rush hour.",
+    "problemDescription": "For each station, show its name and the number of rides that started there, ordered from busiest to quietest.",
+    "tableSchemas": [
+      {"name": "stations", "columns": [{"name": "station_id", "type": "INTEGER", "constraint": "PRIMARY KEY"}, {"name": "name", "type": "TEXT", "constraint": "NOT NULL"}, {"name": "capacity", "type": "INTEGER", "constraint": ""}]},
+      {"name": "rides", "columns": [{"name": "ride_id", "type": "INTEGER", "constraint": "PRIMARY KEY"}, {"name": "start_station_id", "type": "INTEGER", "constraint": "REFERENCES stations(station_id)"}, {"name": "started_at", "type": "DATE", "constraint": "NOT NULL"}]}
+    ],
+    "sampleTables": [
+      {"table": "stations", "columns": ["station_id", "name", "capacity"], "rows": [["1", "Central Square", "20"], ["2", "Harbour Gate", "12"], ["3", "Museum Park", "15"]]},
+      {"table": "rides", "columns": ["ride_id", "start_station_id", "started_at"], "rows": [["101", "1", "2026-05-01"], ["102", "1", "2026-05-01"], ["103", "2", "2026-05-02"], ["104", "1", "2026-05-03"]]}
+    ],
+    "sqlSolution": "SELECT s.name, COUNT(r.ride_id) AS ride_count\nFROM stations s\nLEFT JOIN rides r ON r.start_station_id = s.station_id\nGROUP BY s.station_id, s.name\nORDER BY ride_count DESC;",
+    "solutionSteps": [
+      {"explanation": "Start from stations so that stations without rides still appear, and attach their rides with a LEFT JOIN.", "snippet": "FROM stations s\nLEFT JOIN rides r ON r.start_station_id = s.station_id"},
+      {"explanation": "Group the joined rows per station and count the rides in each group.", "snippet": "GROUP BY s.station_id, s.name"},
+      {"explanation": "Select the name and count, then sort from busiest to quietest.", "snippet": "ORDER BY ride_count DESC"}
+    ]
+  },
+  {
+    "id": "seed_bakery",
+    "createdAt": "2026-09-20T10:00:00.000Z",
+    "author": "Student B",
+    "topics": "Subqueries, WHERE",
+    "context": "A family bakery records its products and the daily orders placed by cafés in town. The owner wants to know which products are not worth baking anymore.",
+    "problemDescription": "List the names of products that have never been ordered.",
+    "tableSchemas": [
+      {"name": "products", "columns": [{"name": "product_id", "type": "INTEGER", "constraint": "PRIMARY KEY"}, {"name": "name", "type": "TEXT", "constraint": "NOT NULL"}, {"name": "price", "type": "DECIMAL(5,2)", "constraint": ""}]},
+      {"name": "orders", "columns": [{"name": "order_id", "type": "INTEGER", "constraint": "PRIMARY KEY"}, {"name": "product_id", "type": "INTEGER", "constraint": "REFERENCES products(product_id)"}, {"name": "quantity", "type": "INTEGER", "constraint": "NOT NULL"}]}
+    ],
+    "sampleTables": [
+      {"table": "products", "columns": ["product_id", "name", "price"], "rows": [["1", "Sourdough loaf", "4.50"], ["2", "Rye bread", "3.90"], ["3", "Cinnamon roll", "2.20"]]},
+      {"table": "orders", "columns": ["order_id", "product_id", "quantity"], "rows": [["1", "1", "12"], ["2", "3", "30"], ["3", "1", "8"]]}
+    ],
+    "sqlSolution": "SELECT name\nFROM products\nWHERE product_id NOT IN (SELECT product_id FROM orders);",
+    "solutionSteps": [
+      {"explanation": "The subquery collects every product id that appears in at least one order.", "snippet": "SELECT product_id FROM orders"},
+      {"explanation": "Keep only products whose id is not in that list.", "snippet": "WHERE product_id NOT IN"}
+    ]
+  }
+]

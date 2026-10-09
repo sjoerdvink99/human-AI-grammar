@@ -1,0 +1,10 @@
+# Breathy, noisy wind and whoosh texture with sweeping band-pass filter
+patch "Wind FX"
+osc1 wave=sine level=0
+noise level=0.9
+filter type=bandpass cutoff=1200 resonance=0.6 envamount=0.3 keytrack=0
+fenv attack=1.5 decay=1.5 sustain=0.3 release=1.5
+amp attack=1 decay=1 sustain=0.8 release=2
+lfo target=cutoff wave=triangle rate=0.3 depth=0.6
+fx reverb=0.5
+note pitch=60 length=3

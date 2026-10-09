@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: artifact tabular)\n-> [human specify]\n-> (r1_1: artifact visual) + (r2_1: artifact tabular) + (r3_1: instruction record)*\n-> [tool_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact tabular) + (r4_1: artifact tabular) + (r5_1: artifact tabular)\n-> [tool_2 generate]\n-> (r1_1: artifact visual) + (r2_1: artifact tabular) + (r4_1: artifact tabular) + (r5_1: artifact tabular) + (r6_1: artifact formal)\n-> [tool_3 translate]\n-> (r1_1: artifact visual) + (r2_1: artifact tabular) + (r4_1: artifact tabular) + (r5_1: artifact tabular) + (r6_1: artifact formal) + (r7_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r6_1: artifact formal) + (r7_1: artifact language)\n-> [human select]\n-> (r1_1: artifact visual) + (r6_1: artifact formal) + (r7_1: artifact language) + (r8_1: selection language)\n-> [tool_1 match]\n-> (r1_1: artifact visual) + (r6_1: artifact formal) + (r7_1: artifact language) + (r9_1: selection spatial)\n-> [tool_1 translate]\n-> (r1_1: artifact visual) + (r6_1: artifact formal) + (r7_1: artifact language) + (r10_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact formal) + (r11_1: artifact visual)\n-> [human specify]\n-> (r6_1: artifact formal) + (r11_1: artifact visual) + (r12_1: instruction categorical)\n-> [tool_4 execute]\n-> (r6_1: artifact formal) + (r11_1: artifact visual) + (r13_1: artifact record)\n-> [tool_4 modify]\n-> (r6_1: artifact formal) + (r11_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r4_1: artifact tabular) + (r6_1: artifact formal) + (r7_1: artifact language)\n-> [human modify]\n-> (r4_2: artifact tabular) + (r6_1: artifact formal) + (r7_1: artifact language)\n-> [tool_2 generate]\n-> (r4_2: artifact tabular) + (r6_2: artifact formal)\n-> [tool_3 translate]\n-> (r4_2: artifact tabular) + (r6_2: artifact formal) + (r7_2: artifact language)\n-> [human evaluate]\n-> (r4_1: artifact tabular) + (r6_1: artifact formal) + (r7_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact formal) + (r1_1: artifact visual) + (r2_1: artifact tabular) + (r5_1: artifact tabular)\n-> [human specify]\n-> (r6_1: artifact formal) + (r1_1: artifact visual) + (r2_1: artifact tabular) + (r5_1: artifact tabular) + (r14_1: instruction categorical)\n-> [tool_4 execute]\n-> (r6_1: artifact formal) + (r5_2: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact formal) + (r1_1: artifact visual) + (r5_2: artifact tabular)\n-> [tool_5 evaluate]\n-> (r6_1: artifact formal) + (r1_1: artifact visual) + (r5_2: artifact tabular) + (r15_1: evaluation language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

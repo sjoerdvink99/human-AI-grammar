@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(webpage_1: artifact visual) + (input_data_1: artifact tabular)\n-> [human specify]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (actions_1: instruction record)*\n-> [tool_1 extract]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular)\n-> [tool_2 generate]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular) + (script_1: artifact formal)\n-> [tool_3 translate]\n-> (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (trace_1: artifact tabular) + (scraped_data_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human select]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (description_entity_1: selection language)\n-> [tool_1 match]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (matched_elements_1: selection spatial)\n-> [tool_1 translate]\n-> (webpage_1: artifact visual) + (script_1: artifact formal) + (explanation_1: artifact language) + (highlighted_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact formal) + (debug_view_1: artifact visual)\n-> [human specify]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual) + (next_step_1: instruction categorical)\n-> [tool_4 execute]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual) + (step_result_1: artifact record)\n-> [tool_4 modify]\n-> (script_1: artifact formal) + (debug_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(trace_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human modify]\n-> (trace_2: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [tool_2 generate]\n-> (trace_2: artifact tabular) + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (trace_2: artifact tabular) + (script_2: artifact formal) + (explanation_2: artifact language)\n-> [human evaluate]\n-> (trace_1: artifact tabular) + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact formal) + (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (scraped_data_1: artifact tabular)\n-> [human specify]\n-> (script_1: artifact formal) + (webpage_1: artifact visual) + (input_data_1: artifact tabular) + (scraped_data_1: artifact tabular) + (run_request_1: instruction categorical)\n-> [tool_4 execute]\n-> (script_1: artifact formal) + (scraped_data_2: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(script_1: artifact formal) + (webpage_1: artifact visual) + (scraped_data_2: artifact tabular)\n-> [tool_5 evaluate]\n-> (script_1: artifact formal) + (webpage_1: artifact visual) + (scraped_data_2: artifact tabular) + (alert_1: evaluation language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

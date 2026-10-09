@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "type": "direct",
+  "name": "Temperature in Celsius and Fahrenheit",
+  "description": "Does the weather forecast state temperatures in both Celsius and Fahrenheit?",
+  "context_fields": [],
+  "evaluator": "haiku",
+  "options": [
+    { "name": "Yes", "description": "Every temperature is given in both °C and °F." },
+    { "name": "Partially", "description": "Some temperatures are given in both units, others in only one." },
+    { "name": "No", "description": "Temperatures are given in only one unit, or not at all." }
+  ]
+}

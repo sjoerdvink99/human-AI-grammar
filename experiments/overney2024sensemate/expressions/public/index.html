@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — AI-assisted qualitative coding</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">AI-assisted qualitative coding</span></h1>
+    <div class="header-actions">
+      <button id="btn-feedback-log" class="ghost">Feedback log (<span id="fb-count">0</span>)</button>
+      <button id="btn-import" class="ghost">Import data</button>
+    </div>
+  </header>
+  <main>
+    <!-- snippets_1* -->
+    <aside id="snippets-panel">
+      <h2>Snippets</h2>
+      <ol id="snippet-list"></ol>
+    </aside>
+
+    <!-- coding workspace for snippet_1 -->
+    <section id="workspace">
+      <div id="empty-workspace" class="muted">Select a snippet on the left to start coding.</div>
+      <div id="snippet-workspace" hidden>
+        <div class="card">
+          <div class="row between">
+            <h2 id="snippet-title">Snippet</h2>
+            <span id="mode-banner" class="mode-banner" hidden></span>
+          </div>
+          <!-- snippet_1 rendered; rationale_view_1 highlight -->
+          <p id="snippet-text" class="snippet-text"></p>
+          <div id="selection-bar" class="selection-bar" hidden>
+            <span>Selected: <q id="selection-preview"></q></span>
+            <button id="btn-selection-submit" class="primary">Submit</button>
+            <button id="btn-selection-cancel" class="ghost">Cancel</button>
+          </div>
+        </div>
+
+        <!-- P1: human_themes_1* -->
+        <div class="card">
+          <h3>Your themes</h3>
+          <p class="hint">Tick every codebook theme that applies to this snippet.</p>
+          <div id="human-themes" class="chips"></div>
+          <div id="accepted-themes-wrap" hidden>
+            <h4>Accepted from AI</h4>
+            <div id="accepted-themes" class="chips"></div>
+          </div>
+        </div>
+
+        <!-- P3/P4/P6/P7/P8: recommendations_1* -->
+        <div class="card">
+          <div class="row between">
+            <h3>AI recommendations</h3>
+            <button id="btn-recommend" class="primary">Get AI recommendations</button>
+          </div>
+          <div id="rec-status" class="muted"></div>
+          <div id="rec-list" class="rec-list"></div>
+          <details id="model-details" hidden>
+            <summary>Model details (embedding and raw predictions)</summary>
+            <div id="embedding-view"></div>
+            <table id="prediction-table"></table>
+          </details>
+        </div>
+
+        <!-- P9 -->
+        <div class="card" id="missed-card" hidden>
+          <h3>Themes the AI missed</h3>
+          <p class="hint">Themes you applied that the AI did not recommend. Pick one and highlight the text that supports it.</p>
+          <div id="missed-themes" class="chips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- codebook_1, P2 -->
+    <aside id="codebook-panel">
+      <h2>Codebook</h2>
+      <ul id="codebook-list"></ul>
+      <div id="code-detail" class="code-detail" hidden>
+        <h3 id="code-name"></h3>
+        <p><strong>Definition.</strong> <span id="code-definition"></span></p>
+        <p><strong>Example.</strong> <q id="code-example"></q></p>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="dlg-import">
+    <form method="dialog" id="import-form">
+      <h2>Import data</h2>
+      <p class="hint">Paste JSON <code>{"snippets": [{"id","text"}], "codebook": {"themes": [{"name","definition","example"}]}}</code>. This replaces all current data and feedback.</p>
+      <textarea id="import-text" rows="14"></textarea>
+      <div class="row">
+        <button value="import" class="primary">Import</button>
+        <button value="reset" class="ghost" id="btn-reset">Reset to sample data</button>
+        <button value="cancel" class="ghost">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-feedback">
+    <form method="dialog">
+      <h2>Feedback log</h2>
+      <pre id="feedback-json"></pre>
+      <div class="row">
+        <button id="btn-export" type="button" class="primary">Download JSON</button>
+        <button value="close" class="ghost">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

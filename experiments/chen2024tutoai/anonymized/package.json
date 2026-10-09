@@ -1,0 +1,13 @@
+{
+  "name": "figure-narrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "System X: figure + narration -> narrated, animated presentation (built from a Human-AI grammar design)",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/",
+    "check": "node --check server/index.mjs && node --check server/llm.mjs && node --check server/models.mjs && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

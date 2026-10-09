@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Describer — Describe-With-Me</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Describe-With-Me · Describer</h1></header>
+  <main class="grid">
+    <section class="col"><div class="card"><img id="image" alt="Image to describe"></div></section>
+    <section class="col">
+      <div class="card">
+        <h2>Question</h2>
+        <p id="question" class="question">Waiting for a question…</p>
+        <div id="recorder" hidden>
+          <p class="muted">Record a short voice note answering the question. Your speech is transcribed as you talk.</p>
+          <div class="row">
+            <button id="record">● Record</button>
+            <span id="rec-status" class="muted"></span>
+          </div>
+          <audio id="playback" controls hidden></audio>
+          <label for="transcript">Transcript (fix any recognition errors before sending)</label>
+          <textarea id="transcript" rows="6" maxlength="5000"></textarea>
+          <p id="stt-warning" class="muted" hidden>Speech recognition is not available in this browser; please type what you said.</p>
+          <button id="send" disabled>Send voice note</button>
+          <p class="error" id="error"></p>
+        </div>
+        <p id="sent" class="ok" hidden>Sent. You'll see a new question here if there is one.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/describe.js"></script>
+</body>
+</html>

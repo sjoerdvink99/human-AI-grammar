@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: artifact record)\n-> [human select]\n-> (r2_1: artifact record) + (r3_1: selection spatial)\n-> [tool_1 assign]\n-> (r2_1: artifact record) + (r3_1: selection spatial) + (r4_1: label categorical)\n-> [tool_1 select]\n-> (r2_1: artifact record) + (r3_1: selection spatial) + (r4_1: label categorical) + (r5_1: selection tabular)\n-> [tool_2 select]\n-> (r2_1: artifact record) + (r3_1: selection spatial) + (r5_1: selection tabular) + (r6_1: selection categorical)*\n-> [tool_2 extract]\n-> (r3_1: selection spatial) + (r7_1: artifact record)*\n-> [tool_3 translate]\n-> (r3_1: selection spatial) + (r8_1: artifact language)*\n-> [model modify]~\n-> (r3_1: selection spatial) + (r9_1: artifact language)\n-> [tool_4 compose]\n-> (r9_1: artifact language) + (r10_1: selection spatial)* + (r11_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact record) + (r3_1: selection spatial) + (r5_1: selection tabular)\n-> [tool_2 expand]\n-> (r12_1: artifact record)*\n-> [tool_2 extract]\n-> (r13_1: artifact record)*\n-> [tool_3 translate]\n-> (r14_1: artifact language)*\n-> [model modify]~\n-> (r15_1: artifact language)*\n-> [tool_4 compose]\n-> (r16_1: artifact record)*\n-> [human select]\n-> (r16_1: artifact record)* + (r17_1: selection record)*\n-> [human modify]\n-> (r16_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: artifact language)\n-> [human modify]\n-> (r9_2: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_1: artifact record)*\n-> [human select]\n-> (r11_1: artifact record)* + (r18_1: selection record)*\n-> [human compose]\n-> (r19_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r19_1: artifact graph)\n-> [human modify]\n-> (r19_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r11_1: artifact record)* + (r10_1: selection spatial)*\n-> [human select]\n-> (r11_1: artifact record)* + (r10_1: selection spatial)* + (r20_1: selection record)\n-> [human modify]\n-> (r11_2: artifact record)* + (r10_2: selection spatial)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

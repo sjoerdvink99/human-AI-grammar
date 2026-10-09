@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — one-shot architecture search</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span class="sub">one-shot architecture search</span></div>
+    <nav class="tabs">
+      <button data-tab="setup" class="tab active">1 · Data &amp; supernet</button>
+      <button data-tab="search" class="tab" id="tab-search">2 · Search &amp; explore</button>
+    </nav>
+    <div id="status" class="status"></div>
+  </header>
+
+  <main id="setup" class="screen">
+    <section class="panel" id="p1-datasets">
+      <h2>Datasets <small>select one</small></h2>
+      <div id="dataset-gallery" class="gallery"></div>
+    </section>
+    <div class="row">
+      <section class="panel grow" id="p1-template">
+        <h2>Supernet template <small id="template-version"></small></h2>
+        <p class="hint">Each column is a choice layer; each box is a candidate operation. Click a box to enable or disable it. An architecture is one path through the template.</p>
+        <div id="template-editor-form" class="form-row"></div>
+        <div id="template-editor-graph" class="graph-wrap"></div>
+        <div class="actions">
+          <button id="btn-save-template">Save edits as new version</button>
+          <button id="btn-reset-template" class="ghost">Discard edits</button>
+          <span id="template-dirty" class="hint"></span>
+        </div>
+      </section>
+      <section class="panel" id="p1-data" style="width:420px">
+        <h2>Selected dataset</h2>
+        <div id="dataset-detail" class="hint">No dataset selected.</div>
+      </section>
+    </div>
+    <section class="panel" id="p1-train">
+      <h2>Train shared weights</h2>
+      <div class="actions">
+        <button id="btn-train" class="primary">Train supernet</button>
+        <div id="train-progress" class="progress"><div></div></div>
+        <span id="train-label" class="hint"></span>
+        <button id="btn-go-search" class="ghost" disabled>Continue to search →</button>
+      </div>
+      <div id="loss-chart" class="chart"></div>
+    </section>
+  </main>
+
+  <main id="search" class="screen hidden">
+    <div class="grid3">
+      <section class="panel" id="p5-template">
+        <h2>Template <small id="search-template-version"></small></h2>
+        <p class="hint">Fill = share of the current population using each op (path frequency); hover a box for its mean path fitness. The orange path is the focused candidate from the view. Click boxes to select paths.</p>
+        <div id="template-search-graph" class="graph-wrap"></div>
+        <div class="actions">
+          <button id="btn-prune">Prune selected</button>
+          <button id="btn-keep">Keep only selected</button>
+          <button id="btn-clear-sel" class="ghost">Clear selection</button>
+        </div>
+        <div id="focused-detail" class="hint"></div>
+        <details><summary>Template versions</summary><ol id="template-history" class="history"></ol></details>
+      </section>
+
+      <section class="panel" id="p3-view">
+        <h2>Architecture space</h2>
+        <div class="actions">
+          <button id="btn-space">Project architecture space</button>
+          <label>samples <input id="space-n" type="number" value="300" min="20" max="800" step="20" /></label>
+          <span id="space-label" class="hint"></span>
+        </div>
+        <div id="space-view" class="space"></div>
+        <div id="space-legend" class="legend"></div>
+        <p class="hint">Click a point to focus it. Drag a rectangle to generate new candidates from that region.</p>
+      </section>
+
+      <section class="panel" id="p2-search">
+        <h2>Evolutionary search</h2>
+        <div class="form-row" id="search-config">
+          <label>population <input id="cfg-pop" type="number" value="20" min="4" max="100" /></label>
+          <label>elite <input id="cfg-elite" type="number" value="5" min="1" max="50" /></label>
+          <label>mutation <input id="cfg-mut" type="number" value="0.15" min="0" max="1" step="0.05" /></label>
+          <label>λ complexity <input id="cfg-lambda" type="number" value="0.02" min="0" max="1" step="0.01" /></label>
+        </div>
+        <div class="actions">
+          <button id="btn-start" class="primary">Start search</button>
+          <button id="btn-pause">Pause</button>
+          <button id="btn-resume">Resume</button>
+          <button id="btn-step" class="ghost">Step one generation</button>
+          <button id="btn-stop" class="danger">Stop &amp; finalize</button>
+        </div>
+        <div id="search-label" class="hint"></div>
+        <div id="fitness-chart" class="chart"></div>
+        <div class="table-wrap"><table id="population-table"></table></div>
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="panel grow" id="p4-candidates">
+        <h2>Candidates from selected region <small id="region-label"></small></h2>
+        <div id="focused-candidates" class="gallery small"></div>
+        <div class="actions"><button id="btn-clear-region" class="ghost">Clear region</button></div>
+      </section>
+      <section class="panel" id="p6-final" style="width:460px">
+        <h2>Final architecture</h2>
+        <div id="final-detail" class="hint">Stop the search to select and evaluate the best architecture.</div>
+        <div id="final-chart" class="chart"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

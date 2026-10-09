@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>System X — embedding space explorer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <span class="sub">explore, steer and interpolate texts in an embedding space</span>
+  <span id="status"></span>
+</header>
+<main>
+  <section id="mapPane">
+    <div class="maptools">
+      <label><input type="radio" name="mode" value="point" checked /> Select point</label>
+      <label><input type="radio" name="mode" value="region" /> Brush region</label>
+      <label>Color by <select id="colorBy"><option value="cluster">cluster</option></select></label>
+      <button id="clearOverlay" class="ghost">Clear overlays</button>
+    </div>
+    <svg id="map"></svg>
+    <div id="legend"></div>
+    <div id="selectedBox" class="card hidden">
+      <h3>Selected text <small>(r5)</small></h3>
+      <p id="selText"></p>
+      <div id="selVec" class="bars"></div>
+    </div>
+  </section>
+
+  <section id="side">
+    <nav id="tabs">
+      <button data-tab="data" class="active">1 · Data</button>
+      <button data-tab="clusters">2 · Clusters</button>
+      <button data-tab="filter">3 · Filter</button>
+      <button data-tab="features">4 · Features</button>
+      <button data-tab="steer">5 · Steer</button>
+      <button data-tab="interp">6 · Interpolate</button>
+      <button data-tab="rewrite">7 · Rewrite</button>
+      <button data-tab="results">8–10 · Results</button>
+    </nav>
+
+    <div class="tab active" id="tab-data">
+      <h2>Corpus <small>(r1)</small></h2>
+      <p class="hint">One text per line. Embedding (model_1) scores each text on 16 named dimensions; PCA (tool_1) places it on the map.</p>
+      <textarea id="corpus" rows="16"></textarea>
+      <div class="row"><button id="loadSample" class="ghost">Load sample</button><button id="embed">Embed &amp; map</button></div>
+    </div>
+
+    <div class="tab" id="tab-clusters">
+      <h2>Clusters <small>(r7, r8)</small></h2>
+      <div class="row"><label>k <input type="number" id="k" value="6" min="2" max="12" /></label><button id="cluster">Cluster &amp; name</button></div>
+      <ul id="clusterList" class="list"></ul>
+    </div>
+
+    <div class="tab" id="tab-filter">
+      <h2>Filter <small>(r9 → r10)</small></h2>
+      <label>Keyword <input id="fKeyword" /></label>
+      <label>Clusters <select id="fClusters" multiple size="4"></select></label>
+      <label>Dimension <select id="fAxis"><option value="">(any)</option></select></label>
+      <div class="row"><label>min <input type="number" id="fMin" value="0" min="0" max="1" step="0.05" /></label><label>max <input type="number" id="fMax" value="1" min="0" max="1" step="0.05" /></label></div>
+      <div class="row"><button id="applyFilter">Apply filter</button><button id="clearFilter" class="ghost">Clear</button></div>
+      <ul id="filterList" class="list"></ul>
+    </div>
+
+    <div class="tab" id="tab-features">
+      <h2>Features <small>(r11 → r13, r15)</small></h2>
+      <p class="hint">A sparse autoencoder (model_3) is trained on the embeddings of this training corpus; each feature is labelled by a model (model_4) from its top-activating texts.</p>
+      <textarea id="training" rows="8"></textarea>
+      <div class="row"><label>features <input type="number" id="nFeat" value="12" min="4" max="24" /></label><button id="train">Train &amp; label</button></div>
+      <ul id="featureList" class="list"></ul>
+    </div>
+
+    <div class="tab" id="tab-steer">
+      <h2>Steer selected text <small>(r16 → r21)</small></h2>
+      <p class="hint needsel">Select a point on the map first.</p>
+      <div id="steerControls"></div>
+      <div class="row"><label>strength (r18) <input type="number" id="strength" value="1" min="0" max="3" step="0.1" /></label><button id="runSteer">Steer &amp; decode</button></div>
+      <div id="steerOut"></div>
+    </div>
+
+    <div class="tab" id="tab-interp">
+      <h2>Interpolate <small>(r22 → r29)</small></h2>
+      <p class="hint">Select a start point, then switch to “Brush region” and drag on the map to list target candidates.</p>
+      <ul id="regionList" class="list pick"></ul>
+      <label>Target text (r24) <textarea id="target" rows="3"></textarea></label>
+      <div class="row"><label>steps (r25) <input type="number" id="steps" value="3" min="1" max="8" /></label><button id="runInterp">Interpolate</button></div>
+      <div id="interpOut"></div>
+    </div>
+
+    <div class="tab" id="tab-rewrite">
+      <h2>Rewrite selected text <small>(r30 → r33)</small></h2>
+      <p class="hint needsel">Select a point on the map first.</p>
+      <button id="suggest" class="ghost">Suggest variations</button>
+      <ul id="variations" class="list"></ul>
+      <label>Instruction (r31) <textarea id="instruction" rows="2" placeholder="e.g. make it more formal and about technology"></textarea></label>
+      <div class="row"><label>count (r32) <input type="number" id="count" value="3" min="1" max="8" /></label><button id="runRewrite">Generate</button></div>
+      <div id="rewriteOut"></div>
+    </div>
+
+    <div class="tab" id="tab-results">
+      <h2>Results on the map</h2>
+      <p class="hint">Generated texts placed onto the map (processes 8–10). Edit or remove them to curate the final sets (r37, r41, r45).</p>
+      <div id="resultSets"></div>
+      <button id="export" class="ghost">Export curated sets (JSON)</button>
+    </div>
+  </section>
+</main>
+<div id="tooltip" class="hidden"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

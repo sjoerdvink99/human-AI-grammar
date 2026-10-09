@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — script co-writer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">hierarchical script co-writer</span></h1>
+    <div class="header-actions">
+      <span id="status" class="status"></span>
+      <button id="new-project" class="ghost">New project</button>
+    </div>
+  </header>
+  <main>
+    <aside id="setup">
+      <section class="panel">
+        <h2>Logline <small>r1</small></h2>
+        <textarea id="logline" rows="5" placeholder="A one- to three-sentence premise, e.g. 'A lighthouse keeper on a remote island discovers her estranged brother has been smuggling people across the strait.'"></textarea>
+        <div class="row"><button id="undo-r1" class="ghost small" data-undo="r1">Undo edit</button></div>
+      </section>
+      <section class="panel">
+        <h2>Style preset <small>r2 → r3</small></h2>
+        <div id="presets" class="presets"></div>
+        <details><summary>Guidance used in prompts (r3)</summary><ul id="guidance"></ul></details>
+      </section>
+      <section class="panel">
+        <button id="run-all" class="primary wide">Generate full script</button>
+        <ol id="progress" class="progress"></ol>
+      </section>
+    </aside>
+    <div id="stages">
+      <section class="panel stage" id="stage-title">
+        <div class="stage-head"><h2>Title <small>r5</small></h2>
+          <div class="actions">
+            <button data-action="title-candidates">Suggest alternatives</button>
+            <button class="ghost small" data-undo="r5">Undo</button>
+          </div></div>
+        <p id="title" class="title-text empty">Not generated yet.</p>
+        <ul id="title-candidates" class="candidates"></ul>
+        <details class="prompt"><summary>Prompt (r4)</summary><pre id="prompt-r4"></pre></details>
+      </section>
+
+      <section class="panel stage" id="stage-characters">
+        <div class="stage-head"><h2>Characters <small>r7</small></h2>
+          <div class="actions">
+            <button data-action="char-add">+ Add character (AI)</button>
+            <button data-action="char-regenerate">Regenerate cast</button>
+            <button class="ghost small" data-undo="r7">Undo</button>
+          </div></div>
+        <div id="characters" class="cards"></div>
+        <div class="row end">
+          <button data-action="char-manual" class="ghost small">+ Blank character</button>
+          <button data-action="scenes-from-characters" class="primary">Regenerate scenes from these characters</button>
+        </div>
+        <details class="prompt"><summary>Prompt (r6)</summary><pre id="prompt-r6"></pre></details>
+      </section>
+
+      <section class="panel stage" id="stage-scenes">
+        <div class="stage-head"><h2>Scenes <small>r9</small></h2>
+          <div class="actions">
+            <button data-action="scenes-continue">Continue plot (AI)</button>
+            <button class="ghost small" data-undo="r9">Undo</button>
+          </div></div>
+        <table class="scenes"><thead><tr><th>#</th><th>Place</th><th>Plot element</th><th>Beat</th><th></th></tr></thead><tbody id="scenes"></tbody></table>
+        <div class="row end">
+          <button data-action="scene-manual" class="ghost small">+ Blank scene</button>
+          <button data-action="run-from-scenes" class="primary">Generate locations &amp; dialogue from these scenes</button>
+        </div>
+        <details class="prompt"><summary>Prompt (r8)</summary><pre id="prompt-r8"></pre></details>
+      </section>
+
+      <section class="panel stage" id="stage-locations">
+        <div class="stage-head"><h2>Locations <small>r12</small></h2>
+          <div class="actions"><button class="ghost small" data-undo="r12">Undo</button></div></div>
+        <div class="split">
+          <ul id="locations" class="picklist"></ul>
+          <div class="editor"><label id="location-label">Select a location to edit it.</label><textarea id="location-editor" rows="7" disabled></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel stage" id="stage-dialogue">
+        <div class="stage-head"><h2>Dialogue <small>r15</small></h2>
+          <div class="actions">
+            <button data-action="dialogue-continue">Continue selected scene (AI)</button>
+            <button class="ghost small" data-undo="r15">Undo</button>
+          </div></div>
+        <div class="split">
+          <ul id="dialogues" class="picklist"></ul>
+          <div class="editor"><label id="dialogue-label">Select a scene to edit its dialogue.</label><textarea id="dialogue-editor" rows="16" disabled class="mono"></textarea>
+            <details class="prompt"><summary>Prompt for this scene (r14)</summary><pre id="prompt-r14"></pre></details></div>
+        </div>
+        <div class="row end"><button data-action="compose-script" class="primary">Re-assemble script</button></div>
+      </section>
+
+      <section class="panel stage" id="stage-script">
+        <div class="stage-head"><h2>Script <small>r16</small></h2>
+          <div class="actions">
+            <button data-action="download">Download .txt</button>
+            <button class="ghost small" data-undo="r16">Undo</button>
+          </div></div>
+        <textarea id="script" rows="30" class="mono" placeholder="The assembled script appears here. You can edit it directly."></textarea>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_script_1: artifact record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (edit_gesture_1: instruction spatial)\n-> [tool translate]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (layout_constraint_1: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual)\n-> [human select]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual) + (region_1: selection spatial)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_1: artifact visual) + (region_1: selection spatial) + (sketched_path_1: instruction spatial)\n-> [human modify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual) + (agent_trigger_1: instruction categorical)\n-> [model select]\n-> (story_script_1: artifact record) + (initial_layout_1: artifact visual) + (user_layout_2: artifact visual) + (agent_trigger_1: instruction categorical) + (layout_action_1: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)*\n-> [model select]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)* + (layout_action_2: instruction record)\n-> [tool execute]\n-> (story_script_1: artifact record) + (user_layout_2: artifact visual) + (candidate_layout_1: artifact visual) + (suggested_layouts_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_script_1: artifact record) + (suggested_layouts_1: artifact visual)*\n-> [human select]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual)\n-> [human specify]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual) + (refinement_1: instruction spatial)\n-> [tool translate]\n-> (story_script_1: artifact record) + (chosen_layout_1: artifact visual) + (refinement_constraint_1: instruction record)\n-> [tool execute]\n-> (refined_layout_1: artifact visual)\n-> [human modify]\n-> (final_storyline_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

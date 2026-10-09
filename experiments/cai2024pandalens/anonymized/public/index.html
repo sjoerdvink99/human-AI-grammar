@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moments — a journal that notices</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header>
+    <h1>Moments</h1>
+    <nav id="tabs">
+      <button data-tab="setup" class="active">1 · Setup</button>
+      <button data-tab="capture">2 · Capture</button>
+      <button data-tab="journal">3 · Journal</button>
+      <button data-tab="stories">4 · Stories</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ SETUP: process 1 + process 2 ============ -->
+    <section id="tab-setup" class="tab active">
+      <div class="cols">
+        <div class="card" id="p1">
+          <h2>What moments matter to you?</h2>
+          <p class="hint">A short interview turns into the triggers that decide when to capture a moment automatically.</p>
+          <div id="p1-body"></div>
+          <h3>Active triggers</h3>
+          <div id="p1-active" class="chips"></div>
+        </div>
+        <div class="card" id="p2">
+          <h2>What is this journal for?</h2>
+          <p class="hint">Choose a purpose and a writing voice. Entries and stories follow them.</p>
+          <div id="p2-body"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Saved places <span class="hint">(optional; these give place labels such as "home")</span></h2>
+        <div id="places"></div>
+      </div>
+    </section>
+
+    <!-- ============ CAPTURE: process 3 + process 4 ============ -->
+    <section id="tab-capture" class="tab">
+      <div class="cols capture">
+        <div class="card">
+          <div class="viewfinder">
+            <video id="video" playsinline muted></video>
+            <img id="static-frame" alt="" hidden>
+            <div id="cue" class="cue" hidden></div>
+            <div id="no-cam" class="no-cam">Camera off</div>
+          </div>
+          <div class="row">
+            <button id="cam-toggle">Start camera + mic</button>
+            <label class="file">or use a photo <input type="file" id="frame-upload" accept="image/*"></label>
+          </div>
+          <div class="row">
+            <span class="seg" id="manual-mode">
+              <button data-mode="now" class="active">Now</button><button data-mode="timer3">3 s timer</button>
+            </span>
+            <button id="manual-capture" class="primary">📸 Capture moment</button>
+          </div>
+          <div class="row">
+            <button id="auto-toggle">▶ Start auto-capture</button>
+            <label>every <input type="number" id="interval" min="10" max="300" step="5" style="width:4em"> s</label>
+            <span id="auto-status" class="hint"></span>
+          </div>
+          <details><summary>Location fallback</summary>
+            <div class="row">lat <input id="man-lat" size="8"> lon <input id="man-lon" size="8"> <button id="man-loc-set">Use</button></div>
+          </details>
+        </div>
+        <div class="card">
+          <h2>What the app senses</h2>
+          <div id="sense-panel" class="hint">Start auto-capture to see live labels.</div>
+          <h3>Pending moment</h3>
+          <div id="pending" class="hint">Nothing captured yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL: process 5 output + process 6 ============ -->
+    <section id="tab-journal" class="tab">
+      <div class="cols journal">
+        <div class="card list" id="memory-list"></div>
+        <div class="card" id="memory-detail"><p class="hint">Select a memory.</p></div>
+      </div>
+    </section>
+
+    <!-- ============ STORIES: process 7, 8, 9 ============ -->
+    <section id="tab-stories" class="tab">
+      <div class="cols journal">
+        <div class="card list">
+          <button id="find-themes" class="primary">Find story themes</button>
+          <div id="themes"></div>
+          <h3>Stories</h3>
+          <div id="story-list"></div>
+        </div>
+        <div class="card" id="story-detail"><p class="hint">Find themes, pick a few, and write a story.</p></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

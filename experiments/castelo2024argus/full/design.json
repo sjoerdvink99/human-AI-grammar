@@ -1,0 +1,72 @@
+{
+  "name": "System X",
+  "goal": "Developer-facing workflows for live monitoring, session recording, and retrospective analysis of an augmented reality task assistant, including the upstream model inference needed to produce the monitored data.",
+  "description": "tool is an interactive visual analytics system that helps developers monitor and debug AI-assisted augmented reality task guidance. It displays live sensor streams and model predictions and supports retrospective exploration of recorded sessions through coordinated spatial and temporal visualizations. Actors: model_1 = object detection and localization model; model_2 = video-language action recognition model; model_3 = HMM-like task-step prediction and error detection model; tool = visual analytics, data recording, and model debugging application.",
+  "processes": [
+    {
+      "name": "Live Model Monitoring",
+      "description": "During a live headset task session, model_1 detects objects, model_2 recognizes actions, and model_3 predicts the current task step and possible errors. tool displays the camera stream, sensor data, detected objects and actions, confidence scores, and reasoning outputs in a live dashboard for developers.",
+      "rawExpression": "(task_description_1: instruction language) + (sensor_stream_1: artifact multimodal)\n-> [model_1 extract]\n-> (task_description_1: instruction language) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)*\n-> [model_2 assign]\n-> (task_description_1: instruction language) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)*\n-> [model_3 assign]\n-> (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [tool compose]\n-> (live_dashboard_1: artifact visual) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)"
+    },
+    {
+      "name": "Record Live Session",
+      "description": "While monitoring a live task, the developer starts recording to capture the headset sensor streams and AI model outputs. tool stores the incoming data until the developer stops recording, making the completed session available for retrospective analysis.",
+      "rawExpression": "(live_dashboard_1: artifact visual) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [human specify]\n-> (record_start_1: instruction categorical) + (sensor_stream_1: artifact multimodal) + (object_detections_1: label record)* + (action_detections_1: label record)* + (task_state_1: label record)\n-> [tool execute]\n-> (recording_1: artifact record)\n-> [human specify]\n-> (recording_1: artifact record) + (record_stop_1: instruction categorical)\n-> [tool execute]\n-> (sessions_1: artifact record)*"
+    },
+    {
+      "name": "Find and Load Recorded Session",
+      "description": "In the system's offline mode, the developer brushes histogram filters to narrow the collection of recorded sessions. tool retrieves matching sessions with their metadata, and the developer selects one to examine in the spatial and temporal views.",
+      "rawExpression": "(sessions_1: artifact record)*\n-> [human select]\n-> (sessions_1: artifact record)* + (session_filters_1: selection record)\n-> [tool select]\n-> (matching_sessions_1: artifact record)*\n-> [human select]\n-> (session_1: artifact record)"
+    },
+    {
+      "name": "Temporal Model Debugging",
+      "description": "After loading a recorded session, tool displays its camera video and timelines of object, action, and step predictions, including confidence and detection coverage. The developer selects a timestamp to inspect the corresponding video frame and predictions, then can adjust the confidence threshold to examine which detections remain visible.",
+      "rawExpression": "(session_1: artifact record)\n-> [tool translate]\n-> (video_1: artifact visual) + (model_timeline_1: artifact visual)\n-> [human select]\n-> (video_1: artifact visual) + (model_timeline_1: artifact visual) + (timestamp_1: selection numeric)\n-> [tool select]\n-> (frame_1: artifact visual) + (predictions_1: artifact record)\n-> [human specify]\n-> (frame_1: artifact visual) + (predictions_1: artifact record) + (confidence_threshold_1: instruction numeric)\n-> [tool select]\n-> (frame_1: artifact visual) + (visible_predictions_1: artifact record)\n-> [tool translate]\n-> (temporal_inspection_1: artifact visual)"
+    },
+    {
+      "name": "Panoramic Video Inspection",
+      "description": "While examining a recorded session, the developer switches the video player from the raw camera view to the panoramic mosaic view. tool combines frames sampled around each timestamp into mosaics that reveal a wider part of the scene and retain detected-object overlays.",
+      "rawExpression": "(session_1: artifact record) + (video_1: artifact visual)\n-> [human specify]\n-> (session_1: artifact record) + (panorama_mode_1: instruction categorical)\n-> [tool compose]\n-> (panoramic_mosaics_1: artifact visual)*\n-> [tool translate]\n-> (panoramic_player_1: artifact visual)"
+    },
+    {
+      "name": "Spatial Behavior and Model Inspection",
+      "description": "After loading a recorded session, tool combines depth and camera data into a 3D reconstruction and visualizes performer gaze, object locations, and gaze-density heatmaps. The developer explores the scene and points to a recorded gaze position to retrieve the corresponding video frame and model predictions, linking spatial behavior to model outputs.",
+      "rawExpression": "(session_1: artifact record)\n-> [tool compose]\n-> (world_cloud_1: artifact spatial) + (gaze_points_1: artifact spatial)* + (object_positions_1: artifact spatial)* + (gaze_heatmap_1: artifact spatial)\n-> [tool translate]\n-> (spatial_view_1: artifact visual)\n-> [human select]\n-> (spatial_view_1: artifact visual) + (gaze_point_1: selection spatial)\n-> [tool match]\n-> (spatial_view_1: artifact visual) + (frame_2: artifact visual) + (frame_predictions_1: artifact record)"
+    }
+  ],
+  "representations": {
+    "task_description": "the steps of the physical task the performer is following",
+    "sensor_stream": "live camera, depth, gaze and position data from the AR headset",
+    "object_detections": "detected objects with locations and confidence scores",
+    "action_detections": "recognized actions with confidence scores",
+    "task_state": "the predicted current task step and any detected errors",
+    "live_dashboard": "a dashboard of live sensor streams and model outputs",
+    "record_start": "the developer's command to start recording a session",
+    "recording": "the sensor data and model outputs being captured",
+    "record_stop": "the developer's command to stop recording",
+    "sessions": "the collection of stored recorded sessions",
+    "session_filters": "histogram filter ranges brushed over session metadata",
+    "matching_sessions": "recorded sessions that pass the filters",
+    "session": "the recorded session the developer chooses to examine",
+    "video": "the camera video of a recorded session",
+    "model_timeline": "timelines of object, action and step predictions with confidence",
+    "timestamp": "a moment in the session the developer selects",
+    "frame": "the video frame at the selected moment",
+    "predictions": "the model outputs at the selected moment",
+    "confidence_threshold": "the minimum confidence for showing detections",
+    "visible_predictions": "detections that remain above the confidence threshold",
+    "temporal_inspection": "the linked video and timeline view at the selected moment",
+    "panorama_mode": "the developer's switch to the panoramic video mode",
+    "panoramic_mosaics": "mosaics stitched from frames around each timestamp",
+    "panoramic_player": "the video player showing panoramic mosaics with detection overlays",
+    "world_cloud": "a 3D point cloud of the scene built from depth and camera data",
+    "gaze_points": "the performer's recorded gaze positions in 3D",
+    "object_positions": "3D locations of detected objects",
+    "gaze_heatmap": "a density heatmap of gaze positions in 3D space",
+    "spatial_view": "the 3D scene view with gaze, objects and heatmap",
+    "gaze_point": "a recorded gaze position the developer points to",
+    "frame_predictions": "the video frame and model outputs linked to that gaze point"
+  },
+  "references": [],
+  "images": []
+}

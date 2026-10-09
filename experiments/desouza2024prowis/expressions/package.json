@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WRF-style simulation run manager with ensemble visual analytics (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "for f in server/*.js public/*.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="320" font-family="sans-serif" font-size="10">
+  <rect class="background" width="520" height="320" fill="#ffffff"/>
+  <g transform="translate(50,20)">
+    <g class="axis axis--x" transform="translate(0,260)">
+      <path class="domain" d="M0,0H450" stroke="#000"/>
+      <g class="tick" transform="translate(43.55,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Apples</text></g>
+      <g class="tick" transform="translate(116.13,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Bananas</text></g>
+      <g class="tick" transform="translate(188.71,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Cherries</text></g>
+      <g class="tick" transform="translate(261.29,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Dates</text></g>
+      <g class="tick" transform="translate(333.87,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Figs</text></g>
+      <g class="tick" transform="translate(406.45,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">Grapes</text></g>
+    </g>
+    <g class="axis axis--y">
+      <path class="domain" d="M0,0V260" stroke="#000"/>
+      <g class="tick" transform="translate(0,260)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">0</text></g>
+      <g class="tick" transform="translate(0,208)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">20</text></g>
+      <g class="tick" transform="translate(0,156)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">40</text></g>
+      <g class="tick" transform="translate(0,104)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">60</text></g>
+      <g class="tick" transform="translate(0,52)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">80</text></g>
+      <g class="tick" transform="translate(0,0)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">100</text></g>
+    </g>
+    <g class="bars">
+    <rect class="bar" x="14.52" y="20.8" width="58.06" height="239.2" fill="steelblue"/>
+    <rect class="bar" x="87.1" y="93.6" width="58.06" height="166.4" fill="steelblue"/>
+    <rect class="bar" x="159.68" y="161.2" width="58.06" height="98.8" fill="steelblue"/>
+    <rect class="bar" x="232.26" y="205.4" width="58.06" height="54.6" fill="steelblue"/>
+    <rect class="bar" x="304.84" y="137.8" width="58.06" height="122.2" fill="steelblue"/>
+    <rect class="bar" x="377.42" y="57.2" width="58.06" height="202.8" fill="steelblue"/>
+    </g>
+  </g>
+</svg>

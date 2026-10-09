@@ -1,0 +1,61 @@
+{
+  "name": "System X",
+  "goal": "Sketch-driven documentation of findings from an existing chart, including automatic data fact inference, language generation, ambiguous comparison handling, and interactive refinement of documentation.",
+  "description": "the system is a Jupyter Notebook plugin that allows analysts to sketch directly on charts to identify data of interest and automatically generate natural-language documentation of related findings. Users can subsequently edit, delete, group, and reorder the generated documentation cards. Actors: tool_1 = sketch interpretation and data selection module; tool_2 = data fact recommendation algorithms; tool_3 = template-based natural language generation module; tool_4 = Jupyter Notebook plugin interface; model = language model.",
+  "processes": [
+    {
+      "name": "Generate Finding Documentation",
+      "description": "After creating a chart in Jupyter Notebook, the analyst draws an open- or closed-path sketch to indicate data of interest. the system identifies the sketch type and selected data, filters and computes relevant data facts, converts them into text using templates, and uses model to polish or synthesize the descriptions before displaying them in a documentation card. The analyst can add further findings by drawing new sketches.",
+      "rawExpression": "(chart_1: artifact visual) + (chart_spec_1: artifact record)\n-> [human select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial)\n-> [tool_1 assign]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (sketch_type_1: label categorical)\n-> [tool_1 select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (sketch_type_1: label categorical) + (data_subset_1: selection tabular)\n-> [tool_2 select]\n-> (chart_spec_1: artifact record) + (sketch_1: selection spatial) + (data_subset_1: selection tabular) + (fact_types_1: selection categorical)*\n-> [tool_2 extract]\n-> (sketch_1: selection spatial) + (data_facts_1: artifact record)*\n-> [tool_3 translate]\n-> (sketch_1: selection spatial) + (draft_texts_1: artifact language)*\n-> [model modify]~\n-> (sketch_1: selection spatial) + (documentation_1: artifact language)\n-> [tool_4 compose]\n-> (documentation_1: artifact language) + (sketches_1: selection spatial)* + (documentation_cards_1: artifact record)*"
+    },
+    {
+      "name": "Resolve Ambiguous Comparisons",
+      "description": "When a sketch selects a single data item in a chart containing multiple groups, the system generates three possible comparisons: against items in the same group, items sharing the same independent-variable value, and all other items. The alternatives appear as grouped documentation cards, and the analyst deletes those that do not match their intent.",
+      "rawExpression": "(chart_spec_1: artifact record) + (sketch_1: selection spatial) + (data_subset_1: selection tabular)\n-> [tool_2 expand]\n-> (comparison_options_1: artifact record)*\n-> [tool_2 extract]\n-> (comparison_facts_1: artifact record)*\n-> [tool_3 translate]\n-> (comparison_drafts_1: artifact language)*\n-> [model modify]~\n-> (comparison_texts_1: artifact language)*\n-> [tool_4 compose]\n-> (comparison_cards_1: artifact record)*\n-> [human select]\n-> (comparison_cards_1: artifact record)* + (unwanted_comparisons_1: selection record)*\n-> [human modify]\n-> (comparison_cards_2: artifact record)*"
+    },
+    {
+      "name": "Edit Finding Documentation",
+      "description": "After a finding has been generated, the analyst clicks its documentation card and directly edits the text to remove unnecessary details or better express the intended finding.",
+      "rawExpression": "(documentation_1: artifact language)\n-> [human modify]\n-> (documentation_2: artifact language)"
+    },
+    {
+      "name": "Group Related Findings",
+      "description": "After generating multiple documentation cards, the analyst selects related cards and uses the grouping control to organize them into a hierarchical structure without merging their text.",
+      "rawExpression": "(documentation_cards_1: artifact record)*\n-> [human select]\n-> (documentation_cards_1: artifact record)* + (selected_cards_1: selection record)*\n-> [human compose]\n-> (documentation_hierarchy_1: artifact graph)"
+    },
+    {
+      "name": "Reorder Finding Documentation",
+      "description": "After organizing the documentation, the analyst drags and drops cards within or between groups to establish a preferred narrative order.",
+      "rawExpression": "(documentation_hierarchy_1: artifact graph)\n-> [human modify]\n-> (documentation_hierarchy_2: artifact graph)"
+    },
+    {
+      "name": "Delete Finding Documentation",
+      "description": "After generating documentation, the analyst can select a card or its corresponding sketch and delete it. the system removes the selected documentation card together with its linked sketch.",
+      "rawExpression": "(documentation_cards_1: artifact record)* + (sketches_1: selection spatial)*\n-> [human select]\n-> (documentation_cards_1: artifact record)* + (sketches_1: selection spatial)* + (selected_card_1: selection record)\n-> [human modify]\n-> (documentation_cards_2: artifact record)* + (sketches_2: selection spatial)*"
+    }
+  ],
+  "representations": {
+    "chart": "a chart rendered in a notebook cell",
+    "chart_spec": "the specification and data behind the chart",
+    "sketch": "a freehand stroke the analyst draws on the chart",
+    "sketch_type": "whether the sketch is an open or closed path",
+    "data_subset": "the data items the sketch selects",
+    "fact_types": "the kinds of data facts relevant to the selection",
+    "data_facts": "computed facts about the selected data, e.g. extremes or trends",
+    "draft_texts": "template-generated sentences describing the facts",
+    "documentation": "polished natural-language description of the finding",
+    "sketches": "all sketches currently drawn on the chart",
+    "documentation_cards": "cards holding each finding's text linked to its sketch",
+    "comparison_options": "possible comparison sets for a single selected item",
+    "comparison_facts": "data facts computed for each comparison",
+    "comparison_drafts": "template sentences for each comparison",
+    "comparison_texts": "polished descriptions for each comparison",
+    "comparison_cards": "grouped cards showing the alternative comparisons",
+    "unwanted_comparisons": "comparison cards the analyst deletes",
+    "selected_cards": "cards the analyst selects to group",
+    "documentation_hierarchy": "the nested, ordered grouping of documentation cards",
+    "selected_card": "a single card the analyst edits, moves or deletes"
+  },
+  "references": [],
+  "images": []
+}

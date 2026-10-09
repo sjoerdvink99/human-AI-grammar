@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(books_1: artifact multimodal)* + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language)\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language)\n-> [human_1 specify]\n-> (book_1: artifact multimodal) + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language) + (settings_1: instruction record)\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (generation_request_1: instruction record)\n-> [model select]\n-> (book_1: artifact multimodal) + (generation_request_1: instruction record) + (concepts_1: selection categorical)*\n-> [model generate]~\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (content_part_1: selection record)\n-> [human_1 modify]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (content_parts_1: selection record)\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (regeneration_request_1: instruction record)\n-> [model modify]~\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_1: artifact record)*\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_1: artifact record)* + (concept_request_1: instruction record)\n-> [model modify]~\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(book_1: artifact multimodal) + (learning_contents_1: artifact record)*\n-> [human_1 specify]\n-> (book_1: artifact multimodal) + (learning_contents_1: artifact record)* + (mode_1: instruction categorical)\n-> [tool_1 assign]\n-> (book_1: artifact multimodal) + (learning_contents_1: artifact record)* + (mode_1: instruction categorical) + (delegation_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [human_1 modify]\n-> (learning_contents_1: artifact record)* + (delegation_2: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record)\n-> [model select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_expression_1: selection categorical)\n-> [tool_2 translate]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_expression_1: selection categorical) + (robot_speech_1: artifact audio)\n-> [tool_3 execute]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_presentation_1: artifact multimodal)\n-> [human_2 specify]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (navigation_1: instruction categorical)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_parent_component_1: artifact record)\n-> [human_1 translate]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_parent_component_1: artifact record) + (parent_speech_1: artifact audio)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

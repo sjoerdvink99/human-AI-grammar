@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X · Product Scene Composer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span>product scene composer</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-mode="compose" role="tab">Compose</button>
+      <button class="tab" data-mode="edit" role="tab">Edit uploaded scene</button>
+      <button class="tab" data-mode="gallery" role="tab">Gallery <span id="gallery-count" class="count">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Products (P1), shared by Compose and Edit -->
+    <aside class="col left" id="products-col">
+      <section class="panel">
+        <h2><span class="step">1</span> Products <small>r1 → r2, r3</small></h2>
+        <label class="drop" id="photo-drop">
+          <input type="file" id="photo-input" accept="image/*" multiple hidden />
+          <strong>Add product photos</strong>
+          <span>Plain backgrounds work best. Drop files or click.</span>
+        </label>
+        <div id="product-list" class="product-list"></div>
+      </section>
+
+      <!-- Compose brief (P2) -->
+      <section class="panel mode-compose">
+        <h2><span class="step">2</span> Brief <small>r4, r5, r6</small></h2>
+        <form id="brief-form" class="brief" autocomplete="off">
+          <label>Subject <textarea name="subject" rows="2" placeholder="e.g. a sunny marble kitchen counter with lemons"></textarea></label>
+          <label>Style <textarea name="style" rows="2" placeholder="e.g. soft editorial, warm pastel tones"></textarea></label>
+          <fieldset class="settings">
+            <legend>Settings</legend>
+            <label>Aspect <select name="aspect"><option>1:1</option><option>4:5</option><option>16:9</option><option>9:16</option></select></label>
+            <label>Lighting <select name="lighting"><option>soft daylight</option><option>studio softbox</option><option>golden hour</option><option>dramatic spotlight</option><option>neon night</option></select></label>
+            <label>Mood <input name="mood" placeholder="calm, premium…" /></label>
+            <label class="palette">Palette <span><input type="color" name="c1" value="#f4e9dc" /><input type="color" name="c2" value="#c9a27e" /><input type="color" name="c3" value="#5b7a6a" /></span></label>
+          </fieldset>
+          <button type="submit" class="primary" id="generate-btn">Generate scene</button>
+        </form>
+      </section>
+
+      <!-- Edit brief (P3) -->
+      <section class="panel mode-edit" hidden>
+        <h2><span class="step">2</span> Scene to edit <small>r15</small></h2>
+        <label class="drop" id="scene-drop">
+          <input type="file" id="scene-input" accept="image/*,.svg" hidden />
+          <strong>Upload a scene</strong>
+          <span>PNG, JPEG, WebP or SVG</span>
+        </label>
+        <h2><span class="step">3</span> Brief <small>r4_2, r5_2, r6_2</small></h2>
+        <form id="edit-form" class="brief" autocomplete="off">
+          <label>Subject <textarea name="subject" rows="2" placeholder="e.g. turn it into a winter window display"></textarea></label>
+          <label>Style <textarea name="style" rows="2" placeholder="e.g. keep the photo look, add frost"></textarea></label>
+          <fieldset class="settings">
+            <legend>Settings</legend>
+            <label>Aspect <select name="aspect"><option>1:1</option><option>4:5</option><option>16:9</option><option>9:16</option></select></label>
+            <label>Lighting <select name="lighting"><option>keep as is</option><option>soft daylight</option><option>studio softbox</option><option>golden hour</option><option>dramatic spotlight</option></select></label>
+            <label>Strength <select name="strength"><option>low</option><option selected>medium</option><option>high</option></select></label>
+            <label>Mood <input name="mood" placeholder="cosy, festive…" /></label>
+            <label class="palette">Palette <span><input type="color" name="c1" value="#e8eef5" /><input type="color" name="c2" value="#9db4c8" /><input type="color" name="c3" value="#b0413e" /></span></label>
+          </fieldset>
+          <button type="submit" class="primary" id="edit-btn">Edit scene &amp; place products</button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- Stage -->
+    <section class="col center" id="stage-col">
+      <div class="stage-head">
+        <div class="seg" id="view-switch"></div>
+        <div class="stage-meta" id="stage-meta"></div>
+      </div>
+      <div class="stage-wrap"><div id="stage" class="stage"></div></div>
+      <div class="pipeline" id="pipeline"></div>
+      <details class="trace" id="spec-details">
+        <summary>Scene spec &amp; prompt <small>r9, r10 / r16 / r21</small></summary>
+        <div class="spec-grid"><pre id="spec-view">—</pre><pre id="prompt-view">—</pre></div>
+      </details>
+    </section>
+
+    <!-- Right: layers + refinement -->
+    <aside class="col right" id="right-col">
+      <section class="panel">
+        <h2>Layers <small id="layers-id">r12</small></h2>
+        <div id="layer-list" class="layer-list"><p class="muted">Layers appear after a scene is generated.</p></div>
+      </section>
+      <section class="panel mode-compose">
+        <h2>Refine scene <small>r19, r20</small></h2>
+        <form id="refine-form" class="brief">
+          <label>Change <textarea name="instruction" rows="2" placeholder="e.g. make it evening, add a window with city lights"></textarea></label>
+          <label>Strength <select name="strength"><option>low</option><option selected>medium</option><option>high</option></select></label>
+          <div class="checks">Keep:
+            <label><input type="checkbox" name="keep" value="layout" checked /> layout</label>
+            <label><input type="checkbox" name="keep" value="palette" /> palette</label>
+            <label><input type="checkbox" name="keep" value="lighting" /> lighting</label>
+            <label><input type="checkbox" name="keep" value="props" /> props</label>
+          </div>
+          <button type="submit" id="refine-btn">Refine</button>
+        </form>
+      </section>
+      <section class="panel mode-compose">
+        <h2>Edit a region <small>r22, r23</small></h2>
+        <p class="muted small">Switch to <b>Scene</b> view and drag a rectangle on the image.</p>
+        <div id="region-readout" class="muted small">No region selected.</div>
+        <form id="region-form" class="brief">
+          <label>Paint in region <textarea name="instruction" rows="2" placeholder="e.g. a small potted plant"></textarea></label>
+          <button type="submit" id="region-btn">Repaint region</button>
+        </form>
+      </section>
+      <section class="panel mode-compose">
+        <h2>Arrange products <small>r7</small></h2>
+        <p class="muted small">Drag products on the <b>Composite</b> view to move them; drag the corner handle to resize. Positions snap to an 8&nbsp;px grid.</p>
+      </section>
+    </aside>
+
+    <!-- Gallery (P7) -->
+    <section class="gallery-view" id="gallery-view" hidden>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-detail" id="gallery-detail" hidden></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

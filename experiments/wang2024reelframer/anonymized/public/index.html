@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storybook Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Storybook Studio</h1>
+    <nav id="tabs">
+      <button data-tab="source" class="active">1 · Material &amp; plan</button>
+      <button data-tab="story">2 · Story</button>
+      <button data-tab="art">3 · Characters &amp; places</button>
+      <button data-tab="book">4 · Storybook</button>
+    </nav>
+    <button id="reset" class="ghost" title="Clear everything and start over">New project</button>
+  </header>
+
+  <main>
+    <!-- Process 1 (first half): r1 → r2 → r3 → r4 -->
+    <section id="tab-source" class="tab active">
+      <div class="col">
+        <h2>Learning material <small class="rid">r1</small></h2>
+        <textarea id="source" rows="16" placeholder="Paste a textbook passage, article or lesson notes…"></textarea>
+        <button id="btn-extract" class="primary">Find concepts</button>
+        <div id="concepts-wrap" hidden>
+          <h3>Concepts in this material <small class="rid">r2</small></h3>
+          <p class="hint">Pick the one concept the story should teach <small class="rid">r3</small></p>
+          <div id="concepts" class="concept-list"></div>
+          <button id="btn-plan" class="primary" disabled>Plan a story</button>
+        </div>
+      </div>
+      <div class="col">
+        <h2>Story plan <small class="rid" id="plan-version">r4</small></h2>
+        <p class="hint" id="plan-empty">The plan appears here after you pick a concept. You can edit every field.</p>
+        <form id="plan" hidden>
+          <label>Title <input name="title"></label>
+          <label>Reader age <input name="audienceAge" type="number" min="3" max="12"></label>
+          <label>Learning goal <textarea name="learningGoal" rows="2"></textarea></label>
+          <label>Setting <textarea name="setting" rows="2"></textarea></label>
+          <label>Characters <span class="hint">(one per line)</span><textarea name="characters" rows="3"></textarea></label>
+          <fieldset><legend>Story beats</legend><ol id="beats"></ol>
+            <button type="button" id="btn-add-beat" class="ghost">+ add beat</button></fieldset>
+          <button type="submit" class="primary">Write the story →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Process 1 (second half): r5 → r6 → r7* → r8, human edits r6 -->
+    <section id="tab-story" class="tab">
+      <div class="col wide">
+        <h2>Story <small class="rid" id="story-version">r6</small></h2>
+        <p class="hint" id="story-empty">Write a plan first.</p>
+        <div id="story-wrap" hidden>
+          <details><summary>Prompt sent to the writer <small class="rid">r5</small></summary><pre id="story-prompt"></pre></details>
+          <div class="seg">
+            <button id="mode-read" class="active">Read with highlights</button>
+            <button id="mode-edit">Edit text</button>
+          </div>
+          <div id="story-read" class="story-text"></div>
+          <textarea id="story-edit" rows="22" hidden></textarea>
+          <div class="row">
+            <button id="btn-save-story" class="primary" hidden>Save edits &amp; re-check</button>
+            <button id="btn-regen-story" class="ghost">Rewrite from plan</button>
+            <button id="btn-to-art" class="primary">Continue to illustrations →</button>
+          </div>
+        </div>
+      </div>
+      <div class="col narrow">
+        <h2>Does the story follow the plan? <small class="rid">r7 · r8</small></h2>
+        <div id="alignment"><p class="hint">The check runs after the story is written.</p></div>
+      </div>
+    </section>
+
+    <!-- Process 2: r9 → r10* → r11* + r12*, human edits r9 -->
+    <section id="tab-art" class="tab">
+      <div class="col narrow">
+        <h2>Visual design <small class="rid" id="design-version">r9</small></h2>
+        <p class="hint" id="design-empty">Start from the Story tab with “Continue to illustrations”.</p>
+        <form id="design" hidden>
+          <label>Art style <textarea name="artStyle" rows="2"></textarea></label>
+          <label>Palette <span class="hint">(hex colours, comma separated)</span><input name="palette"></label>
+          <div id="palette-swatches" class="swatches"></div>
+          <fieldset><legend>Characters</legend><div id="design-chars"></div></fieldset>
+          <fieldset><legend>Places</legend><div id="design-settings"></div></fieldset>
+          <button type="submit" class="primary">Save &amp; redraw</button>
+        </form>
+      </div>
+      <div class="col wide">
+        <h2>Characters <small class="rid">r11</small></h2>
+        <div id="char-gallery" class="gallery"></div>
+        <h2>Places <small class="rid">r12</small></h2>
+        <div id="setting-gallery" class="gallery"></div>
+        <button id="btn-make-book" class="primary" hidden>Make the storybook →</button>
+      </div>
+    </section>
+
+    <!-- Process 3: r13* → r14* → r15* → r16 -->
+    <section id="tab-book" class="tab">
+      <div class="col wide">
+        <h2>Storybook <small class="rid">r16</small></h2>
+        <p class="hint" id="book-empty">Finish the characters and places, then press “Make the storybook”.</p>
+        <ol id="pipeline" class="pipeline" hidden>
+          <li data-stage="pages">Splitting the story into pages <small class="rid">r13</small></li>
+          <li data-stage="prompts">Writing illustration briefs <small class="rid">r14</small></li>
+          <li data-stage="images">Illustrating pages <small class="rid">r15</small></li>
+          <li data-stage="book">Binding the book <small class="rid">r16</small></li>
+        </ol>
+        <div id="book-actions" class="row" hidden>
+          <button id="btn-download" class="primary">Download HTML</button>
+          <button id="btn-remake" class="ghost">Make again</button>
+        </div>
+        <iframe id="book" title="Storybook" sandbox="" hidden></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="busy" hidden><div class="spinner"></div><span id="busy-text">Working…</span></div>
+  <div id="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — attention-guided classifier refinement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">System X <span>attention-guided refinement of multi-label image classifiers</span></div>
+    <nav id="tabs">
+      <button data-tab="setup" class="active">1 · Data &amp; model</button>
+      <button data-tab="inspect">2 · Inspect &amp; annotate</button>
+      <button data-tab="review">3 · Review rounds</button>
+    </nav>
+    <div id="jobbar" class="jobbar"></div>
+  </header>
+
+  <main>
+    <!-- Process 1 -->
+    <section id="tab-setup" class="tab active">
+      <div class="grid2">
+        <div class="card">
+          <h2>Dataset <small>images + labels</small></h2>
+          <p class="hint">Upload labelled medical images: image files and a <code>labels.csv</code>
+            (<code>image,label_a,label_b,…</code> with 0/1, or <code>image,labels</code> with <code>|</code>-separated findings).</p>
+          <form id="upload-form">
+            <label>Images <input type="file" name="images" accept="image/*" multiple required /></label>
+            <label>labels.csv <input type="file" name="labels" accept=".csv,text/csv" required /></label>
+            <button type="submit">Upload</button>
+            <button type="button" id="load-sample" class="secondary">Load synthetic sample dataset</button>
+          </form>
+          <div id="dataset-summary"></div>
+        </div>
+        <div class="card">
+          <h2>Label statistics <small>frequency &amp; co-occurrence</small></h2>
+          <div id="label-stats" class="empty">Load a dataset to see label frequencies.</div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h2>Classifier <small>model choice</small></h2>
+          <div id="model-choice"></div>
+        </div>
+        <div class="card">
+          <h2>Training settings</h2>
+          <form id="config-form" class="config"></form>
+          <button id="train-btn" class="primary">Split data &amp; train classifier</button>
+          <div id="split-summary" class="hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Processes 2 and 3 (inspect / annotate / approve) -->
+    <section id="tab-inspect" class="tab">
+      <div class="toolbar card">
+        <label>Focus label <select id="focus-label"></select></label>
+        <label>Rank by <select id="ranking-criterion"></select></label>
+        <span id="current-version" class="pill"></span>
+        <span class="spacer"></span>
+        <span id="guidance-count" class="hint"></span>
+        <button id="finetune-btn" class="primary">Fine-tune with guidance</button>
+      </div>
+      <div class="inspect-layout">
+        <div class="card ranked">
+          <h2>Validation cases <small>tick images to annotate</small></h2>
+          <div id="ranked-table" class="empty">Train a classifier first.</div>
+        </div>
+        <div class="card workspace">
+          <h2>Attention workspace</h2>
+          <div id="selected-strip" class="strip"></div>
+          <div id="annotator" class="empty">Select images in the list to annotate them.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process 2 tail: evaluation and review -->
+    <section id="tab-review" class="tab">
+      <div class="card">
+        <h2>Rounds</h2>
+        <div id="rounds-list" class="empty">No fine-tuning round yet.</div>
+      </div>
+      <div id="round-detail"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

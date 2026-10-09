@@ -1,0 +1,71 @@
+{
+  "name": "System X",
+  "goal": "Generation and manipulation of symbolic music samples, visual exploration and comparison, polyphonic sample construction, selection and export, and reuse of selected motifs as new generation inputs. Instrumentation, score preparation, and final composition in external software are excluded.",
+  "description": "tool is an interactive visual analytics system that helps composers generate, explore, compare, and select symbolic music snippets produced by generative music models. Composers steer generation through model settings and musical constraints, inspect large collections using similarity-based visualizations, and export promising motifs for use in their compositions. Actors: model = pretrained symbolic music generation models; tool = visual analytics and symbolic music processing software.",
+  "processes": [
+    {
+      "name": "Generate Monophonic Samples",
+      "description": "The composer uploads a primer melody and chooses music models, temperature values, and optional pitch-range and chroma constraints. The selected generative music models produce collections of monophonic variations, and tool adjusts notes that violate the specified constraints.",
+      "rawExpression": "(primer_1: artifact formal)\n-> [human specify]\n-> (primer_1: artifact formal) + (sampling_settings_1: instruction record)\n-> [model generate]~\n-> (monophonic_samples_1: artifact formal)* + (sampling_settings_1: instruction record)\n-> [tool modify]\n-> (monophonic_samples_2: artifact formal)*"
+    },
+    {
+      "name": "Explore and Select Monophonic Samples",
+      "description": "After generating samples, tool calculates musical characteristics and similarities, places the samples in a two-dimensional layout, and displays them using glyphs and colors chosen by the composer. The composer visually examines the collection, brushes or selects interesting samples, inspects their detailed piano rolls, marks suitable motifs, and exports them.",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [tool extract]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular)\n-> [tool match]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (similarities_1: artifact tabular)\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (similarities_1: artifact tabular) + (layout_1: artifact spatial)\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (music_metrics_1: artifact tabular) + (layout_1: artifact spatial) + (view_settings_1: instruction record)\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (overview_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (selected_samples_1: selection categorical)*\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (selected_samples_1: selection categorical)* + (detail_view_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (marked_samples_1: selection categorical)*\n-> [tool execute]\n-> (exported_samples_1: artifact formal)*"
+    },
+    {
+      "name": "Compare Sample Clusters",
+      "description": "While exploring generated samples, the composer can enable similarity-based clustering to investigate groups of related melodies. tool assigns samples to clusters and visualizes their organization; the composer selects clusters to compare model distributions, note-density patterns, and harmonic characteristics.",
+      "rawExpression": "(monophonic_samples_2: artifact formal)* + (similarities_1: artifact tabular)\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (similarities_1: artifact tabular) + (clustering_settings_1: instruction record)\n-> [tool assign]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)*\n-> [tool translate]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)* + (cluster_view_1: artifact visual)\n-> [human select]\n-> (monophonic_samples_2: artifact formal)* + (cluster_labels_1: label categorical)* + (selected_clusters_1: selection categorical)*\n-> [tool extract]\n-> (selected_clusters_1: selection categorical)* + (cluster_summaries_1: artifact tabular)\n-> [tool translate]\n-> (cluster_comparison_1: artifact visual)"
+    },
+    {
+      "name": "Construct and Explore Polyphonic Samples",
+      "description": "When working with multiple voices, tool systematically combines generated monophonic melodies without overlapping notes into two-, three-, or four-voice counterpoints. It calculates musical characteristics and similarities, provides visual layouts showing voice relationships and harmonic properties, and lets the composer select, inspect, and export interesting polyphonic snippets.",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [tool compose]\n-> (polyphonic_samples_1: artifact formal)*\n-> [tool extract]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular)\n-> [tool match]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (polyphonic_similarities_1: artifact tabular) + (shared_voice_links_1: artifact graph)\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (shared_voice_links_1: artifact graph) + (polyphonic_layout_1: artifact spatial)\n-> [human specify]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_metrics_1: artifact tabular) + (shared_voice_links_1: artifact graph) + (polyphonic_layout_1: artifact spatial) + (polyphonic_view_settings_1: instruction record)\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (polyphonic_overview_1: artifact visual)\n-> [human select]\n-> (polyphonic_samples_1: artifact formal)* + (selected_polyphonic_samples_1: selection categorical)*\n-> [tool translate]\n-> (polyphonic_samples_1: artifact formal)* + (selected_polyphonic_samples_1: selection categorical)* + (polyphonic_detail_view_1: artifact visual)\n-> [human select]\n-> (polyphonic_samples_1: artifact formal)* + (marked_polyphonic_samples_1: selection categorical)*\n-> [tool execute]\n-> (exported_polyphonic_samples_1: artifact formal)*"
+    },
+    {
+      "name": "Adjust Generated Samples",
+      "description": "After generation, the composer can change the allowed pitches or pitch ranges and apply these constraints directly to existing samples. tool moves notes that violate the new constraints to produce adjusted musical snippets without querying the generative models again.",
+      "rawExpression": "(monophonic_samples_2: artifact formal)*\n-> [human specify]\n-> (monophonic_samples_2: artifact formal)* + (revised_filters_1: instruction record)\n-> [tool modify]\n-> (monophonic_samples_3: artifact formal)*"
+    },
+    {
+      "name": "Reuse Selected Motifs for Generation",
+      "description": "After exporting promising samples, the composer can choose one as the primer for a new generation session. The composer selects models and parameters for the new primer, and the generative music models produce another collection of variations.",
+      "rawExpression": "(exported_samples_1: artifact formal)*\n-> [human select]\n-> (primer_2: artifact formal)\n-> [human specify]\n-> (primer_2: artifact formal) + (sampling_settings_2: instruction record)\n-> [model generate]~\n-> (monophonic_samples_4: artifact formal)*"
+    }
+  ],
+  "representations": {
+    "primer": "a short seed melody given to the generative models",
+    "sampling_settings": "chosen models, temperatures, and pitch-range and pitch-class constraints",
+    "monophonic_samples": "generated single-voice melody variations",
+    "music_metrics": "computed musical characteristics for each sample",
+    "similarities": "pairwise similarity values between samples",
+    "layout": "a 2D similarity-based placement of the samples",
+    "view_settings": "the glyph and color encodings the composer chooses",
+    "overview": "the visualization of all samples in the layout",
+    "selected_samples": "samples the composer brushes or clicks",
+    "detail_view": "piano-roll views of the selected samples",
+    "marked_samples": "samples marked as suitable motifs",
+    "exported_samples": "marked samples saved as symbolic music files",
+    "clustering_settings": "the options for similarity-based clustering",
+    "cluster_labels": "the cluster each sample belongs to",
+    "cluster_view": "a visualization of how samples group into clusters",
+    "selected_clusters": "clusters the composer picks to compare",
+    "cluster_summaries": "per-cluster statistics on models, note density, and harmony",
+    "cluster_comparison": "a side-by-side visual comparison of the chosen clusters",
+    "polyphonic_samples": "multi-voice snippets combined from non-overlapping melodies",
+    "polyphonic_metrics": "computed musical characteristics for each multi-voice snippet",
+    "polyphonic_similarities": "pairwise similarity values between multi-voice snippets",
+    "shared_voice_links": "links between snippets that share a voice",
+    "polyphonic_layout": "a 2D placement of the multi-voice snippets",
+    "polyphonic_view_settings": "the encodings chosen for the multi-voice view",
+    "polyphonic_overview": "the visualization of all multi-voice snippets",
+    "selected_polyphonic_samples": "multi-voice snippets the composer selects",
+    "polyphonic_detail_view": "detailed piano-roll views of selected multi-voice snippets",
+    "marked_polyphonic_samples": "multi-voice snippets marked as suitable",
+    "exported_polyphonic_samples": "marked multi-voice snippets saved as symbolic music files",
+    "revised_filters": "new allowed pitches or pitch ranges applied after generation"
+  },
+  "references": [],
+  "images": []
+}

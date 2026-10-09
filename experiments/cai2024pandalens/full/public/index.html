@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — travel blog glasses</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <small>smart-glasses travel writing assistant</small></h1>
+    <nav>
+      <button data-tab="before" class="tab active">1 · Before the trip</button>
+      <button data-tab="during" class="tab">2 · On the trip</button>
+      <button data-tab="after" class="tab">3 · After the trip</button>
+    </nav>
+  </header>
+
+  <!-- ================= BEFORE: processes 1 & 2 ================= -->
+  <main id="before" class="panel active">
+    <section class="card" id="p1">
+      <h2>Your interests <span class="proc">process 1</span></h2>
+      <label>What do you enjoy when you travel? <small>(travel_preferences)</small></label>
+      <textarea id="travel_preferences" rows="3" placeholder="e.g. I love old architecture, street food and live music; I'm travelling to Lisbon for a week."></textarea>
+      <button id="btn-questions" class="primary">Generate questionnaire</button>
+      <div id="interest_questions"></div>
+      <div id="interest_options"></div>
+      <div id="interest_categories" class="muted"></div>
+    </section>
+
+    <section class="card" id="p2">
+      <h2>Writing &amp; question style <span class="proc">process 2</span></h2>
+      <label>Any wishes for how your blog and questions should sound? <small>(style_preferences)</small></label>
+      <textarea id="style_preferences" rows="2" placeholder="e.g. casual and funny, for Instagram; short questions please"></textarea>
+      <button id="btn-writing-examples" class="primary">Show writing styles</button>
+      <div id="writing_examples" class="examples"></div>
+      <div id="writing_style" class="instruction"></div>
+      <div id="question_examples" class="examples"></div>
+      <div id="question_style" class="instruction"></div>
+    </section>
+  </main>
+
+  <!-- ================= DURING: processes 3–6 ================= -->
+  <main id="during" class="panel">
+    <div class="glasses-layout">
+      <div>
+        <div class="toolbar">
+          <button id="btn-start" class="primary">Start glasses (camera + mic)</button>
+          <label class="file">or use a video file <input type="file" id="video-file" accept="video/*" /></label>
+          <label><input type="checkbox" id="auto" checked /> AI-initiated capture</label>
+          <label>every <input type="number" id="interval" value="12" min="5" max="120" style="width:4em" /> s</label>
+          <label>Place <input type="text" id="place" placeholder="e.g. Alfama, Lisbon" style="width:11em" /></label>
+          <label><input type="checkbox" id="show-boxes" checked /> show detections</label>
+        </div>
+        <div id="fov">
+          <video id="fpv" autoplay muted playsinline loop></video>
+          <canvas id="overlay"></canvas>
+          <div id="gaze-dot"></div>
+          <div id="hud">
+            <div id="hud-status"></div>
+            <div id="hud-card" class="hidden">
+              <img id="hud-photo" alt="" />
+              <div>
+                <div id="hud-title"></div>
+                <div id="hud-text"></div>
+                <div id="hud-interim"></div>
+              </div>
+            </div>
+          </div>
+          <div id="fov-placeholder">Press “Start glasses”. Move the mouse over the view to simulate gaze.</div>
+        </div>
+        <div class="ring">
+          <span class="ring-label">Ring mouse</span>
+          <button id="btn-capture" title="C">📷 Capture / retake <kbd>C</kbd></button>
+          <button id="btn-dismiss" title="Esc">✕ Dismiss <kbd>Esc</kbd></button>
+          <span class="say">
+            <input id="say" type="text" placeholder="Speak — or type here and press Enter (speech fallback)" />
+          </span>
+          <span id="mic-state" class="muted"></span>
+        </div>
+        <div id="signals"></div>
+      </div>
+      <aside>
+        <h3>Captured moments <span class="proc">moment_records</span></h3>
+        <div id="moment_records"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= AFTER: processes 7–9 ================= -->
+  <main id="after" class="panel">
+    <section class="card">
+      <h2>Choose moments <span class="proc">process 7</span></h2>
+      <button id="btn-options" class="primary">Request a blog</button>
+      <div id="moment_options"></div>
+    </section>
+    <section class="card" id="blog-card">
+      <h2>Your blog <span class="proc">processes 8 &amp; 9</span></h2>
+      <div id="blog-empty" class="muted">No draft yet.</div>
+      <div id="blog-area" class="hidden">
+        <div class="blog-layout">
+          <article id="blog"></article>
+          <aside>
+            <h4>Versions</h4>
+            <ol id="blog-versions"></ol>
+          </aside>
+        </div>
+        <div class="revise">
+          <button id="btn-speak-revision">🎙 Speak a change</button>
+          <input id="revision" type="text" placeholder="…or type it, e.g. “make it shorter, Instagram style”" />
+          <button id="btn-revise">Revise</button>
+          <span id="revision-interim" class="muted"></span>
+        </div>
+        <div class="accept">
+          <button id="btn-accept" class="primary">✓ Accept writing</button>
+          <a id="btn-export" class="button disabled" href="/api/blog/export">⬇ Export Word document</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><button id="btn-reset" class="link">Reset all data</button></footer>
+  <div id="toast"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

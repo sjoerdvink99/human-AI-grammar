@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Qualitative theme coding with model-assisted recommendations, rationales, and feedback",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/",
+    "check": "node --check server.js && node --check lib/model.js && node --check lib/pipeline.js && node --check lib/feedback.js && node --check lib/store.js && node --check lib/text.js && node --check lib/codebook.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

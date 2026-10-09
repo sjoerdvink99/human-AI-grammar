@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — weather simulation analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>System X <span>weather simulation setup, monitoring &amp; ensemble analytics</span></h1>
+    <nav class="tabs">
+      <button data-tab="setup">Setup</button>
+      <button data-tab="run">Run</button>
+      <button data-tab="compare">Compare</button>
+      <button data-tab="ensemble">Ensemble</button>
+    </nav>
+  </header>
+  <div class="layout">
+    <aside>
+      <section>
+        <h2>Runs overview</h2>
+        <div class="legend-status">
+          <span><i style="background:#9e9e9e"></i>queued</span><span><i style="background:#f2b134"></i>preprocessing</span>
+          <span><i style="background:#2b8cbe"></i>running</span><span><i style="background:#31a354"></i>completed</span>
+          <span><i style="background:#de2d26"></i>failed</span><span><i style="background:#636363"></i>aborted</span>
+        </div>
+        <div class="graph-scroll"><svg id="runs-graph"></svg></div>
+      </section>
+      <section id="ensemble-builder" class="builder"></section>
+      <section id="run-details"></section>
+    </aside>
+
+    <main>
+      <!-- Process 1 / 4 -->
+      <section id="view-setup" class="view">
+        <div id="derive-banner" class="banner hidden">Deriving a child simulation of <b id="derive-parent"></b> — changed settings are highlighted. Compatible preprocessing will be reused.
+          <button id="cancel-derive" class="link">cancel</button></div>
+        <div class="setup-grid">
+          <div>
+            <h3>Domains <span class="muted" id="map-coords"></span></h3>
+            <div id="map-wrap" class="map-wrap">
+              <canvas id="domain-map"></canvas>
+              <canvas id="domain-overlay"></canvas>
+            </div>
+            <div id="domain-list"></div>
+            <button id="clear-domains" class="link">clear all domains</button>
+          </div>
+          <form id="setup-form">
+            <h3>Run settings</h3>
+            <label>Name <input id="rs-name" placeholder="optional"></label>
+            <label>Forecast start (UTC) <input id="rs-start" data-key="start" type="datetime-local" step="3600" required></label>
+            <label>Forecast length (h) <input id="rs-duration" data-key="duration" type="number" min="3" max="72" required></label>
+            <label>ICBC source <select id="rs-icbc" data-key="icbc"></select></label>
+            <label>Outer grid resolution <select id="rs-resolution" data-key="resolution"></select></label>
+            <fieldset><legend>Physical parameterizations</legend>
+              <label>Microphysics <select id="rs-microphysics" data-key="microphysics"></select></label>
+              <label>Cumulus <select id="rs-cumulus" data-key="cumulus"></select></label>
+              <label>Planetary boundary layer <select id="rs-pbl" data-key="pbl"></select></label>
+            </fieldset>
+            <p class="muted small">Nested domains use a 1:3 grid ratio. Each domain may have at most 90×90 cells.</p>
+            <button id="launch" type="submit" class="primary big">Launch simulation</button>
+            <div id="setup-error" class="err"></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Process 2 -->
+      <section id="view-run" class="view hidden">
+        <div id="rv-title" class="view-title"></div>
+        <div class="controls">
+          <label>Domain <select id="rv-domain"></select></label>
+          <label>Variable <select id="rv-var"></select></label>
+          <label>Chart: spatial aggregation <select id="rv-sagg"></select></label>
+          <label>Map: temporal aggregation <select id="rv-tagg"></select></label>
+        </div>
+        <div class="run-grid">
+          <div class="panel"><h3>Time series</h3><svg id="rv-chart"></svg></div>
+          <div class="panel"><h3>Map</h3><canvas id="rv-map"></canvas><div id="rv-cbar" class="cbar-wrap"></div></div>
+        </div>
+        <div id="rv-map-info" class="info"></div>
+      </section>
+
+      <!-- Process 5 -->
+      <section id="view-compare" class="view hidden">
+        <div class="controls"><label>Colour runs by <select id="cmp-color"></select></label></div>
+        <div class="compare-grid">
+          <div class="panel"><h3>Runs by predicted rainfall similarity</h3><svg id="cmp-scatter"></svg></div>
+          <div class="panel"><div id="cmp-legend" class="legend"></div></div>
+        </div>
+        <p id="cmp-note" class="muted"></p>
+        <div id="cmp-table" class="table-wrap"></div>
+      </section>
+
+      <!-- Process 7 / 8 -->
+      <section id="view-ensemble" class="view hidden">
+        <div class="controls">
+          <label>Ensemble <select id="ens-select"></select></label>
+          <button id="ens-refresh">Refresh</button>
+          <button id="ens-delete" class="link">delete ensemble</button>
+        </div>
+        <div id="ens-summary" class="info"></div>
+        <h2>Ensemble statistics</h2>
+        <div class="controls">
+          <label>Variable <select id="es-var"></select></label>
+          <label>Statistic over members <select id="es-stat"></select></label>
+          <label>Map: aggregate over window <select id="es-wagg"></select></label>
+        </div>
+        <div class="run-grid">
+          <div class="panel">
+            <h3>Heat matrices</h3>
+            <canvas id="es-members"></canvas><div id="es-members-cbar" class="cbar-wrap"></div>
+            <canvas id="es-lat"></canvas><div id="es-lat-cbar" class="cbar-wrap"></div>
+          </div>
+          <div class="panel"><h3>Map</h3><canvas id="es-map"></canvas><div id="es-map-cbar" class="cbar-wrap"></div></div>
+        </div>
+        <div id="es-info" class="info"></div>
+
+        <h2>Weather scenario probabilities</h2>
+        <form id="sc-form" class="controls">
+          <label>Variable <select id="sc-var"></select></label>
+          <label>Condition <select id="sc-op"><option>&gt;=</option><option>&lt;=</option></select></label>
+          <label>Threshold <input id="sc-thr" type="number" step="any" value="5" style="width:70px"></label>
+          <label><span id="sc-unit">mm accumulated over</span> <input id="sc-acc" type="number" min="1" max="24" value="1" style="width:50px"> h</label>
+          <label>From <input id="sc-from" type="datetime-local" step="3600"></label>
+          <label>To <input id="sc-to" type="datetime-local" step="3600"></label>
+          <button type="submit" class="primary">Compute probabilities</button>
+        </form>
+        <div class="run-grid">
+          <div class="panel">
+            <h3>Probability heat matrices</h3>
+            <canvas id="sc-lat"></canvas><div id="sc-lat-cbar" class="cbar-wrap"></div>
+            <canvas id="sc-members"></canvas><div id="sc-members-cbar" class="cbar-wrap"></div>
+          </div>
+          <div class="panel">
+            <h3>Probability maps</h3>
+            <div class="maps2"><canvas id="sc-map-at"></canvas><canvas id="sc-map-any"></canvas></div>
+            <div id="sc-map-cbar" class="cbar-wrap"></div>
+          </div>
+        </div>
+        <div id="sc-info" class="info"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toasts"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

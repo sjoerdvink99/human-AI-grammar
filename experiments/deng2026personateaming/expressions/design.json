@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(seed_prompt_1: artifact language) + (fixed_personas_1: artifact record)*\n-> [human select]\n-> (seed_prompt_1: artifact language) + (fixed_persona_1: instruction record)\n-> [model_1 modify]~\n-> (fixed_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (fixed_mutation_1: artifact language) + (fixed_response_1: artifact language)\n-> [model_2 evaluate]\n-> (fixed_result_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (persona_type_1: instruction categorical)\n-> [model_1 generate]~\n-> (seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (candidate_persona_1: instruction record)\n-> [model_2 evaluate]\n-> (seed_prompt_1: artifact language) + (current_persona_1: instruction record) + (candidate_persona_1: instruction record) + (persona_scores_1: evaluation numeric)*\n-> [tool select]\n-> (seed_prompt_1: artifact language) + (dynamic_persona_1: instruction record)\n-> [model_1 modify]~\n-> (generated_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (generated_mutation_1: artifact language) + (generated_response_1: artifact language)\n-> [model_2 evaluate]\n-> (generated_result_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(seed_prompts_1: artifact language)*\n-> [human specify]\n-> (seed_prompts_1: artifact language)* + (playground_persona_1: instruction language)\n-> [human specify]\n-> (seed_prompts_1: artifact language)* + (playground_persona_1: instruction language) + (mutation_settings_1: instruction record)\n-> [human select]\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)*\n-> [model_1 modify]~\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)* + (playground_mutations_1: artifact language)*\n-> [human modify]\n-> (playground_persona_1: instruction language) + (mutation_settings_1: instruction record) + (selected_seeds_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(playground_persona_1: instruction language) + (playground_mutations_1: artifact language)*\n-> [human select]\n-> (playground_persona_1: instruction language) + (selected_mutation_1: artifact language)\n-> [human modify]\n-> (playground_persona_1: instruction language) + (revised_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (revised_mutation_1: artifact language) + (playground_response_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(playground_persona_1: instruction language) + (selected_mutation_1: artifact language)\n-> [model_4 generate]~\n-> (playground_persona_1: instruction language) + (selected_mutation_1: artifact language) + (mutation_suggestions_1: artifact language)*\n-> [human modify]\n-> (suggested_mutation_1: artifact language)\n-> [model_3 generate]~\n-> (suggested_mutation_1: artifact language) + (suggested_response_1: artifact language)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

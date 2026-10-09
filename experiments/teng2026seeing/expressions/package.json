@@ -1,0 +1,16 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gaze-aware, memory-augmented assistant implemented from a Human-AI grammar design",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test test/",
+    "check": "node --check server/server.js && node --check server/llm.js && node --check server/steps.js && node --check server/tools.js && node --check server/memory.js && node --check public/js/app.js && node --check public/js/tools.js && node --check public/js/sensors.js && node --check public/js/feedback.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "zod": "^3.24.1"
+  }
+}

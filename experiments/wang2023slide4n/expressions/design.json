@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(notebook_1: artifact multimodal)\n-> [tool extract]\n-> (notebook_1: artifact multimodal) + (cell_features_1: artifact record)*\n-> [tool match]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph)\n-> [tool translate]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (notebook_overview_1: artifact visual)\n-> [human select]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record)\n-> [human specify]\n-> (notebook_1: artifact multimodal) + (cell_relevance_1: artifact graph) + (cell_selection_1: selection record) + (slide_settings_1: instruction record)\n-> [tool extract]\n-> (selected_code_1: artifact formal)* + (selected_markdown_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record)\n-> [tool match]\n-> (selected_code_1: artifact formal)* + (selected_markdown_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)*\n-> [tool extract]\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language)\n-> [model_1 generate]~\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language) + (gnn_title_1: artifact language)\n-> [model_2 generate]~\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (template_titles_1: artifact language)* + (markdown_title_1: artifact language) + (gnn_title_1: artifact language) + (t5_title_1: artifact language)\n-> [tool compose]\n-> (selected_code_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (slide_settings_1: instruction record) + (title_candidates_1: artifact language)*\n-> [tool compose]\n-> (code_groups_1: artifact formal)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [model_3 generate]~\n-> (code_groups_1: artifact formal)* + (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_relevance_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [tool assign]\n-> (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (cell_groups_1: label categorical)* + (title_candidates_1: artifact language)*\n-> [tool compose]\n-> (bullet_points_1: artifact language)* + (selected_outputs_1: artifact record)* + (narrative_backbone_1: artifact graph) + (title_candidates_1: artifact language)*\n-> [tool translate]\n-> (slide_1: artifact visual) + (title_candidates_1: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(slide_1: artifact visual) + (title_candidates_1: artifact language)*\n-> [human select]\n-> (slide_1: artifact visual) + (title_choice_1: selection language)\n-> [human modify]\n-> (slide_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(slide_templates_1: artifact spatial)*\n-> [human select]\n-> (template_choice_1: selection categorical)\n-> [tool translate]\n-> (manual_slide_1: artifact visual)\n-> [human modify]\n-> (manual_slide_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(notebook_1: artifact multimodal) + (slide_2: artifact visual) + (cell_selection_1: selection record)\n-> [human modify]\n-> (notebook_2: artifact multimodal) + (slide_2: artifact visual) + (cell_selection_1: selection record)\n-> [tool modify]\n-> (notebook_2: artifact multimodal) + (slide_3: artifact visual) + (cell_selection_1: selection record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

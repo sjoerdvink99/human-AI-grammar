@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_1: artifact graph)\n-> [human expand]\n-> (canvas_2: artifact graph)\n-> [human modify]\n-> (canvas_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph) + (trope_database_1: artifact tabular)\n-> [human select]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical)\n-> [human specify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical) + (combination_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_1: artifact record) + (trope_database_1: artifact tabular) + (combination_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_1: artifact record) + (additive_trope_1: artifact record) + (combination_settings_1: instruction record)\n-> [model_1 extract]\n-> (trope_attributes_1: artifact record) + (combination_settings_1: instruction record)\n-> [model_1 generate]~\n-> (combination_inspirations_1: artifact record)*\n-> [human modify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_1: selection categorical) + (combination_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_2: artifact graph) + (trope_database_1: artifact tabular)\n-> [human select]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical)\n-> [human specify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical) + (transformation_settings_1: instruction record)\n-> [tool match]\n-> (seed_trope_2: artifact record) + (transformation_settings_1: instruction record)\n-> [model_1 extract]\n-> (implicit_constraints_1: artifact language)* + (transformation_settings_1: instruction record)\n-> [model_1 expand]~\n-> (constraint_changes_1: artifact language)* + (transformation_settings_1: instruction record)\n-> [model_1 generate]~\n-> (transformation_inspirations_1: artifact record)*\n-> [human modify]\n-> (canvas_2: artifact graph) + (trope_database_1: artifact tabular) + (target_block_2: selection categorical) + (transformation_settings_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(canvas_3: artifact graph)\n-> [human select]\n-> (canvas_3: artifact graph) + (target_story_block_1: selection categorical)\n-> [human specify]\n-> (canvas_3: artifact graph) + (target_story_block_1: selection categorical) + (storyline_settings_1: instruction record)\n-> [tool extract]\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record)\n-> [model_1 generate]~\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record) + (storyline_candidates_1: artifact record)*\n-> [model_2 evaluate]~\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record) + (storyline_candidates_1: artifact record)* + (consistency_assessment_1: evaluation record)\n-> [tool execute]\n-> (consistency_frame_1: artifact record) + (storyline_settings_1: instruction record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

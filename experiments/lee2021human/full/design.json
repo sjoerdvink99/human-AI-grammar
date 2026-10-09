@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "Model preparation, patient-specific rehabilitation assessment, therapist decision making, and iterative refinement of the hybrid assessment model.",
+  "description": "An interactive clinical decision support system that combines machine learning with therapist-defined rules to assess stroke rehabilitation exercises. It presents predicted motion quality and patient-specific kinematic analysis, allowing therapists to make informed assessments and refine predictions by modifying feature-based rules. Actors: model = reinforcement-learning neural network; tool_1 = kinematic feature extraction software; tool_2 = rule-based assessment model; tool_3 = weighted-average ensemble; tool_4 = web-based visualization interface.",
+  "processes": [
+    {
+      "name": "Train assessment model",
+      "description": "Recorded rehabilitation motions and therapist annotations are used to train a reinforcement-learning neural network that dynamically selects kinematic features and predicts motion quality.",
+      "rawExpression": "(training_motions_1: artifact tabular) + (training_annotations_1: label tabular)\n-> [tool_1 extract]\n-> (training_features_1: artifact tabular) + (training_annotations_1: label tabular)\n-> [model train]\n-> (assessment_model_1: artifact numeric)"
+    },
+    {
+      "name": "Generate patient-specific assessment",
+      "description": "When a patient's recorded exercises are analyzed, the trained neural network selects relevant kinematic features and predicts motion quality. A rule-based model provides complementary scores, which are combined into a hybrid assessment and displayed alongside video, feature comparisons, and joint trajectories.",
+      "rawExpression": "(assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_motion_1: artifact tabular) + (unaffected_motion_1: artifact tabular) + (exercise_video_1: artifact visual)\n-> [tool_1 extract]\n-> (assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual)\n-> [model select]\n-> (assessment_model_1: artifact numeric) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)*\n-> [model evaluate]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric)\n-> [tool_2 execute]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (rule_scores_1: evaluation numeric)\n-> [tool_3 compose]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (hybrid_scores_1: evaluation numeric)\n-> [tool_3 assign]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (exercise_video_1: artifact visual) + (salient_features_1: selection categorical)* + (ml_scores_1: evaluation numeric) + (hybrid_scores_1: evaluation numeric) + (quality_predictions_1: label record)\n-> [tool_4 translate]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)"
+    },
+    {
+      "name": "Assess patient performance",
+      "description": "After the patient-specific analysis is displayed, the therapist reviews the recorded exercise, predicted motion quality, salient features, and comparisons between affected and unaffected movements. The therapist then records an assessment of the patient's range of motion, smoothness, and compensation.",
+      "rawExpression": "(analysis_view_1: artifact visual)\n-> [human assign]\n-> (analysis_view_1: artifact visual) + (therapist_assessment_1: label record)"
+    },
+    {
+      "name": "Refine patient-specific assessment",
+      "description": "After reviewing the patient-specific analysis, the therapist selects a kinematic feature and specifies whether to include it, remove it, or change its assessment threshold. The rule-based model incorporates this feedback, the hybrid model recomputes its predictions, and the visualization updates. This repeats as the therapist provides further feedback until the refinement session ends.",
+      "rawExpression": "(analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)\n-> [human select]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (selected_feature_1: selection categorical)\n-> [human specify]\n-> (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (feature_feedback_1: instruction record)\n-> [tool_2 modify]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)\n-> [tool_2 execute]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (rule_scores_2: evaluation numeric)\n-> [tool_3 compose]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (hybrid_scores_2: evaluation numeric)\n-> [tool_3 assign]\n-> (assessment_rules_2: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric) + (hybrid_scores_2: evaluation numeric) + (quality_predictions_2: label record)\n-> [tool_4 translate]\n-> (analysis_view_1: artifact visual) + (assessment_rules_1: artifact formal) + (affected_features_1: artifact numeric) + (unaffected_features_1: artifact numeric) + (ml_scores_1: evaluation numeric)"
+    }
+  ],
+  "representations": {
+    "training_motions": "recorded joint-position data of patients doing rehabilitation exercises",
+    "training_annotations": "therapist scores of motion quality for the training recordings",
+    "training_features": "kinematic features computed from the training recordings",
+    "assessment_model": "a trained network that picks features and predicts motion quality",
+    "assessment_rules": "therapist-defined rules with thresholds on kinematic features",
+    "affected_motion": "joint-position data of the patient's affected side",
+    "unaffected_motion": "joint-position data of the patient's unaffected side",
+    "exercise_video": "video of the patient doing the exercise",
+    "affected_features": "kinematic features of the affected side's movement",
+    "unaffected_features": "kinematic features of the unaffected side's movement",
+    "salient_features": "the features the network selected as most relevant",
+    "ml_scores": "the network's predicted quality scores",
+    "rule_scores": "quality scores computed by the rules",
+    "hybrid_scores": "the weighted average of network and rule scores",
+    "quality_predictions": "predicted ratings for range of motion, smoothness and compensation",
+    "analysis_view": "a display of video, predictions, feature comparisons and joint trajectories",
+    "therapist_assessment": "the therapist's own ratings of the patient's performance",
+    "selected_feature": "the kinematic feature the therapist picks",
+    "feature_feedback": "whether to include or remove the feature or change its threshold"
+  },
+  "references": [],
+  "images": []
+}

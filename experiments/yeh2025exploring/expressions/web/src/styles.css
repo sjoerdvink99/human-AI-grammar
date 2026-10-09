@@ -1,0 +1,54 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.4 system-ui, -apple-system, sans-serif; color: #212529; background: #f8f9fa; }
+.app { display: flex; flex-direction: column; height: 100vh; }
+header { display: flex; gap: 16px; align-items: center; padding: 8px 16px; background: #fff; border-bottom: 1px solid #dee2e6; }
+main { flex: 1; display: flex; min-height: 0; }
+.map-area { flex: 1; position: relative; min-width: 0; }
+.map { position: absolute; inset: 0; background: #fff; }
+.empty { display: grid; place-items: center; height: 100%; color: #868e96; }
+aside { width: 440px; display: flex; flex-direction: column; border-left: 1px solid #dee2e6; background: #fff; min-height: 0; }
+.selected-card { padding: 10px 14px; border-bottom: 1px solid #dee2e6; background: #f1f3f5; min-height: 56px; }
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid #dee2e6; }
+.tabs button { border: none; border-radius: 0; background: none; padding: 8px 7px; font-size: 13px; border-bottom: 2px solid transparent; }
+.tabs button.active { border-bottom-color: #4c6ef5; color: #4c6ef5; font-weight: 600; }
+.panel { flex: 1; overflow: auto; padding: 12px 14px; }
+h3 { margin: 8px 0 2px; font-size: 15px; }
+.muted { color: #868e96; }
+.small { font-size: 12px; }
+.num { font-variant-numeric: tabular-nums; font-size: 12px; min-width: 40px; text-align: right; }
+.stack { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+button, .button { font: inherit; padding: 5px 10px; border: 1px solid #ced4da; border-radius: 6px; background: #fff; cursor: pointer; display: inline-block; }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: #4c6ef5; border-color: #4c6ef5; color: #fff; }
+button.link { border: none; background: none; color: #4c6ef5; padding: 0; align-self: flex-start; font-size: 12px; }
+button.x { border: none; background: none; color: #868e96; font-size: 16px; padding: 0 4px; }
+input[type=number] { width: 60px; }
+input, textarea { font: inherit; padding: 5px 7px; border: 1px solid #ced4da; border-radius: 6px; }
+textarea { width: 100%; resize: vertical; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 4px 6px; border-radius: 4px; }
+.list.sentences li, .list.concepts li { cursor: pointer; }
+.list.sentences li:hover, .list.concepts li:hover { background: #edf2ff; }
+.list li.sel { background: #dbe4ff; }
+.list.concepts li { display: flex; align-items: center; gap: 6px; }
+.bar { display: inline-block; height: 8px; background: #d9480f; border-radius: 2px; flex-shrink: 0; }
+.settings { background: #fff4e6; padding: 8px; border-radius: 6px; }
+.settings input[type=range] { width: 120px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { border-width: 2px; padding: 2px 8px; font-size: 12px; }
+.chip.on { background: #212529; color: #fff; }
+.legend { position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,.9); padding: 6px 10px; border: 1px solid #dee2e6; border-radius: 6px; font-size: 12px; max-width: 260px; }
+.map-hint { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); background: #7048e8; color: #fff; padding: 4px 12px; border-radius: 12px; font-size: 12px; }
+.tooltip { position: fixed; max-width: 320px; background: #212529; color: #fff; padding: 6px 8px; border-radius: 6px; font-size: 12px; pointer-events: none; z-index: 10; }
+.tooltip .muted { color: #adb5bd; }
+.error { background: #fff5f5; color: #c92a2a; border: 1px solid #ffc9c9; margin: 8px 14px 0; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.busy { display: flex; align-items: center; gap: 6px; color: #4c6ef5; font-size: 13px; }
+.spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #bac8ff; border-top-color: #4c6ef5; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.round { border-left: 4px solid; padding: 6px 0 6px 10px; margin-top: 10px; }
+.outputs li { display: flex; gap: 6px; align-items: flex-start; padding: 2px 0; }
+.outputs li.discarded textarea { opacity: 0.45; text-decoration: line-through; }
+details summary { cursor: pointer; }

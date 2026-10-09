@@ -1,0 +1,41 @@
+{
+  "name": "System X",
+  "goal": "Interactive image editing, including brush input, automatic prompt prediction, control-condition preparation, image generation, prompt refinement, and iterative editing.",
+  "description": "An interactive image editing system in which users draw add, subtract, and color strokes directly on an image. A multimodal language model predicts editing prompts from the strokes and image context, while a diffusion model generates edits guided by structural and color conditions. Actors: model_1 = multimodal language model; model_2 = CNN edge detection model; model_3 = latent diffusion image editing model; tool = image preprocessing pipeline.",
+  "processes": [
+    {
+      "name": "Brush-guided editing with inferred prompt",
+      "description": "Starting from an uploaded image, the user draws add or color strokes, optionally combines them with subtract strokes, and adjusts editing parameters. A fine-tuned model_1 predicts a contextual editing prompt, model_2 extracts image edges, and the preprocessing pipeline constructs edge, color, and mask controls. A model_3 model generates the edited image, which the user can accept or reject. This cycle repeats as the user continues editing, until they are satisfied.",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record)\n-> [model_1 generate]~\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record) + (prompt_1: instruction language)\n-> [model_2 extract]\n-> (image_1: artifact visual) + (brush_strokes_1: instruction spatial)* + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edges_1: artifact visual)\n-> [tool translate]\n-> (image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (image_2: artifact visual)\n-> [human select]\n-> (image_1: artifact visual)"
+    },
+    {
+      "name": "Refine an inferred prompt",
+      "description": "After model_1 suggests an editing prompt, the user can revise the text to specify the desired result more precisely. The model_3 editor uses the revised prompt together with the existing edge, color, and mask controls to generate a new image preview.",
+      "rawExpression": "(image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_1: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [human modify]\n-> (image_1: artifact visual) + (edit_settings_1: instruction record) + (prompt_2: instruction language) + (edge_condition_1: instruction visual) + (color_condition_1: instruction visual) + (mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (refined_image_1: artifact visual)"
+    },
+    {
+      "name": "Subtract-only editing",
+      "description": "Starting from an image, the user draws subtract strokes over unwanted content and sets the editing parameters. model_2 extracts image edges, the preprocessing pipeline removes edges within the marked regions and prepares the inpainting controls, and model_3 regenerates the affected image region without requiring a predicted text prompt. The user accepts or rejects the result and can repeat the process until satisfied.",
+      "rawExpression": "(image_1: artifact visual)\n-> [human specify]\n-> (image_1: artifact visual) + (subtract_strokes_1: instruction spatial)* + (subtract_settings_1: instruction record)\n-> [model_2 extract]\n-> (image_1: artifact visual) + (subtract_strokes_1: instruction spatial)* + (subtract_settings_1: instruction record) + (edges_1: artifact visual)\n-> [tool translate]\n-> (image_1: artifact visual) + (subtract_settings_1: instruction record) + (subtract_edge_condition_1: instruction visual) + (subtract_color_condition_1: instruction visual) + (subtract_mask_1: selection spatial)\n-> [model_3 modify]~\n-> (image_1: artifact visual) + (subtracted_image_1: artifact visual)\n-> [human select]\n-> (image_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "image": "the image being edited",
+    "brush_strokes": "add, subtract or color strokes the user draws on the image",
+    "edit_settings": "editing parameters such as stroke influence strength",
+    "prompt": "a text prompt describing the intended edit",
+    "edges": "an edge map extracted from the image",
+    "edge_condition": "the edge map combined with the user's strokes",
+    "color_condition": "a color guidance image from the color strokes",
+    "mask": "the image region to be regenerated",
+    "refined_image": "the edited image generated from the revised prompt",
+    "subtract_strokes": "strokes marking unwanted content to remove",
+    "subtract_settings": "editing parameters for removal",
+    "subtract_edge_condition": "the edge map with edges inside the marked regions removed",
+    "subtract_color_condition": "the color guidance image for a removal edit",
+    "subtract_mask": "the marked region to be regenerated",
+    "subtracted_image": "the image with the marked content removed"
+  },
+  "references": [],
+  "images": []
+}

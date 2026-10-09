@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippets_1: artifact language)* + (codebook_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (codebook_1: artifact record)\n-> [human assign]\n-> (snippet_1: artifact language) + (codebook_1: artifact record) + (human_themes_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (codebook_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (codebook_1: artifact record) + (code_1: selection categorical)\n-> [tool extract]\n-> (snippet_1: artifact language) + (code_definition_1: artifact language) + (code_example_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language)\n-> [model_1 translate]\n-> (snippet_1: artifact language) + (embeddings_1: artifact numeric)\n-> [model_2 extract]\n-> (snippet_1: artifact language) + (rationales_1: selection language)*\n-> [model_2 assign]\n-> (snippet_1: artifact language) + (rationales_1: selection language)* + (theme_predictions_1: label categorical)* + (confidence_scores_1: evaluation numeric)*\n-> [tool compose]\n-> (snippet_1: artifact language) + (recommendations_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (recommendations_1: artifact record)*\n-> [human select]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record)\n-> [human evaluate]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)\n-> [tool assign]\n-> (snippet_1: artifact language) + (accepted_theme_1: label categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record)\n-> [human select]\n-> (snippet_1: artifact language) + (recommendation_1: artifact record) + (visible_rationale_1: selection language)\n-> [tool translate]\n-> (visible_rationale_1: selection language) + (rationale_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (visible_rationale_1: selection language)\n-> [human modify]\n-> (snippet_1: artifact language) + (corrected_rationale_1: selection language)\n-> [tool compose]\n-> (rationale_feedback_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (recommendation_1: artifact record) + (recommendation_decision_1: evaluation categorical)\n-> [tool compose]\n-> (recommendation_1: artifact record) + (questions_1: artifact language)*\n-> [human evaluate]\n-> (recommendation_1: artifact record) + (answers_1: evaluation categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(snippet_1: artifact language) + (human_themes_1: label categorical)* + (recommendations_1: artifact record)*\n-> [human select]\n-> (snippet_1: artifact language) + (missed_theme_1: label categorical)\n-> [human select]\n-> (snippet_1: artifact language) + (missed_theme_1: label categorical) + (missed_theme_rationale_1: selection language)\n-> [tool compose]\n-> (missed_theme_feedback_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

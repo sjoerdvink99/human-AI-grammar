@@ -1,0 +1,6 @@
+node_modules
+web/dist
+data/sessions/*
+!data/sessions/.gitkeep
+.DS_Store
+.scratch

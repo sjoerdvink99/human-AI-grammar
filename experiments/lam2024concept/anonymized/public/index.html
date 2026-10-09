@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Concept Workbench</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Concept Workbench <span class="muted">· System X</span></h1>
+    <div id="job" class="job idle">idle</div>
+  </header>
+
+  <main>
+    <!-- Left: r1 dataset, r2 config (P1), threshold (P12), loop log -->
+    <aside id="left">
+      <section>
+        <h2>Dataset <span class="tag">r1</span></h2>
+        <div class="row">
+          <button id="loadSample">Load sample</button>
+          <label class="file">Upload CSV<input type="file" id="csvFile" accept=".csv,text/csv" hidden /></label>
+        </div>
+        <p id="datasetInfo" class="muted"></p>
+        <details><summary>Preview rows</summary><div id="datasetPreview" class="preview"></div></details>
+      </section>
+
+      <section>
+        <h2>Induction settings <span class="tag">r2</span></h2>
+        <form id="configForm">
+          <label>Focus (optional)<input name="seed" placeholder="e.g. rider safety" /></label>
+          <label>Text column<select name="textColumn"></select></label>
+          <div class="grid2">
+            <label>Docs per round<input name="batchSize" type="number" min="2" max="200" /></label>
+            <label>Max new concepts<input name="maxConceptsPerRound" type="number" min="1" max="12" /></label>
+            <label>Max rounds<input name="rounds" type="number" min="1" max="5" /></label>
+          </div>
+          <button type="submit" class="primary" id="runBtn">Run concept induction</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Match threshold <span class="tag">P12</span></h2>
+        <div class="row">
+          <input type="range" id="threshold" min="0" max="1" step="0.25" />
+          <output id="thresholdOut"></output>
+        </div>
+        <p class="muted small">A document matches a concept when its score is at least this value.</p>
+      </section>
+
+      <section>
+        <h2>Rounds</h2>
+        <div id="rounds" class="small"></div>
+        <details><summary>Activity log</summary><div id="log" class="log"></div></details>
+        <details><summary>Concept versions <span class="tag">r4</span></summary><div id="history" class="small"></div></details>
+        <p><a href="/api/export" download>Export session JSON</a></p>
+      </section>
+    </aside>
+
+    <!-- Centre: matrix (P3–P5), concept authoring (P8), merge (P10) -->
+    <section id="centre">
+      <div class="toolbar">
+        <form id="sliceForm" class="row">
+          <span class="tag">r17</span>
+          <label>Group by<select name="groupBy"></select></label>
+          <label>Filter<select name="filterColumn"></select></label>
+          <input name="filterValue" placeholder="value" size="10" />
+          <button type="submit">Apply slices</button>
+        </form>
+        <div class="row" id="normToggle" role="group" aria-label="normalization">
+          <span class="tag">r18</span>
+          <button data-mode="count">Count</button>
+          <button data-mode="by_slice">% of slice</button>
+          <button data-mode="by_concept">% of concept</button>
+        </div>
+      </div>
+
+      <div id="matrixWrap"><svg id="matrix"></svg></div>
+      <p class="muted small">Click a concept name or cell for its matches, or a column header for the documents in that slice. Tick concepts to merge them.</p>
+
+      <div class="row">
+        <button id="mergeBtn" disabled>Suggest merge of selected</button>
+      </div>
+      <div id="suggestions"></div>
+
+      <section class="card">
+        <h2>New concept <span class="tag">P8 · r30</span></h2>
+        <form id="newConceptForm">
+          <label>Name<input name="name" required maxlength="80" /></label>
+          <label>Criterion prompt<textarea name="prompt" required rows="2" placeholder="Does the text ...?"></textarea></label>
+          <button type="submit" class="primary">Add &amp; score concept</button>
+        </form>
+      </section>
+    </section>
+
+    <!-- Right: detail panels (P6, P7, P9, P11) -->
+    <aside id="right">
+      <div id="detail" class="muted">Select a concept or a slice in the matrix.</div>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

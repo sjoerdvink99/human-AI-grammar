@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [human specify]\n-> (r1_1: artifact tabular) + (r2_1: instruction record)\n-> [tool_1 extract]\n-> (r1_1: artifact tabular) + (r2_1: instruction record) + (r3_1: artifact graph)\n-> [tool_2 train]\n-> (r1_1: artifact tabular) + (r4_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r4_1: artifact graph)\n-> [human modify]\n-> (r1_1: artifact tabular) + (r4_2: artifact graph)\n-> [tool_3 evaluate]\n-> (r1_1: artifact tabular) + (r4_2: artifact graph) + (r5_1: evaluation numeric)\n-> [human select]\n-> (r1_1: artifact tabular) + (r4_1: artifact graph)\n-> [human select]\n-> (r1_1: artifact tabular) + (r6_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r6_1: artifact graph)\n-> [human select]\n-> (r1_1: artifact tabular) + (r6_1: artifact graph) + (r7_1: selection record)\n-> [tool_7 translate]\n-> (r1_1: artifact tabular) + (r6_1: artifact graph) + (r7_1: selection record) + (r8_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r6_1: artifact graph)\n-> [human select]\n-> (r6_1: artifact graph) + (r9_1: selection record)\n-> [tool_4 extract]\n-> (r6_1: artifact graph) + (r9_1: selection record) + (r10_1: artifact graph)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [human specify]\n-> (r1_1: artifact tabular) + (r11_1: instruction record)\n-> [tool_6 evaluate]\n-> (r1_1: artifact tabular) + (r11_1: instruction record) + (r12_1: evaluation record)\n-> [tool_7 translate]\n-> (r1_1: artifact tabular) + (r11_1: instruction record) + (r12_1: evaluation record) + (r13_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r6_1: artifact graph) + (r11_1: instruction record)\n-> [human modify]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record)\n-> [tool_5 execute]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record) + (r15_1: artifact tabular)\n-> [human select]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record) + (r15_1: artifact tabular) + (r16_1: selection categorical)\n-> [tool_6 evaluate]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record) + (r15_1: artifact tabular) + (r17_1: evaluation record)\n-> [tool_7 translate]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record) + (r15_1: artifact tabular) + (r17_1: evaluation record) + (r18_1: artifact visual)\n-> [human modify]\n-> (r1_1: artifact tabular) + (r14_2: artifact graph) + (r11_1: instruction record)\n-> [tool_5 execute]\n-> (r1_1: artifact tabular) + (r14_1: artifact graph) + (r11_1: instruction record) + (r15_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r15_1: artifact tabular)\n-> [human select]\n-> (r15_1: artifact tabular) + (r19_1: selection categorical)\n-> [tool_7 execute]\n-> (r20_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

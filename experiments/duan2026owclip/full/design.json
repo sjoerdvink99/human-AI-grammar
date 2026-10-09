@@ -1,0 +1,78 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow from unknown object detection and class identification through dual-modal annotation, incremental model training, and performance visualization. Cluster-based and related-image class discovery are alternative interaction modes.",
+  "description": "the system is a visual analytics system for discovering unknown object classes, curating image examples and LLM-generated visual feature descriptions, and incrementally adapting an object detector. It combines interactive annotation with model_2-based similarity filtering and multimodal prompt tuning. Actors: model_1 = object detection proposal generator; model_2 = vision-language model; model_3 = large language model; tool_1 = clustering and dimensionality reduction; tool_2 = interactive annotation and data processing software; tool_3 = incremental training pipeline.",
+  "processes": [
+    {
+      "name": "Detect unknown objects",
+      "description": "When images are processed, model_1 extracts object proposals and model_2 classifies them against known classes. The system retains proposals classified as unknown and uses model_2 to encode their visual features for subsequent exploration.",
+      "rawExpression": "(source_images_1: artifact visual)*\n-> [model_1 extract]\n-> (object_crops_1: artifact visual)*\n-> [model_2 assign]\n-> (object_crops_1: artifact visual)* + (recognition_labels_1: label categorical)*\n-> [tool_2 select]\n-> (unknown_images_1: artifact visual)*\n-> [model_2 translate]\n-> (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*"
+    },
+    {
+      "name": "Identify classes through clustering",
+      "description": "The system clusters unknown object embeddings with K-means and projects them into a scatter plot using t-SNE. The user selects regions with a lasso, inspects the corresponding images, and names a potential new object class.",
+      "rawExpression": "(unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_1 assign]\n-> (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)* + (cluster_memberships_1: label categorical)*\n-> [tool_1 translate]\n-> (unknown_images_1: artifact visual)* + (cluster_overview_1: artifact visual)\n-> [human select]\n-> (unknown_images_1: artifact visual)* + (cluster_overview_1: artifact visual) + (lasso_region_1: selection spatial)\n-> [tool_2 select]\n-> (selected_cluster_images_1: artifact visual)*\n-> [human assign]\n-> (selected_cluster_images_1: artifact visual)* + (class_name_1: label language)"
+    },
+    {
+      "name": "Identify classes through related images",
+      "description": "As an alternative to cluster selection, the system displays a sample of unknown object images. The user clicks a promising example, and the system retrieves the 100 most visually similar images using model_2 embeddings and cosine similarity. The user inspects the results and names the potential class.",
+      "rawExpression": "(unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_2 select]\n-> (sampled_images_1: artifact visual)* + (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [human select]\n-> (seed_image_1: selection visual) + (unknown_images_1: artifact visual)* + (unknown_embeddings_1: artifact numeric)*\n-> [tool_2 match]\n-> (related_images_1: artifact visual)*\n-> [human assign]\n-> (related_images_1: artifact visual)* + (class_name_1: label language)"
+    },
+    {
+      "name": "Generate and select visual feature phrases",
+      "description": "After the user names a new class, the system inserts its name into a prompt template containing instructions and examples. model_3 generates ten visual feature phrases, which the system formats into a selectable list. The user checks the phrases that accurately describe the class.",
+      "rawExpression": "(class_name_1: label language)\n-> [tool_2 compose]\n-> (phrase_prompt_1: instruction language)\n-> [model_3 generate]~\n-> (raw_phrases_1: artifact language)\n-> [tool_2 decompose]\n-> (feature_phrases_1: artifact language)*\n-> [human select]\n-> (selected_phrases_1: selection language)*"
+    },
+    {
+      "name": "Filter and differentiate training images",
+      "description": "After a class is named, model_2 computes image-to-class similarity scores, and the system displays their distribution. The user adjusts filtering thresholds to inspect candidate Simple and Hard images, removes unsuitable Simple images, and explicitly reserves appropriate Hard images for training.",
+      "rawExpression": "(class_name_1: label language) + (unknown_images_1: artifact visual)*\n-> [model_2 evaluate]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)* + (similarity_distribution_1: artifact visual)\n-> [human specify]\n-> (class_name_1: label language) + (unknown_images_1: artifact visual)* + (similarity_scores_1: evaluation numeric)* + (filter_ranges_1: instruction record)\n-> [tool_2 select]\n-> (simple_candidates_1: artifact visual)* + (hard_candidates_1: artifact visual)*\n-> [human select]\n-> (curated_simple_1: selection visual)* + (hard_candidates_1: artifact visual)*\n-> [human select]\n-> (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*"
+    },
+    {
+      "name": "Incrementally tune the object detector",
+      "description": "Once curated phrases and images are available, model_2 encodes the selected phrases, and their embeddings are averaged to initialize the new class's text prompt. A crop augmentation step generates cropped training examples with completeness-dependent target confidences while retaining original Hard images. The training pipeline then learns new text and visual prompts without changing the previously trained model parameters.",
+      "rawExpression": "(class_name_1: label language) + (selected_phrases_1: selection language)* + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [model_2 translate]\n-> (class_name_1: label language) + (phrase_embeddings_1: artifact numeric)* + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [tool_3 compose]\n-> (class_name_1: label language) + (text_prompt_init_1: artifact numeric) + (curated_simple_1: selection visual)* + (curated_hard_1: selection visual)*\n-> [tool_3 expand]\n-> (class_name_1: label language) + (text_prompt_init_1: artifact numeric) + (training_crops_1: artifact visual)* + (training_targets_1: label numeric)* + (curated_hard_1: selection visual)*\n-> [tool_3 train]\n-> (tuned_text_prompts_1: artifact numeric) + (tuned_visual_prompts_1: artifact numeric)"
+    },
+    {
+      "name": "Display model performance",
+      "description": "After incremental training, the system evaluates the updated detector and presents its performance in the Results Display Panel. The user can inspect overall and per-class detection results.",
+      "rawExpression": "(tuned_text_prompts_1: artifact numeric) + (tuned_visual_prompts_1: artifact numeric)\n-> [tool_3 evaluate]\n-> (performance_metrics_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (performance_view_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "source_images": "the image collection to process",
+    "object_crops": "image regions proposed as objects",
+    "recognition_labels": "the known class, or unknown, for each crop",
+    "unknown_images": "crops that match no known class",
+    "unknown_embeddings": "a feature vector per unknown crop",
+    "cluster_memberships": "the cluster of each unknown crop",
+    "cluster_overview": "a 2D scatter plot of the unknown crops colored by cluster",
+    "lasso_region": "the area the user draws on the scatter plot",
+    "selected_cluster_images": "the crops inside that area",
+    "class_name": "the name the user gives a new class",
+    "sampled_images": "a sample of unknown crops to browse",
+    "seed_image": "the crop the user clicks",
+    "related_images": "the crops most similar to it",
+    "phrase_prompt": "a prompt asking for visual features of the class",
+    "raw_phrases": "the language model's reply",
+    "feature_phrases": "the reply split into short visual feature phrases",
+    "selected_phrases": "the phrases the user checks as accurate",
+    "similarity_scores": "how similar each unknown crop is to the class",
+    "similarity_distribution": "a histogram of those scores",
+    "filter_ranges": "the score thresholds the user sets",
+    "simple_candidates": "high-similarity crops",
+    "hard_candidates": "borderline crops",
+    "curated_simple": "high-similarity crops the user keeps",
+    "curated_hard": "borderline crops the user keeps for training",
+    "phrase_embeddings": "a text embedding per selected phrase",
+    "text_prompt_init": "the average of those embeddings, the starting text prompt of the new class",
+    "training_crops": "training examples cropped from the kept images",
+    "training_targets": "a target confidence per training crop depending on how complete the object is",
+    "tuned_text_prompts": "learned text prompts per class",
+    "tuned_visual_prompts": "learned visual prompts",
+    "performance_metrics": "detection accuracy overall and per class",
+    "performance_view": "a panel showing those results"
+  },
+  "references": [],
+  "images": []
+}

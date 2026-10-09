@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_1: artifact language)\n-> [human specify]\n-> (draft_1: artifact language) + (prompt_1: instruction language)\n-> [model_1 generate]~\n-> (draft_1: artifact language) + (prompt_1: instruction language) + (ai_output_1: artifact language)\n-> [human modify]\n-> (draft_2: artifact language) + (prompt_1: instruction language) + (ai_output_1: artifact language)\n-> [tool_1 extract]\n-> (draft_2: artifact language) + (editor_history_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(draft_2: artifact language) + (editor_history_1: artifact graph) + (reader_role_1: instruction categorical)\n-> [tool_2 select]\n-> (draft_2: artifact language) + (reader_role_1: instruction categorical) + (relevant_traces_1: artifact graph)\n-> [model_2 assign]\n-> (draft_2: artifact language) + (reader_role_1: instruction categorical) + (relevant_traces_1: artifact graph) + (feedback_labels_1: label categorical)*\n-> [tool_2 assign]\n-> (draft_2: artifact language) + (relevant_traces_1: artifact graph) + (encoding_labels_1: label categorical)*\n-> [tool_2 compose]\n-> (draft_2: artifact language) + (process_schema_1: artifact graph)\n-> [tool_3 translate]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (prompt_mark_1: selection spatial)\n-> [tool_3 extract]\n-> (annotated_document_1: artifact visual) + (prompt_1: instruction language)\n-> [tool_3 translate]\n-> (annotated_document_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (revision_mark_1: selection spatial)\n-> [tool_3 extract]\n-> (annotated_document_1: artifact visual) + (ai_output_1: artifact language)\n-> [tool_3 translate]\n-> (annotated_document_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(process_schema_1: artifact graph) + (annotated_document_1: artifact visual)\n-> [human select]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (annotation_target_1: selection spatial)\n-> [human generate]\n-> (process_schema_1: artifact graph) + (annotated_document_1: artifact visual) + (annotation_target_1: selection spatial) + (rationale_1: artifact language)\n-> [tool_2 modify]\n-> (process_schema_2: artifact graph) + (annotated_document_1: artifact visual)\n-> [tool_3 translate]\n-> (annotated_document_4: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

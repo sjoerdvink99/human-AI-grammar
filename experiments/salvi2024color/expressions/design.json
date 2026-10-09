@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record)\n-> [human specify]\n-> (settings_1: instruction record) + (preferences_1: instruction record)*\n-> [tool generate]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular)\n-> [tool translate]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)\n-> [human modify]\n-> (settings_1: instruction record) + (preferences_2: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)\n-> [tool modify]\n-> (settings_1: instruction record) + (preferences_1: instruction record)* + (pref_curve_1: artifact tabular) + (pref_colormap_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record)\n-> [tool generate]\n-> (settings_1: instruction record) + (candidate_curves_1: artifact tabular)*\n-> [tool translate]\n-> (settings_1: instruction record) + (candidate_curves_1: artifact tabular)* + (candidate_colormaps_1: artifact visual)*\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual)\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial)\n-> [tool generate]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial) + (color_options_1: artifact visual)*\n-> [human select]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (color_position_1: selection spatial) + (chosen_color_1: selection visual)\n-> [tool translate]\n-> (settings_1: instruction record) + (selected_curve_1: artifact tabular) + (selected_colormap_1: artifact visual) + (preferences_3: instruction record)*\n-> [tool modify]\n-> (settings_1: instruction record) + (selected_curve_2: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_2: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*\n-> [human modify]\n-> (settings_1: instruction record) + (selected_curve_3: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_3: instruction record)*\n-> [tool translate]\n-> (settings_1: instruction record) + (selected_curve_3: artifact tabular) + (selected_colormap_2: artifact visual) + (preferences_4: instruction record)*\n-> [tool modify]\n-> (settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (preferences_4: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (sample_field_1: artifact tabular)\n-> [tool evaluate]\n-> (settings_1: instruction record) + (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (sample_field_1: artifact tabular) + (perceptual_metrics_1: evaluation numeric)\n-> [tool translate]\n-> (selected_curve_4: artifact tabular) + (selected_colormap_3: artifact visual) + (perceptual_metrics_1: evaluation numeric) + (metric_charts_1: artifact visual)* + (test_previews_1: artifact visual)* + (cvd_preview_1: artifact visual)\n-> [human specify]\n-> (selected_curve_4: artifact tabular) + (export_request_1: instruction record)\n-> [tool translate]\n-> (rgb_control_points_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

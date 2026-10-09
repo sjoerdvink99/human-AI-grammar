@@ -1,0 +1,522 @@
+{
+  "printf": {
+    "name": "printf",
+    "header": "<stdio.h>",
+    "prototype": "int printf(const char *format, ...);",
+    "usage": "Writes formatted output to stdout. Conversion specifiers such as %d, %f, %c, %s, %p and %x are replaced by the following arguments.",
+    "returns": "The number of characters written, or a negative value on error.",
+    "example": "printf(\"x = %d\\n\", x);"
+  },
+  "scanf": {
+    "name": "scanf",
+    "header": "<stdio.h>",
+    "prototype": "int scanf(const char *format, ...);",
+    "usage": "Reads formatted input from stdin and stores values through the pointer arguments (use & for non-array variables).",
+    "returns": "The number of input items successfully assigned, or EOF on input failure before any conversion.",
+    "example": "int n; scanf(\"%d\", &n);"
+  },
+  "fprintf": {
+    "name": "fprintf",
+    "header": "<stdio.h>",
+    "prototype": "int fprintf(FILE *stream, const char *format, ...);",
+    "usage": "Like printf, but writes to the given stream, e.g. stderr or an opened file.",
+    "returns": "The number of characters written, or a negative value on error.",
+    "example": "fprintf(stderr, \"error: %s\\n\", msg);"
+  },
+  "sprintf": {
+    "name": "sprintf",
+    "header": "<stdio.h>",
+    "prototype": "int sprintf(char *str, const char *format, ...);",
+    "usage": "Writes formatted output into the character array str. The array must be large enough; prefer snprintf.",
+    "returns": "The number of characters written (excluding the null terminator).",
+    "example": "char buf[32]; sprintf(buf, \"%d\", n);"
+  },
+  "snprintf": {
+    "name": "snprintf",
+    "header": "<stdio.h>",
+    "prototype": "int snprintf(char *str, size_t size, const char *format, ...);",
+    "usage": "Writes at most size-1 formatted characters into str and always null-terminates when size > 0.",
+    "returns": "The number of characters that would have been written had size been large enough.",
+    "example": "snprintf(buf, sizeof buf, \"%s-%d\", name, id);"
+  },
+  "sscanf": {
+    "name": "sscanf",
+    "header": "<stdio.h>",
+    "prototype": "int sscanf(const char *str, const char *format, ...);",
+    "usage": "Reads formatted input from a string instead of stdin.",
+    "returns": "The number of items assigned, or EOF if input ends before the first conversion.",
+    "example": "sscanf(\"12 34\", \"%d %d\", &a, &b);"
+  },
+  "getchar": {
+    "name": "getchar",
+    "header": "<stdio.h>",
+    "prototype": "int getchar(void);",
+    "usage": "Reads the next character from stdin.",
+    "returns": "The character read as an unsigned char converted to int, or EOF.",
+    "example": "int c; while ((c = getchar()) != EOF) putchar(c);"
+  },
+  "putchar": {
+    "name": "putchar",
+    "header": "<stdio.h>",
+    "prototype": "int putchar(int c);",
+    "usage": "Writes the character c to stdout.",
+    "returns": "The character written, or EOF on error.",
+    "example": "putchar('\\n');"
+  },
+  "puts": {
+    "name": "puts",
+    "header": "<stdio.h>",
+    "prototype": "int puts(const char *s);",
+    "usage": "Writes the string s and a trailing newline to stdout.",
+    "returns": "A non-negative value on success, EOF on error.",
+    "example": "puts(\"Hello\");"
+  },
+  "fgets": {
+    "name": "fgets",
+    "header": "<stdio.h>",
+    "prototype": "char *fgets(char *s, int size, FILE *stream);",
+    "usage": "Reads at most size-1 characters from stream into s, stopping after a newline (which is kept). The result is null-terminated.",
+    "returns": "s on success, NULL on end of file or error.",
+    "example": "char line[100]; fgets(line, sizeof line, stdin);"
+  },
+  "fputs": {
+    "name": "fputs",
+    "header": "<stdio.h>",
+    "prototype": "int fputs(const char *s, FILE *stream);",
+    "usage": "Writes the string s to stream without adding a newline.",
+    "returns": "A non-negative value on success, EOF on error.",
+    "example": "fputs(\"done\\n\", stdout);"
+  },
+  "fopen": {
+    "name": "fopen",
+    "header": "<stdio.h>",
+    "prototype": "FILE *fopen(const char *path, const char *mode);",
+    "usage": "Opens the file at path. Modes include \"r\", \"w\", \"a\", \"r+\", and \"rb\"/\"wb\" for binary.",
+    "returns": "A FILE pointer, or NULL if the file cannot be opened.",
+    "example": "FILE *f = fopen(\"data.txt\", \"r\"); if (f == NULL) return 1;"
+  },
+  "fclose": {
+    "name": "fclose",
+    "header": "<stdio.h>",
+    "prototype": "int fclose(FILE *stream);",
+    "usage": "Flushes and closes an open stream.",
+    "returns": "0 on success, EOF on error.",
+    "example": "fclose(f);"
+  },
+  "fread": {
+    "name": "fread",
+    "header": "<stdio.h>",
+    "prototype": "size_t fread(void *ptr, size_t size, size_t nmemb, FILE *stream);",
+    "usage": "Reads up to nmemb items of size bytes each from stream into ptr.",
+    "returns": "The number of complete items read.",
+    "example": "int arr[10]; fread(arr, sizeof(int), 10, f);"
+  },
+  "fwrite": {
+    "name": "fwrite",
+    "header": "<stdio.h>",
+    "prototype": "size_t fwrite(const void *ptr, size_t size, size_t nmemb, FILE *stream);",
+    "usage": "Writes nmemb items of size bytes each from ptr to stream.",
+    "returns": "The number of complete items written.",
+    "example": "fwrite(arr, sizeof(int), 10, f);"
+  },
+  "fseek": {
+    "name": "fseek",
+    "header": "<stdio.h>",
+    "prototype": "int fseek(FILE *stream, long offset, int whence);",
+    "usage": "Moves the file position to offset relative to SEEK_SET, SEEK_CUR or SEEK_END.",
+    "returns": "0 on success, non-zero on error.",
+    "example": "fseek(f, 0, SEEK_END);"
+  },
+  "ftell": {
+    "name": "ftell",
+    "header": "<stdio.h>",
+    "prototype": "long ftell(FILE *stream);",
+    "usage": "Gets the current file position of stream.",
+    "returns": "The position in bytes, or -1L on error.",
+    "example": "long size = ftell(f);"
+  },
+  "feof": {
+    "name": "feof",
+    "header": "<stdio.h>",
+    "prototype": "int feof(FILE *stream);",
+    "usage": "Tests the end-of-file indicator of stream. It only becomes true after a read attempt fails.",
+    "returns": "Non-zero if end of file has been reached, otherwise 0.",
+    "example": "if (feof(f)) break;"
+  },
+  "fgetc": {
+    "name": "fgetc",
+    "header": "<stdio.h>",
+    "prototype": "int fgetc(FILE *stream);",
+    "usage": "Reads the next character from stream.",
+    "returns": "The character as an int, or EOF.",
+    "example": "int c = fgetc(f);"
+  },
+  "perror": {
+    "name": "perror",
+    "header": "<stdio.h>",
+    "prototype": "void perror(const char *s);",
+    "usage": "Prints s, a colon and a description of the current errno value to stderr.",
+    "returns": "Nothing.",
+    "example": "if (!f) perror(\"fopen\");"
+  },
+  "malloc": {
+    "name": "malloc",
+    "header": "<stdlib.h>",
+    "prototype": "void *malloc(size_t size);",
+    "usage": "Allocates size bytes of uninitialized memory on the heap. Free it with free() when done.",
+    "returns": "A pointer to the memory, or NULL if allocation fails.",
+    "example": "int *a = malloc(n * sizeof(int));"
+  },
+  "calloc": {
+    "name": "calloc",
+    "header": "<stdlib.h>",
+    "prototype": "void *calloc(size_t nmemb, size_t size);",
+    "usage": "Allocates zero-initialized memory for an array of nmemb elements of size bytes.",
+    "returns": "A pointer to the memory, or NULL on failure.",
+    "example": "int *a = calloc(n, sizeof(int));"
+  },
+  "realloc": {
+    "name": "realloc",
+    "header": "<stdlib.h>",
+    "prototype": "void *realloc(void *ptr, size_t size);",
+    "usage": "Resizes the block pointed to by ptr to size bytes, possibly moving it. Contents are preserved up to the smaller size.",
+    "returns": "A pointer to the resized block, or NULL on failure (the original block is left unchanged).",
+    "example": "int *tmp = realloc(a, 2 * n * sizeof(int)); if (tmp) a = tmp;"
+  },
+  "free": {
+    "name": "free",
+    "header": "<stdlib.h>",
+    "prototype": "void free(void *ptr);",
+    "usage": "Releases memory previously returned by malloc, calloc or realloc. Passing NULL does nothing; freeing twice is undefined.",
+    "returns": "Nothing.",
+    "example": "free(a); a = NULL;"
+  },
+  "exit": {
+    "name": "exit",
+    "header": "<stdlib.h>",
+    "prototype": "void exit(int status);",
+    "usage": "Terminates the program, flushing open streams. EXIT_SUCCESS and EXIT_FAILURE are portable statuses.",
+    "returns": "Does not return.",
+    "example": "exit(EXIT_FAILURE);"
+  },
+  "atoi": {
+    "name": "atoi",
+    "header": "<stdlib.h>",
+    "prototype": "int atoi(const char *nptr);",
+    "usage": "Converts the initial part of a string to int. No error detection; prefer strtol.",
+    "returns": "The converted value, or 0 if no conversion could be performed.",
+    "example": "int n = atoi(\"42\");"
+  },
+  "atof": {
+    "name": "atof",
+    "header": "<stdlib.h>",
+    "prototype": "double atof(const char *nptr);",
+    "usage": "Converts the initial part of a string to double.",
+    "returns": "The converted value.",
+    "example": "double d = atof(\"3.14\");"
+  },
+  "strtol": {
+    "name": "strtol",
+    "header": "<stdlib.h>",
+    "prototype": "long strtol(const char *nptr, char **endptr, int base);",
+    "usage": "Converts a string to long in the given base and sets *endptr to the first unconverted character.",
+    "returns": "The converted value; LONG_MAX/LONG_MIN on overflow with errno set to ERANGE.",
+    "example": "char *end; long v = strtol(s, &end, 10);"
+  },
+  "rand": {
+    "name": "rand",
+    "header": "<stdlib.h>",
+    "prototype": "int rand(void);",
+    "usage": "Returns a pseudo-random integer. Seed it once with srand.",
+    "returns": "An integer between 0 and RAND_MAX.",
+    "example": "int die = rand() % 6 + 1;"
+  },
+  "srand": {
+    "name": "srand",
+    "header": "<stdlib.h>",
+    "prototype": "void srand(unsigned int seed);",
+    "usage": "Seeds the pseudo-random generator used by rand.",
+    "returns": "Nothing.",
+    "example": "srand(time(NULL));"
+  },
+  "abs": {
+    "name": "abs",
+    "header": "<stdlib.h>",
+    "prototype": "int abs(int j);",
+    "usage": "Computes the absolute value of an integer.",
+    "returns": "The absolute value of j.",
+    "example": "int d = abs(a - b);"
+  },
+  "qsort": {
+    "name": "qsort",
+    "header": "<stdlib.h>",
+    "prototype": "void qsort(void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *));",
+    "usage": "Sorts an array in place using a comparison function that returns negative, zero or positive.",
+    "returns": "Nothing.",
+    "example": "qsort(arr, n, sizeof(int), cmp_int);"
+  },
+  "bsearch": {
+    "name": "bsearch",
+    "header": "<stdlib.h>",
+    "prototype": "void *bsearch(const void *key, const void *base, size_t nmemb, size_t size, int (*compar)(const void *, const void *));",
+    "usage": "Binary-searches a sorted array for key.",
+    "returns": "A pointer to the matching element, or NULL.",
+    "example": "int *p = bsearch(&k, arr, n, sizeof(int), cmp_int);"
+  },
+  "strlen": {
+    "name": "strlen",
+    "header": "<string.h>",
+    "prototype": "size_t strlen(const char *s);",
+    "usage": "Counts the characters in s before the terminating null character.",
+    "returns": "The length of the string.",
+    "example": "size_t n = strlen(\"abc\"); /* 3 */"
+  },
+  "strcpy": {
+    "name": "strcpy",
+    "header": "<string.h>",
+    "prototype": "char *strcpy(char *dest, const char *src);",
+    "usage": "Copies src including its null terminator into dest. dest must be large enough.",
+    "returns": "dest.",
+    "example": "strcpy(buf, \"hi\");"
+  },
+  "strncpy": {
+    "name": "strncpy",
+    "header": "<string.h>",
+    "prototype": "char *strncpy(char *dest, const char *src, size_t n);",
+    "usage": "Copies at most n characters; dest is not null-terminated if src has n or more characters.",
+    "returns": "dest.",
+    "example": "strncpy(buf, src, sizeof buf - 1); buf[sizeof buf - 1] = '\\0';"
+  },
+  "strcat": {
+    "name": "strcat",
+    "header": "<string.h>",
+    "prototype": "char *strcat(char *dest, const char *src);",
+    "usage": "Appends src to the end of dest. dest must have room for both.",
+    "returns": "dest.",
+    "example": "strcat(path, \".txt\");"
+  },
+  "strncat": {
+    "name": "strncat",
+    "header": "<string.h>",
+    "prototype": "char *strncat(char *dest, const char *src, size_t n);",
+    "usage": "Appends at most n characters of src to dest and null-terminates.",
+    "returns": "dest.",
+    "example": "strncat(buf, s, 5);"
+  },
+  "strcmp": {
+    "name": "strcmp",
+    "header": "<string.h>",
+    "prototype": "int strcmp(const char *s1, const char *s2);",
+    "usage": "Compares two strings lexicographically.",
+    "returns": "Negative, zero or positive if s1 is less than, equal to, or greater than s2.",
+    "example": "if (strcmp(a, b) == 0) puts(\"equal\");"
+  },
+  "strncmp": {
+    "name": "strncmp",
+    "header": "<string.h>",
+    "prototype": "int strncmp(const char *s1, const char *s2, size_t n);",
+    "usage": "Compares at most the first n characters of two strings.",
+    "returns": "Negative, zero or positive as for strcmp.",
+    "example": "if (strncmp(s, \"GET\", 3) == 0) ..."
+  },
+  "strchr": {
+    "name": "strchr",
+    "header": "<string.h>",
+    "prototype": "char *strchr(const char *s, int c);",
+    "usage": "Finds the first occurrence of character c in s.",
+    "returns": "A pointer to the character, or NULL if not found.",
+    "example": "char *at = strchr(email, '@');"
+  },
+  "strrchr": {
+    "name": "strrchr",
+    "header": "<string.h>",
+    "prototype": "char *strrchr(const char *s, int c);",
+    "usage": "Finds the last occurrence of character c in s.",
+    "returns": "A pointer to the character, or NULL if not found.",
+    "example": "char *dot = strrchr(name, '.');"
+  },
+  "strstr": {
+    "name": "strstr",
+    "header": "<string.h>",
+    "prototype": "char *strstr(const char *haystack, const char *needle);",
+    "usage": "Finds the first occurrence of the substring needle.",
+    "returns": "A pointer to the start of the match, or NULL.",
+    "example": "if (strstr(line, \"error\")) ..."
+  },
+  "strtok": {
+    "name": "strtok",
+    "header": "<string.h>",
+    "prototype": "char *strtok(char *str, const char *delim);",
+    "usage": "Splits str into tokens separated by delim characters. Pass NULL on later calls to continue. Modifies str.",
+    "returns": "A pointer to the next token, or NULL when no tokens remain.",
+    "example": "for (char *t = strtok(s, \" \"); t; t = strtok(NULL, \" \")) puts(t);"
+  },
+  "memset": {
+    "name": "memset",
+    "header": "<string.h>",
+    "prototype": "void *memset(void *s, int c, size_t n);",
+    "usage": "Fills the first n bytes of s with the byte value c.",
+    "returns": "s.",
+    "example": "memset(arr, 0, sizeof arr);"
+  },
+  "memcpy": {
+    "name": "memcpy",
+    "header": "<string.h>",
+    "prototype": "void *memcpy(void *dest, const void *src, size_t n);",
+    "usage": "Copies n bytes from src to dest. The regions must not overlap (use memmove otherwise).",
+    "returns": "dest.",
+    "example": "memcpy(copy, arr, n * sizeof(int));"
+  },
+  "memmove": {
+    "name": "memmove",
+    "header": "<string.h>",
+    "prototype": "void *memmove(void *dest, const void *src, size_t n);",
+    "usage": "Copies n bytes, handling overlapping regions correctly.",
+    "returns": "dest.",
+    "example": "memmove(arr, arr + 1, (n - 1) * sizeof(int));"
+  },
+  "memcmp": {
+    "name": "memcmp",
+    "header": "<string.h>",
+    "prototype": "int memcmp(const void *s1, const void *s2, size_t n);",
+    "usage": "Compares the first n bytes of two memory areas.",
+    "returns": "Negative, zero or positive.",
+    "example": "if (memcmp(a, b, n) == 0) ..."
+  },
+  "isalpha": {
+    "name": "isalpha",
+    "header": "<ctype.h>",
+    "prototype": "int isalpha(int c);",
+    "usage": "Tests whether c is an alphabetic letter.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "if (isalpha(ch)) letters++;"
+  },
+  "isdigit": {
+    "name": "isdigit",
+    "header": "<ctype.h>",
+    "prototype": "int isdigit(int c);",
+    "usage": "Tests whether c is a decimal digit '0'–'9'.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "if (isdigit(ch)) value = value * 10 + (ch - '0');"
+  },
+  "isspace": {
+    "name": "isspace",
+    "header": "<ctype.h>",
+    "prototype": "int isspace(int c);",
+    "usage": "Tests for whitespace: space, \\t, \\n, \\v, \\f, \\r.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "while (isspace(*p)) p++;"
+  },
+  "isupper": {
+    "name": "isupper",
+    "header": "<ctype.h>",
+    "prototype": "int isupper(int c);",
+    "usage": "Tests whether c is an uppercase letter.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "if (isupper(ch)) ..."
+  },
+  "islower": {
+    "name": "islower",
+    "header": "<ctype.h>",
+    "prototype": "int islower(int c);",
+    "usage": "Tests whether c is a lowercase letter.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "if (islower(ch)) ..."
+  },
+  "isalnum": {
+    "name": "isalnum",
+    "header": "<ctype.h>",
+    "prototype": "int isalnum(int c);",
+    "usage": "Tests whether c is a letter or a digit.",
+    "returns": "Non-zero if true, 0 otherwise.",
+    "example": "if (isalnum(ch)) ..."
+  },
+  "toupper": {
+    "name": "toupper",
+    "header": "<ctype.h>",
+    "prototype": "int toupper(int c);",
+    "usage": "Converts a lowercase letter to uppercase.",
+    "returns": "The uppercase letter, or c unchanged.",
+    "example": "s[i] = toupper(s[i]);"
+  },
+  "tolower": {
+    "name": "tolower",
+    "header": "<ctype.h>",
+    "prototype": "int tolower(int c);",
+    "usage": "Converts an uppercase letter to lowercase.",
+    "returns": "The lowercase letter, or c unchanged.",
+    "example": "s[i] = tolower(s[i]);"
+  },
+  "sqrt": {
+    "name": "sqrt",
+    "header": "<math.h>",
+    "prototype": "double sqrt(double x);",
+    "usage": "Computes the square root of x. Link with -lm.",
+    "returns": "The square root; a domain error for negative x.",
+    "example": "double r = sqrt(2.0);"
+  },
+  "pow": {
+    "name": "pow",
+    "header": "<math.h>",
+    "prototype": "double pow(double x, double y);",
+    "usage": "Computes x raised to the power y. Link with -lm.",
+    "returns": "x to the power y.",
+    "example": "double a = pow(2, 10); /* 1024 */"
+  },
+  "fabs": {
+    "name": "fabs",
+    "header": "<math.h>",
+    "prototype": "double fabs(double x);",
+    "usage": "Computes the absolute value of a floating-point number.",
+    "returns": "The absolute value of x.",
+    "example": "if (fabs(a - b) < 1e-9) ..."
+  },
+  "floor": {
+    "name": "floor",
+    "header": "<math.h>",
+    "prototype": "double floor(double x);",
+    "usage": "Rounds x down to the nearest integer value.",
+    "returns": "The largest integral value not greater than x.",
+    "example": "floor(2.7); /* 2.0 */"
+  },
+  "ceil": {
+    "name": "ceil",
+    "header": "<math.h>",
+    "prototype": "double ceil(double x);",
+    "usage": "Rounds x up to the nearest integer value.",
+    "returns": "The smallest integral value not less than x.",
+    "example": "ceil(2.1); /* 3.0 */"
+  },
+  "round": {
+    "name": "round",
+    "header": "<math.h>",
+    "prototype": "double round(double x);",
+    "usage": "Rounds x to the nearest integer, halfway cases away from zero.",
+    "returns": "The rounded value.",
+    "example": "round(2.5); /* 3.0 */"
+  },
+  "time": {
+    "name": "time",
+    "header": "<time.h>",
+    "prototype": "time_t time(time_t *tloc);",
+    "usage": "Gets the current calendar time in seconds since the epoch.",
+    "returns": "The current time, or (time_t)-1 on error.",
+    "example": "srand(time(NULL));"
+  },
+  "clock": {
+    "name": "clock",
+    "header": "<time.h>",
+    "prototype": "clock_t clock(void);",
+    "usage": "Gets the processor time used by the program. Divide by CLOCKS_PER_SEC for seconds.",
+    "returns": "Processor time, or (clock_t)-1 if unavailable.",
+    "example": "clock_t t = clock(); /* ... */ double s = (double)(clock() - t) / CLOCKS_PER_SEC;"
+  },
+  "assert": {
+    "name": "assert",
+    "header": "<assert.h>",
+    "prototype": "void assert(scalar expression);",
+    "usage": "Aborts the program with a diagnostic message if expression is false (disabled when NDEBUG is defined).",
+    "returns": "Nothing.",
+    "example": "assert(ptr != NULL);"
+  }
+}

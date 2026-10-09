@@ -1,0 +1,14 @@
+{
+  "name": "notebook-to-slides",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "System X: turn a Jupyter notebook into an editable slide deck that stays in sync with the notebook.",
+  "scripts": {
+    "start": "node server.js",
+    "check": "for f in server.js src/*.js public/*.js public/lib/*.js scripts/*.mjs test/*.js; do node --check $f || exit 1; done",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2" }
+}

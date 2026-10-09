@@ -1,0 +1,9 @@
+@name rock_groove
+@tags rock guitar energetic driving gritty band
+@tempo 120
+@key E
+@mode minor
+@meter 4/4
+track guitar wave=square vel=0.45: [E3,B3]:0.5 [E3,B3]:0.5 r:0.5 [E3,B3]:0.5 [G3,D4]:1 [A3,E4]:1 | [E3,B3]:0.5 [E3,B3]:0.5 r:0.5 [E3,B3]:0.5 [G3,D4]:1 [A3,E4]:1 | [C3,G3]:2 [D3,A3]:2 | [E3,B3]:1 [E3,B3]:1 [D3,A3]:1 [D3,A3]:1 |
+track bass wave=triangle vel=0.7: E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 | E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 E2:0.5 | C2:0.5 C2:0.5 C2:0.5 C2:0.5 D2:0.5 D2:0.5 D2:0.5 D2:0.5 | E2:1 E2:1 D2:1 D2:1 |
+track drums wave=drums vel=0.8: k:0.5 h:0.5 s:0.5 h:0.5 k:0.5 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.5 s:0.5 h:0.5 k:0.5 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.5 s:0.5 h:0.5 k:0.5 k:0.5 s:0.5 h:0.5 | k:0.5 h:0.5 s:0.5 h:0.5 k:0.5 k:0.5 s:0.5 h:0.5 |

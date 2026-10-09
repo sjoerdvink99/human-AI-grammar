@@ -1,0 +1,72 @@
+{
+  "name": "System X",
+  "goal": "Audio-visual annotation of sounding objects, from video inputs through model-assisted labeling, automatic annotation, review, and model adaptation.",
+  "description": "A mixed-initiative tool for annotating sounding objects in video by linking sound labels to visual bounding boxes. It combines single-modal model suggestions, user-labeled keyframes, automatic annotation propagation, review, and incremental learning. Actors: model_1 = object detection model; model_2 = audio tagging model; model_3 = audio-visual grounding model; tool = video annotation interface and keyframe selection and interpolation software.",
+  "processes": [
+    {
+      "name": "Model-assisted keyframe annotation",
+      "description": "The annotator opens a video and examines a frame with its corresponding sound. An object detector proposes boxes, an audio-tagging model suggests sound types, and model_3 filters likely silent objects; the annotator links a sound to its visual source and saves the annotation.",
+      "rawExpression": "(video_1: artifact multimodal)\n-> [tool decompose]\n-> (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool select]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio)\n-> [model_1 extract]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (object_types_1: label categorical)*\n-> [model_2 assign]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (object_types_1: label categorical)* + (sound_predictions_1: label categorical)*\n-> [model_3 evaluate]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (candidate_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)* + (sound_scores_1: evaluation numeric)*\n-> [tool select]\n-> (frame_1: artifact visual) + (audio_clip_1: artifact audio) + (sounding_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)*\n-> [human select]\n-> (chosen_box_1: selection spatial) + (chosen_sound_1: label categorical)\n-> [human compose]\n-> (frame_annotation_1: artifact record)\n-> [tool compose]\n-> (keyframe_annotations_1: artifact record)*"
+    },
+    {
+      "name": "Manually supply missing sound or object",
+      "description": "When the suggested sound tags or object boxes are incorrect, the annotator enters a sound type and draws a new bounding box instead of choosing the model suggestions. tool saves the manually assembled annotation with the other keyframe labels.",
+      "rawExpression": "(frame_1: artifact visual) + (audio_clip_1: artifact audio) + (sounding_boxes_1: selection spatial)* + (sound_predictions_1: label categorical)*\n-> [human specify]\n-> (frame_1: artifact visual) + (manual_sound_1: label categorical)\n-> [human select]\n-> (manual_sound_1: label categorical) + (manual_box_1: selection spatial)\n-> [human compose]\n-> (frame_annotation_1: artifact record)\n-> [tool compose]\n-> (keyframe_annotations_1: artifact record)*"
+    },
+    {
+      "name": "Adaptive keyframe recommendation and annotation interpolation",
+      "description": "After the annotator labels keyframes, tool predicts sounding objects across intervening frames, compares the predictions with human labels, and uses audio-visual change detection and binary search to suggest another keyframe when needed. Where adjacent keyframes are consistent, it interpolates annotations between them.",
+      "rawExpression": "(keyframe_annotations_1: artifact record)* + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool expand]\n-> (predicted_annotations_1: artifact record)* + (keyframe_annotations_1: artifact record)*\n-> [tool evaluate]\n-> (annotation_consistency_1: evaluation categorical) + (keyframe_annotations_1: artifact record)*\n-> [tool select]\n-> (next_keyframe_1: selection numeric) + (keyframe_annotations_1: artifact record)*\n-> [tool expand]\n-> (frame_annotations_1: artifact record)* + (next_keyframe_1: selection numeric)"
+    },
+    {
+      "name": "Frame-by-frame automatic annotation",
+      "description": "When the annotator chooses the immediate-next-frame mode, tool predicts the annotation of the following frame from the existing annotation. The annotator inspects and confirms the result, retaining closer control when the video's sound or appearance changes rapidly.",
+      "rawExpression": "(frame_annotation_1: artifact record) + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [tool expand]\n-> (next_frame_annotation_1: artifact record)\n-> [human evaluate]\n-> (next_frame_annotation_1: artifact record) + (confirmation_1: evaluation categorical)\n-> [tool compose]\n-> (frame_annotations_1: artifact record)*"
+    },
+    {
+      "name": "Review and correct annotations in thumbnails",
+      "description": "After frames have been annotated, the annotator scans a grid of frame thumbnails with their labels, chooses a problematic frame, and edits its sound or bounding-box annotation.",
+      "rawExpression": "(frames_1: artifact visual)* + (frame_annotations_1: artifact record)*\n-> [tool translate]\n-> (thumbnail_grid_1: artifact visual) + (frame_annotations_1: artifact record)*\n-> [human select]\n-> (selected_frame_1: selection numeric) + (frame_annotations_1: artifact record)*\n-> [human modify]\n-> (frame_annotations_2: artifact record)*"
+    },
+    {
+      "name": "Review and correct annotations in playback",
+      "description": "After frames have been annotated, the annotator watches a video preview with bounding boxes and sound types overlaid, navigates to a frame with a mistake, and edits the annotation.",
+      "rawExpression": "(frames_1: artifact visual)* + (audio_clips_1: artifact audio)* + (frame_annotations_1: artifact record)*\n-> [tool compose]\n-> (annotated_video_1: artifact multimodal) + (frame_annotations_1: artifact record)*\n-> [human select]\n-> (selected_frame_2: selection numeric) + (frame_annotations_1: artifact record)*\n-> [human modify]\n-> (frame_annotations_3: artifact record)*"
+    },
+    {
+      "name": "Incremental audio-visual grounding learning",
+      "description": "As the annotator produces confirmed keyframe labels, model_3 is fine-tuned using the new annotations and their audio-visual inputs. Its updated parameters improve subsequent identification of sounding objects in the current video domain.",
+      "rawExpression": "(keyframe_annotations_1: artifact record)* + (frames_1: artifact visual)* + (audio_clips_1: artifact audio)*\n-> [model_3 train]\n-> (grounding_parameters_1: artifact numeric)"
+    }
+  ],
+  "representations": {
+    "video": "the input video with its image track and sound",
+    "frames": "the individual image frames of the video",
+    "audio_clips": "short audio segments aligned with each frame",
+    "frame": "the frame currently being annotated",
+    "audio_clip": "the audio segment for the current frame",
+    "candidate_boxes": "bounding boxes of objects detected in the frame",
+    "object_types": "the class label of each detected object",
+    "sound_predictions": "sound types predicted from the audio segment",
+    "sound_scores": "how likely each detected object is to be making a sound",
+    "sounding_boxes": "the detected boxes likely to be sound sources",
+    "chosen_box": "the bounding box the annotator picks as the sound source",
+    "chosen_sound": "the sound type the annotator picks",
+    "manual_sound": "a sound type the annotator types in",
+    "manual_box": "a bounding box the annotator draws by hand",
+    "frame_annotation": "one frame's label linking a sound type to a bounding box",
+    "keyframe_annotations": "the annotations the annotator made on keyframes",
+    "predicted_annotations": "annotations predicted for frames between keyframes",
+    "annotation_consistency": "whether predictions agree with the annotator's keyframe labels",
+    "next_keyframe": "the frame index suggested for the next manual annotation",
+    "frame_annotations": "annotations for all frames of the video",
+    "next_frame_annotation": "the predicted annotation of the following frame",
+    "confirmation": "the annotator's acceptance or rejection of a predicted annotation",
+    "thumbnail_grid": "a grid of frame thumbnails with their labels",
+    "selected_frame": "the frame the annotator picks to correct",
+    "annotated_video": "a video preview with boxes and sound types overlaid",
+    "grounding_parameters": "updated weights of the audio-visual grounding model"
+  },
+  "references": [],
+  "images": []
+}

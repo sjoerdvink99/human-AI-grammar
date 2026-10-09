@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X · Student client</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar"><div class="brand">Programming lab <span class="sub">student client — your code and chat feed the instructor's monitor</span></div></header>
+  <div id="join" class="panel" style="max-width:420px;margin:30px auto">
+    <h3>Join the class</h3>
+    <p><label>Your name <input id="name" /></label></p>
+    <p><label>Group <select id="group"></select></label></p>
+    <button class="primary" id="joinBtn">Join</button> <span class="error" id="joinErr"></span>
+  </div>
+  <div id="work" class="student" hidden>
+    <section class="panel">
+      <label>Exercise <select id="exercise"></select></label>
+      <p id="exPrompt" class="muted"></p>
+      <textarea id="code" spellcheck="false"></textarea>
+      <button class="primary" id="submit">Submit &amp; run tests</button>
+      <div id="results"></div>
+    </section>
+    <section class="panel">
+      <h3 id="groupTitle">Group chat</h3>
+      <div class="chatLog" id="chatLog"></div>
+      <form class="chatForm" id="chatForm"><input id="chatText" placeholder="Message your group…" autocomplete="off" /><button>Send</button></form>
+    </section>
+  </div>
+  <script type="module" src="student.js"></script>
+</body>
+</html>

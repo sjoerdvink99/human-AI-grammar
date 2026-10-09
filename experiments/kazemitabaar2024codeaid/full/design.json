@@ -1,0 +1,125 @@
+{
+  "name": "System X",
+  "goal": "Student-facing assistance and its underlying computational processes across the initial and redesigned versions of the system, including hidden code generation, pseudocode conversion, static code analysis, documentation retrieval, follow-up interaction, and mandatory usefulness feedback.",
+  "description": "An LLM-based programming assistant that answers students' C programming questions, explains existing code, and provides guidance for writing and debugging code. It uses constrained generation, interactive pseudocode, and line-specific explanations to assist students without directly displaying generated code solutions. Actors: model_1 = language model; model_2 = language model; tool_1 = Prompt construction, response parsing, code preprocessing, and interactive presentation; tool_2 = Static code analyzer; tool_3 = Standard C Library documentation lookup.",
+  "processes": [
+    {
+      "name": "General Question (V2)",
+      "description": "The student submits a programming question, and the language model generates a natural-language answer, internal C code when applicable, relevant function names, and suggested follow-up questions. The answer is presented to the student while generated code is withheld for subsequent pseudocode conversion.",
+      "rawExpression": "(general_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (general_question_v2_1: instruction language) + (general_prompt_v2_1: instruction language)\n-> [model_2 generate]~\n-> (general_question_v2_1: instruction language) + (general_answer_v2_1: artifact language) + (general_hidden_code_v2_1: artifact formal) + (general_function_names_v2_1: artifact language)* + (general_followup_suggestions_v2_1: instruction language)*\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (general_hidden_code_v2_1: artifact formal) + (general_function_names_v2_1: artifact language)* + (general_followup_suggestions_v2_1: instruction language)*"
+    },
+    {
+      "name": "Generate Interactive Pseudocode",
+      "description": "When General Question produces internal C code, another model_2 call converts that code into pseudocode with explanations for individual lines. the system parses the result so the pseudocode can be displayed without revealing the underlying C implementation.",
+      "rawExpression": "(general_hidden_code_v2_1: artifact formal)\n-> [model_2 translate]~\n-> (general_annotated_pseudocode_v2_1: artifact language)\n-> [tool_1 extract]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)*"
+    },
+    {
+      "name": "Inspect Pseudocode Line",
+      "description": "After interactive pseudocode has been generated, the student hovers over a line and the system reveals its previously generated explanation. The explanation is retrieved from the parsed response rather than generated again.",
+      "rawExpression": "(general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)*\n-> [human select]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)* + (pseudocode_line_selection_1: selection numeric)\n-> [tool_1 select]\n-> (general_pseudocode_v2_1: artifact language) + (general_pseudocode_explanations_v2_1: artifact record)* + (pseudocode_line_selection_1: selection numeric) + (selected_pseudocode_explanation_1: artifact language)"
+    },
+    {
+      "name": "Retrieve Relevant Function Documentation",
+      "description": "When the language model identifies relevant C functions, the system uses their names to retrieve existing documentation from a local database containing Standard C Library documentation. This produces reference material associated with the generated response without generating new documentation.",
+      "rawExpression": "(general_function_names_v2_1: artifact language)* + (c_documentation_database_1: artifact record)\n-> [tool_3 match]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)*"
+    },
+    {
+      "name": "Inspect Function Documentation",
+      "description": "After relevant function documentation has been retrieved, the student hovers over a function button. the system displays the corresponding existing documentation, including its usage, prototype, examples, and return value where available.",
+      "rawExpression": "(general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)*\n-> [human select]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)* + (selected_documented_function_1: selection language)\n-> [tool_1 select]\n-> (general_function_names_v2_1: artifact language)* + (general_function_documentations_v2_1: artifact record)* + (selected_documented_function_1: selection language) + (selected_function_documentation_1: artifact record)"
+    },
+    {
+      "name": "Question from Code (V2)",
+      "description": "The student supplies existing code together with a question about it. The language model generates a contextual answer and, when code is included in the response, another model_2 call converts that internal code into interactive pseudocode with line-by-line explanations.",
+      "rawExpression": "(context_code_v2_1: artifact formal)\n-> [human specify]\n-> (context_code_v2_1: artifact formal) + (context_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (context_prompt_v2_1: instruction record)\n-> [model_2 generate]~\n-> (context_answer_v2_1: artifact language) + (context_hidden_code_v2_1: artifact formal) + (context_function_names_v2_1: artifact language)*\n-> [model_2 translate]~\n-> (context_answer_v2_1: artifact language) + (context_annotated_pseudocode_v2_1: artifact language) + (context_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (context_answer_v2_1: artifact language) + (context_pseudocode_v2_1: artifact language) + (context_pseudocode_explanations_v2_1: artifact record)* + (context_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "Help Write Code (V2)",
+      "description": "The student describes the intended behavior of a program. The language model generates an internal C implementation, which another model_2 call converts into pseudocode with explanations that the student can inspect while developing their own implementation.",
+      "rawExpression": "(program_requirements_v2_1: instruction language)\n-> [tool_1 compose]\n-> (write_code_prompt_v2_1: instruction language)\n-> [model_2 generate]~\n-> (write_hidden_code_v2_1: artifact formal) + (write_function_names_v2_1: artifact language)*\n-> [model_2 translate]~\n-> (write_annotated_pseudocode_v2_1: artifact language) + (write_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (write_pseudocode_v2_1: artifact language) + (write_pseudocode_explanations_v2_1: artifact record)* + (write_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "Explain Code (V2)",
+      "description": "The student submits existing code to be explained, and the language model produces explanatory comments associated with individual lines and an overall explanation. the system parses the comments so the student can inspect explanations alongside their own code.",
+      "rawExpression": "(explain_code_v2_1: artifact formal)\n-> [tool_1 compose]\n-> (explain_code_v2_1: artifact formal) + (explain_prompt_v2_1: instruction record)\n-> [model_2 expand]~\n-> (explain_code_v2_1: artifact formal) + (explained_code_v2_1: artifact formal) + (code_summary_v2_1: artifact language) + (explain_function_names_v2_1: artifact language)*\n-> [tool_1 extract]\n-> (explain_code_v2_1: artifact formal) + (code_summary_v2_1: artifact language) + (code_line_explanations_v2_1: artifact record)* + (explain_function_names_v2_1: artifact language)*"
+    },
+    {
+      "name": "Inspect Code Explanation",
+      "description": "After the student's code has been explained, the student hovers over a particular line. the system retrieves and displays the explanation associated with that line without another model call.",
+      "rawExpression": "(explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)*\n-> [human select]\n-> (explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)* + (code_line_selection_1: selection numeric)\n-> [tool_1 select]\n-> (explain_code_v2_1: artifact formal) + (code_line_explanations_v2_1: artifact record)* + (code_line_selection_1: selection numeric) + (selected_code_explanation_1: artifact language)"
+    },
+    {
+      "name": "Help Fix Code (V2)",
+      "description": "The student submits buggy code and its intended behavior or error message; the system normalizes the code, and a language model generates a hidden corrected implementation and a summary of changes. A static code analyzer matches the original and corrected lines, the system labels additions, removals, and modifications, and another model_2 call explains those annotations without exposing the corrected implementation.",
+      "rawExpression": "(buggy_code_v2_1: artifact formal)\n-> [human specify]\n-> (buggy_code_v2_1: artifact formal) + (debug_context_v2_1: instruction language)\n-> [tool_1 modify]\n-> (buggy_code_v2_2: artifact formal) + (debug_context_v2_1: instruction language)\n-> [tool_1 compose]\n-> (buggy_code_v2_2: artifact formal) + (fix_prompt_v2_1: instruction record)\n-> [model_2 modify]~\n-> (buggy_code_v2_2: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language)\n-> [tool_2 match]\n-> (buggy_code_v2_2: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language) + (code_line_matches_v2_1: artifact record)*\n-> [tool_1 assign]\n-> (annotated_buggy_code_v2_1: artifact formal) + (hidden_fixed_code_v2_1: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)*\n-> [model_2 expand]~\n-> (annotated_buggy_code_v2_2: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)*\n-> [tool_1 extract]\n-> (annotated_buggy_code_v2_2: artifact formal) + (fix_summary_v2_1: artifact language) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)*"
+    },
+    {
+      "name": "Inspect Suggested Code Fix",
+      "description": "After buggy code has been annotated, the student hovers over a highlighted line or an indicated insertion point. the system reveals the corresponding natural-language suggestion without displaying the corrected code.",
+      "rawExpression": "(annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)*\n-> [human select]\n-> (annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)* + (selected_fix_location_1: selection numeric)\n-> [tool_1 select]\n-> (annotated_buggy_code_v2_2: artifact formal) + (code_change_labels_v2_1: label categorical)* + (line_fix_explanations_v2_1: artifact record)* + (selected_fix_location_1: selection numeric) + (selected_fix_explanation_1: artifact language)"
+    },
+    {
+      "name": "Ask Follow-Up Questions (V2)",
+      "description": "After receiving an answer, the student can enter a follow-up question and the language model generates a contextual response that extends the conversation. This interaction is illustrated for General Question and is also supported by Question from Code, Explain Code, and Help Write Code; it repeats until the student stops asking follow-up questions.",
+      "rawExpression": "(general_thread_v2_1: artifact record)\n-> [human specify]\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language) + (followup_prompt_v2_1: instruction record)\n-> [model_2 generate]~\n-> (general_thread_v2_1: artifact record) + (followup_question_v2_1: instruction language) + (followup_answer_v2_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record)"
+    },
+    {
+      "name": "Use Suggested Follow-Up Question",
+      "description": "When the system presents suggested follow-up questions, the student selects one to populate the question field and can edit its wording before submission. The language model answers the resulting question in the existing conversation; this process represents the path in which the student edits the suggestion.",
+      "rawExpression": "(general_thread_v2_1: artifact record) + (general_followup_suggestions_v2_1: instruction language)*\n-> [human select]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_1: instruction language)\n-> [human modify]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language) + (suggested_followup_prompt_1: instruction record)\n-> [model_2 generate]~\n-> (general_thread_v2_1: artifact record) + (selected_followup_question_2: instruction language) + (suggested_followup_answer_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v2_2: artifact record)"
+    },
+    {
+      "name": "Provide Usefulness Feedback",
+      "description": "After receiving a response, the student evaluates its usefulness on a mandatory five-point rating scale and can optionally provide a written reason. the system requires this feedback before the student can use the system again.",
+      "rawExpression": "(general_thread_v2_1: artifact record)\n-> [human evaluate]\n-> (general_thread_v2_1: artifact record) + (usefulness_feedback_1: evaluation record)"
+    },
+    {
+      "name": "General Question (V1)",
+      "description": "In the initial version, the student submits a conceptual programming question and the language model generates a short natural-language answer with specially marked programming keywords. the system parses these keywords so they can be explored interactively.",
+      "rawExpression": "(general_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (general_question_v1_1: instruction language) + (general_prompt_v1_1: instruction language)\n-> [model_1 generate]~\n-> (general_question_v1_1: instruction language) + (marked_general_answer_v1_1: artifact language)\n-> [tool_1 extract]\n-> (general_question_v1_1: instruction language) + (general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record) + (general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*"
+    },
+    {
+      "name": "Question from Code (V1)",
+      "description": "In the initial version, the student supplies code and a question concerning that code. The language model generates a contextual natural-language answer using the code as additional information.",
+      "rawExpression": "(context_code_v1_1: artifact formal)\n-> [human specify]\n-> (context_code_v1_1: artifact formal) + (context_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (context_prompt_v1_1: instruction record)\n-> [model_1 generate]~\n-> (context_answer_v1_1: artifact language)"
+    },
+    {
+      "name": "Help Write Code (V1)",
+      "description": "In the initial version, the student describes the desired program behavior. The language model directly generates a high-level task breakdown and natural-language pseudocode, including relevant C library functions, without first generating a complete hidden implementation.",
+      "rawExpression": "(program_requirements_v1_1: instruction language)\n-> [tool_1 compose]\n-> (write_code_prompt_v1_1: instruction language)\n-> [model_1 decompose]~\n-> (program_subgoals_v1_1: instruction language)* + (write_pseudocode_v1_1: artifact language)"
+    },
+    {
+      "name": "Explain Code (V1)",
+      "description": "In the initial version, the student submits code and the language model reproduces it with specially formatted explanatory comments after individual lines, together with an overall summary. the system parses the comments and associates them with their corresponding code lines for hover-based inspection.",
+      "rawExpression": "(explain_code_v1_1: artifact formal)\n-> [tool_1 compose]\n-> (explain_code_v1_1: artifact formal) + (explain_prompt_v1_1: instruction record)\n-> [model_1 expand]~\n-> (explain_code_v1_1: artifact formal) + (explained_code_v1_1: artifact formal) + (code_summary_v1_1: artifact language)\n-> [tool_1 extract]\n-> (explain_code_v1_1: artifact formal) + (code_summary_v1_1: artifact language) + (code_line_explanations_v1_1: artifact record)*"
+    },
+    {
+      "name": "Help Fix Code (V1)",
+      "description": "In the initial version, the student submits buggy code and describes its intended behavior. The language model first generates a corrected version and then explains the proposed changes in bullet points, after which the system displays only the suggestions and withholds the corrected code.",
+      "rawExpression": "(buggy_code_v1_1: artifact formal)\n-> [human specify]\n-> (buggy_code_v1_1: artifact formal) + (debug_context_v1_1: instruction language)\n-> [tool_1 compose]\n-> (fix_prompt_v1_1: instruction record)\n-> [model_1 modify]~\n-> (hidden_fixed_code_v1_1: artifact formal) + (fix_suggestions_v1_1: instruction language)*\n-> [tool_1 select]\n-> (fix_suggestions_v1_1: instruction language)*"
+    },
+    {
+      "name": "Inline Code Exploration: Generate Example (V1)",
+      "description": "When a response contains an interactive programming keyword, the student selects that keyword and requests an example. The language model generates example code demonstrating the keyword's usage and a corresponding explanation; this feature was removed in the midterm update.",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_example_keyword_1: selection language)\n-> [human specify]\n-> (selected_example_keyword_1: selection language) + (example_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (example_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (keyword_example_code_1: artifact formal) + (keyword_example_explanation_1: artifact language)"
+    },
+    {
+      "name": "Inline Code Exploration: Generate Documentation (V1)",
+      "description": "When a response contains an interactive programming keyword, the student selects it and requests documentation. The language model generates documentation about the selected keyword, unlike the static documentation retrieval introduced in the redesigned system.",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_documentation_keyword_1: selection language)\n-> [human specify]\n-> (selected_documentation_keyword_1: selection language) + (documentation_request_1: instruction categorical)\n-> [tool_1 compose]\n-> (documentation_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (generated_keyword_documentation_1: artifact language)"
+    },
+    {
+      "name": "Inline Code Exploration: Ask Question (V1)",
+      "description": "When a response contains an interactive programming keyword, the student selects it and asks a question specifically about it. The language model generates an answer presented as an additional Inline Code Exploration response.",
+      "rawExpression": "(general_answer_v1_1: artifact language) + (general_keywords_v1_1: artifact language)*\n-> [human select]\n-> (selected_question_keyword_1: selection language)\n-> [human specify]\n-> (selected_question_keyword_1: selection language) + (keyword_question_1: instruction language)\n-> [tool_1 compose]\n-> (keyword_question_prompt_1: instruction record)\n-> [model_1 generate]~\n-> (keyword_answer_1: artifact language)"
+    },
+    {
+      "name": "Ask Follow-Up Questions (V1)",
+      "description": "After receiving a General Question answer in the initial version, the student enters a follow-up question and the language model generates another answer within the conversation. The process repeats until the student stops asking follow-up questions.",
+      "rawExpression": "(general_thread_v1_1: artifact record)\n-> [human specify]\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language)\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language) + (followup_prompt_v1_1: instruction record)\n-> [model_1 generate]~\n-> (general_thread_v1_1: artifact record) + (followup_question_v1_1: instruction language) + (followup_answer_v1_1: artifact language)\n-> [tool_1 compose]\n-> (general_thread_v1_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

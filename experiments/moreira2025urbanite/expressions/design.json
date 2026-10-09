@@ -1,0 +1,70 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(goal_1: instruction language)\n-> [model expand]~\n-> (task_1: instruction language)\n-> [model translate]~\n-> (task_1: instruction language) + (task_schema_1: instruction record)\n-> [tool_1 evaluate]\n-> (task_1: instruction language) + (task_schema_1: instruction record) + (schema_check_1: evaluation categorical)\n-> [model decompose]~\n-> (task_1: instruction language) + (candidate_flow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human select]\n-> (task_1: instruction language) + (candidate_flow_1: artifact graph) + (accepted_nodes_1: selection record)\n-> [tool_1 compose]\n-> (task_1: instruction language) + (dataflow_1: artifact graph) + (subtasks_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(uploaded_data_1: artifact tabular)\n-> [human compose]\n-> (uploaded_data_1: artifact tabular) + (manual_dataflow_1: artifact graph) + (manual_node_logic_1: artifact formal)\n-> [tool_2 execute]\n-> (manual_dataflow_1: artifact graph) + (manual_node_logic_1: artifact formal) + (processed_data_1: artifact tabular)\n-> [model translate]~\n-> (manual_dataflow_1: artifact graph) + (manual_subtasks_1: instruction language)*\n-> [model compose]~\n-> (manual_dataflow_1: artifact graph) + (manual_subtasks_1: instruction language)* + (manual_task_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataflow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human select]\n-> (dataflow_1: artifact graph) + (subtask_1: instruction language)\n-> [model generate]~\n-> (dataflow_1: artifact graph) + (subtask_1: instruction language) + (node_logic_1: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataflow_1: artifact graph) + (subtasks_1: instruction language)*\n-> [human specify]\n-> (dataflow_1: artifact graph) + (subtasks_1: instruction language)* + (suggestion_request_1: instruction language)\n-> [model generate]~\n-> (dataflow_1: artifact graph) + (candidate_nodes_1: artifact record)*\n-> [human select]\n-> (dataflow_1: artifact graph) + (selected_node_1: selection record)\n-> [tool_1 compose]\n-> (dataflow_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataflow_1: artifact graph) + (task_1: instruction language) + (subtasks_1: instruction language)*\n-> [human modify]\n-> (dataflow_1: artifact graph) + (task_2: instruction language) + (subtasks_1: instruction language)*\n-> [model decompose]~\n-> (dataflow_1: artifact graph) + (task_2: instruction language) + (subtasks_1: instruction language)* + (candidate_subtasks_1: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(task_2: instruction language) + (subtasks_1: instruction language)*\n-> [human modify]\n-> (task_2: instruction language) + (subtasks_2: instruction language)*\n-> [model compose]~\n-> (task_3: instruction language) + (subtasks_2: instruction language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subtask_1: instruction language) + (node_logic_1: artifact formal)\n-> [human modify]\n-> (subtask_2: instruction language) + (node_logic_1: artifact formal)\n-> [model modify]~\n-> (subtask_2: instruction language) + (node_logic_2: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subtask_2: instruction language) + (node_logic_2: artifact formal)\n-> [human modify]\n-> (subtask_2: instruction language) + (node_logic_3: artifact formal)\n-> [model translate]~\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(subtask_3: instruction language) + (node_logic_3: artifact formal)\n-> [tool_1 extract]\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal) + (parameter_1: instruction record)\n-> [human modify]\n-> (subtask_3: instruction language) + (node_logic_3: artifact formal) + (parameter_2: instruction record)\n-> [tool_1 modify]\n-> (subtask_3: instruction language) + (node_logic_4: artifact formal)\n-> [model translate]~\n-> (subtask_4: instruction language) + (node_logic_4: artifact formal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(node_logic_1: artifact formal) + (input_data_1: artifact tabular)\n-> [tool_2 execute]\n-> (output_data_1: artifact tabular)\n-> [human select]\n-> (output_data_1: artifact tabular) + (inspection_focus_1: selection categorical)\n-> [tool_1 translate]\n-> (output_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataflow_1: artifact graph) + (node_logic_1: artifact formal)\n-> [human specify]\n-> (dataflow_1: artifact graph) + (node_logic_1: artifact formal) + (explanation_request_1: instruction language)\n-> [model generate]~\n-> (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dataflow_2: artifact graph)\n-> [tool_1 extract]\n-> (snapshot_1: artifact record)\n-> [tool_1 compose]\n-> (history_1: artifact graph)\n-> [human select]\n-> (history_1: artifact graph) + (selected_revision_1: selection record)\n-> [tool_1 select]\n-> (history_1: artifact graph) + (dataflow_3: artifact graph)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

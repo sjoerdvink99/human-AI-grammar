@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" font-family="sans-serif" font-size="10">
+  <rect class="background" width="520" height="360" fill="#ffffff"/>
+  <g transform="translate(50,20)">
+    <g class="axis axis--x" transform="translate(0,300)">
+      <path class="domain" d="M0,0H450" stroke="#000"/>
+      <g class="tick" transform="translate(0,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">40</text></g>
+      <g class="tick" transform="translate(64.29,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">60</text></g>
+      <g class="tick" transform="translate(128.57,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">80</text></g>
+      <g class="tick" transform="translate(192.86,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">100</text></g>
+      <g class="tick" transform="translate(257.14,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">120</text></g>
+      <g class="tick" transform="translate(321.43,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">140</text></g>
+      <g class="tick" transform="translate(385.71,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">160</text></g>
+      <g class="tick" transform="translate(450,0)"><line y2="6" stroke="#000"/><text y="9" dy="0.71em" text-anchor="middle">180</text></g>
+    </g>
+    <g class="axis axis--y">
+      <path class="domain" d="M0,0V300" stroke="#000"/>
+      <g class="tick" transform="translate(0,300)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">10</text></g>
+      <g class="tick" transform="translate(0,240)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">15</text></g>
+      <g class="tick" transform="translate(0,180)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">20</text></g>
+      <g class="tick" transform="translate(0,120)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">25</text></g>
+      <g class="tick" transform="translate(0,60)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">30</text></g>
+      <g class="tick" transform="translate(0,0)"><line x2="-6" stroke="#000"/><text x="-9" dy="0.32em" text-anchor="end">35</text></g>
+    </g>
+    <g class="dots">
+    <circle class="dot" cx="112.5" cy="108" r="4.73" fill="#4e79a7" fill-opacity="0.8"/>
+    <circle class="dot" cx="401.79" cy="252" r="10" fill="#4e79a7" fill-opacity="0.8"/>
+    <circle class="dot" cx="183.21" cy="192" r="6.13" fill="#4e79a7" fill-opacity="0.8"/>
+    <circle class="dot" cx="353.57" cy="240" r="9.09" fill="#4e79a7" fill-opacity="0.8"/>
+    <circle class="dot" cx="321.43" cy="216" r="7.98" fill="#4e79a7" fill-opacity="0.8"/>
+    <circle class="dot" cx="96.43" cy="72" r="3.5" fill="#f28e2b" fill-opacity="0.8"/>
+    <circle class="dot" cx="199.29" cy="180" r="7.19" fill="#f28e2b" fill-opacity="0.8"/>
+    <circle class="dot" cx="154.29" cy="132" r="6.63" fill="#f28e2b" fill-opacity="0.8"/>
+    <circle class="dot" cx="28.93" cy="48" r="3.26" fill="#f28e2b" fill-opacity="0.8"/>
+    <circle class="dot" cx="163.93" cy="144" r="5.57" fill="#f28e2b" fill-opacity="0.8"/>
+    <circle class="dot" cx="80.36" cy="36" r="3.67" fill="#59a14f" fill-opacity="0.8"/>
+    <circle class="dot" cx="154.29" cy="96" r="4.15" fill="#59a14f" fill-opacity="0.8"/>
+    <circle class="dot" cx="41.79" cy="24" r="3" fill="#59a14f" fill-opacity="0.8"/>
+    <circle class="dot" cx="225" cy="168" r="5.98" fill="#59a14f" fill-opacity="0.8"/>
+    <circle class="dot" cx="86.79" cy="60" r="3.94" fill="#59a14f" fill-opacity="0.8"/>
+    </g>
+  </g>
+</svg>

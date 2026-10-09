@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notebook → Slides</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <strong class="brand">Notebook → Slides</strong>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="workspace" class="active">Workspace</button>
+      <button role="tab" data-tab="studio">Layout studio</button>
+    </nav>
+    <div class="spacer"></div>
+    <button id="load-sample">Load sample notebook</button>
+    <label class="button">Open .ipynb<input id="upload" type="file" accept=".ipynb,application/json" hidden></label>
+    <button id="export">Export HTML</button>
+  </header>
+
+  <main id="workspace" class="tab-panel">
+    <!-- r1 notebook, r3/r4 dependency graph, r5 selection (process 1); notebook edits (process 5) -->
+    <aside class="notebook-pane">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Cell dependencies</h2>
+          <span class="hint">click to select · shift-click adds upstream cells</span>
+        </div>
+        <div class="graph-wrap"><svg id="graph" role="img" aria-label="Cell dependency graph"></svg></div>
+        <div class="legend"><span class="lg code"></span>code <span class="lg markdown"></span>markdown <span class="lg sel"></span>selected <span class="lg-line"></span>data flow <span class="lg-line dashed"></span>describes</div>
+      </section>
+      <section class="panel cells-panel">
+        <div class="panel-head">
+          <h2 id="nb-title">Notebook</h2>
+          <span class="sel-count" id="sel-count"></span>
+          <button class="small" id="select-all">All</button>
+          <button class="small" id="select-none">None</button>
+        </div>
+        <div id="cells" class="cells"><p class="empty">Load the sample or open a .ipynb file.</p></div>
+      </section>
+    </aside>
+
+    <section class="deck-pane">
+      <!-- r6 deck spec (process 2, human specify) -->
+      <form id="spec" class="spec panel">
+        <label>Audience
+          <select name="audience"><option>technical</option><option>non-technical</option><option selected>mixed</option></select>
+        </label>
+        <label class="grow">Purpose <input name="purpose" placeholder="e.g. Share seasonal findings with store managers"></label>
+        <label>Slides <input name="slideCount" type="number" min="2" max="20" value="6"></label>
+        <label>Detail
+          <select name="detail"><option>brief</option><option selected>standard</option><option>detailed</option></select>
+        </label>
+        <label>Tone <input name="tone" value="clear and professional"></label>
+        <button type="submit" id="generate" class="primary">Generate slides</button>
+      </form>
+      <div id="progress" class="progress" hidden></div>
+
+      <!-- r19 deck (process 2 output; edited in process 3, synced in process 5) -->
+      <div class="deck-area">
+        <ol id="thumbs" class="thumbs"></ol>
+        <div class="stage-col">
+          <div class="stage-toolbar">
+            <button id="undo" title="Undo (previous version of the deck)">↶ Undo</button>
+            <button id="redo" title="Redo">↷ Redo</button>
+            <select id="versions" title="Deck versions"></select>
+            <span class="spacer"></span>
+            <span id="layout-label" class="tag"></span>
+          </div>
+          <div id="stage" class="stage"><p class="empty">Select cells, describe the talk, and generate slides.</p></div>
+        </div>
+        <aside class="inspector">
+          <section>
+            <h3>Selected text</h3>
+            <div id="text-selection" class="text-selection"><p class="hint">Select text on the slide to edit it here.</p></div>
+          </section>
+          <section>
+            <h3>Speaker notes</h3>
+            <textarea id="notes" rows="6" placeholder="(none)"></textarea>
+          </section>
+          <section>
+            <h3>Generated slide text</h3>
+            <div id="slide-text" class="slide-text hint">—</div>
+          </section>
+          <section>
+            <h3>Source cells</h3>
+            <div id="source-cells" class="hint">—</div>
+          </section>
+        </aside>
+      </div>
+      <details class="trace panel">
+        <summary>Pipeline trace (intermediate representations of the last generation)</summary>
+        <div id="trace"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- process 4: r21 templates → r22 choice → r23 custom slide -->
+  <main id="studio" class="tab-panel" hidden>
+    <aside class="templates panel">
+      <h2>Layouts</h2>
+      <div id="template-gallery" class="gallery"></div>
+      <h2>Custom slides</h2>
+      <ol id="custom-list" class="custom-list"></ol>
+    </aside>
+    <section class="studio-stage">
+      <div class="stage-toolbar"><span id="studio-title" class="hint">Pick a layout to start a slide.</span><span class="spacer"></span><button id="custom-delete" hidden>Delete slide</button></div>
+      <div id="studio-stage" class="stage"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

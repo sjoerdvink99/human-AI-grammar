@@ -1,0 +1,15 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Writing editor with AI drafts, variation fields, and reusable AI modifiers (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "mock": "MOCK_MODEL=1 node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/prompts.js && node --check public/core.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live instructor dashboard for a collaborative programming class, implemented from design.json",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:mock": "LLM_PROVIDER=mock node server/index.js",
+    "check": "for f in server/*.js public/*.js test/*.js; do node --check $f || exit 1; done",
+    "test": "LLM_PROVIDER=mock node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

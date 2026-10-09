@@ -1,0 +1,43 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow covering analogy generation, ranking and refinement, illustration design, image-material generation, and manual illustration assembly.",
+  "description": "the system helps users communicate numerical data through familiar comparisons. It uses generative AI to suggest and refine data analogies, recommend illustration designs, and generate visual materials that users can assemble into final illustrations. Actors: model_1 = language model; model_2 = text-to-image generative model; tool = backend software for prompt construction, numerical calculation, sentence templating, and analogy scoring and ranking.",
+  "processes": [
+    {
+      "name": "Generate data analogies",
+      "description": "The user enters a sentence containing numerical data and chooses an input format and analogy strategy. model_1 proposes familiar objects with measurements and corrects their values and descriptions; the backend calculates comparisons, model_1 polishes the analogy sentences, and the backend ranks the candidates.",
+      "rawExpression": "(data_sentence_1: instruction language) + (analogy_settings_1: instruction record) + (few_shot_examples_1: artifact language)*\n-> [tool compose]\n-> (analogy_prompt_1: instruction language)\n-> [model_1 generate]~\n-> (analogy_objects_1: artifact record)*\n-> [model_1 modify]~\n-> (analogy_objects_2: artifact record)*\n-> [model_1 modify]~\n-> (analogy_objects_3: artifact record)*\n-> [tool execute]\n-> (calculated_analogies_1: artifact record)*\n-> [tool compose]\n-> (analogy_sentences_1: artifact language)*\n-> [model_1 modify]~\n-> (analogy_sentences_2: artifact language)*\n-> [tool evaluate]\n-> (analogy_sentences_2: artifact language)* + (ranking_scores_1: evaluation numeric)*\n-> [tool rank]\n-> (ranked_analogies_1: artifact language)*"
+    },
+    {
+      "name": "Rank and refine analogy",
+      "description": "After the generated analogy list appears, the user can adjust the weights for similarity, familiarity, and concreteness to reorder the candidates. The user then chooses an analogy and can edit its description before proceeding to illustration design.",
+      "rawExpression": "(ranked_analogies_1: artifact language)*\n-> [human specify]\n-> (ranked_analogies_1: artifact language)* + (ranking_weights_1: instruction record)\n-> [tool evaluate]\n-> (ranked_analogies_1: artifact language)* + (ranking_scores_2: evaluation numeric)*\n-> [tool rank]\n-> (ranked_analogies_2: artifact language)*\n-> [human select]\n-> (chosen_analogy_1: artifact language)\n-> [human modify]\n-> (chosen_analogy_2: artifact language)"
+    },
+    {
+      "name": "Design and create illustration",
+      "description": "After an analogy is chosen and refined, model_1 interprets its theme and recommends illustration keywords for visual attributes, objects, and backgrounds. The user edits and selects keywords, model_2 generates illustration materials, and the user assembles the selected materials into a final illustration using external design software.",
+      "rawExpression": "(chosen_analogy_2: artifact language)\n-> [model_1 generate]~\n-> (theme_1: artifact language) + (design_keywords_1: artifact record)\n-> [human modify]\n-> (theme_1: artifact language) + (design_keywords_2: artifact record)\n-> [human select]\n-> (selected_keywords_1: selection language)*\n-> [tool compose]\n-> (image_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (illustration_materials_1: artifact visual)*\n-> [human compose]\n-> (illustration_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "data_sentence": "the user's sentence containing a number to make relatable",
+    "analogy_settings": "the chosen input format and analogy strategy",
+    "few_shot_examples": "example analogies included in the prompt",
+    "analogy_prompt": "the assembled prompt asking for familiar comparison objects",
+    "analogy_objects": "familiar objects with their measurements and descriptions",
+    "calculated_analogies": "computed ratios between the data value and each object",
+    "analogy_sentences": "polished sentences expressing each analogy",
+    "ranking_scores": "similarity, familiarity and concreteness scores for each analogy",
+    "ranked_analogies": "the analogy candidates ordered by weighted score",
+    "ranking_weights": "user-set weights for similarity, familiarity and concreteness",
+    "chosen_analogy": "the analogy the user picks and edits",
+    "theme": "the interpreted theme of the chosen analogy",
+    "design_keywords": "suggested keywords for visual attributes, objects and backgrounds",
+    "selected_keywords": "the keywords the user keeps or edits",
+    "image_prompts": "image-generation prompts built from the selected keywords",
+    "illustration_materials": "generated image pieces for building the illustration",
+    "illustration": "the final illustration the user assembles from the materials"
+  },
+  "references": [],
+  "images": []
+}

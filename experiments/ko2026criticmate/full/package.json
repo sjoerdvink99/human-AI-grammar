@@ -1,0 +1,17 @@
+{
+  "name": "system-x-ui-cocritique",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test test/",
+    "check": "node --check server/index.mjs && node --check server/llm.mjs && node --check server/prompts.mjs && node --check server/schemas.mjs && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

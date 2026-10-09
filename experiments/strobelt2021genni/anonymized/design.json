@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular)\n-> [human select]\n-> (r1_1: artifact tabular) + (r2_1: artifact record)\n-> [model_1 generate]~\n-> (r1_1: artifact tabular) + (r2_1: artifact record) + (r3_1: artifact language) + (r4_1: label categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: artifact record)\n-> [human specify]\n-> (r2_1: artifact record) + (r5_1: artifact language)\n-> [model_2 assign]\n-> (r2_1: artifact record) + (r5_1: artifact language) + (r6_1: label categorical)\n-> [human select]\n-> (r2_1: artifact record) + (r5_1: artifact language) + (r6_1: label categorical) + (r7_1: selection categorical)\n-> [tool compose]\n-> (r8_1: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_1: artifact graph) + (r2_1: artifact record) + (r3_1: artifact language) + (r4_1: label categorical)\n-> [tool extract]\n-> (r8_1: artifact graph) + (r2_1: artifact record) + (r9_1: artifact graph)\n-> [human select]\n-> (r8_1: artifact graph) + (r2_1: artifact record) + (r9_1: artifact graph) + (r10_1: selection graph)\n-> [model_1 generate]~\n-> (r8_1: artifact graph) + (r11_1: artifact language) + (r12_1: label categorical)\n-> [human select]\n-> (r8_1: artifact graph) + (r11_1: artifact language) + (r12_1: label categorical) + (r13_1: selection categorical)\n-> [tool compose]\n-> (r8_2: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_2: artifact graph)\n-> [human modify]\n-> (r8_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r8_3: artifact graph)\n-> [tool select]\n-> (r1_1: artifact tabular) + (r8_3: artifact graph) + (r14_1: artifact record)*\n-> [model_1 generate]~\n-> (r1_1: artifact tabular) + (r8_3: artifact graph) + (r14_1: artifact record)* + (r15_1: artifact language)* + (r16_1: label categorical)*\n-> [human modify]\n-> (r1_1: artifact tabular) + (r8_3: artifact graph)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_3: artifact graph)\n-> [human specify]\n-> (r8_3: artifact graph) + (r17_1: instruction record)\n-> [tool execute]\n-> (r8_3: artifact graph) + (r18_1: artifact record)*\n-> [model_1 generate]~\n-> (r18_1: artifact record)* + (r19_1: artifact language)* + (r20_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r8_3: artifact graph)\n-> [tool translate]\n-> (r21_1: artifact formal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

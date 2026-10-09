@@ -1,0 +1,15 @@
+{
+  "name": "storynest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Parent and child co-create an illustrated picture book (implementation of design.json 'System X')",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/operations.js && node --check server/schemas.js && node --check public/app.js && node --check public/compose.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
