@@ -1,0 +1,73 @@
+{
+  "name": "System X",
+  "goal": "Video preparation, webcam-based environment generation, image-prior transformation, iterative restyling, granular editing, participant placement, and environment history.",
+  "description": "the system enables video-conferencing participants to create and customize shared meeting environments using generative image models. Users steer generation through text prompts, image priors, spatial arrangements, and region-specific edits while their live video feeds are composited into the generated scenes. Actors: tool_1 = rendering and composition application; model_1 = language model; model_2 = diffusion image model; model_3 = diffusion image model; model_4 = grounded text-to-image generation model; model_5 = semantic segmentation model.",
+  "processes": [
+    {
+      "name": "Prepare Video Sources",
+      "description": "When participants join a video call, the system separates people from their video backgrounds and uses model_2 to fill the areas previously obscured by people. The resulting backgrounds are used for environment generation, while the segmented people remain available as live video layers.",
+      "rawExpression": "(video_feeds_1: artifact visual)*\n-> [tool_1 extract]\n-> (participants_1: artifact visual)* + (video_backgrounds_1: artifact visual)*\n-> [model_2 modify]~\n-> (participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)*"
+    },
+    {
+      "name": "Generate Blended Environment",
+      "description": "The user specifies a meeting activity, theme, background preservation settings, and video layout. model_1 suggests relevant objects and stylistic qualities, which the system combines into an image prompt. model_2 inpaints the space between the preserved video backgrounds, and the system composites the live participants and segmented foreground objects into the resulting shared environment.",
+      "rawExpression": "(participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)*\n-> [human specify]\n-> (participants_1: artifact visual)* + (video_backgrounds_2: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (composition_settings_1: instruction record) + (video_layout_1: artifact spatial)\n-> [tool_1 translate]\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (composition_settings_1: instruction record) + (video_layout_1: artifact spatial)\n-> [model_1 expand]~\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (meeting_activity_1: instruction language) + (meeting_theme_1: instruction language) + (video_layout_1: artifact spatial) + (prompt_details_1: artifact record)\n-> [tool_1 compose]\n-> (participants_1: artifact visual)* + (masked_backgrounds_1: artifact visual)* + (video_layout_1: artifact spatial) + (generation_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_1: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_1: artifact visual)\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_1: artifact visual) + (scene_history_1: artifact record)*"
+    },
+    {
+      "name": "Generate Environment from Image Prior",
+      "description": "The user uploads an image of a space, supplies meeting activity and theme prompts, and establishes the participants' layout. model_1 enhances the prompts, and model_3 uses image-to-image generation with structural conditioning to restyle the uploaded image while retaining its structural features. the system then composites the participants into the generated environment.",
+      "rawExpression": "(uploaded_environment_1: artifact visual) + (participants_1: artifact visual)*\n-> [human specify]\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (meeting_activity_2: instruction language) + (meeting_theme_2: instruction language) + (composition_settings_2: instruction record) + (video_layout_2: artifact spatial)\n-> [model_1 expand]~\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (meeting_activity_2: instruction language) + (meeting_theme_2: instruction language) + (composition_settings_2: instruction record) + (video_layout_2: artifact spatial) + (prompt_details_2: artifact record)\n-> [tool_1 compose]\n-> (uploaded_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (image_prompt_1: instruction language) + (composition_settings_2: instruction record)\n-> [model_3 modify]~\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial)\n-> [model_5 extract]\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (prior_foreground_objects_1: artifact visual)*\n-> [tool_1 compose]\n-> (uploaded_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (uploaded_scene_1: artifact visual)"
+    },
+    {
+      "name": "Restyle Existing Environment",
+      "description": "After generating a blended environment, the user can switch to canvas-based generation and provide new activity or theme instructions. model_1 enhances the prompts, and the image-to-image model transforms the existing scene while preserving its general spatial structure. The user can run the operation again with different prompts to explore further designs.",
+      "rawExpression": "(blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [human specify]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_instruction_1: instruction language) + (restyle_settings_1: instruction record)\n-> [model_1 expand]~\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_instruction_1: instruction language) + (restyle_settings_1: instruction record) + (prompt_details_3: artifact record)\n-> [tool_1 compose]\n-> (blended_environment_1: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (restyle_settings_1: instruction record) + (restyle_prompt_1: instruction language)\n-> [model_3 modify]~\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_2: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_2: artifact visual)"
+    },
+    {
+      "name": "Edit Scene Region",
+      "description": "When the user wants to add or remove an object, they outline a region of the existing environment and enter a text instruction. model_4 regenerates the selected area using the instruction and the region's position and scale, after which the system incorporates the revised environment into the shared scene.",
+      "rawExpression": "(blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [human select]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (edit_region_1: selection spatial)\n-> [human specify]\n-> (blended_environment_2: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (edit_region_1: selection spatial) + (edit_instruction_1: instruction language)\n-> [model_4 modify]~\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial)\n-> [model_5 extract]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (blended_scene_3: artifact visual)"
+    },
+    {
+      "name": "Adjust Participant Placement",
+      "description": "After an environment has been generated, users can drag and scale their video feeds to change where participants appear. the system also provides automatic layout techniques that adjust participant placement and scale relative to foreground objects, allowing people to appear seated behind furniture without regenerating the environment.",
+      "rawExpression": "(blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_1: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [human modify]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_2: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 modify]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_3: artifact spatial) + (foreground_objects_3: artifact visual)*\n-> [tool_1 compose]\n-> (blended_environment_3: artifact visual) + (participants_1: artifact visual)* + (video_layout_3: artifact spatial) + (blended_scene_4: artifact visual)"
+    },
+    {
+      "name": "Restore Previous Environment",
+      "description": "The user can browse the system's saved history of generated environments and participant positions, select an earlier design, and return to that arrangement for viewing or further customization.",
+      "rawExpression": "(scene_history_1: artifact record)*\n-> [human select]\n-> (saved_design_1: artifact record)\n-> [tool_1 extract]\n-> (recalled_environment_1: artifact visual) + (recalled_layout_1: artifact spatial)\n-> [tool_1 compose]\n-> (recalled_environment_1: artifact visual) + (recalled_layout_1: artifact spatial) + (recalled_scene_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "video_feeds": "live webcam feeds of the meeting participants",
+    "participants": "the people segmented out of each video feed",
+    "video_backgrounds": "each participant's video background without the person",
+    "meeting_activity": "the user's description of the meeting activity",
+    "meeting_theme": "the user's chosen visual theme for the environment",
+    "composition_settings": "settings for how much of each background to preserve",
+    "video_layout": "where each participant's video is placed in the scene",
+    "masked_backgrounds": "arranged backgrounds with masked gaps to be filled",
+    "prompt_details": "suggested objects and stylistic qualities for the scene",
+    "generation_prompt": "the combined image prompt for environment generation",
+    "blended_environment": "a generated scene merging the participants' backgrounds",
+    "foreground_objects": "segmented objects in front of where participants sit",
+    "blended_scene": "the environment with live participants composited in",
+    "scene_history": "saved past environments with participant positions",
+    "uploaded_environment": "an uploaded image of a space used as a starting point",
+    "image_prompt": "the enhanced prompt for restyling the uploaded image",
+    "prior_foreground_objects": "foreground objects segmented from the restyled image",
+    "uploaded_scene": "the restyled image with participants composited in",
+    "restyle_instruction": "new activity or theme instructions for restyling",
+    "restyle_settings": "settings controlling how much the scene structure is kept",
+    "restyle_prompt": "the enhanced prompt for restyling the current scene",
+    "edit_region": "a region of the scene the user outlines for editing",
+    "edit_instruction": "the user's text instruction for the outlined region",
+    "saved_design": "an earlier saved environment the user picks",
+    "recalled_environment": "the restored earlier environment image",
+    "recalled_layout": "the restored participant positions",
+    "recalled_scene": "the restored scene with participants composited in"
+  },
+  "references": [],
+  "images": []
+}

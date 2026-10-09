@@ -1,0 +1,144 @@
+id,date,rating,title,text
+r1,2026-05-07T10:00:00Z,1,,Since the last update it crashes on launch. I have reinstalled twice. Simple and fast. The natural language due dates are brilliant.
+r2,2026-05-04T10:00:00Z,2,,App crashes every time I try to attach a photo to a task.
+r3,2026-05-14T10:00:00Z,2,,Changes made offline are lost when I reconnect.
+r4,2026-05-03T10:00:00Z,1,,Changes made offline are lost when I reconnect.
+r5,2026-05-25T10:00:00Z,2,,Changes made offline are lost when I reconnect.
+r6,2026-05-08T10:00:00Z,3,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r7,2026-05-14T10:00:00Z,1,,"Changes made offline are lost when I reconnect. Great app, the recurring tasks feature saves me time every week."
+r8,2026-05-24T10:00:00Z,2,,The new subscription price is way too high for a to-do list.
+r9,2026-05-17T10:00:00Z,5,,Simple and fast. The natural language due dates are brilliant.
+r10,2026-05-28T10:00:00Z,4,,Simple and fast. The natural language due dates are brilliant.
+r11,2026-05-04T10:00:00Z,5,,"Love the clean design. It keeps my day organized. Still the best task manager I have used, the widgets are great."
+r12,2026-05-11T10:00:00Z,4,,Simple and fast. The natural language due dates are brilliant.
+r13,2026-05-10T10:00:00Z,3,,"Notifications stopped working after I changed my time zone. Still the best task manager I have used, the widgets are great."
+r14,2026-05-17T10:00:00Z,2,,"Push notifications are unreliable on Android. Great app, the recurring tasks feature saves me time every week."
+r15,2026-05-03T10:00:00Z,3,,"Notifications stopped working after I changed my time zone. Great app, the recurring tasks feature saves me time every week."
+r16,2026-05-20T10:00:00Z,2,,I wish I could set priorities with colors.
+r17,2026-05-04T10:00:00Z,2,,"Please add a dark mode, the white screen hurts at night."
+r18,2026-05-14T10:00:00Z,1,,I was logged out and the password reset email never arrived.
+r19,2026-06-25T10:00:00Z,2,,App crashes every time I try to attach a photo to a task.
+r20,2026-06-12T10:00:00Z,1,,Keeps crashing when I open the calendar view. Lost my work twice.
+r21,2026-06-19T10:00:00Z,2,,App crashes every time I try to attach a photo to a task.
+r22,2026-06-13T10:00:00Z,1,,My tasks did not sync to the iPad. Very frustrating when working on the go.
+r23,2026-06-28T10:00:00Z,3,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r24,2026-06-08T10:00:00Z,2,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r25,2026-06-06T10:00:00Z,1,,Changes made offline are lost when I reconnect.
+r26,2026-06-12T10:00:00Z,1,,Duplicated tasks everywhere after syncing with the web version.
+r27,2026-06-14T10:00:00Z,1,,Pricing went up 40% with no new features. Cancelled my subscription.
+r28,2026-06-16T10:00:00Z,2,,Pricing went up 40% with no new features. Cancelled my subscription.
+r29,2026-06-12T10:00:00Z,5,,Love the clean design. It keeps my day organized.
+r30,2026-06-27T10:00:00Z,5,,Love the clean design. It keeps my day organized.
+r31,2026-06-16T10:00:00Z,5,,"Great app, the recurring tasks feature saves me time every week. Still the best task manager I have used, the widgets are great."
+r32,2026-06-20T10:00:00Z,5,,"Great app, the recurring tasks feature saves me time every week."
+r33,2026-06-20T10:00:00Z,2,,Notifications stopped working after I changed my time zone.
+r34,2026-06-22T10:00:00Z,3,,Notifications stopped working after I changed my time zone.
+r35,2026-06-09T10:00:00Z,3,,Reminders arrive late or not at all. I missed a meeting because of it.
+r36,2026-06-08T10:00:00Z,4,,Needs an export to CSV. I cannot get my data out.
+r37,2026-06-21T10:00:00Z,4,,"Needs an export to CSV. I cannot get my data out. Great app, the recurring tasks feature saves me time every week."
+r38,2026-06-28T10:00:00Z,2,,I was logged out and the password reset email never arrived.
+r39,2026-07-02T10:00:00Z,2,,Keeps crashing when I open the calendar view. Lost my work twice.
+r40,2026-07-01T10:00:00Z,2,,Keeps crashing when I open the calendar view. Lost my work twice. Simple and fast. The natural language due dates are brilliant.
+r41,2026-07-17T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r42,2026-07-17T10:00:00Z,1,,App crashes every time I try to attach a photo to a task.
+r43,2026-07-08T10:00:00Z,2,,"App crashes every time I try to attach a photo to a task. Still the best task manager I have used, the widgets are great."
+r44,2026-07-19T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r45,2026-07-08T10:00:00Z,3,,My tasks did not sync to the iPad. Very frustrating when working on the go.
+r46,2026-07-19T10:00:00Z,3,,Changes made offline are lost when I reconnect.
+r47,2026-07-05T10:00:00Z,1,,Duplicated tasks everywhere after syncing with the web version.
+r48,2026-07-13T10:00:00Z,3,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r49,2026-07-09T10:00:00Z,2,,Pricing went up 40% with no new features. Cancelled my subscription.
+r50,2026-07-21T10:00:00Z,2,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r51,2026-07-08T10:00:00Z,2,,Too expensive now. The free tier is useless.
+r52,2026-07-25T10:00:00Z,4,,"Great app, the recurring tasks feature saves me time every week."
+r53,2026-07-20T10:00:00Z,4,,Simple and fast. The natural language due dates are brilliant.
+r54,2026-07-07T10:00:00Z,4,,"Best task manager I have used, the widgets are great. Great app, the recurring tasks feature saves me time every week."
+r55,2026-07-17T10:00:00Z,4,,"Great app, the recurring tasks feature saves me time every week."
+r56,2026-07-27T10:00:00Z,2,,Notifications stopped working after I changed my time zone.
+r57,2026-07-28T10:00:00Z,3,,Reminders arrive late or not at all. I missed a meeting because of it.
+r58,2026-07-25T10:00:00Z,3,,"Reminders arrive late or not at all. I missed a meeting because of it. Great app, the recurring tasks feature saves me time every week."
+r59,2026-07-27T10:00:00Z,3,,I wish I could set priorities with colors. Simple and fast. The natural language due dates are brilliant.
+r60,2026-07-22T10:00:00Z,4,,Needs an export to CSV. I cannot get my data out.
+r61,2026-07-07T10:00:00Z,1,,Login keeps failing with an unknown error. Support never replied.
+r62,2026-07-12T10:00:00Z,1,,I was logged out and the password reset email never arrived. Otherwise I like the clean design. It keeps my day organized.
+r63,2026-08-07T10:00:00Z,1,,Constant crashes on my iPhone after the update. Please fix.
+r64,2026-08-28T10:00:00Z,1,,App crashes every time I try to attach a photo to a task.
+r65,2026-08-24T10:00:00Z,1,,Since the last update it crashes on launch. I have reinstalled twice. Otherwise I like the clean design. It keeps my day organized.
+r66,2026-08-11T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r67,2026-08-22T10:00:00Z,1,,"Since the last update it crashes on launch. I have reinstalled twice. Great app, the recurring tasks feature saves me time every week."
+r68,2026-08-10T10:00:00Z,2,,"Constant crashes on my iPhone after the update. Please fix. Still the best task manager I have used, the widgets are great."
+r69,2026-08-02T10:00:00Z,2,,Constant crashes on my iPhone after the update. Please fix.
+r70,2026-08-02T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r71,2026-08-08T10:00:00Z,1,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r72,2026-08-02T10:00:00Z,3,,Changes made offline are lost when I reconnect.
+r73,2026-08-05T10:00:00Z,2,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later. Simple and fast. The natural language due dates are brilliant.
+r74,2026-08-13T10:00:00Z,2,,Too expensive now. The free tier is useless.
+r75,2026-08-15T10:00:00Z,2,,Pricing went up 40% with no new features. Cancelled my subscription. Otherwise I like the clean design. It keeps my day organized.
+r76,2026-08-25T10:00:00Z,2,,"Too expensive now. The free tier is useless. Still the best task manager I have used, the widgets are great."
+r77,2026-08-27T10:00:00Z,2,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r78,2026-08-10T10:00:00Z,1,,Pricing went up 40% with no new features. Cancelled my subscription.
+r79,2026-08-03T10:00:00Z,1,,Too expensive now. The free tier is useless.
+r80,2026-08-19T10:00:00Z,5,,Simple and fast. The natural language due dates are brilliant.
+r81,2026-08-04T10:00:00Z,4,,"Best task manager I have used, the widgets are great."
+r82,2026-08-08T10:00:00Z,4,,"Best task manager I have used, the widgets are great."
+r83,2026-08-10T10:00:00Z,4,,"Love the clean design. It keeps my day organized. Great app, the recurring tasks feature saves me time every week."
+r84,2026-08-11T10:00:00Z,3,,Notifications stopped working after I changed my time zone.
+r85,2026-08-17T10:00:00Z,2,,Push notifications are unreliable on Android.
+r86,2026-08-08T10:00:00Z,4,,"Needs an export to CSV. I cannot get my data out. Still the best task manager I have used, the widgets are great."
+r87,2026-08-28T10:00:00Z,3,,Would be great to share lists with my family. Missing collaboration.
+r88,2026-08-11T10:00:00Z,4,,I wish I could set priorities with colors.
+r89,2026-08-09T10:00:00Z,2,,I was logged out and the password reset email never arrived. Simple and fast. The natural language due dates are brilliant.
+r90,2026-08-23T10:00:00Z,2,,Login keeps failing with an unknown error. Support never replied. Simple and fast. The natural language due dates are brilliant.
+r91,2026-08-05T10:00:00Z,2,,I was logged out and the password reset email never arrived.
+r92,2026-09-25T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r93,2026-09-18T10:00:00Z,1,,Keeps crashing when I open the calendar view. Lost my work twice.
+r94,2026-09-06T10:00:00Z,2,,App crashes every time I try to attach a photo to a task. Simple and fast. The natural language due dates are brilliant.
+r95,2026-09-20T10:00:00Z,1,,Since the last update it crashes on launch. I have reinstalled twice.
+r96,2026-09-21T10:00:00Z,3,,Sync between my phone and laptop is unreliable. Tasks disappear and come back hours later.
+r97,2026-09-28T10:00:00Z,1,,My tasks did not sync to the iPad. Very frustrating when working on the go.
+r98,2026-09-09T10:00:00Z,1,,"Changes made offline are lost when I reconnect. Great app, the recurring tasks feature saves me time every week."
+r99,2026-09-23T10:00:00Z,1,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r100,2026-09-02T10:00:00Z,1,,Pricing went up 40% with no new features. Cancelled my subscription.
+r101,2026-09-13T10:00:00Z,2,,Too expensive now. The free tier is useless.
+r102,2026-09-04T10:00:00Z,1,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r103,2026-09-09T10:00:00Z,2,,"They moved basic features behind the paywall. Not paying monthly for reminders. Great app, the recurring tasks feature saves me time every week."
+r104,2026-09-03T10:00:00Z,1,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r105,2026-09-21T10:00:00Z,2,,"Too expensive now. The free tier is useless. Great app, the recurring tasks feature saves me time every week."
+r106,2026-09-10T10:00:00Z,2,,They moved basic features behind the paywall. Not paying monthly for reminders. Otherwise I like the clean design. It keeps my day organized.
+r107,2026-09-16T10:00:00Z,2,,They moved basic features behind the paywall. Not paying monthly for reminders. Otherwise I like the clean design. It keeps my day organized.
+r108,2026-09-02T10:00:00Z,5,,"Best task manager I have used, the widgets are great. Great app, the recurring tasks feature saves me time every week."
+r109,2026-09-22T10:00:00Z,4,,Simple and fast. The natural language due dates are brilliant.
+r110,2026-09-18T10:00:00Z,5,,Simple and fast. The natural language due dates are brilliant. Simple and fast. The natural language due dates are brilliant.
+r111,2026-09-17T10:00:00Z,5,,"Best task manager I have used, the widgets are great. Simple and fast. The natural language due dates are brilliant."
+r112,2026-09-03T10:00:00Z,2,,Push notifications are unreliable on Android.
+r113,2026-09-18T10:00:00Z,3,,Push notifications are unreliable on Android.
+r114,2026-09-23T10:00:00Z,4,,Would be great to share lists with my family. Missing collaboration.
+r115,2026-09-13T10:00:00Z,4,,I wish I could set priorities with colors.
+r116,2026-09-06T10:00:00Z,4,,Would be great to share lists with my family. Missing collaboration.
+r117,2026-09-12T10:00:00Z,1,,Login keeps failing with an unknown error. Support never replied.
+r118,2026-09-11T10:00:00Z,2,,I was logged out and the password reset email never arrived.
+r119,2026-10-12T10:00:00Z,2,,Since the last update it crashes on launch. I have reinstalled twice.
+r120,2026-10-28T10:00:00Z,1,,App crashes every time I try to attach a photo to a task. Simple and fast. The natural language due dates are brilliant.
+r121,2026-10-18T10:00:00Z,2,,Duplicated tasks everywhere after syncing with the web version.
+r122,2026-10-22T10:00:00Z,2,,Duplicated tasks everywhere after syncing with the web version.
+r123,2026-10-26T10:00:00Z,1,,The new subscription price is way too high for a to-do list.
+r124,2026-10-04T10:00:00Z,2,,Pricing went up 40% with no new features. Cancelled my subscription. Simple and fast. The natural language due dates are brilliant.
+r125,2026-10-07T10:00:00Z,2,,"Too expensive now. The free tier is useless. Great app, the recurring tasks feature saves me time every week."
+r126,2026-10-13T10:00:00Z,1,,The new subscription price is way too high for a to-do list. Simple and fast. The natural language due dates are brilliant.
+r127,2026-10-04T10:00:00Z,1,,The new subscription price is way too high for a to-do list.
+r128,2026-10-28T10:00:00Z,1,,Pricing went up 40% with no new features. Cancelled my subscription.
+r129,2026-10-18T10:00:00Z,2,,Too expensive now. The free tier is useless.
+r130,2026-10-16T10:00:00Z,1,,Too expensive now. The free tier is useless.
+r131,2026-10-24T10:00:00Z,1,,They moved basic features behind the paywall. Not paying monthly for reminders.
+r132,2026-10-03T10:00:00Z,2,,Too expensive now. The free tier is useless.
+r133,2026-10-23T10:00:00Z,4,,"Great app, the recurring tasks feature saves me time every week."
+r134,2026-10-07T10:00:00Z,5,,Simple and fast. The natural language due dates are brilliant.
+r135,2026-10-25T10:00:00Z,5,,"Great app, the recurring tasks feature saves me time every week."
+r136,2026-10-14T10:00:00Z,4,,Simple and fast. The natural language due dates are brilliant.
+r137,2026-10-05T10:00:00Z,3,,Push notifications are unreliable on Android.
+r138,2026-10-18T10:00:00Z,3,,Reminders arrive late or not at all. I missed a meeting because of it.
+r139,2026-10-04T10:00:00Z,3,,Needs an export to CSV. I cannot get my data out.
+r140,2026-10-16T10:00:00Z,3,,"Please add a dark mode, the white screen hurts at night."
+r141,2026-10-15T10:00:00Z,3,,Needs an export to CSV. I cannot get my data out.
+r142,2026-10-10T10:00:00Z,2,,Login keeps failing with an unknown error. Support never replied.
+r143,2026-10-17T10:00:00Z,1,,Login keeps failing with an unknown error. Support never replied.

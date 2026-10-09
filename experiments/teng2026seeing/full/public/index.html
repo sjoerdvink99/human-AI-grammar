@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — situated assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span>situated AR assistant</span></h1>
+    <div class="controls">
+      <button id="startBtn" class="primary">Start session</button>
+      <label class="file-btn" title="Use a still image as the first-person view (no camera)">Use image<input id="imageInput" type="file" accept="image/*" hidden /></label>
+      <button id="rescanBtn" disabled>Rescan objects</button>
+      <button id="completeBtn" disabled>Task complete</button>
+      <label class="toggle"><input id="muteToggle" type="checkbox" /> Mute speech</label>
+      <label class="toggle"><input id="detToggle" type="checkbox" checked /> Show detections</label>
+      <span id="status" class="chip">idle</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="left">
+      <div id="stage" class="stage">
+        <video id="video" autoplay muted playsinline></video>
+        <img id="still" alt="" hidden />
+        <canvas id="overlay"></canvas>
+        <div id="gazeDot" class="gaze-dot" hidden></div>
+        <div id="stageHint" class="stage-hint">Start a session (camera + microphone) or use an image.<br/>Your pointer is your <b>gaze</b>: rest it on an object to <i>look</i>, press and hold to <i>handle</i> it.</div>
+      </div>
+
+      <div class="speech-row">
+        <div class="mic"><div id="micLevel"></div></div>
+        <div id="transcript" class="transcript"><span class="muted">Speech appears here…</span></div>
+        <form id="sayForm"><input id="sayInput" placeholder="…or type what you say" autocomplete="off" /><button>Say</button></form>
+      </div>
+
+      <div id="reaction" class="reaction" hidden>
+        <div class="reaction-head"><b>Your reaction</b> <span id="reactionTimer"></span></div>
+        <div class="reaction-body">
+          <button data-explicit="helpful">👍 That helped</button>
+          <button data-explicit="not_helpful">👎 Not helpful</button>
+          <form id="correctForm"><input id="correctInput" placeholder="Correct the assistant, e.g. “that’s my sister’s mug”" /><button>Correct</button></form>
+          <button id="reactionDone" class="ghost">Done</button>
+        </div>
+        <p class="muted small">Keep working: what you say, look at and handle in this window is part of your reaction.</p>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="panel">
+        <h2>Assistance cycle <span id="cycleCount" class="muted"></span></h2>
+        <ol id="pipeline" class="pipeline"></ol>
+        <details id="history"><summary>Earlier cycles</summary><div id="historyList"></div></details>
+      </div>
+      <div class="panel">
+        <h2>Object memory <span id="cardCount" class="muted"></span> <button id="resetMem" class="ghost small" title="Developer utility">reset</button></h2>
+        <div id="cards" class="cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

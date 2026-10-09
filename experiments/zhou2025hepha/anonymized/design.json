@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r2_1: artifact visual)* + (r3_1: label categorical)*\n-> [human specify]\n-> (r1_1: artifact visual)* + (r2_1: artifact visual)* + (r3_1: label categorical)* + (r4_1: instruction record) + (r5_1: instruction record)\n-> [model extract]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r7_1: artifact record)* + (r3_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r6_1: artifact record)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [human select]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r8_1: selection visual)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [human assign]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool generate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool assign]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool evaluate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)*\n-> [tool select]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)* + (r13_1: selection record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)* + (r13_1: selection record)*\n-> [human select]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r14_1: selection visual)*\n-> [human assign]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_2: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool generate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_2: label categorical)* + (r10_2: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool assign]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_2: label categorical)* + (r10_2: artifact formal)* + (r11_2: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)*\n-> [tool evaluate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_2: label categorical)* + (r10_2: artifact formal)* + (r11_2: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_2: evaluation numeric)*\n-> [tool select]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r9_1: label categorical)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)* + (r13_1: selection record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual)* + (r6_1: artifact record)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)*\n-> [tool evaluate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)* + (r15_1: evaluation numeric)*\n-> [human modify]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r10_3: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)* + (r15_1: evaluation numeric)*\n-> [tool assign]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r10_3: artifact formal)* + (r11_3: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r15_1: evaluation numeric)*\n-> [tool evaluate]\n-> (r1_1: artifact visual)* + (r6_1: artifact record)* + (r10_1: artifact formal)* + (r11_1: label categorical)* + (r7_1: artifact record)* + (r3_1: label categorical)* + (r12_1: evaluation numeric)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,13 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ask spoken questions about a camera snapshot and hear the answer.",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/llm.js && node --check server/model.js && node --check server/prompts.js && node --check public/app.js && node --check public/tools.js",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

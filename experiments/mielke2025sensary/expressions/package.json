@@ -1,0 +1,12 @@
+{
+  "name": "system-x-teleultrasound",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulation of a teleoperated robotic ultrasound system with visual (bar/arrow) and wrist-vibration force feedback, built from design.json",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/",
+    "typecheck": "tsc -p ."
+  }
+}

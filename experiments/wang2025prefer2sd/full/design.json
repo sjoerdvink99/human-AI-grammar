@@ -1,0 +1,51 @@
+{
+  "name": "System X",
+  "goal": "End-to-end expert-facing workflow covering player preference extraction, cohort and representative selection, iterative recommendation tuning, and group-level ratio propagation with active learning.",
+  "description": "the system is an interactive visual analytics system that helps recommendation experts balance similarity and diversity in in-game friend recommendations by adjusting candidate sampling and preference-channel ratios for selected player groups. It propagates expert-defined ratios across player cohorts and uses active learning to identify uncertain players for further adjustment. Actors: model_1 = graph embedding model; model_2 = visual embedding model; model_3 = gradient boosting decision tree ranking model; model_4 = semi-supervised learning algorithm; model_5 = active learning algorithm; tool_1 = game-log feature extraction and processing; tool_2 = dimensionality reduction algorithm; tool_3 = multi-channel friend recommendation pipeline; tool_4 = recommendation metric computation.",
+  "processes": [
+    {
+      "name": "Select Player Group and Representatives",
+      "description": "The system extracts social, gameplay, avatar, and baseline preferences from game logs, using model_1 and model_2 to compute embeddings. Experts explore the projected preferences to select a player group, then inspect its attributes and choose representative players for recommendation tuning.",
+      "rawExpression": "(game_logs_1: artifact tabular) + (attire_images_1: artifact visual)*\n-> [tool_1 extract]\n-> (social_graphs_1: artifact graph)* + (preference_features_1: artifact tabular) + (attire_images_1: artifact visual)*\n-> [model_1 translate]\n-> (social_embeddings_1: artifact numeric)* + (preference_features_1: artifact tabular) + (attire_images_1: artifact visual)*\n-> [model_2 translate]\n-> (social_embeddings_1: artifact numeric)* + (avatar_embeddings_1: artifact numeric)* + (preference_features_1: artifact tabular)\n-> [tool_1 compose]\n-> (player_preferences_1: artifact tabular)\n-> [tool_2 translate]\n-> (player_preferences_1: artifact tabular) + (preference_projections_1: artifact spatial)*\n-> [human select]\n-> (player_preferences_1: artifact tabular) + (player_group_1: selection tabular)\n-> [human select]\n-> (player_preferences_1: artifact tabular) + (player_group_1: selection tabular) + (representatives_1: selection tabular)"
+    },
+    {
+      "name": "Tune Representative Recommendation Ratios",
+      "description": "The expert chooses a representative player and examines friend candidates retrieved through four preference channels. They adjust sampling proportions within each channel and fusion proportions across channels, then run ranking and inspect similarity-diversity metrics. The adjustments repeat until the expert is satisfied with the recommendations; the workflow can then be used for another representative.",
+      "rawExpression": "(player_preferences_1: artifact tabular) + (representatives_1: selection tabular)\n-> [human select]\n-> (player_preferences_1: artifact tabular) + (selected_player_1: selection record)\n-> [tool_3 match]\n-> (selected_player_1: selection record) + (candidate_pools_1: artifact tabular)*\n-> [human specify]\n-> (selected_player_1: selection record) + (candidate_pools_1: artifact tabular)* + (ratio_settings_1: instruction record)\n-> [tool_3 select]\n-> (selected_player_1: selection record) + (sampled_pools_1: artifact tabular)* + (ratio_settings_1: instruction record)\n-> [tool_3 compose]\n-> (selected_player_1: selection record) + (fused_candidates_1: artifact tabular) + (ratio_settings_1: instruction record)\n-> [model_3 evaluate]\n-> (selected_player_1: selection record) + (candidate_scores_1: evaluation tabular) + (ratio_settings_1: instruction record)\n-> [tool_3 select]\n-> (selected_player_1: selection record) + (recommendations_1: artifact tabular) + (ratio_settings_1: instruction record)\n-> [tool_4 evaluate]\n-> (selected_player_1: selection record) + (recommendations_1: artifact tabular) + (ratio_settings_1: instruction record) + (sd_metrics_1: evaluation record)\n-> [human modify]\n-> (selected_player_1: selection record) + (candidate_pools_1: artifact tabular)* + (ratio_settings_1: instruction record)"
+    },
+    {
+      "name": "Propagate and Refine Group Preference Ratios",
+      "description": "After accepting ratio configurations for representative players, the expert assigns them as reference ratios for the selected cohort. model_4 extends these settings to other players, and the system generates recommendations, evaluates group-level results, and uses active learning to identify uncertain assignments. The expert selects uncertain players, examines and adjusts their recommendation ratios, and repeats propagation until the group-level recommendations are satisfactory.",
+      "rawExpression": "(player_group_1: selection tabular) + (selected_player_1: selection record) + (ratio_settings_1: instruction record) + (sd_metrics_1: evaluation record)\n-> [human assign]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular)\n-> [model_4 assign]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular) + (propagated_ratios_1: artifact tabular) + (propagation_confidences_1: evaluation tabular)\n-> [tool_3 execute]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular) + (propagated_ratios_1: artifact tabular) + (propagation_confidences_1: evaluation tabular) + (group_recommendations_1: artifact tabular)\n-> [model_5 select]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular) + (group_recommendations_1: artifact tabular) + (uncertain_players_1: selection tabular)\n-> [tool_4 evaluate]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular) + (uncertain_players_1: selection tabular) + (group_metrics_1: evaluation record)\n-> [human select]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record)\n-> [tool_3 match]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (candidate_pools_2: artifact tabular)*\n-> [human specify]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (candidate_pools_2: artifact tabular)* + (ratio_settings_2: instruction record)\n-> [tool_3 select]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (sampled_pools_2: artifact tabular)* + (ratio_settings_2: instruction record)\n-> [tool_3 compose]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (fused_candidates_2: artifact tabular) + (ratio_settings_2: instruction record)\n-> [model_3 evaluate]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (candidate_scores_2: evaluation tabular) + (ratio_settings_2: instruction record)\n-> [tool_3 select]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (recommendations_2: artifact tabular) + (ratio_settings_2: instruction record)\n-> [tool_4 evaluate]\n-> (reference_ratios_1: artifact tabular) + (uncertain_player_1: selection record) + (ratio_settings_2: instruction record) + (sd_metrics_2: evaluation record)\n-> [human assign]\n-> (player_group_1: selection tabular) + (reference_ratios_1: artifact tabular)"
+    }
+  ],
+  "representations": {
+    "game_logs": "logged player activity and interaction records from the game",
+    "attire_images": "images of each player's avatar outfit",
+    "social_graphs": "player interaction networks",
+    "preference_features": "gameplay and baseline preference features per player",
+    "social_embeddings": "vector embeddings of players' social network positions",
+    "avatar_embeddings": "vector embeddings of players' avatar appearance",
+    "player_preferences": "combined social, gameplay, avatar, and baseline preferences per player",
+    "preference_projections": "2D projections of player preferences",
+    "player_group": "the player cohort the expert selects",
+    "representatives": "representative players chosen from the cohort",
+    "selected_player": "the representative player currently being tuned",
+    "candidate_pools": "friend candidates retrieved through each preference channel",
+    "ratio_settings": "sampling proportions within channels and fusion proportions across channels",
+    "sampled_pools": "candidates sampled from each channel by the set proportions",
+    "fused_candidates": "the merged candidate set across channels",
+    "candidate_scores": "ranking scores for each candidate",
+    "recommendations": "the top-ranked friend recommendations",
+    "sd_metrics": "similarity and diversity metrics of the recommendations",
+    "reference_ratios": "accepted channel ratios assigned to representative players",
+    "propagated_ratios": "channel ratios inferred for the other players in the cohort",
+    "propagation_confidences": "confidence of each inferred ratio assignment",
+    "group_recommendations": "recommendations for all players in the cohort",
+    "uncertain_players": "players whose inferred ratios are least certain",
+    "group_metrics": "cohort-level similarity and diversity metrics",
+    "uncertain_player": "the uncertain player the expert chooses to adjust"
+  },
+  "references": [],
+  "images": []
+}

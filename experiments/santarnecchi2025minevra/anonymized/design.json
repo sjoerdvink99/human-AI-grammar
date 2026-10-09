@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: instruction audio)\n-> [tool_5 translate]\n-> (r2_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: instruction language) + (r3_1: artifact categorical) + (r4_1: artifact spatial)\n-> [tool_1 compose]\n-> (r5_1: instruction language) + (r4_1: artifact spatial)\n-> [model_1 generate]~\n-> (r6_1: artifact visual)* + (r4_1: artifact spatial)\n-> [human select]\n-> (r7_1: artifact visual) + (r4_1: artifact spatial)\n-> [tool_2 modify]\n-> (r7_2: artifact visual) + (r4_1: artifact spatial)\n-> [model_2 generate]~\n-> (r8_1: artifact spatial) + (r4_1: artifact spatial)\n-> [tool_3 compose]\n-> (r9_1: artifact spatial)\n-> [human modify]\n-> (r9_2: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r2_1: instruction language) + (r3_1: artifact categorical) + (r4_1: artifact spatial)\n-> [tool_1 compose]\n-> (r10_1: instruction language) + (r4_1: artifact spatial)\n-> [tool_4 execute]\n-> (r11_1: artifact visual)* + (r4_1: artifact spatial)\n-> [human select]\n-> (r12_1: artifact visual) + (r4_1: artifact spatial)\n-> [tool_4 execute]\n-> (r13_1: artifact spatial) + (r4_1: artifact spatial)\n-> [tool_3 compose]\n-> (r14_1: artifact spatial)\n-> [human modify]\n-> (r14_2: artifact spatial)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

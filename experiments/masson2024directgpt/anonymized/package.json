@@ -1,0 +1,15 @@
+{
+  "name": "system-x",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "System X: generate and refine text documents and SVG drawings with a model (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/prompts.js && node --check shared/tools.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

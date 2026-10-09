@@ -1,0 +1,67 @@
+{
+  "name": "System X",
+  "goal": "From selecting a found object in an uploaded photograph through AI-assisted ideation, controllable reference-image generation, pencil-sketch conversion, and manual drawing. Additional processes capture alternative association exploration, description refinement, and image regeneration.",
+  "description": "the system helps users incorporate everyday physical objects into imaginative drawings. It combines AI-generated associations, visual descriptions, editable layouts, and sketch-conditioned image generation to produce personalized drawing references. Actors: model_1 = image segmentation model; model_2 = vision-language and language model; model_3 = text embedding model; model_4 = sketch-conditioned text-to-image diffusion model; model_5 = U-Net image-to-image style transfer model; tool_1 = similarity and quality filtering; tool_2 = image compositing and canvas processing.",
+  "processes": [
+    {
+      "name": "Create found-object drawing",
+      "description": "The user uploads a photograph, selects and positions an everyday object, and specifies creative preferences. model_2 proposes shape-based associations, generates visual descriptions and layouts, and constructs an image prompt. After the user selects ideas and adjusts the layout and sketch, a diffusion model produces reference images. The user chooses an image, converts it into a pencil sketch, previews it with the found object, and uses it to create a physical drawing.",
+      "rawExpression": "(photo_1: artifact visual)\n-> [human select]\n-> (photo_1: artifact visual) + (click_1: selection spatial)\n-> [model_1 extract]\n-> (found_object_1: artifact visual) + (object_mask_1: selection spatial)\n-> [human specify]\n-> (found_object_1: artifact visual) + (object_mask_1: selection spatial) + (association_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (association_candidates_1: artifact record)*\n-> [model_2 select]\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (associations_1: artifact record)*\n-> [human select]\n-> (found_object_1: artifact visual) + (association_settings_1: instruction record) + (association_1: artifact record)\n-> [human specify]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_candidates_1: artifact language)*\n-> [model_3 translate]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_candidates_1: artifact language)* + (description_embeddings_1: artifact numeric)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)*\n-> [model_2 extract]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)* + (elements_1: artifact language)*\n-> [model_2 expand]~\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (visual_descriptions_1: artifact language)* + (elements_1: artifact language)* + (suggested_elements_1: artifact language)*\n-> [human select]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (visual_settings_1: instruction record) + (description_1: artifact language) + (chosen_elements_1: artifact language)*\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_1: artifact spatial)\n-> [human modify]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial)\n-> [human generate]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial) + (sketch_1: artifact visual)\n-> [human specify]\n-> (found_object_1: artifact visual) + (description_1: artifact language) + (chosen_elements_1: artifact language)* + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (style_1: instruction record)\n-> [model_2 compose]~\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language)\n-> [model_4 generate]~\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (image_candidates_1: artifact visual)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*\n-> [human select]\n-> (found_object_1: artifact visual) + (reference_image_1: artifact visual)\n-> [model_5 translate]\n-> (found_object_1: artifact visual) + (pencil_sketch_1: artifact visual)\n-> [tool_2 compose]\n-> (drawing_reference_1: artifact visual)\n-> [human generate]\n-> (drawing_1: artifact visual)"
+    },
+    {
+      "name": "Explore alternative associations",
+      "description": "After selecting an association, the user can request related ideas by switching either its subject or its component. model_2 generates new subject-component combinations and filters out spatially unsuitable suggestions, allowing the user to choose another association.",
+      "rawExpression": "(found_object_1: artifact visual) + (association_1: artifact record) + (association_settings_1: instruction record)\n-> [human specify]\n-> (found_object_1: artifact visual) + (association_1: artifact record) + (association_settings_1: instruction record) + (association_variant_settings_1: instruction record)\n-> [model_2 generate]~\n-> (found_object_1: artifact visual) + (association_variant_settings_1: instruction record) + (association_variants_1: artifact record)*\n-> [model_2 select]\n-> (found_object_1: artifact visual) + (association_variants_2: artifact record)*\n-> [human select]\n-> (association_2: artifact record)"
+    },
+    {
+      "name": "Refine visual descriptions",
+      "description": "After choosing a visual description, the user can add, remove, or edit its elements and change the desired mood or composition mode. model_2 revises the description to reflect these choices. The user can continue refining it until the description fits the intended drawing.",
+      "rawExpression": "(description_1: artifact language) + (chosen_elements_1: artifact language)* + (visual_settings_1: instruction record)\n-> [human modify]\n-> (description_1: artifact language) + (chosen_elements_2: artifact language)* + (visual_settings_2: instruction record)\n-> [model_2 modify]~\n-> (description_1: artifact language) + (chosen_elements_1: artifact language)* + (visual_settings_1: instruction record)"
+    },
+    {
+      "name": "Refine generated reference images",
+      "description": "After reference images are generated, the user can adjust element bounding boxes, redraw parts of the sketch, or edit the image prompt. The diffusion model generates new images under the revised conditions, and the system filters unsuitable results. The user can continue refining and regenerating until satisfied.",
+      "rawExpression": "(found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*\n-> [human modify]\n-> (found_object_1: artifact visual) + (layout_3: artifact spatial) + (sketch_2: artifact visual) + (image_prompt_2: instruction language) + (reference_images_1: artifact visual)*\n-> [model_4 generate]~\n-> (found_object_1: artifact visual) + (layout_3: artifact spatial) + (sketch_2: artifact visual) + (image_prompt_2: instruction language) + (image_candidates_2: artifact visual)*\n-> [tool_1 select]\n-> (found_object_1: artifact visual) + (layout_2: artifact spatial) + (sketch_1: artifact visual) + (image_prompt_1: instruction language) + (reference_images_1: artifact visual)*"
+    },
+    {
+      "name": "Use found-object contour as sketch",
+      "description": "After the found object has been segmented, the user can extract its outline and choose to use all or part of it. The system converts the chosen contour into sketch guidance that can be used for image generation.",
+      "rawExpression": "(found_object_1: artifact visual) + (object_mask_1: selection spatial)\n-> [tool_2 extract]\n-> (object_contour_1: artifact spatial)\n-> [human select]\n-> (object_contour_1: artifact spatial) + (contour_region_1: selection spatial)\n-> [tool_2 translate]\n-> (contour_sketch_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "photo": "a photograph with an everyday object in it",
+    "click": "where the user clicks on the object",
+    "found_object": "the object cut out of the photo",
+    "object_mask": "its outline mask",
+    "association_settings": "the user's creative preferences",
+    "association_candidates": "things the object's shape could become",
+    "associations": "the suitable ones, as subject and component pairs",
+    "association": "the one the user picks",
+    "visual_settings": "mood and composition choices",
+    "description_candidates": "possible scene descriptions",
+    "description_embeddings": "text embeddings used to drop near-duplicates",
+    "visual_descriptions": "the remaining descriptions",
+    "elements": "the elements of a description",
+    "suggested_elements": "elements the model proposes to add",
+    "description": "the chosen description",
+    "chosen_elements": "the elements the user keeps",
+    "layout": "bounding boxes for the object and each element",
+    "sketch": "a rough sketch combining the object and the layout",
+    "style": "the drawing style",
+    "image_prompt": "the text prompt for image generation",
+    "image_candidates": "generated images before filtering",
+    "reference_images": "the images that pass filtering",
+    "reference_image": "the image the user picks",
+    "pencil_sketch": "that image converted to a pencil sketch",
+    "drawing_reference": "the sketch previewed together with the real object",
+    "drawing": "the user's physical drawing",
+    "association_variant_settings": "whether to vary the subject or the component",
+    "association_variants": "related associations",
+    "object_contour": "the outline of the object",
+    "contour_region": "the part of the outline the user keeps",
+    "contour_sketch": "that outline as sketch guidance"
+  },
+  "references": [],
+  "images": []
+}

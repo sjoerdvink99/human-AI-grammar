@@ -1,0 +1,16 @@
+{
+  "name": "idea-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Design ideation on an idea map with human and AI ideas (implementation of design.json 'System X')",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/*.js && node --check shared/*.js && node --check public/*.js"
+  },
+  "dependencies": {
+    "d3": "^7.9.0",
+    "express": "^4.21.0"
+  }
+}

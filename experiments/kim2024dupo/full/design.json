@@ -1,0 +1,86 @@
+{
+  "name": "System X",
+  "goal": "Creating and editing visualizations, exploring responsive design alternatives, refining and applying recommendations, propagating manual edits across artboards, receiving quick-edit suggestions, and controlling future recommendations.",
+  "description": "the system is a mixed-initiative visualization authoring tool that helps designers create and refine responsive versions of charts for different screen types. It combines manual editing with automated recommendations for high-level design transformations, low-level refinements, and context-dependent quick edits. Actors: tool_1 = graphical visualization authoring and artboard management interface; tool_2 = rule-based responsive design recommendation and evaluation system; tool_3 = Answer Set Programming solver; tool_4 = responsive visualization transformation grammar and compiler; tool_5 = visualization specification and rendering library.",
+  "processes": [
+    {
+      "name": "Author an Initial Visualization",
+      "description": "The author creates an initial visualization by choosing chart properties, assigning data fields, and configuring the layout, encodings, and annotations in the system's editing interface. the system constructs the chart specification and renders the resulting visualization.",
+      "rawExpression": "(data_1: artifact tabular)\n-> [human specify]\n-> (data_1: artifact tabular) + (chart_settings_1: instruction record)\n-> [tool_1 execute]\n-> (source_design_1: artifact record)\n-> [tool_5 translate]\n-> (source_design_1: artifact record) + (source_view_1: artifact visual)"
+    },
+    {
+      "name": "Explore Responsive Design Alternatives",
+      "description": "After creating a visualization, the author specifies a target screen by creating a responsive artboard or requests suggestions for an existing artboard. the system combines the source design with device information and user constraints, searches for high-level transformations using tool_3, applies the resulting tool_4 rules, and ranks the alternatives by how well they preserve visualization insights and manage graphical density. The author receives a collection of rendered suggestions to explore.",
+      "rawExpression": "(source_design_1: artifact record)\n-> [human specify]\n-> (source_design_1: artifact record) + (target_device_1: instruction record) + (constraints_1: instruction record)\n-> [tool_1 compose]\n-> (source_design_1: artifact record) + (working_design_1: artifact record) + (target_device_1: instruction record) + (constraints_1: instruction record)\n-> [tool_2 compose]\n-> (source_design_1: artifact record) + (working_design_1: artifact record) + (exploration_search_1: artifact formal)\n-> [tool_3 execute]\n-> (source_design_1: artifact record) + (working_design_1: artifact record) + (exploration_candidates_1: artifact formal)*\n-> [tool_4 translate]\n-> (source_design_1: artifact record) + (working_design_1: artifact record) + (exploration_rules_1: artifact formal)*\n-> [tool_4 execute]\n-> (source_design_1: artifact record) + (working_design_1: artifact record) + (candidate_designs_1: artifact record)*\n-> [tool_2 evaluate]\n-> (working_design_1: artifact record) + (candidate_designs_1: artifact record)* + (candidate_scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (working_design_1: artifact record) + (exploration_designs_1: artifact record)*\n-> [tool_5 translate]\n-> (working_design_1: artifact record) + (exploration_designs_1: artifact record)* + (exploration_previews_1: artifact visual)*"
+    },
+    {
+      "name": "Refine a Recommendation with Alteration",
+      "description": "When the author clicks 'see similar' on an Exploration suggestion, the system searches for subtler changes to that design, such as modifying text placement, labels, references, or tooltips. It excludes redundant transformations, evaluates the alternatives, and presents additional rendered designs next to the original suggestion. The author can request further Alteration suggestions for the same design.",
+      "rawExpression": "(source_design_1: artifact record) + (exploration_designs_1: artifact record)* + (constraints_1: instruction record)\n-> [human select]\n-> (source_design_1: artifact record) + (exploration_focus_1: artifact record) + (constraints_1: instruction record)\n-> [tool_2 compose]\n-> (source_design_1: artifact record) + (exploration_focus_1: artifact record) + (alteration_search_1: artifact formal)\n-> [tool_3 execute]\n-> (source_design_1: artifact record) + (exploration_focus_1: artifact record) + (alteration_candidates_1: artifact formal)*\n-> [tool_4 translate]\n-> (source_design_1: artifact record) + (exploration_focus_1: artifact record) + (alteration_rules_1: artifact formal)*\n-> [tool_4 execute]\n-> (source_design_1: artifact record) + (alteration_candidate_designs_1: artifact record)*\n-> [tool_2 evaluate]\n-> (alteration_candidate_designs_1: artifact record)* + (alteration_scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (alteration_designs_1: artifact record)*\n-> [tool_5 translate]\n-> (alteration_designs_1: artifact record)* + (alteration_previews_1: artifact visual)*"
+    },
+    {
+      "name": "Apply a Recommended Design",
+      "description": "After reviewing recommendations, the author selects a preferred Exploration design and applies it to the active artboard. the system saves the previous artboard version and updates the chart with the selected design, allowing further manual refinement. The same apply action is also available for Alteration suggestions.",
+      "rawExpression": "(working_design_1: artifact record) + (exploration_designs_1: artifact record)*\n-> [human select]\n-> (working_design_1: artifact record) + (accepted_suggestion_1: artifact record)\n-> [tool_1 modify]\n-> (working_design_1: artifact record) + (working_design_2: artifact record)\n-> [tool_5 translate]\n-> (working_design_1: artifact record) + (working_design_2: artifact record) + (responsive_view_2: artifact visual)"
+    },
+    {
+      "name": "Branch a Recommended Design",
+      "description": "When the author wants to compare alternatives without replacing the current visualization, they select a recommendation and branch it into a new artboard. the system preserves the existing artboard while creating a separately editable version of the suggested design. Branching is supported for both Exploration and Alteration suggestions.",
+      "rawExpression": "(working_design_1: artifact record) + (alteration_designs_1: artifact record)*\n-> [human select]\n-> (working_design_1: artifact record) + (chosen_alteration_1: artifact record)\n-> [tool_1 compose]\n-> (working_design_1: artifact record) + (branched_design_1: artifact record)\n-> [tool_5 translate]\n-> (working_design_1: artifact record) + (branched_design_1: artifact record) + (branched_view_1: artifact visual)"
+    },
+    {
+      "name": "Manually Edit and Propagate Changes",
+      "description": "The author manually changes a visualization, such as adjusting its marks, encodings, annotations, or layout. the system expresses the edit as a tool_4 transformation and applies it to the active artboard. Depending on the artboard lock settings, the same edit can also be propagated to other unlocked responsive versions, updating their rendered views.",
+      "rawExpression": "(working_design_1: artifact record) + (branched_design_1: artifact record)\n-> [human specify]\n-> (working_design_1: artifact record) + (branched_design_1: artifact record) + (edit_request_1: instruction record) + (propagation_controls_1: instruction record)\n-> [tool_1 translate]\n-> (working_design_1: artifact record) + (branched_design_1: artifact record) + (edit_rule_1: artifact formal) + (propagation_controls_1: instruction record)\n-> [tool_4 execute]\n-> (working_design_2: artifact record) + (branched_design_2: artifact record) + (edit_rule_1: artifact formal)\n-> [tool_5 translate]\n-> (working_design_2: artifact record) + (branched_design_2: artifact record) + (edit_rule_1: artifact formal) + (artboard_views_1: artifact visual)*"
+    },
+    {
+      "name": "Augment a Manual Edit with Quick Edits",
+      "description": "After the author manually changes a chart, the system examines the corresponding tool_4 rule and the target device to identify related changes from a predefined collection of responsive design patterns. It presents applicable quick edits, such as removing a connector line after repositioning an annotation. The author can preview, accept, or dismiss a suggestion, and accepted edits can be applied to the active artboard or all unlocked artboards.",
+      "rawExpression": "(working_design_2: artifact record) + (edit_rule_1: artifact formal) + (target_device_1: instruction record)\n-> [tool_2 match]\n-> (working_design_2: artifact record) + (quick_edit_rules_1: artifact formal)*\n-> [human select]\n-> (working_design_2: artifact record) + (quick_edit_rule_1: artifact formal)\n-> [tool_4 execute]\n-> (working_design_3: artifact record)\n-> [tool_5 translate]\n-> (working_design_3: artifact record) + (responsive_view_3: artifact visual)"
+    },
+    {
+      "name": "Hide Unwanted Recommendations",
+      "description": "While reviewing Exploration suggestions, the author can hide a design they consider undesirable. the system identifies transformations unique to that suggestion and records them as constraints, excluding those transformations from subsequent recommendation searches. The author can later reverse the decision through the exploration history.",
+      "rawExpression": "(exploration_designs_1: artifact record)* + (constraints_1: instruction record)\n-> [human select]\n-> (exploration_designs_1: artifact record)* + (hidden_suggestion_1: selection record) + (constraints_1: instruction record)\n-> [tool_2 extract]\n-> (constraints_1: instruction record) + (excluded_rules_1: artifact formal)*\n-> [tool_2 modify]\n-> (constraints_2: instruction record)"
+    }
+  ],
+  "representations": {
+    "data": "the dataset being visualized",
+    "chart_settings": "the author's chosen chart type, fields, encodings, layout and annotations",
+    "source_design": "the specification of the original visualization",
+    "source_view": "the rendered original visualization",
+    "target_device": "the screen type and size of a responsive artboard",
+    "constraints": "user constraints restricting which transformations may be used",
+    "working_design": "the current specification on the active artboard",
+    "exploration_search": "a logic program encoding the search for high-level transformations",
+    "exploration_candidates": "transformation sets found by the solver",
+    "exploration_rules": "high-level responsive transformation rules for each candidate",
+    "candidate_designs": "visualization specifications produced by applying the rules",
+    "candidate_scores": "scores for insight preservation and graphical density",
+    "exploration_designs": "the top-ranked high-level alternative designs",
+    "exploration_previews": "rendered previews of the high-level alternatives",
+    "exploration_focus": "the high-level suggestion the author asks to see similar designs for",
+    "alteration_search": "a logic program encoding the search for subtle changes",
+    "alteration_candidates": "subtle-change sets found by the solver",
+    "alteration_rules": "low-level transformation rules for text, labels or tooltips",
+    "alteration_candidate_designs": "specifications produced by applying the subtle changes",
+    "alteration_scores": "scores for the subtly changed designs",
+    "alteration_designs": "the top-ranked subtle variants",
+    "alteration_previews": "rendered previews of the subtle variants",
+    "accepted_suggestion": "the high-level suggestion the author applies",
+    "responsive_view": "the rendered visualization on the active artboard",
+    "chosen_alteration": "the subtle variant the author applies or branches",
+    "branched_design": "a suggestion copied into a new, separately editable artboard",
+    "branched_view": "the rendered visualization on the branched artboard",
+    "edit_request": "the author's manual change to marks, encodings, annotations or layout",
+    "propagation_controls": "artboard lock settings deciding where edits propagate",
+    "edit_rule": "the manual edit expressed as a transformation rule",
+    "artboard_views": "rendered visualizations on all affected artboards",
+    "quick_edit_rules": "candidate follow-up edits from predefined responsive design patterns",
+    "quick_edit_rule": "the quick edit the author accepts",
+    "hidden_suggestion": "a suggestion the author hides as undesirable",
+    "excluded_rules": "transformations recorded as constraints to exclude later"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — video to 3D object annotation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <select id="project-select"><option value="">— open project —</option></select>
+  <label class="btn">Upload video…<input type="file" id="upload" accept="video/*" hidden></label>
+  <button id="demo">New demo scene</button>
+  <nav id="tabs">
+    <button data-tab="reconstruct">1 · Reconstruct</button>
+    <button data-tab="annotate">2 · Annotate keyframes</button>
+    <button data-tab="lift">3 · Lift to 3D</button>
+    <button data-tab="explore">4 · Explore objects</button>
+  </nav>
+  <div id="job"></div>
+</header>
+
+<main>
+  <!-- Process 1: r1 -> r2*, r3, r4 -->
+  <section id="tab-reconstruct" class="tab">
+    <div class="split">
+      <div class="pane">
+        <h2>Frames <small id="frame-count"></small></h2>
+        <div id="recon-frames" class="grid"></div>
+      </div>
+      <div class="pane grow">
+        <h2>Scene reconstruction <small id="recon-stats"></small></h2>
+        <canvas id="recon-canvas" class="viewer"></canvas>
+        <p class="hint">Drag to orbit, scroll to zoom.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process 2 + 3: r5*, r6*, r7*, r8* -->
+  <section id="tab-annotate" class="tab">
+    <div class="strip-wrap">
+      <div class="hint">Click a frame to view it; toggle ★ to make it a keyframe.</div>
+      <div id="strip" class="strip"></div>
+    </div>
+    <div class="split">
+      <div class="pane grow">
+        <div class="toolbar">
+          <span id="frame-title"></span>
+          <span class="hint">Click: + point · Shift/right-click: − point · Drag: box · Drag a point to move it · Alt-click a point to delete it</span>
+        </div>
+        <div class="canvas-wrap"><canvas id="frame-canvas"></canvas></div>
+      </div>
+      <aside class="pane side">
+        <h2>Labels</h2>
+        <form id="label-form"><input id="label-input" placeholder="e.g. chair" autocomplete="off"><button>Add</button></form>
+        <ul id="labels"></ul>
+        <h2>Mask for active label</h2>
+        <div id="mask-panel"></div>
+        <h2>All key masks <small>(☑ = seed for 3D)</small></h2>
+        <ul id="mask-list"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Process 4: r9* -> r10* -> r11* -> r12* -> r13* -> r14* -->
+  <section id="tab-lift" class="tab">
+    <div class="pane">
+      <div class="toolbar">
+        <span id="seed-summary"></span>
+        <label>Frames to use <input type="number" id="lift-frames" value="10" min="2" max="24"></label>
+        <button id="lift-btn" class="primary">Lift seeds to 3D</button>
+      </div>
+      <div id="lift-gallery" class="grid big"></div>
+    </div>
+  </section>
+
+  <!-- Process 5: r4 + r14* + r6* -> r15, r16*; r17 -> r18 -->
+  <section id="tab-explore" class="tab">
+    <div class="split">
+      <div class="pane grow">
+        <canvas id="explore-canvas" class="viewer"></canvas>
+        <p class="hint">Drag to orbit, scroll to zoom, click a box label or a table row to focus.</p>
+      </div>
+      <aside class="pane side">
+        <h2>Objects</h2>
+        <table id="objects"><thead><tr><th>Label</th><th>Centre (x, y, z)</th><th>Size (w × h × d)</th><th>Pts</th></tr></thead><tbody></tbody></table>
+        <button id="show-all">Show whole scene</button>
+        <button id="export">Export JSON</button>
+      </aside>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

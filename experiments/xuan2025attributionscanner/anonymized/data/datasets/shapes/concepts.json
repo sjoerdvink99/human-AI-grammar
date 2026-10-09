@@ -1,0 +1,19 @@
+{
+  "classes": [
+    "circle",
+    "square",
+    "triangle"
+  ],
+  "concepts": [
+    "round shape",
+    "square shape",
+    "triangular shape",
+    "blue background",
+    "green background",
+    "orange background",
+    "striped texture",
+    "dotted texture",
+    "small or faint object",
+    "object near image border"
+  ]
+}

@@ -1,0 +1,540 @@
+[
+  {
+    "assetId": "m01",
+    "name": "wooden dining chair",
+    "category": "seating",
+    "labels": [
+      "chair",
+      "side chair",
+      "minimalist",
+      "simple modern",
+      "brown",
+      "wood",
+      "dining room",
+      "kitchen",
+      "four-legged armless",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m02",
+    "name": "blue boxy armchair",
+    "category": "seating",
+    "labels": [
+      "armchair",
+      "club chair",
+      "lounge chair",
+      "modern minimalist",
+      "blocky low-poly",
+      "blue",
+      "upholstered",
+      "living room",
+      "single seat",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m03",
+    "name": "black swivel desk chair",
+    "category": "seating",
+    "labels": [
+      "office chair",
+      "task chair",
+      "swivel chair",
+      "modern minimalist",
+      "black",
+      "pedestal base",
+      "metal post",
+      "upholstered",
+      "home office",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m04",
+    "name": "red round bar stool",
+    "category": "seating",
+    "labels": [
+      "bar stool",
+      "counter stool",
+      "modern",
+      "red seat",
+      "grey metal base",
+      "footrest ring",
+      "pedestal stool",
+      "kitchen",
+      "bar",
+      "tall"
+    ]
+  },
+  {
+    "assetId": "m05",
+    "name": "green two-seater sofa",
+    "category": "seating",
+    "labels": [
+      "sofa",
+      "loveseat",
+      "couch",
+      "modern",
+      "minimalist",
+      "sage green",
+      "fabric upholstery",
+      "boxy",
+      "living room",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m06",
+    "name": "brown three-seater sofa",
+    "category": "seating",
+    "labels": [
+      "sofa",
+      "couch",
+      "settee",
+      "low-poly",
+      "minimalist modern",
+      "brown",
+      "fabric upholstery",
+      "living room",
+      "large",
+      "three-seater"
+    ]
+  },
+  {
+    "assetId": "m07",
+    "name": "wooden rectangular dining table",
+    "category": "table",
+    "labels": [
+      "dining table",
+      "kitchen table",
+      "rectangular",
+      "brown",
+      "wood",
+      "minimalist",
+      "round legs",
+      "four-legged",
+      "dining room",
+      "medium-sized"
+    ]
+  },
+  {
+    "assetId": "m08",
+    "name": "dark brown two-tier coffee table",
+    "category": "table",
+    "labels": [
+      "coffee table",
+      "cocktail table",
+      "lower shelf",
+      "modern",
+      "dark brown",
+      "black legs",
+      "wood",
+      "rectangular",
+      "living room",
+      "medium-sized"
+    ]
+  },
+  {
+    "assetId": "m09",
+    "name": "round pedestal bistro table",
+    "category": "table",
+    "labels": [
+      "cafe table",
+      "pedestal table",
+      "round top",
+      "modern minimalist",
+      "pale taupe top",
+      "grey metal base",
+      "dining room",
+      "cafe",
+      "small"
+    ]
+  },
+  {
+    "assetId": "m10",
+    "name": "white office desk with pedestal",
+    "category": "table",
+    "labels": [
+      "desk",
+      "writing desk",
+      "computer workstation",
+      "modern minimalist",
+      "white tabletop",
+      "black panel legs",
+      "built-in storage cabinet",
+      "laminated wood",
+      "home office",
+      "medium-sized"
+    ]
+  },
+  {
+    "assetId": "m11",
+    "name": "wooden single bed with blue-grey blanket",
+    "category": "bed",
+    "labels": [
+      "single bed",
+      "twin bed",
+      "platform bed",
+      "wooden headboard",
+      "brown wood",
+      "blue-grey blanket",
+      "white mattress and pillow",
+      "modern minimalist",
+      "bedroom",
+      "medium-sized"
+    ]
+  },
+  {
+    "assetId": "m12",
+    "name": "black double bed with lavender cover",
+    "category": "bed",
+    "labels": [
+      "double bed",
+      "queen bed",
+      "platform bed",
+      "modern minimalist",
+      "black frame and headboard",
+      "lavender purple blanket",
+      "white mattress and pillows",
+      "bedroom",
+      "large"
+    ]
+  },
+  {
+    "assetId": "m13",
+    "name": "tall bookshelf with colourful books",
+    "category": "storage",
+    "labels": [
+      "bookshelf",
+      "bookcase",
+      "shelving unit",
+      "open shelves",
+      "simple modern",
+      "taupe brown",
+      "wood",
+      "living room",
+      "home office",
+      "tall"
+    ]
+  },
+  {
+    "assetId": "m14",
+    "name": "grey two-door wardrobe",
+    "category": "storage",
+    "labels": [
+      "wardrobe",
+      "armoire",
+      "tall cabinet",
+      "closet",
+      "modern minimalist",
+      "light grey",
+      "bar handles",
+      "bedroom",
+      "office",
+      "large"
+    ]
+  },
+  {
+    "assetId": "m15",
+    "name": "brown three-drawer chest",
+    "category": "storage",
+    "labels": [
+      "chest of drawers",
+      "dresser",
+      "three drawers",
+      "modern",
+      "brown",
+      "wood",
+      "metal handles",
+      "bedroom",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m16",
+    "name": "taupe single-drawer nightstand",
+    "category": "storage",
+    "labels": [
+      "nightstand",
+      "bedside table",
+      "drawer cabinet",
+      "modern minimalist",
+      "taupe",
+      "brown drawer front",
+      "wood",
+      "short black legs",
+      "bedroom",
+      "small"
+    ]
+  },
+  {
+    "assetId": "m17",
+    "name": "black floor lamp with cream shade",
+    "category": "lighting",
+    "labels": [
+      "floor lamp",
+      "standing lamp",
+      "modern",
+      "minimalist",
+      "black metal pole",
+      "cream fabric shade",
+      "round base",
+      "living room",
+      "bedroom",
+      "tall"
+    ]
+  },
+  {
+    "assetId": "m18",
+    "name": "globe base table lamp",
+    "category": "lighting",
+    "labels": [
+      "table lamp",
+      "bedside lamp",
+      "modern minimalist",
+      "beige fabric-look shade",
+      "blue-grey round base",
+      "metal stem",
+      "bedroom",
+      "living room",
+      "small tabletop size"
+    ]
+  },
+  {
+    "assetId": "m19",
+    "name": "black cone pendant lamp",
+    "category": "lighting",
+    "labels": [
+      "pendant light",
+      "hanging ceiling lamp",
+      "cone shade",
+      "minimalist",
+      "modern",
+      "dark charcoal black",
+      "metal",
+      "thin rod suspension",
+      "dining room",
+      "kitchen"
+    ]
+  },
+  {
+    "assetId": "m20",
+    "name": "potted round topiary plant",
+    "category": "plant",
+    "labels": [
+      "potted plant",
+      "topiary shrub",
+      "houseplant",
+      "stylized low-detail",
+      "green foliage",
+      "brown terracotta pot",
+      "rounded shape",
+      "living room",
+      "indoor or patio decor",
+      "small"
+    ]
+  },
+  {
+    "assetId": "m21",
+    "name": "potted conical evergreen tree",
+    "category": "plant",
+    "labels": [
+      "potted tree",
+      "pine tree",
+      "christmas tree",
+      "low-poly stylized",
+      "green foliage",
+      "white pot",
+      "brown trunk",
+      "artificial plant",
+      "living room decor",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m22",
+    "name": "potted cactus with side arm",
+    "category": "plant",
+    "labels": [
+      "cactus",
+      "potted plant",
+      "succulent",
+      "low poly",
+      "minimalist",
+      "green",
+      "beige pot",
+      "terracotta-style planter",
+      "living room",
+      "small decor"
+    ]
+  },
+  {
+    "assetId": "m23",
+    "name": "red rectangular rug with cream border",
+    "category": "rug",
+    "labels": [
+      "area rug",
+      "carpet",
+      "rectangular",
+      "red",
+      "cream stripe border",
+      "classic minimalist",
+      "flat woven textile",
+      "living room",
+      "bedroom",
+      "medium to large"
+    ]
+  },
+  {
+    "assetId": "m24",
+    "name": "round blue-grey bordered rug",
+    "category": "rug",
+    "labels": [
+      "area rug",
+      "round carpet",
+      "floor mat",
+      "modern",
+      "minimalist",
+      "slate blue",
+      "light grey",
+      "two-tone border",
+      "living room",
+      "bedroom"
+    ]
+  },
+  {
+    "assetId": "m25",
+    "name": "blue bulb vase with colored spheres",
+    "category": "decor",
+    "labels": [
+      "vase",
+      "decorative ornament",
+      "bottle-shaped vessel",
+      "modern minimalist",
+      "blue",
+      "red and yellow accents",
+      "glossy ceramic",
+      "living room",
+      "tabletop accent",
+      "small"
+    ]
+  },
+  {
+    "assetId": "m26",
+    "name": "flat-screen tv on brown media console",
+    "category": "electronics",
+    "labels": [
+      "television",
+      "tv stand",
+      "media console",
+      "flat screen",
+      "modern minimalist",
+      "black and blue screen",
+      "brown wood",
+      "living room",
+      "entertainment unit",
+      "medium size"
+    ]
+  },
+  {
+    "assetId": "m27",
+    "name": "flat screen computer monitor",
+    "category": "electronics",
+    "labels": [
+      "computer monitor",
+      "display screen",
+      "flat panel",
+      "modern",
+      "black frame",
+      "blue screen",
+      "grey pedestal stand",
+      "home office",
+      "desktop size"
+    ]
+  },
+  {
+    "assetId": "m28",
+    "name": "silver top-freezer refrigerator",
+    "category": "appliance",
+    "labels": [
+      "refrigerator",
+      "fridge freezer",
+      "top freezer",
+      "two door",
+      "modern",
+      "silver grey",
+      "stainless steel",
+      "kitchen",
+      "tall",
+      "large"
+    ]
+  },
+  {
+    "assetId": "m29",
+    "name": "white kitchen counter with sink",
+    "category": "storage",
+    "labels": [
+      "kitchen island",
+      "sink cabinet",
+      "countertop unit",
+      "modern minimalist",
+      "white base",
+      "dark grey worktop",
+      "metal sink and faucet",
+      "kitchen",
+      "large"
+    ]
+  },
+  {
+    "assetId": "m30",
+    "name": "brown bench with black panel legs",
+    "category": "seating",
+    "labels": [
+      "bench",
+      "dining bench",
+      "entryway bench",
+      "modern minimalist",
+      "brown wooden top",
+      "black slab legs",
+      "two-tone",
+      "dining room",
+      "hallway",
+      "long backless seat"
+    ]
+  },
+  {
+    "assetId": "m31",
+    "name": "gold-framed full-length mirror",
+    "category": "decor",
+    "labels": [
+      "floor mirror",
+      "wall mirror",
+      "dressing mirror",
+      "rectangular",
+      "gold frame",
+      "glass",
+      "minimalist",
+      "bedroom",
+      "hallway",
+      "tall"
+    ]
+  },
+  {
+    "assetId": "m32",
+    "name": "framed sign board on wooden posts",
+    "category": "decor",
+    "labels": [
+      "signboard",
+      "display stand",
+      "easel",
+      "notice board",
+      "dark brown frame",
+      "coral orange panel",
+      "wooden poles",
+      "rustic low-poly",
+      "freestanding",
+      "medium size"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+group,response,expected_rank
+gift,"We're so sorry your gift arrived broken. We'll ship a free express replacement today.",1
+gift,"Please fill in the damage claim form. Processing takes 10-14 business days.",3
+gift,"Sorry about that. We can send a replacement.",2
+late,"I apologise for the delay — your parcel is out for delivery and I've refunded the shipping fee.",1
+late,"Delays happen. Please wait.",2

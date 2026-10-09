@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>System X — Children's Artwork</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <h1>System X <span class="sub">Children's artwork, described</span></h1>
+  </header>
+
+  <!-- Live region: announces progress to screen readers -->
+  <p id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+
+  <main id="main">
+    <!-- Start: capture artwork_photo_1 -->
+    <section id="start-view" aria-labelledby="start-heading">
+      <h2 id="start-heading">Photograph an artwork</h2>
+      <p>Take a picture of your child's drawing, painting, or craft. The AI will describe it, suggest a title, and offer questions to talk about together.</p>
+      <label class="btn btn-primary btn-big" for="camera-input">
+        <span aria-hidden="true">📷</span> Take photo
+      </label>
+      <input id="camera-input" class="visually-hidden" type="file" accept="image/*" capture="environment">
+      <label class="btn btn-secondary" for="library-input">Choose from photos</label>
+      <input id="library-input" class="visually-hidden" type="file" accept="image/*">
+    </section>
+
+    <!-- Artwork view -->
+    <section id="artwork-view" hidden aria-labelledby="title">
+      <figure class="photo">
+        <img id="photo" alt="">
+      </figure>
+
+      <div id="loading" class="loading" hidden role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Looking at the artwork…</span>
+      </div>
+
+      <div id="error" class="error" hidden role="alert"></div>
+
+      <div id="results" hidden>
+        <h2 id="title" tabindex="-1"></h2>
+        <p id="context-badge" class="badge" hidden>Includes your child's explanation</p>
+
+        <!-- Process 2: description_style_1 -->
+        <div class="segmented" role="radiogroup" aria-label="Description style">
+          <button type="button" role="radio" id="style-descriptive" data-style="descriptive" aria-checked="true">Descriptive</button>
+          <button type="button" role="radio" id="style-creative" data-style="creative" aria-checked="false">Creative</button>
+        </div>
+        <article class="description" aria-labelledby="description-heading">
+          <h3 id="description-heading" class="visually-hidden">Descriptive description</h3>
+          <p id="description" tabindex="-1"></p>
+        </article>
+
+        <section aria-labelledby="questions-heading" class="card">
+          <h3 id="questions-heading">Questions to talk about</h3>
+          <ol id="questions"></ol>
+        </section>
+
+        <!-- Process 3: recording -->
+        <section aria-labelledby="record-heading" class="card">
+          <h3 id="record-heading">Your child's explanation</h3>
+          <p class="hint" id="record-hint">Record your child telling you about their artwork. You can chat together while recording.</p>
+          <p id="record-unsupported" class="warn" hidden></p>
+          <button type="button" id="record-btn" class="btn btn-record" aria-pressed="false">
+            <span class="dot" aria-hidden="true"></span><span id="record-label">Start recording</span>
+          </button>
+          <p id="record-timer" class="timer" hidden aria-hidden="true">0:00</p>
+          <div id="live-transcript" class="transcript live" hidden aria-hidden="true"></div>
+
+          <div id="recording-result" hidden>
+            <audio id="audio" controls preload="metadata"></audio>
+            <h4>Transcript</h4>
+            <p id="transcript" class="transcript"></p>
+            <!-- Process 4: use_recording_1 -->
+            <button type="button" id="use-recording-btn" class="btn btn-primary">Use recording to update descriptions</button>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="button" id="regenerate-btn" class="btn btn-secondary">Describe again from photo</button>
+          <button type="button" id="new-btn" class="btn btn-secondary">New artwork</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

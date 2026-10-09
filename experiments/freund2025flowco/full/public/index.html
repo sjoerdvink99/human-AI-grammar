@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — dataflow analysis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>System&nbsp;X</h1>
+    <div class="dataset-controls">
+      <label class="btn">Upload CSV<input id="file-input" type="file" accept=".csv,text/csv" hidden /></label>
+      <button id="sample-btn" class="btn ghost">Use sample sales data</button>
+      <span id="dataset-name" class="muted"></span>
+    </div>
+    <div class="spacer"></div>
+    <span id="graph-version" class="pill"></span>
+    <span id="busy" class="busy hidden"><span class="spinner"></span><span id="busy-text"></span></span>
+    <button id="run-btn" class="btn ghost" title="Execute current code without regenerating">Run</button>
+    <button id="build-btn" class="btn primary" title="Synthesize missing/changed requirements and code, then execute">Build &amp; run</button>
+    <button id="reset-btn" class="btn ghost small" title="Start a new project">New</button>
+  </header>
+
+  <main>
+    <section id="canvas-col">
+      <div class="toolbar">
+        <span class="muted">Add step:</span>
+        <button class="btn small add-node" data-kind="load">Load</button>
+        <button class="btn small add-node" data-kind="transform">Transform</button>
+        <button class="btn small add-node" data-kind="analyze">Analyze</button>
+        <button class="btn small add-node" data-kind="plot">Plot</button>
+        <span class="sep"></span>
+        <button id="delete-btn" class="btn small ghost">Delete selected</button>
+        <button id="layout-btn" class="btn small ghost">Auto-layout</button>
+        <span class="hint muted">Drag nodes to move · drag from a node's right handle to another node to connect · Del removes the selection</span>
+      </div>
+      <div id="canvas-wrap">
+        <svg id="graph" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a94a6" />
+            </marker>
+          </defs>
+          <g id="edges"></g>
+          <path id="drag-edge" class="edge dragging hidden" />
+          <g id="nodes"></g>
+        </svg>
+        <div id="empty-hint" class="empty-hint">Load a dataset, then add steps such as <b>Load data</b> → <b>Clean</b> → <b>Aggregate</b> → <b>Plot</b> and connect them.</div>
+      </div>
+      <div id="bottom">
+        <details id="dataset-panel">
+          <summary>Dataset preview</summary>
+          <div id="dataset-preview"></div>
+        </details>
+        <div id="log"></div>
+      </div>
+    </section>
+
+    <section id="inspector">
+      <div id="inspector-empty" class="muted pad">Select a node to see its requirement, code, output and validation.</div>
+      <div id="inspector-body" class="hidden"></div>
+    </section>
+
+    <section id="chat-col">
+      <div class="chat-head">
+        <b>Assistant</b>
+        <div class="seg" id="chat-mode">
+          <button data-mode="ask" class="active" title="Ask about data or results (explores with code)">Ask</button>
+          <button data-mode="edit" title="Ask to change the analysis (edits the graph)">Edit</button>
+        </div>
+      </div>
+      <div id="chat-log"></div>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="3" placeholder="Ask about the data or results…"></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — text-to-image audit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/vendor/d3/d3.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>System X <span>text-to-image audit</span></h1>
+    <div id="status" class="status"></div>
+    <div class="actions">
+      <button id="fit-btn" class="ghost" title="Fit the scene graph to the view">Fit graph</button>
+      <button id="reset-btn" class="ghost">New audit</button>
+    </div>
+  </header>
+  <main>
+    <aside id="left"></aside>
+    <section id="center">
+      <svg id="graph"></svg>
+      <div id="graph-empty" class="empty">Generate images to build the scene graph.</div>
+      <div id="inspector"></div>
+    </section>
+    <aside id="right">
+      <nav class="tabs">
+        <button data-tab="guidance">AI guidance</button>
+        <button data-tab="prompts">Prompt variations</button>
+        <button data-tab="report">Report</button>
+      </nav>
+      <div id="tab-body"></div>
+    </aside>
+  </main>
+  <dialog id="modal"><div id="modal-body"></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

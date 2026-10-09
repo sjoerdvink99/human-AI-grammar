@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(drone_video_1: artifact visual)\n-> [tool_1 extract]\n-> (drone_video_1: artifact visual) + (video_frames_1: artifact visual)*\n-> [tool_2 execute]\n-> (video_frames_1: artifact visual)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_frames_1: artifact visual)*\n-> [human select]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)*\n-> [human specify]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)*\n-> [human select]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)* + (annotation_points_1: selection spatial)*\n-> [model_1 extract]\n-> (video_frames_1: artifact visual)* + (selected_frames_1: artifact visual)* + (object_types_1: label language)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_frames_1: artifact visual)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*\n-> [human modify]\n-> (selected_frames_1: artifact visual)* + (annotation_points_2: selection spatial)*\n-> [model_1 extract]\n-> (selected_frames_1: artifact visual)* + (annotation_points_1: selection spatial)* + (masks_1: selection spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_frames_1: artifact visual)* + (object_types_1: label language)* + (masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [human select]\n-> (video_frames_1: artifact visual)* + (object_types_1: label language)* + (confirmed_masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [model_1 extract]\n-> (video_frames_1: artifact visual)* + (object_types_1: label language)* + (propagated_masks_1: selection spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [model_2 translate]\n-> (object_types_1: label language)* + (propagated_masks_1: selection spatial)* + (depth_maps_1: artifact spatial)* + (camera_poses_1: artifact spatial) + (mesh_1: artifact spatial)\n-> [tool_3 translate]\n-> (object_types_1: label language)* + (segmentation_clouds_1: artifact spatial)* + (mesh_1: artifact spatial)\n-> [tool_3 execute]\n-> (object_types_1: label language)* + (intersection_points_1: artifact spatial)*\n-> [tool_3 extract]\n-> (object_types_1: label language)* + (bounding_boxes_1: artifact spatial)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mesh_1: artifact spatial) + (bounding_boxes_1: artifact spatial)* + (object_types_1: label language)*\n-> [tool_4 compose]\n-> (map_view_1: artifact visual) + (facility_list_1: artifact record)*\n-> [human select]\n-> (map_view_1: artifact visual) + (selected_facility_1: selection record)\n-> [tool_4 modify]\n-> (focused_map_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

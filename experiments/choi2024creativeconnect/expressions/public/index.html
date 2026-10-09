@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — reference to sketch ideation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">references → keywords → mood board → merged sketches</span>
+    <span id="jobs"></span>
+    <button id="reset" class="ghost">Reset project</button>
+  </header>
+  <main>
+    <section id="col-refs">
+      <h2>1 · References</h2>
+      <label class="upload">
+        <input type="file" id="upload" accept="image/*" multiple hidden />
+        <span>+ Upload reference image</span>
+      </label>
+      <div id="refs"></div>
+    </section>
+
+    <section id="col-board">
+      <h2>2 · Mood board <small id="board-version"></small></h2>
+      <p class="hint">Drag cards to arrange them. Tick cards to merge them in step 3. Use × to remove a card.</p>
+      <div id="board"></div>
+      <div class="board-tools">
+        <div class="tool">
+          <h3>Recommend keywords</h3>
+          <button id="recommend">Recommend</button>
+          <div id="recs" class="chips"></div>
+          <button id="add-recs" hidden>Add selected to board</button>
+        </div>
+        <div class="tool">
+          <h3>Add your own keyword</h3>
+          <form id="manual-form"><input id="manual" placeholder="e.g. paper cut-out" maxlength="32" /><button>Add</button></form>
+        </div>
+      </div>
+    </section>
+
+    <section id="col-gen">
+      <h2>3 · Merge &amp; sketch</h2>
+      <div id="merge-panel">
+        <div><strong>Merge keywords:</strong> <span id="merge-list" class="chips"></span></div>
+        <div><strong>Layout:</strong></div>
+        <div id="arrangements"></div>
+        <button id="merge" class="primary">Generate sketches</button>
+      </div>
+      <div id="generations"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

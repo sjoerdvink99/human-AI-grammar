@@ -1,0 +1,13 @@
+{
+  "name": "analogy-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turn numbers into familiar data analogies and illustrations (implementation of design.json, 'System X').",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check server/pipeline.js && node --check server/llm.js && node --check public/lib/tools.js && node --check public/app.js && node --check public/composer.js"
+  }
+}

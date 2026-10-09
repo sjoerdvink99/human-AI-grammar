@@ -1,0 +1,17 @@
+{
+  "name": "system-x-urban-cocreation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile co-creative system for citizens' visual urban proposals (implemented from design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node --check server/index.js && node --check server/model.js && node --check server/operations.js && node --check server/schemas.js && node --check server/store.js && node --check server/images.js && node --check server/projects.js && node --check public/app.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "sharp": "^0.35.6"
+  }
+}

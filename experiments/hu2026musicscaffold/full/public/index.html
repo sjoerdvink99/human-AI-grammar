@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X · Music Studio</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">♪</span> System X <small>Music Studio</small></div>
+    <nav class="stepper" id="stepper">
+      <button data-step="describe"><b>1</b> Describe</button>
+      <button data-step="sketch"><b>2</b> Shape the sketch</button>
+      <button data-step="song"><b>3</b> Full song</button>
+    </nav>
+    <button class="ghost" id="open-library">📚 Library <span id="library-count"></span></button>
+  </header>
+
+  <main id="app"></main>
+
+  <aside id="library" class="drawer" hidden>
+    <div class="drawer-head"><h2>Your music library</h2><button class="ghost" id="close-library">✕</button></div>
+    <div id="library-list"></div>
+  </aside>
+
+  <dialog id="confirm-dialog">
+    <form method="dialog">
+      <h3>Ready to make the full song?</h3>
+      <p>The music model will turn your sketch and plan into a complete song with an intro, verses, a chorus and an ending.
+        You can still change the plan afterwards and make it again.</p>
+      <div id="confirm-summary" class="chips"></div>
+      <menu>
+        <button value="cancel" class="ghost">Not yet</button>
+        <button value="confirm" class="primary">Yes, make my song</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

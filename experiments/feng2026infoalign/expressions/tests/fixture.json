@@ -1,0 +1,378 @@
+{
+  "story_pieces": [
+    {
+      "id": "p1",
+      "title": "A record-breaking year",
+      "text": "Global renewable electricity capacity grew by 50% in 2023, adding about 510 gigawatts, the fastest growth in two decades."
+    },
+    {
+      "id": "p2",
+      "title": "Solar leads the surge",
+      "text": "Solar PV accounted for three-quarters of worldwide additions. China alone commissioned as much solar PV in 2023 as the entire world did in 2022."
+    },
+    {
+      "id": "p3",
+      "title": "Other leaders hit highs",
+      "text": "Europe, the United States and Brazil also reached all-time highs in renewable additions."
+    },
+    {
+      "id": "p4",
+      "title": "Who is left behind",
+      "text": "Developing economies outside China received only 15% of clean energy investment, even though they are home to two-thirds of the world's population."
+    },
+    {
+      "id": "p5",
+      "title": "What comes next",
+      "text": "Analysts expect renewables to overtake coal as the largest source of electricity by 2025, with wind and solar producing 25% of global power by 2028, up from 13% in 2023."
+    }
+  ],
+  "story_links": {
+    "edges": [
+      {
+        "from": "p1",
+        "to": "p2",
+        "relation": "because"
+      },
+      {
+        "from": "p2",
+        "to": "p3",
+        "relation": "and also"
+      },
+      {
+        "from": "p3",
+        "to": "p4",
+        "relation": "contrasts with"
+      },
+      {
+        "from": "p1",
+        "to": "p5",
+        "relation": "leads to"
+      },
+      {
+        "from": "p4",
+        "to": "p5",
+        "relation": "yet the gap persists as growth continues"
+      }
+    ]
+  },
+  "story_units": [
+    {
+      "id": "u1",
+      "pieceId": "p1",
+      "text": "Global renewable electricity capacity grew by 50% in 2023, adding about 510 gigawatts."
+    },
+    {
+      "id": "u2",
+      "pieceId": "p1",
+      "text": "2023 was the fastest growth in renewable capacity in two decades."
+    },
+    {
+      "id": "u3",
+      "pieceId": "p2",
+      "text": "Solar PV accounted for three-quarters of worldwide renewable additions."
+    },
+    {
+      "id": "u4",
+      "pieceId": "p2",
+      "text": "China alone commissioned as much solar PV in 2023 as the entire world did in 2022."
+    },
+    {
+      "id": "u5",
+      "pieceId": "p3",
+      "text": "Europe, the United States and Brazil also reached all-time highs in renewable additions."
+    },
+    {
+      "id": "u6",
+      "pieceId": "p4",
+      "text": "Developing economies outside China received only 15% of clean energy investment."
+    },
+    {
+      "id": "u7",
+      "pieceId": "p4",
+      "text": "Those economies are home to two-thirds of the world's population despite receiving only 15% of investment."
+    },
+    {
+      "id": "u8",
+      "pieceId": "p5",
+      "text": "Renewables are expected to overtake coal as the largest source of electricity by 2025."
+    },
+    {
+      "id": "u9",
+      "pieceId": "p5",
+      "text": "Wind and solar are expected to produce 25% of global power by 2028, up from 13% in 2023."
+    }
+  ],
+  "insight_labels": [
+    {
+      "unitId": "u1",
+      "label": "value"
+    },
+    {
+      "unitId": "u2",
+      "label": "trend"
+    },
+    {
+      "unitId": "u3",
+      "label": "proportion"
+    },
+    {
+      "unitId": "u4",
+      "label": "comparison"
+    },
+    {
+      "unitId": "u5",
+      "label": "other"
+    },
+    {
+      "unitId": "u6",
+      "label": "proportion"
+    },
+    {
+      "unitId": "u7",
+      "label": "comparison"
+    },
+    {
+      "unitId": "u8",
+      "label": "trend"
+    },
+    {
+      "unitId": "u9",
+      "label": "trend"
+    }
+  ],
+  "highlights": [
+    {
+      "unitId": "u1",
+      "text": "50%"
+    },
+    {
+      "unitId": "u2",
+      "text": "fastest growth"
+    },
+    {
+      "unitId": "u3",
+      "text": "three-quarters"
+    },
+    {
+      "unitId": "u4",
+      "text": "as much solar PV in 2023 as the entire world did in 2022"
+    },
+    {
+      "unitId": "u5",
+      "text": "all-time highs"
+    },
+    {
+      "unitId": "u6",
+      "text": "only 15%"
+    },
+    {
+      "unitId": "u7",
+      "text": "two-thirds"
+    },
+    {
+      "unitId": "u8",
+      "text": "overtake coal"
+    },
+    {
+      "unitId": "u9",
+      "text": "25%"
+    }
+  ],
+  "icon_keywords": [
+    {
+      "unitId": "u1",
+      "keyword": "power plug"
+    },
+    {
+      "unitId": "u2",
+      "keyword": "rocket"
+    },
+    {
+      "unitId": "u3",
+      "keyword": "solar panel"
+    },
+    {
+      "unitId": "u4",
+      "keyword": "scale"
+    },
+    {
+      "unitId": "u5",
+      "keyword": "trophy"
+    },
+    {
+      "unitId": "u6",
+      "keyword": "piggy bank"
+    },
+    {
+      "unitId": "u7",
+      "keyword": "crowd"
+    },
+    {
+      "unitId": "u8",
+      "keyword": "coal"
+    },
+    {
+      "unitId": "u9",
+      "keyword": "wind turbine"
+    }
+  ],
+  "charts": [
+    {
+      "unitId": "u1",
+      "type": "number",
+      "title": "Renewable Capacity Growth 2023",
+      "data": [
+        {
+          "label": "Capacity growth",
+          "value": 50
+        }
+      ],
+      "valueSuffix": "%"
+    },
+    {
+      "unitId": "u3",
+      "type": "pie",
+      "title": "Solar PV Share of Additions",
+      "data": [
+        {
+          "label": "Solar PV",
+          "value": 75
+        },
+        {
+          "label": "Other",
+          "value": 25
+        }
+      ],
+      "valueSuffix": "%"
+    },
+    {
+      "unitId": "u6",
+      "type": "pie",
+      "title": "Clean Energy Investment Share",
+      "data": [
+        {
+          "label": "Developing economies excl. China",
+          "value": 15
+        },
+        {
+          "label": "Other",
+          "value": 85
+        }
+      ],
+      "valueSuffix": "%"
+    },
+    {
+      "unitId": "u7",
+      "type": "bar",
+      "title": "Population vs Investment Share",
+      "data": [
+        {
+          "label": "Share of world population",
+          "value": 66.7
+        },
+        {
+          "label": "Share of clean energy investment",
+          "value": 15
+        }
+      ],
+      "valueSuffix": "%"
+    },
+    {
+      "unitId": "u9",
+      "type": "line",
+      "title": "Wind and Solar Share of Power",
+      "data": [
+        {
+          "label": "2023",
+          "value": 13
+        },
+        {
+          "label": "2028",
+          "value": 25
+        }
+      ],
+      "valueSuffix": "%"
+    }
+  ],
+  "style": {
+    "name": "Clean Dawn",
+    "title": "Solar Surge: Renewables' Record-Breaking Year",
+    "palette": [
+      "#f5a623",
+      "#1f9d6b",
+      "#1e88c7",
+      "#e4572e",
+      "#6b7a8f"
+    ],
+    "background": "#0f1f2e",
+    "textColor": "#f4f7fa",
+    "fontFamily": "\"Trebuchet MS\", Verdana, sans-serif",
+    "titleFont": "Futura, \"Century Gothic\", sans-serif",
+    "iconStyle": "duotone",
+    "cornerRadius": 14
+  },
+  "style2": {
+    "name": "Editorial Paper",
+    "title": "Solar Surge: A Record Year for Renewables",
+    "palette": [
+      "#c2410c",
+      "#15803d",
+      "#1d4ed8",
+      "#b45309",
+      "#7c3aed"
+    ],
+    "background": "#faf5eb",
+    "textColor": "#1c1917",
+    "fontFamily": "Inter, Helvetica, Arial, sans-serif",
+    "titleFont": "Georgia, \"Times New Roman\", serif",
+    "iconStyle": "outline",
+    "cornerRadius": 4
+  },
+  "icons": [
+    {
+      "unitId": "u1",
+      "keyword": "power plug",
+      "svg": "<rect x=\"22\" y=\"4\" width=\"6\" height=\"16\" rx=\"2\" fill=\"currentColor\"/><rect x=\"36\" y=\"4\" width=\"6\" height=\"16\" rx=\"2\" fill=\"currentColor\"/><path d=\"M14 20h36v12a18 18 0 0 1-14 17.600V60h-8V49.600A18 18 0 0 1 14 32z\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u2",
+      "keyword": "rocket",
+      "svg": "<path d=\"M32 4c9 7 13 17 12 30H20C19 21 23 11 32 4z\" fill=\"currentColor\"/><circle cx=\"32\" cy=\"24\" r=\"5\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M20 28l-8 14 9-2zM44 28l8 14-9-2z\" fill=\"currentColor\"/><path d=\"M26 38h12l-6 20z\" fill=\"currentColor\" fill-opacity=\"0.35\"/>"
+    },
+    {
+      "unitId": "u3",
+      "keyword": "solar panel",
+      "svg": "<polygon points=\"16,18 52,18 58,46 10,46\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"13\" y1=\"32\" x2=\"55\" y2=\"32\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"28\" y1=\"18\" x2=\"26\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"40\" y1=\"18\" x2=\"42\" y2=\"46\" stroke=\"currentColor\" stroke-width=\"3\"/><line x1=\"32\" y1=\"46\" x2=\"32\" y2=\"56\" stroke=\"currentColor\" stroke-width=\"4\"/><line x1=\"22\" y1=\"58\" x2=\"42\" y2=\"58\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"8\" r=\"4\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u4",
+      "keyword": "scale",
+      "svg": "<rect x=\"30\" y=\"8\" width=\"4\" height=\"46\" fill=\"currentColor\"/><rect x=\"18\" y=\"54\" width=\"28\" height=\"5\" rx=\"2\" fill=\"currentColor\"/><circle cx=\"32\" cy=\"8\" r=\"4\" fill=\"currentColor\"/><rect x=\"8\" y=\"14\" width=\"48\" height=\"4\" rx=\"2\" fill=\"currentColor\"/><path d=\"M10 18l-7 18h14zM54 18l-7 18h14z\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M3 36a7 6 0 0 0 14 0zM47 36a7 6 0 0 0 14 0z\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u5",
+      "keyword": "trophy",
+      "svg": "<path d=\"M18 6h28v14a14 14 0 0 1-28 0z\" fill=\"currentColor\"/><path d=\"M18 10H8v6c0 7 5 11 11 12M46 10h10v6c0 7-5 11-11 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><rect x=\"28\" y=\"34\" width=\"8\" height=\"12\" fill=\"currentColor\"/><rect x=\"20\" y=\"46\" width=\"24\" height=\"6\" rx=\"2\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"16\" y=\"52\" width=\"32\" height=\"6\" rx=\"2\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u6",
+      "keyword": "piggy bank",
+      "svg": "<ellipse cx=\"30\" cy=\"34\" rx=\"22\" ry=\"16\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"3\"/><path d=\"M46 26l4-10 4 12z\" fill=\"currentColor\"/><path d=\"M52 30h6v10h-6z\" fill=\"currentColor\"/><rect x=\"16\" y=\"46\" width=\"7\" height=\"12\" rx=\"2\" fill=\"currentColor\"/><rect x=\"37\" y=\"46\" width=\"7\" height=\"12\" rx=\"2\" fill=\"currentColor\"/><line x1=\"22\" y1=\"22\" x2=\"36\" y2=\"22\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"43\" cy=\"32\" r=\"2.500\" fill=\"currentColor\"/><circle cx=\"30\" cy=\"8\" r=\"5\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u7",
+      "keyword": "crowd",
+      "svg": "<circle cx=\"32\" cy=\"18\" r=\"8\" fill=\"currentColor\"/><path d=\"M18 46c0-10 6-18 14-18s14 8 14 18z\" fill=\"currentColor\"/><circle cx=\"13\" cy=\"26\" r=\"6\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M2 50c0-9 4-16 11-16s11 7 11 16z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><circle cx=\"51\" cy=\"26\" r=\"6\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M40 50c0-9 4-16 11-16s11 7 11 16z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"6\" y=\"52\" width=\"52\" height=\"4\" rx=\"2\" fill=\"currentColor\"/>"
+    },
+    {
+      "unitId": "u8",
+      "keyword": "coal",
+      "svg": "<polygon points=\"10,40 18,20 34,12 50,20 56,38 46,54 24,56\" fill=\"currentColor\"/><polygon points=\"18,20 34,12 36,26 24,32\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"36,26 50,20 56,38 44,40\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"1\"/><polyline points=\"24,32 22,46 46,54\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\"0.4\" stroke-width=\"2\"/>"
+    },
+    {
+      "unitId": "u9",
+      "keyword": "wind turbine",
+      "svg": "<path d=\"M30 30h4l3 30H27z\" fill=\"currentColor\" fill-opacity=\"0.35\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M32 28C29 18 30 10 32 2c3 8 3 16 0 26z\" fill=\"currentColor\"/><path d=\"M32 28c9-1 16 2 24 8-9 3-18 1-24-8z\" fill=\"currentColor\"/><path d=\"M32 28c-6 7-8 15-6 24 6-7 8-15 6-24z\" fill=\"currentColor\"/><circle cx=\"32\" cy=\"28\" r=\"4\" fill=\"currentColor\"/><rect x=\"18\" y=\"58\" width=\"28\" height=\"4\" rx=\"2\" fill=\"currentColor\"/>"
+    }
+  ]
+}

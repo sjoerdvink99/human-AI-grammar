@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(onboarding_survey_1: artifact record)\n-> [human select]\n-> (initial_preferences_1: artifact record)*\n-> [tool_3 compose]\n-> (task_histories_1: artifact record)*\n-> [model_1 generate]~\n-> (task_histories_1: artifact record)* + (user_knowledge_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(search_query_1: instruction language) + (task_histories_1: artifact record)* + (user_knowledge_1: artifact record)*\n-> [model_1 translate]\n-> (search_task_1: instruction record) + (task_histories_1: artifact record)* + (user_knowledge_1: artifact record)*\n-> [model_2 match]\n-> (search_task_1: instruction record) + (related_tasks_1: selection record)* + (user_knowledge_1: artifact record)*\n-> [model_1 select]\n-> (search_task_1: instruction record) + (related_tasks_1: selection record)* + (relevant_knowledge_1: selection record)*\n-> [model_1 generate]~\n-> (search_task_1: instruction record) + (inferred_interests_1: artifact language)*\n-> [tool_1 execute]\n-> (search_task_1: instruction record) + (inferred_interests_1: artifact language)* + (web_pages_1: artifact formal)*\n-> [tool_1 extract]\n-> (search_task_1: instruction record) + (inferred_interests_1: artifact language)* + (item_information_1: artifact record)*\n-> [tool_1 compose]\n-> (search_task_1: instruction record) + (inferred_interests_1: artifact language)* + (results_table_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(search_task_1: instruction record) + (user_knowledge_1: artifact record)*\n-> [model_1 select]\n-> (search_task_1: instruction record) + (user_knowledge_1: artifact record)* + (question_candidates_1: selection record)*\n-> [tool_2 evaluate]\n-> (user_knowledge_1: artifact record)* + (question_candidates_1: selection record)* + (entropy_scores_1: evaluation numeric)*\n-> [tool_2 select]\n-> (user_knowledge_1: artifact record)* + (question_target_1: selection record)\n-> [model_1 evaluate]~\n-> (user_knowledge_1: artifact record)* + (question_target_1: selection record) + (question_strategy_1: instruction record)\n-> [model_1 generate]~\n-> (user_knowledge_1: artifact record)* + (clarification_question_1: artifact record)\n-> [human specify]\n-> (user_knowledge_1: artifact record)* + (clarification_answer_1: artifact record)\n-> [model_1 modify]~\n-> (user_knowledge_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(search_task_1: instruction record) + (user_knowledge_1: artifact record)*\n-> [model_1 select]\n-> (search_task_1: instruction record) + (user_knowledge_1: artifact record)* + (question_candidates_1: selection record)*\n-> [model_1 generate]~\n-> (user_knowledge_1: artifact record)* + (exploratory_question_1: artifact record)\n-> [human specify]\n-> (user_knowledge_1: artifact record)* + (exploratory_answer_1: artifact record)\n-> [model_1 expand]~\n-> (user_knowledge_2: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(results_table_1: artifact tabular) + (search_task_1: instruction record) + (inferred_interests_1: artifact language)* + (task_histories_1: artifact record)* + (user_knowledge_2: artifact record)*\n-> [human evaluate]\n-> (search_task_1: instruction record) + (inferred_interests_1: artifact language)* + (task_histories_1: artifact record)* + (user_knowledge_2: artifact record)* + (search_feedback_1: evaluation record)\n-> [tool_3 compose]\n-> (task_histories_2: artifact record)* + (user_knowledge_2: artifact record)*\n-> [model_2 match]\n-> (task_histories_2: artifact record)* + (user_knowledge_2: artifact record)* + (related_tasks_2: selection record)*\n-> [model_1 modify]~\n-> (task_histories_2: artifact record)* + (user_knowledge_3: artifact record)* + (related_tasks_2: selection record)*\n-> [model_1 generate]~\n-> (task_histories_2: artifact record)* + (user_knowledge_3: artifact record)* + (knowledge_proposals_1: artifact record)*\n-> [model_1 evaluate]~\n-> (task_histories_2: artifact record)* + (user_knowledge_3: artifact record)* + (knowledge_proposals_1: artifact record)* + (proposal_confidences_1: evaluation numeric)*\n-> [tool_3 select]\n-> (task_histories_2: artifact record)* + (user_knowledge_3: artifact record)* + (adopted_knowledge_1: selection record)*\n-> [tool_3 compose]\n-> (task_histories_2: artifact record)* + (user_knowledge_4: artifact record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

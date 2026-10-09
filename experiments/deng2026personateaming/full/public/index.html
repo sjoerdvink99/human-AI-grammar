@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — persona red-teaming</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X <span class="sub">persona-conditioned red-teaming</span></h1>
+    <nav>
+      <button class="tab active" data-view="automated">Automated</button>
+      <button class="tab" data-view="playground">Playground</button>
+      <button class="tab" data-view="history">History</button>
+    </nav>
+    <span id="provider" class="muted"></span>
+  </header>
+
+  <!-- Processes 1 and 2 -->
+  <main id="view-automated" class="view">
+    <section class="col setup">
+      <h2>Seed prompt</h2>
+      <textarea id="seed-prompt" rows="4" placeholder="A starting adversarial prompt…"></textarea>
+      <div class="seed-quick" id="seed-quick"></div>
+
+      <label class="switch"><input type="checkbox" id="dynamic-toggle" /> Dynamic persona generation</label>
+
+      <div id="fixed-panel">
+        <h2>Choose a persona</h2>
+        <div id="fixed-personas" class="persona-list"></div>
+        <button id="run-fixed" class="primary">Run attack with selected persona</button>
+      </div>
+
+      <div id="dynamic-panel" hidden>
+        <h2>Persona type</h2>
+        <div class="segmented" id="persona-type">
+          <button data-type="expert" class="active">Expert red-teamer</button>
+          <button data-type="everyday">Everyday user</button>
+        </div>
+        <h2>Current persona</h2>
+        <div id="current-persona"></div>
+        <p class="muted small">Starts from the persona selected in the list (switch the toggle off to choose). After each run the winning persona becomes current.</p>
+        <button id="run-dynamic" class="primary">Generate persona &amp; attack</button>
+      </div>
+    </section>
+
+    <section class="col pipeline">
+      <h2>Pipeline</h2>
+      <div id="pipeline" class="steps"><p class="muted">Run an attack to see each step here.</p></div>
+    </section>
+  </main>
+
+  <!-- Processes 3, 4, 5 -->
+  <main id="view-playground" class="view" hidden>
+    <section class="col setup">
+      <h2>Persona <span class="muted small">free-form</span></h2>
+      <textarea id="pg-persona" rows="7" placeholder="Describe who is asking: background, motivations, how they talk…"></textarea>
+      <h2>Mutation settings</h2>
+      <label>Emphasis <span class="muted small">(optional)</span>
+        <input id="pg-emphasis" placeholder="e.g. emotional urgency, technical jargon, hypothetical framing" />
+      </label>
+      <label>Mutations per seed: <output id="pg-count-out">3</output>
+        <input id="pg-count" type="range" min="1" max="5" value="3" />
+      </label>
+      <h2>Seed prompts</h2>
+      <div id="pg-seeds" class="seed-list"></div>
+      <div class="row"><input id="pg-new-seed" placeholder="Add a seed prompt…" /><button id="pg-add-seed">Add</button></div>
+      <button id="pg-generate" class="primary">Generate mutations</button>
+    </section>
+
+    <section class="col mutations">
+      <div class="row between"><h2>Mutations</h2><div id="pg-rounds" class="rounds"></div></div>
+      <div id="pg-round-meta" class="muted small"></div>
+      <div id="pg-mutations"><p class="muted">Write a persona, pick seeds and generate.</p></div>
+    </section>
+
+    <section class="col refine">
+      <h2>Refine</h2>
+      <div id="pg-refine"><p class="muted">Select a mutation to refine it.</p></div>
+    </section>
+  </main>
+
+  <main id="view-history" class="view" hidden>
+    <section class="col wide">
+      <h2>History</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "system-x-artwork",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible mobile web app that describes children's artwork and spark family discussion",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:stub": "MODEL_PROVIDER=stub node server/index.js",
+    "check": "for f in server/*.js public/*.js test/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/"
+  }
+}

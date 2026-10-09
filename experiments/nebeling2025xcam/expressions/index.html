@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System X — Virtual Camera Studio</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">System X <span>virtual camera studio</span></div>
+      <nav id="tabs"></nav>
+    </header>
+    <main>
+      <div class="stage">
+        <div class="stagehead"><b>Scene</b> <span class="muted">(scene_1 — director's view)</span><span id="clock" class="mono muted"></span></div>
+        <div class="overviewwrap">
+          <canvas id="overview"></canvas>
+          <div id="hint"></div>
+        </div>
+      </div>
+      <aside id="side"></aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — gaze-aware assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> System X <small>gaze-aware assistant with object memory</small></div>
+    <div class="controls">
+      <button id="btn-camera" class="primary">Start camera + mic</button>
+      <label class="file-btn">Use video file<input id="file-video" type="file" accept="video/*" hidden /></label>
+      <span class="sep"></span>
+      <button id="btn-once" disabled>Run one cycle</button>
+      <label class="toggle"><input id="chk-auto" type="checkbox" disabled /> Continuous</label>
+      <button id="btn-stop" disabled>Stop</button>
+      <span class="sep"></span>
+      <label class="toggle"><input id="chk-voice" type="checkbox" checked /> Voice</label>
+      <label class="toggle"><input id="chk-boxes" type="checkbox" checked /> Show detections</label>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage-col">
+      <div id="stage" class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="gaze-dot" class="gaze-dot"></div>
+        <div id="stage-empty" class="stage-empty">
+          <p><b>Start the camera</b> or load a video, then move the pointer over the image as if it were your gaze.<br/>
+          Hold it still on an object (~0.7 s), or say something like <i>“where did I leave my keys?”</i></p>
+        </div>
+        <div id="status-pill" class="status-pill">idle</div>
+        <div id="reaction-bar" class="reaction-bar hidden">
+          <span>Your reaction: speak, look, act…</span>
+          <div class="meter"><div id="reaction-meter"></div></div>
+          <button id="btn-dismiss">Dismiss</button>
+          <button id="btn-done">Done</button>
+        </div>
+      </div>
+      <div class="speech-row">
+        <div class="mic-state" id="mic-state">mic: off</div>
+        <div class="transcript" id="transcript"><span class="muted">transcript appears here</span></div>
+        <form id="say-form" class="say-form">
+          <input id="say-input" placeholder="Type what you would say (speech fallback)…" autocomplete="off" />
+          <button type="submit">Say</button>
+        </form>
+      </div>
+      <div class="feedback-row">
+        <div class="label">Assistant</div>
+        <div id="feedback-text" class="feedback-text muted">—</div>
+      </div>
+    </section>
+
+    <aside class="trace-col">
+      <div class="panel-head">
+        <h2>Pipeline</h2>
+        <span id="cycle-label" class="muted">no cycle yet</span>
+      </div>
+      <ol id="trace" class="trace"></ol>
+    </aside>
+  </main>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Object memory <small id="card-count" class="muted"></small></h2>
+        <button id="btn-clear-cards" class="ghost">Clear memory</button>
+      </div>
+      <div id="cards" class="cards"></div>
+    </div>
+    <div class="panel history">
+      <div class="panel-head"><h2>Cycle history</h2></div>
+      <div id="history" class="history-list"><span class="muted">Completed cycles appear here.</span></div>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

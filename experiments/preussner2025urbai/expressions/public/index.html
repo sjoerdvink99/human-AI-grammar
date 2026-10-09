@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — co-design a public space</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span>co-design your street</span></div>
+    <label class="project-picker">Project
+      <select id="projectSelect"></select>
+    </label>
+    <button id="newProjectBtn" class="ghost">+ New project</button>
+    <nav class="tabs">
+      <button data-tab="design" class="active">1 · Design</button>
+      <button data-tab="submit">2 · Submit</button>
+      <button data-tab="community">3 · Community</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Processes 1 & 2 -->
+    <section id="tab-design" class="tab active">
+      <div class="design-grid">
+        <div class="stage">
+          <div class="canvas-wrap" id="canvasWrap">
+            <img id="mainImage" alt="Site" draggable="false" />
+            <div id="regionBox" class="region hidden"></div>
+            <div id="canvasHint" class="canvas-hint hidden">Drag on the photo to mark the area you want to change</div>
+            <div id="canvasBusy" class="busy-overlay hidden"><div class="spinner"></div><span></span></div>
+          </div>
+          <div class="stage-controls">
+            <span id="imageCaption" class="caption"></span>
+            <label class="toggle hidden" id="compareToggle"><input type="checkbox" id="showOriginal" /> show original site photo</label>
+          </div>
+          <div id="versionStrip" class="version-strip hidden"></div>
+        </div>
+
+        <aside class="panel">
+          <div class="card">
+            <h3>Project brief</h3>
+            <p id="briefText" class="brief"></p>
+          </div>
+
+          <div class="card" id="challengeCard">
+            <h3><span class="step">A</span> Challenges at this site</h3>
+            <p class="muted">The AI reads the photo and the brief. Rate how much each challenge matters to you.</p>
+            <button id="extractBtn">Find challenges</button>
+            <ul id="challengeList" class="challenge-list"></ul>
+            <button id="saveRatingsBtn" class="hidden">Save my ratings</button>
+          </div>
+
+          <div class="card locked" id="editCard">
+            <h3><span class="step">B</span> Propose a change</h3>
+            <p class="muted">Mark an area on the photo, then describe what should be there.</p>
+            <div id="regionStatus" class="region-status">No area selected</div>
+            <textarea id="editPrompt" rows="3" placeholder="e.g. Replace the parked cars with a small park with trees and benches"></textarea>
+            <button id="generateBtn" class="primary">Generate proposal</button>
+          </div>
+
+          <div class="card hidden" id="feedbackCard">
+            <h3><span class="step">C</span> AI feedback on <span id="feedbackVersion"></span></h3>
+            <div id="indicatorList" class="indicators"></div>
+            <h4>Suggestions <small class="muted">(click to use one as your revision)</small></h4>
+            <ul id="suggestionList" class="suggestions"></ul>
+          </div>
+
+          <div class="card hidden" id="reviseCard">
+            <h3><span class="step">D</span> Refine your proposal</h3>
+            <p class="muted">The revision applies to the version you are working on, <b id="workingVersion"></b>.</p>
+            <textarea id="revisionText" rows="3" placeholder="Describe what to change in the whole image"></textarea>
+            <div class="row">
+              <button id="reviseBtn" class="primary">Refine again</button>
+              <button id="regenerateBtn" class="ghost" title="Same inputs, new result">↻ Regenerate this version</button>
+            </div>
+            <div class="row">
+              <button id="newRegionBtn" class="ghost">Start a new edit from the site photo</button>
+              <button id="toSubmitBtn">Submit this version →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Process 3 -->
+    <section id="tab-submit" class="tab">
+      <div class="submit-grid">
+        <div>
+          <img id="submitImage" class="submit-image" alt="Proposal to submit" />
+          <p id="submitEmpty" class="muted">Create a proposal in the Design tab first.</p>
+        </div>
+        <form id="submitForm" class="card">
+          <h3>Share your proposal with the community</h3>
+          <label>Title <input name="title" required maxlength="120" /></label>
+          <label>What does it change and why? <textarea name="description" rows="5" required></textarea></label>
+          <label>Your name <input name="author" maxlength="60" placeholder="Anonymous" /></label>
+          <button class="primary" type="submit">Submit proposal</button>
+          <div id="submitStatus" class="muted"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Processes 4–7 -->
+    <section id="tab-community" class="tab">
+      <div class="community-head">
+        <h2>Community ideas</h2>
+        <div id="needFilter" class="chips"></div>
+        <div id="assignStatus" class="muted"></div>
+      </div>
+      <div id="ideaGrid" class="idea-grid"></div>
+    </section>
+  </main>
+
+  <!-- selected_idea detail -->
+  <dialog id="ideaDialog">
+    <div class="dialog-head">
+      <h2 id="ideaTitle"></h2>
+      <button class="ghost" id="closeIdea">✕</button>
+    </div>
+    <div class="idea-detail">
+      <div>
+        <div class="remix-wrap">
+          <img id="ideaImage" alt="Idea" />
+          <canvas id="remixCanvas" class="hidden"></canvas>
+        </div>
+        <div id="ideaVersions" class="version-strip"></div>
+        <div id="remixTools" class="remix-tools hidden">
+          <label>Colour <input type="color" id="penColor" value="#2e7d32" /></label>
+          <label>Size <input type="range" id="penSize" min="2" max="40" value="10" /></label>
+          <button class="ghost" data-tool="pen">✎ Pen</button>
+          <button class="ghost" data-tool="text">T Label</button>
+          <button class="ghost" id="undoRemix">Undo</button>
+          <input id="remixNote" placeholder="What did you change?" />
+          <button class="primary" id="saveRemix">Save as new version</button>
+          <button class="ghost" id="cancelRemix">Cancel</button>
+        </div>
+        <button id="startRemix" class="ghost">✎ Remix this idea (draw on it)</button>
+      </div>
+      <div>
+        <p id="ideaMeta" class="muted"></p>
+        <div id="ideaNeeds" class="chips"></div>
+        <p id="ideaDescription"></p>
+        <div id="ideaIndicators" class="indicators small"></div>
+        <h4>Your reaction</h4>
+        <div id="reactionBar" class="reactions"></div>
+        <h4>Comments</h4>
+        <ul id="commentList" class="comments"></ul>
+        <form id="commentForm" class="comment-form">
+          <input name="author" placeholder="Name" maxlength="60" />
+          <textarea name="text" rows="2" placeholder="Add a comment" required></textarea>
+          <button type="submit">Post</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="projectDialog">
+    <form id="projectForm" method="dialog" class="project-form">
+      <h2>New project</h2>
+      <label>Title <input name="title" required /></label>
+      <label>Brief <textarea name="brief" rows="5" required placeholder="What should happen at this site? Constraints, budget, goals."></textarea></label>
+      <label>Site photo <input name="photo" type="file" accept="image/*" required /></label>
+      <div class="row"><button class="primary" value="create">Create</button><button class="ghost" value="cancel" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

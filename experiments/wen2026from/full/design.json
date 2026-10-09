@@ -1,0 +1,39 @@
+{
+  "name": "System X",
+  "goal": "End-to-end creation of a personalised VR environment and subsequent interaction with its embodied conversational companion.",
+  "description": "the system lets users describe their emotional needs to create personalised VR sanctuaries with generated 360-degree environments, matching ambient soundscapes, and embodied conversational companions. A model_1 Companion Manager coordinates specialised assistants and generation services, after which users can interact with their selected companion in VR. Actors: model_1 = language model; model_2 = language model; model_3 = language model; model_4 = language model; model_5 = text-to-image model; model_6 = sound generation model; tool_1 = VR engine; tool_2 = conversational AI service.",
+  "processes": [
+    {
+      "name": "Create personalised sanctuary",
+      "description": "When a user expresses a need for emotional support, a model_1 Companion Manager asks about their preferred environment, soundscape, and companion, then combines their answers into a structured scene specification. Three specialised model_1 assistants prepare visual and audio prompts and select a predefined realistic human character, while model_5, model_6, and tool_1 generate and assemble the personalised VR environment.",
+      "rawExpression": "(support_need_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language) + (companion_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language) + (companion_preference_1: instruction language)\n-> [model_1 compose]~\n-> (scene_spec_1: artifact record)\n-> [model_2 expand]~\n-> (scene_spec_1: artifact record) + (skybox_prompt_1: instruction language)\n-> [model_3 expand]~\n-> (scene_spec_1: artifact record) + (skybox_prompt_1: instruction language) + (sound_prompt_1: instruction record)\n-> [model_4 select]\n-> (skybox_prompt_1: instruction language) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [model_5 generate]~\n-> (skybox_hdr_1: artifact visual) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [tool_1 translate]\n-> (skybox_cubemap_1: artifact visual) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [model_6 generate]~\n-> (skybox_cubemap_1: artifact visual) + (soundscape_1: artifact audio) + (companion_choice_1: selection categorical)\n-> [tool_1 translate]\n-> (skybox_cubemap_1: artifact visual) + (soundwave_1: artifact audio) + (companion_choice_1: selection categorical)\n-> [tool_1 compose]\n-> (vr_sanctuary_1: artifact multimodal)"
+    },
+    {
+      "name": "Converse with virtual companion",
+      "description": "After entering the generated VR sanctuary, the user can press a controller trigger to speak with the selected embodied companion, which responds through the tool_2 conversational service. The exchange repeats as the user continues talking and stops when they end the conversation.",
+      "rawExpression": "(vr_sanctuary_1: artifact multimodal) + (utterance_1: instruction audio)\n-> [tool_2 generate]\n-> (vr_sanctuary_1: artifact multimodal) + (reply_1: artifact audio)\n-> [human specify]\n-> (vr_sanctuary_1: artifact multimodal) + (utterance_1: instruction audio)"
+    }
+  ],
+  "representations": {
+    "support_need": "the user's stated need for emotional support",
+    "environment_question": "a question asking which surroundings the user would like",
+    "environment_preference": "the user's answer describing the desired surroundings",
+    "sound_question": "a question asking which ambient sounds the user would like",
+    "sound_preference": "the user's answer describing the desired ambient sounds",
+    "companion_question": "a question asking what kind of companion the user would like",
+    "companion_preference": "the user's answer describing the desired companion",
+    "scene_spec": "a structured specification combining all of the user's scene answers",
+    "skybox_prompt": "a text prompt for generating the 360-degree environment image",
+    "sound_prompt": "a structured prompt for generating the ambient soundscape",
+    "companion_choice": "the predefined companion character chosen to match the user's wishes",
+    "skybox_hdr": "the generated 360-degree panoramic environment image",
+    "skybox_cubemap": "the panoramic image converted into a cubemap for the VR scene",
+    "soundscape": "the generated ambient sound clip",
+    "soundwave": "the sound clip imported as an audio asset in the VR scene",
+    "vr_sanctuary": "the assembled VR scene with environment, sound and companion",
+    "utterance": "what the user says aloud to the companion",
+    "reply": "the companion's spoken response"
+  },
+  "references": [],
+  "images": []
+}

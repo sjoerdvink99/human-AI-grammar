@@ -1,0 +1,965 @@
+{
+ "A01": {
+  "assetId": "A01",
+  "name": "Slate Blue Three-Seater Sofa",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "slate blue",
+   "light blue-grey",
+   "dark brown"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam cushions",
+   "dark wood legs"
+  ],
+  "description": "Modern slate blue three-seater sofa with lighter seat cushions, padded arms and short dark brown legs, 220 cm wide.",
+  "tags": [
+   "sofa",
+   "three-seater sofa",
+   "couch",
+   "slate blue",
+   "blue-grey",
+   "fabric sofa",
+   "modern",
+   "living room",
+   "dark legs",
+   "220 cm"
+  ]
+ },
+ "A02": {
+  "assetId": "A02",
+  "name": "Beige Two-Seater Sofa",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "beige",
+   "cream",
+   "dark brown"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam cushions",
+   "wooden legs"
+  ],
+  "description": "A modern beige two-seater sofa with light cream seat cushions, padded arms and short dark wood legs.",
+  "tags": [
+   "sofa",
+   "two-seater",
+   "loveseat",
+   "couch",
+   "beige",
+   "fabric",
+   "modern",
+   "living room",
+   "wooden legs"
+  ]
+ },
+ "A03": {
+  "assetId": "A03",
+  "name": "Forest Green Three-Seater Sofa",
+  "category": "seating",
+  "style": "mid-century",
+  "colors": [
+   "dark green",
+   "green",
+   "mustard gold"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam cushions",
+   "brass-finish metal legs"
+  ],
+  "description": "A dark green three-seater sofa with three seat cushions, padded arms and short gold-toned legs, 240 cm wide.",
+  "tags": [
+   "sofa",
+   "three-seater",
+   "couch",
+   "green sofa",
+   "forest green",
+   "gold legs",
+   "upholstered",
+   "living room",
+   "mid-century",
+   "seating"
+  ]
+ },
+ "A06": {
+  "assetId": "A06",
+  "name": "Classic Wooden Dining Chair",
+  "category": "seating",
+  "style": "classic",
+  "colors": [
+   "dark brown",
+   "medium brown"
+  ],
+  "materials": [
+   "wood"
+  ],
+  "description": "A simple two-tone brown wooden dining chair with a solid backrest, flat seat and straight legs, measuring 45 × 50 × 85 cm.",
+  "tags": [
+   "chair",
+   "dining chair",
+   "wooden chair",
+   "side chair",
+   "armless",
+   "solid back",
+   "brown",
+   "classic",
+   "dining room",
+   "kitchen"
+  ]
+ },
+ "A05": {
+  "assetId": "A05",
+  "name": "Cream Upholstered Armchair",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "cream",
+   "off-white",
+   "dark brown"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam cushioning",
+   "dark-stained wood legs"
+  ],
+  "description": "Modern cream fabric armchair with padded arms, a soft seat cushion and short dark legs, measuring 80 × 80 × 82 cm.",
+  "tags": [
+   "armchair",
+   "accent chair",
+   "lounge chair",
+   "cream armchair",
+   "upholstered",
+   "fabric",
+   "modern",
+   "living room",
+   "seating",
+   "dark legs"
+  ]
+ },
+ "A04": {
+  "assetId": "A04",
+  "name": "Rust Orange Cushioned Armchair",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "rust orange",
+   "terracotta",
+   "dark brown"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam padding",
+   "dark wood legs"
+  ],
+  "description": "A compact rust orange upholstered armchair with wide padded arms, a soft seat cushion and short dark legs, ideal for a cosy modern living room.",
+  "tags": [
+   "armchair",
+   "accent chair",
+   "lounge chair",
+   "club chair",
+   "rust orange",
+   "terracotta",
+   "upholstered",
+   "living room",
+   "modern",
+   "cosy"
+  ]
+ },
+ "A07": {
+  "assetId": "A07",
+  "name": "Two-Tone Minimalist Dining Chair",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "black",
+   "light grey"
+  ],
+  "materials": [
+   "painted wood or metal",
+   "upholstery or moulded plastic"
+  ],
+  "description": "Modern armless dining chair with a black backrest and legs and a light grey seat in a compact 48 × 52 cm footprint.",
+  "tags": [
+   "dining chair",
+   "armless chair",
+   "side chair",
+   "modern",
+   "minimalist",
+   "two-tone",
+   "black",
+   "light grey",
+   "compact seating"
+  ]
+ },
+ "A08": {
+  "assetId": "A08",
+  "name": "Round Mustard Pouf",
+  "category": "seating",
+  "style": "modern",
+  "colors": [
+   "mustard yellow"
+  ],
+  "materials": [
+   "fabric upholstery",
+   "foam filling"
+  ],
+  "description": "A round mustard yellow upholstered pouf with soft rounded edges, a compact accent seat or footstool for living rooms, bedrooms or kids' rooms.",
+  "tags": [
+   "pouf",
+   "ottoman",
+   "footstool",
+   "round",
+   "mustard",
+   "yellow",
+   "accent seating",
+   "upholstered",
+   "compact",
+   "modern"
+  ]
+ },
+ "A09": {
+  "assetId": "A09",
+  "name": "Classic Rectangular Wooden Coffee Table",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "medium brown",
+   "dark brown"
+  ],
+  "materials": [
+   "wood",
+   "wood veneer"
+  ],
+  "description": "Low rectangular wooden coffee table with a warm brown top and contrasting dark brown legs, 120 × 60 cm and 42 cm tall.",
+  "tags": [
+   "coffee table",
+   "wooden coffee table",
+   "rectangular table",
+   "low table",
+   "living room table",
+   "brown",
+   "two-tone",
+   "modern",
+   "minimalist",
+   "120 cm"
+  ]
+ },
+ "A11": {
+  "assetId": "A11",
+  "name": "Rectangular Wooden Dining Table",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "medium brown",
+   "dark brown"
+  ],
+  "materials": [
+   "wood"
+  ],
+  "description": "Modern rectangular wooden dining table, 180 × 90 cm, with a medium brown top and slim dark brown legs.",
+  "tags": [
+   "dining table",
+   "rectangular table",
+   "wooden table",
+   "two-tone",
+   "brown",
+   "modern",
+   "minimalist",
+   "180 cm",
+   "6-seater",
+   "kitchen table"
+  ]
+ },
+ "A10": {
+  "assetId": "A10",
+  "name": "Round Pedestal Coffee Table",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "off-white",
+   "silver grey"
+  ],
+  "materials": [
+   "lacquered wood or laminate top",
+   "brushed metal pedestal and base"
+  ],
+  "description": "Modern round coffee table, 90 cm wide and 40 cm tall, with an off-white top on a silver grey central pedestal and flat base.",
+  "tags": [
+   "coffee table",
+   "round table",
+   "pedestal table",
+   "low table",
+   "modern",
+   "minimalist",
+   "white",
+   "silver",
+   "living room",
+   "90 cm"
+  ]
+ },
+ "A14": {
+  "assetId": "A14",
+  "name": "Light Wood Desk with Black Legs",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "light beige",
+   "black",
+   "dark grey"
+  ],
+  "materials": [
+   "light wood or wood veneer",
+   "black metal"
+  ],
+  "description": "Modern 140 cm rectangular desk with a light wood top, slim black legs and a dark grey inset-style pad or laptop area on one side.",
+  "tags": [
+   "desk",
+   "work table",
+   "home office",
+   "writing desk",
+   "rectangular table",
+   "light wood",
+   "black legs",
+   "modern",
+   "minimalist",
+   "140 cm"
+  ]
+ },
+ "A18": {
+  "assetId": "A18",
+  "name": "Low Four-Drawer TV Cabinet",
+  "category": "storage",
+  "style": "modern",
+  "colors": [
+   "white",
+   "black",
+   "charcoal grey"
+  ],
+  "materials": [
+   "painted wood",
+   "engineered wood",
+   "metal handles"
+  ],
+  "description": "Modern low white sideboard TV unit with four small black handles on a recessed dark plinth, 160 cm wide.",
+  "tags": [
+   "tv stand",
+   "media console",
+   "low sideboard",
+   "white cabinet",
+   "drawer unit",
+   "black plinth",
+   "minimalist",
+   "living room storage",
+   "160 cm"
+  ]
+ },
+ "A16": {
+  "assetId": "A16",
+  "name": "Open Bookshelf with Colourful Books",
+  "category": "storage",
+  "style": "modern",
+  "colors": [
+   "off-white",
+   "slate blue",
+   "sage green",
+   "peach"
+  ],
+  "materials": [
+   "painted wood",
+   "engineered wood"
+  ],
+  "description": "A compact off-white three-tier bookshelf, 80 cm wide and 120 cm tall, filled with books in slate blue, sage green and peach.",
+  "tags": [
+   "bookshelf",
+   "bookcase",
+   "open shelving",
+   "three-tier",
+   "white bookshelf",
+   "book storage",
+   "narrow depth",
+   "modern",
+   "living room",
+   "home office"
+  ]
+ },
+ "A17": {
+  "assetId": "A17",
+  "name": "Low Three-Handle Media Console",
+  "category": "storage",
+  "style": "modern",
+  "colors": [
+   "dark brown",
+   "black",
+   "gold"
+  ],
+  "materials": [
+   "dark wood or wood veneer",
+   "black painted plinth",
+   "brass-finish metal handles"
+  ],
+  "description": "A long, low modern TV stand in dark brown wood with three small gold handles and a recessed black plinth base, 180 cm wide.",
+  "tags": [
+   "media console",
+   "tv stand",
+   "low sideboard",
+   "storage cabinet",
+   "dark wood",
+   "brass handles",
+   "black plinth",
+   "modern",
+   "living room",
+   "180 cm"
+  ]
+ },
+ "A20": {
+  "assetId": "A20",
+  "name": "Walnut Single-Drawer Nightstand",
+  "category": "storage",
+  "style": "mid-century",
+  "colors": [
+   "brown",
+   "black",
+   "gold"
+  ],
+  "materials": [
+   "wood",
+   "brass"
+  ],
+  "description": "Compact brown wooden nightstand with a single brass-tone pull and a recessed black plinth base, ideal as a bedside or side cabinet.",
+  "tags": [
+   "nightstand",
+   "bedside table",
+   "side cabinet",
+   "drawer",
+   "wood",
+   "walnut",
+   "brass handle",
+   "black base",
+   "compact storage",
+   "mid-century"
+  ]
+ },
+ "A21": {
+  "assetId": "A21",
+  "name": "Wooden Double Bed with Blue Throw",
+  "category": "beds",
+  "style": "modern",
+  "colors": [
+   "brown",
+   "off-white",
+   "slate blue",
+   "white"
+  ],
+  "materials": [
+   "wood",
+   "cotton bedding",
+   "foam or spring mattress"
+  ],
+  "description": "Modern wooden double bed, 160 cm wide, with a tall brown headboard, off-white bedding, two white pillows and a slate blue blanket.",
+  "tags": [
+   "double bed",
+   "queen bed",
+   "wooden bed frame",
+   "headboard",
+   "brown",
+   "blue blanket",
+   "modern",
+   "bedroom",
+   "160 cm"
+  ]
+ },
+ "A19": {
+  "assetId": "A19",
+  "name": "Tall Two-Handle Wardrobe with Black Plinth",
+  "category": "storage",
+  "style": "modern",
+  "colors": [
+   "light beige",
+   "black",
+   "dark grey"
+  ],
+  "materials": [
+   "light wood or wood-effect engineered board",
+   "dark metal handles"
+  ],
+  "description": "Modern tall wardrobe cabinet in a light beige wood-tone finish with two small dark handles and a recessed black plinth, 100 cm wide, 60 cm deep and 200 cm high.",
+  "tags": [
+   "wardrobe",
+   "tall cabinet",
+   "storage cabinet",
+   "closet",
+   "armoire",
+   "bedroom storage",
+   "light wood",
+   "beige",
+   "black plinth",
+   "modern"
+  ]
+ },
+ "A22": {
+  "assetId": "A22",
+  "name": "Terracotta Throw Single Bed",
+  "category": "beds",
+  "style": "scandinavian",
+  "colors": [
+   "cream",
+   "white",
+   "terracotta",
+   "light grey"
+  ],
+  "materials": [
+   "upholstered fabric",
+   "cotton bedding",
+   "wood frame"
+  ],
+  "description": "A single bed with a tall cream headboard, white mattress, light grey pillow and a warm terracotta blanket in a soft Scandinavian style.",
+  "tags": [
+   "single bed",
+   "twin bed",
+   "headboard",
+   "terracotta",
+   "cream",
+   "scandinavian",
+   "bedroom",
+   "90x200"
+  ]
+ },
+ "A25": {
+  "assetId": "A25",
+  "name": "Brass Globe Table Lamp",
+  "category": "lighting",
+  "style": "mid-century",
+  "colors": [
+   "gold",
+   "white"
+  ],
+  "materials": [
+   "brass",
+   "opal glass",
+   "metal"
+  ],
+  "description": "Mid-century table lamp with a round white globe shade on a slim brass stem and flat base.",
+  "tags": [
+   "table lamp",
+   "globe lamp",
+   "brass lamp",
+   "gold",
+   "white shade",
+   "opal glass",
+   "mid-century",
+   "bedside lamp",
+   "accent lighting"
+  ]
+ },
+ "A26": {
+  "assetId": "A26",
+  "name": "Orange Round Shade Floor Lamp",
+  "category": "lighting",
+  "style": "modern",
+  "colors": [
+   "orange",
+   "grey"
+  ],
+  "materials": [
+   "metal",
+   "fabric"
+  ],
+  "description": "Modern floor lamp with a round orange shade on a slim grey pole and flat base, 175 cm tall.",
+  "tags": [
+   "floor lamp",
+   "standing lamp",
+   "orange lampshade",
+   "round shade",
+   "grey pole",
+   "modern lighting",
+   "living room",
+   "accent lamp"
+  ]
+ },
+ "A23": {
+  "assetId": "A23",
+  "name": "Charcoal Frame Double Bed with Plum Throw",
+  "category": "beds",
+  "style": "modern",
+  "colors": [
+   "charcoal grey",
+   "light grey",
+   "plum purple",
+   "off-white"
+  ],
+  "materials": [
+   "upholstered fabric",
+   "wood",
+   "cotton bedding"
+  ],
+  "description": "Modern 180 cm wide bed with a charcoal headboard and frame, light grey bedding, a plum purple throw and two off-white pillows.",
+  "tags": [
+   "bed",
+   "double bed",
+   "king size bed",
+   "charcoal bed frame",
+   "headboard",
+   "modern bedroom",
+   "grey bedding",
+   "purple throw",
+   "plum",
+   "bedroom furniture"
+  ]
+ },
+ "A24": {
+  "assetId": "A24",
+  "name": "Round Shade Floor Lamp",
+  "category": "lighting",
+  "style": "modern",
+  "colors": [
+   "black",
+   "cream"
+  ],
+  "materials": [
+   "metal",
+   "fabric"
+  ],
+  "description": "Modern floor lamp with a round cream shade, slim black pole and flat black base, 160 cm tall.",
+  "tags": [
+   "floor lamp",
+   "standing lamp",
+   "modern",
+   "minimalist",
+   "round shade",
+   "cream shade",
+   "black pole",
+   "living room",
+   "bedroom",
+   "ambient lighting"
+  ]
+ },
+ "A27": {
+  "assetId": "A27",
+  "name": "Bordered Rectangular Area Rug",
+  "category": "rugs",
+  "style": "modern",
+  "colors": [
+   "beige",
+   "tan",
+   "brown"
+  ],
+  "materials": [
+   "wool",
+   "cotton",
+   "synthetic fibre"
+  ],
+  "description": "Rectangular 200 × 140 cm low-profile area rug with a beige centre and a solid brown border for living rooms, bedrooms or dining spaces.",
+  "tags": [
+   "area rug",
+   "bordered rug",
+   "rectangular rug",
+   "beige rug",
+   "brown border",
+   "flatweave",
+   "low pile",
+   "neutral",
+   "modern",
+   "200x140"
+  ]
+ },
+ "A28": {
+  "assetId": "A28",
+  "name": "Round Bordered Rug, Blue and Cream",
+  "category": "rugs",
+  "style": "modern",
+  "colors": [
+   "slate blue",
+   "cream"
+  ],
+  "materials": [
+   "wool",
+   "synthetic fibre"
+  ],
+  "description": "Round 160 cm rug with a slate blue centre and a cream border, a simple modern accent for living rooms, bedrooms or nurseries.",
+  "tags": [
+   "round rug",
+   "circle rug",
+   "blue rug",
+   "cream border",
+   "bordered rug",
+   "area rug",
+   "modern",
+   "160 cm",
+   "living room",
+   "bedroom"
+  ]
+ },
+ "A30": {
+  "assetId": "A30",
+  "name": "Tall Potted Topiary Plant in Terracotta Planter",
+  "category": "plants",
+  "style": "modern",
+  "colors": [
+   "green",
+   "terracotta"
+  ],
+  "materials": [
+   "artificial or live foliage",
+   "terracotta"
+  ],
+  "description": "Tall modern potted plant with rounded clusters of green foliage in a slim terracotta planter, ideal for filling an empty corner.",
+  "tags": [
+   "potted plant",
+   "tall plant",
+   "indoor plant",
+   "floor plant",
+   "topiary",
+   "artificial tree",
+   "terracotta planter",
+   "greenery",
+   "corner decor",
+   "modern"
+  ]
+ },
+ "A31": {
+  "assetId": "A31",
+  "name": "Leafy Potted Plant in Round Cream Pot",
+  "category": "plants",
+  "style": "modern",
+  "colors": [
+   "green",
+   "cream"
+  ],
+  "materials": [
+   "faux foliage",
+   "ceramic"
+  ],
+  "description": "Small modern potted plant with rounded green foliage in a round cream pot, ideal for accenting a shelf, corner or tabletop.",
+  "tags": [
+   "potted plant",
+   "artificial plant",
+   "indoor plant",
+   "greenery",
+   "cream pot",
+   "round planter",
+   "small plant",
+   "modern decor"
+  ]
+ },
+ "A32": {
+  "assetId": "A32",
+  "name": "Tall Potted Topiary Tree",
+  "category": "plants",
+  "style": "modern",
+  "colors": [
+   "dark green",
+   "charcoal black"
+  ],
+  "materials": [
+   "artificial foliage",
+   "ceramic or plastic planter"
+  ],
+  "description": "Tall modern potted indoor tree with rounded dark green foliage clusters in a charcoal black planter, 190 cm high.",
+  "tags": [
+   "tall plant",
+   "indoor tree",
+   "artificial plant",
+   "potted plant",
+   "topiary",
+   "black planter",
+   "green foliage",
+   "floor plant",
+   "modern decor"
+  ]
+ },
+ "A12": {
+  "assetId": "A12",
+  "name": "Round White Pedestal Dining Table",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "white",
+   "black"
+  ],
+  "materials": [
+   "lacquered wood or laminate top",
+   "powder-coated metal base"
+  ],
+  "description": "Modern 110 cm round dining table with a white top and a black central pedestal base, ideal for small dining areas.",
+  "tags": [
+   "round table",
+   "dining table",
+   "pedestal table",
+   "white tabletop",
+   "black base",
+   "modern",
+   "minimalist",
+   "110 cm",
+   "small space",
+   "kitchen table"
+  ]
+ },
+ "A13": {
+  "assetId": "A13",
+  "name": "Round Pedestal Side Table in Charcoal and Gold",
+  "category": "tables",
+  "style": "modern",
+  "colors": [
+   "charcoal grey",
+   "gold"
+  ],
+  "materials": [
+   "brass-finished metal",
+   "dark painted wood or stone"
+  ],
+  "description": "Modern round side table with a dark charcoal top on a chunky gold pedestal base, 50 cm wide and 55 cm tall.",
+  "tags": [
+   "side table",
+   "end table",
+   "round table",
+   "pedestal table",
+   "accent table",
+   "gold base",
+   "charcoal top",
+   "black and gold",
+   "modern",
+   "small table"
+  ]
+ },
+ "A34": {
+  "assetId": "A34",
+  "name": "Dark Wood Pedestal with Navy Accent",
+  "category": "decor",
+  "style": "modern",
+  "colors": [
+   "dark brown",
+   "navy blue"
+  ],
+  "materials": [
+   "wood",
+   "ceramic"
+  ],
+  "description": "Tall dark brown rectangular display pedestal topped with a round navy blue decorative accent, ideal for an entryway or living room.",
+  "tags": [
+   "pedestal",
+   "plinth",
+   "display stand",
+   "decorative object",
+   "vase stand",
+   "dark wood",
+   "navy accent",
+   "modern decor",
+   "entryway"
+  ]
+ },
+ "A33": {
+  "assetId": "A33",
+  "name": "Gold-Framed Rectangular Wall Mirror",
+  "category": "decor",
+  "style": "classic",
+  "colors": [
+   "gold",
+   "pale blue-grey"
+  ],
+  "materials": [
+   "gilded or brass-finish frame",
+   "mirror glass"
+  ],
+  "description": "Rectangular wall mirror with a slim gold frame, 100 cm wide, ideal for adding light and a classic accent to a living room, hallway or bedroom.",
+  "tags": [
+   "wall mirror",
+   "gold mirror",
+   "rectangular mirror",
+   "framed mirror",
+   "wall decor",
+   "hallway mirror",
+   "living room",
+   "bedroom",
+   "classic"
+  ]
+ },
+ "A35": {
+  "assetId": "A35",
+  "name": "Wall-Mounted Flat-Screen TV",
+  "category": "decor",
+  "style": "modern",
+  "colors": [
+   "black",
+   "dark navy"
+  ],
+  "materials": [
+   "glass",
+   "plastic",
+   "metal"
+  ],
+  "description": "Large modern wall-mounted flat-screen TV with a slim black frame and dark blue-black screen, about 140 cm wide.",
+  "tags": [
+   "tv",
+   "television",
+   "flat screen",
+   "wall-mounted tv",
+   "screen",
+   "media",
+   "living room",
+   "entertainment",
+   "black",
+   "modern"
+  ]
+ },
+ "A15": {
+  "assetId": "A15",
+  "name": "Tall Wooden Bookshelf with Books",
+  "category": "storage",
+  "style": "classic",
+  "colors": [
+   "brown",
+   "red",
+   "navy",
+   "yellow",
+   "green"
+  ],
+  "materials": [
+   "wood",
+   "paper"
+  ],
+  "description": "A tall wooden bookcase with four shelves filled with colourful books, ideal for living rooms, studies or home libraries.",
+  "tags": [
+   "bookshelf",
+   "bookcase",
+   "tall",
+   "wooden",
+   "shelving",
+   "books",
+   "storage",
+   "library",
+   "study",
+   "living room"
+  ]
+ },
+ "A29": {
+  "assetId": "A29",
+  "name": "Forest Green Border Area Rug",
+  "category": "rugs",
+  "style": "classic",
+  "colors": [
+   "cream",
+   "dark green"
+  ],
+  "materials": [
+   "wool",
+   "cotton"
+  ],
+  "description": "Large rectangular cream area rug with a dark forest green border, 240 × 170 cm, suited to living rooms, dining areas or bedrooms.",
+  "tags": [
+   "area rug",
+   "bordered rug",
+   "cream rug",
+   "green border",
+   "rectangular rug",
+   "large rug",
+   "low pile",
+   "living room",
+   "classic",
+   "240x170"
+  ]
+ }
+}

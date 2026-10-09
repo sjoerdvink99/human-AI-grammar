@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Story Studio — personalised reading storybook</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Story Studio</h1>
+    <p class="sub">Tell us about a reader → we look up real facts → write and illustrate a story → read, answer, improve.</p>
+  </header>
+
+  <main>
+    <!-- Process 1: profile (r1) and the tool pipeline r2..r5 -->
+    <section id="col-profile" class="panel">
+      <h2>1 · Reader profile</h2>
+      <form id="profile-form">
+        <label>Name <input name="name" required maxlength="40" value="Maya" /></label>
+        <label>Age <input name="age" type="number" min="4" max="99" required value="9" /></label>
+        <label>Reading level
+          <select name="readingLevel">
+            <option value="beginner">Beginner</option>
+            <option value="intermediate" selected>Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </label>
+        <label>Interests <small>(comma separated)</small>
+          <textarea name="interests" rows="2" required>octopuses, volcanoes, building robots</textarea></label>
+        <label>Learning goal <small>(optional)</small>
+          <input name="goal" maxlength="200" value="understand cause and effect" /></label>
+        <button type="submit" id="btn-create">Create my story</button>
+      </form>
+
+      <ol id="pipeline" class="pipeline" aria-label="How the story was made"></ol>
+    </section>
+
+    <!-- Process 1 output, Process 2: story (r6) + illustration (r8) -->
+    <section id="col-story" class="panel">
+      <h2>2 · Story</h2>
+      <div id="story-empty" class="empty">Your illustrated story will appear here.</div>
+      <article id="story" hidden>
+        <figure id="figure">
+          <div id="illustration" class="illustration"></div>
+          <figcaption>
+            <div id="versions" class="versions" aria-label="Picture versions"></div>
+            <details><summary>Illustration brief</summary><p id="brief"></p></details>
+          </figcaption>
+        </figure>
+        <form id="edit-form" class="inline-form">
+          <input id="edit-input" placeholder="Change the picture… e.g. make it night time" maxlength="500" />
+          <button type="submit">Change picture</button>
+        </form>
+        <div id="story-text" class="story-text"></div>
+        <div class="row">
+          <button id="btn-regen-story" class="secondary">Write a different story</button>
+          <button id="btn-regen-pic" class="secondary">Redraw picture</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Process 3: comprehension loop; Process 4: report follow-up -->
+    <section id="col-questions" class="panel">
+      <h2>3 · Questions</h2>
+      <div id="q-empty" class="empty">Read the story, then start the questions.</div>
+      <button id="btn-start-q" hidden>Start questions</button>
+      <div id="q-card" hidden>
+        <p class="q-meta" id="q-meta"></p>
+        <p class="q-text" id="q-text"></p>
+        <textarea id="answer" rows="4"></textarea>
+        <div id="feedback" class="feedback" hidden></div>
+        <div class="row">
+          <button id="btn-check">Check my answer</button>
+          <button id="btn-revise" hidden>Submit revised answer</button>
+          <button id="btn-finish" class="secondary">Finish &amp; get report</button>
+        </div>
+      </div>
+      <details id="history-wrap" hidden><summary>Earlier answers</summary><ol id="history"></ol></details>
+
+      <div id="report-wrap" hidden>
+        <h2>4 · Reading report</h2>
+        <div id="report" class="report"></div>
+        <div id="chat" class="chat"></div>
+        <form id="followup-form" class="inline-form">
+          <input id="followup-input" placeholder="Ask about this report…" maxlength="1000" />
+          <button type="submit">Ask</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

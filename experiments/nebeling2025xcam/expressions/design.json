@@ -1,0 +1,70 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (manual_controls_1: instruction record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_2: artifact record)\n-> [tool_1 translate]\n-> (view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (gaze_target_1: selection spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_3: artifact record)\n-> [tool_1 translate]\n-> (view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (viewfinder_gesture_1: instruction spatial)\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (gesture_targets_1: selection spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_4: artifact record)\n-> [tool_1 translate]\n-> (view_3: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (utterance_1: instruction audio)\n-> [tool_2 translate]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (spoken_command_1: instruction language)\n-> [tool_1 extract]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (voice_target_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_5: artifact record)\n-> [tool_1 translate]\n-> (view_4: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record)\n-> [human specify]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (camera_path_1: instruction spatial)\n-> [tool_1 execute]\n-> (scene_1: artifact spatial) + (camera_6: artifact record)\n-> [tool_1 translate]\n-> (view_5: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (camera_1: artifact record) + (microphone_levels_1: artifact numeric)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (camera_1: artifact record) + (active_speaker_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (camera_7: artifact record)\n-> [tool_1 translate]\n-> (view_6: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)* + (object_events_1: artifact record)*\n-> [tool_1 assign]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (heat_values_1: artifact numeric)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (hot_object_1: selection record)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (cameras_2: artifact record)*\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_2: artifact record)* + (active_camera_1: selection record)\n-> [tool_1 translate]\n-> (view_7: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)*\n-> [human select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (camera_choice_1: selection record)\n-> [tool_1 translate]\n-> (producer_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (cameras_1: artifact record)* + (producer_rules_1: instruction record)\n-> [tool_1 select]\n-> (scene_1: artifact spatial) + (cameras_1: artifact record)* + (producer_rules_1: instruction record) + (active_camera_2: selection record)\n-> [tool_1 translate]\n-> (producer_view_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(view_1: artifact visual)\n-> [tool_1 execute]\n-> (recording_1: artifact visual)\n-> [tool_1 execute]\n-> (playback_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial)\n-> [tool_1 extract]\n-> (object_traces_1: artifact spatial)\n-> [tool_1 translate]\n-> (replay_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(scene_1: artifact spatial) + (webcam_view_1: artifact visual)\n-> [human specify]\n-> (scene_1: artifact spatial) + (webcam_view_1: artifact visual) + (calibration_1: instruction spatial)\n-> [tool_1 modify]\n-> (scene_1: artifact spatial) + (webcam_view_1: artifact visual) + (aligned_camera_1: artifact record)\n-> [tool_1 translate]\n-> (mixed_reality_view_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

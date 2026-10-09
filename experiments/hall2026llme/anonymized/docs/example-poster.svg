@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1353" viewBox="0 0 900 1353" font-family="Georgia, 'Times New Roman', serif">
+<rect width="900" height="1353" fill="#fffdf7"/>
+<rect x="0" y="0" width="900" height="10" fill="#fca311"/>
+<text x="56" y="96" font-size="38" font-weight="700" fill="#14213d">Locked Mail Slots: How Public-Key</text>
+<text x="56" y="142" font-size="38" font-weight="700" fill="#14213d">Cryptography Keeps Your Messages</text>
+<text x="56" y="188" font-size="38" font-weight="700" fill="#14213d">Private</text>
+<rect x="56" y="244" width="788" height="327" rx="10" fill="#eef3fb"/>
+<text x="76" y="266" font-size="12" letter-spacing="2" fill="#5a6b8c" font-weight="700">IN SHORT</text>
+<text x="76" y="294" font-size="15" fill="#334" font-style="italic">Public-key cryptography is a way of keeping messages private when they travel through</text>
+<text x="76" y="315" font-size="15" fill="#334" font-style="italic">computers and the internet. &quot;Cryptography&quot; simply means the practice of scrambling</text>
+<text x="76" y="336" font-size="15" fill="#334" font-style="italic">information so only the right person can read it. &quot;Encrypt&quot; means to scramble a message, and</text>
+<text x="76" y="357" font-size="15" fill="#334" font-style="italic">&quot;decrypt&quot; means to unscramble it back into plain words. In this system, each person has two</text>
+<text x="76" y="378" font-size="15" fill="#334" font-style="italic">special codes, called &quot;keys.&quot; The first is the public key. It can be shared freely with</text>
+<text x="76" y="399" font-size="15" fill="#334" font-style="italic">anyone, friends and strangers alike. Anyone who wants to send you a private message uses</text>
+<text x="76" y="420" font-size="15" fill="#334" font-style="italic">your public key to scramble it. The second is the private key. Only you have it, and you</text>
+<text x="76" y="441" font-size="15" fill="#334" font-style="italic">never share it. It is the only thing that can unscramble messages that were scrambled with</text>
+<text x="76" y="462" font-size="15" fill="#334" font-style="italic">your public key. The two keys are created together as a matched pair. Knowing someone's</text>
+<text x="76" y="483" font-size="15" fill="#334" font-style="italic">public key does not let a person work out their private key, so it is safe to hand the</text>
+<text x="76" y="504" font-size="15" fill="#334" font-style="italic">public key out widely. Even the sender can't unscramble the message once it has been</text>
+<text x="76" y="525" font-size="15" fill="#334" font-style="italic">scrambled. This method protects everyday activities like online banking, email, and shopping</text>
+<text x="76" y="546" font-size="15" fill="#334" font-style="italic">websites. It works quietly in the background, so you usually never see it happening.</text>
+<text x="56" y="597" font-size="17" fill="#1d1d1f">Every time you check your bank balance, send an email, or buy something online, your</text>
+<text x="56" y="622" font-size="17" fill="#1d1d1f">information travels through many computers before it gets where it's going. Public-key</text>
+<text x="56" y="647" font-size="17" fill="#1d1d1f">cryptography keeps that trip private. Cryptography is the practice of scrambling</text>
+<text x="56" y="672" font-size="17" fill="#1d1d1f">information so only the right person can read it. To encrypt a message means to</text>
+<text x="56" y="697" font-size="17" fill="#1d1d1f">scramble it, and to decrypt it means to turn it back into plain words. The system</text>
+<text x="56" y="722" font-size="17" fill="#1d1d1f">gives each person two special codes, called keys. They are made together as a matched</text>
+<text x="56" y="747" font-size="17" fill="#1d1d1f">pair, but they do very different jobs. The public key can be shared with anyone,</text>
+<text x="56" y="772" font-size="17" fill="#1d1d1f">friends and strangers alike. The private key stays with you and is never shared. An</text>
+<text x="56" y="797" font-size="17" fill="#1d1d1f">ordinary locking mailbox by the front gate shows how the two keys work together. It</text>
+<text x="56" y="822" font-size="17" fill="#1d1d1f">has a slot on top where anyone can drop a letter, and a locked door underneath that</text>
+<text x="56" y="847" font-size="17" fill="#1d1d1f">only your key opens. The slot is like your public key: anyone can use it to send you</text>
+<text x="56" y="872" font-size="17" fill="#1d1d1f">something private. Slipping a letter through the slot is like encrypting a message.</text>
+<text x="56" y="897" font-size="17" fill="#1d1d1f">The key on your key ring is like your private key, and unlocking the door to take out</text>
+<text x="56" y="922" font-size="17" fill="#1d1d1f">your letters is like decrypting. Now imagine you could hand out as many copies of that</text>
+<text x="56" y="947" font-size="17" fill="#1d1d1f">mailbox as you like, to neighbors, your bank, or pen pals across the country, and</text>
+<text x="56" y="972" font-size="17" fill="#1d1d1f">every copy still opens only with your one key. That is what sharing a public key is</text>
+<text x="56" y="997" font-size="17" fill="#1d1d1f">like. Knowing someone's public key doesn't let anyone work out their private key, so</text>
+<text x="56" y="1022" font-size="17" fill="#1d1d1f">it is safe to give it out widely. Once a letter goes through the slot, even the person</text>
+<text x="56" y="1047" font-size="17" fill="#1d1d1f">who sent it can't reach in and get it back. In the same way, a sender can't unscramble</text>
+<text x="56" y="1072" font-size="17" fill="#1d1d1f">a message after scrambling it with your public key. The comparison has limits. A real</text>
+<text x="56" y="1097" font-size="17" fill="#1d1d1f">mailbox can be pried open or have its lock picked. Good encryption is protected by</text>
+<text x="56" y="1122" font-size="17" fill="#1d1d1f">math so hard that even powerful computers would need far longer than a lifetime to</text>
+<text x="56" y="1147" font-size="17" fill="#1d1d1f">break it. Also, an encrypted message isn't hidden in a box at all. Anyone along the</text>
+<text x="56" y="1172" font-size="17" fill="#1d1d1f">way can see the scrambled message, but it looks like nonsense to everyone except the</text>
+<text x="56" y="1197" font-size="17" fill="#1d1d1f">person holding the matching private key. All of this happens quietly in the</text>
+<text x="56" y="1222" font-size="17" fill="#1d1d1f">background. You rarely notice it, but each time a website loads securely or a payment</text>
+<text x="56" y="1247" font-size="17" fill="#1d1d1f">goes through, a public key is doing the locking and a private key is doing the</text>
+<text x="56" y="1272" font-size="17" fill="#1d1d1f">unlocking.</text>
+<text x="844" y="1329" font-size="11" fill="#999" text-anchor="end">Analogy Studio</text>
+</svg>

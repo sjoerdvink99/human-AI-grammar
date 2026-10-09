@@ -1,0 +1,43 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow of the implemented prototype, from instructional video and transcript to AI-generated components, creator refinement, and mixed-media tutorial presentation.",
+  "description": "the system helps creators transform instructional videos into mixed-media tutorials containing steps, objects, and dependencies. It uses language and vision models to extract tutorial components, then provides a guided interface for creators to inspect, correct, and complete them. Actors: model_1 = language model; model_2 = shot boundary detection model; model_3 = open-vocabulary object detection model; tool_1 = string matching tool; tool_2 = graph construction tool.",
+  "processes": [
+    {
+      "name": "Extract steps and thumbnails",
+      "description": "Given an instructional video and its timestamped transcript, model_1 produces step descriptions and start and end times. model_2 then identifies candidate video frames for the steps' thumbnails.",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language)\n-> [model_1 extract]~\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)*\n-> [model_2 select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)* + (thumbnail_candidates_1: artifact visual)*"
+    },
+    {
+      "name": "Extract objects and locations",
+      "description": "Given the same video and transcript, model_1 identifies the objects, ingredients, tools, and equipment required for the tutorial. model_3 then locates these objects in video frames and returns their bounding boxes.",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language)\n-> [model_1 extract]~\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (objects_1: artifact language)*\n-> [model_3 extract]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)*"
+    },
+    {
+      "name": "Construct initial dependencies",
+      "description": "After steps and objects have been extracted, a string matcher associates objects with steps by checking their descriptions. A tool_2 then constructs a directed graph based on temporal order and objects shared between steps.",
+      "rawExpression": "(steps_1: artifact record)* + (objects_1: artifact language)*\n-> [tool_1 match]\n-> (steps_1: artifact record)* + (objects_1: artifact language)* + (step_objects_1: artifact record)*\n-> [tool_2 compose]\n-> (steps_1: artifact record)* + (objects_1: artifact language)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)"
+    },
+    {
+      "name": "Review and complete tutorial",
+      "description": "After automatic extraction, the creator edits step descriptions and times, chooses thumbnails, modifies objects and their step associations, selects and crops object images, and adjusts dependency links. The interface applies the edited components to the mixed-media tutorial, and creators can skip editing tasks to retain the defaults.",
+      "rawExpression": "(video_1: artifact visual) + (transcript_1: artifact language) + (steps_1: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_1: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_1: artifact record)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_2: artifact record)* + (dependencies_1: artifact graph)\n-> [human select]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_1: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_1: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_1: artifact graph)\n-> [tool_2 compose]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_2: artifact graph)\n-> [human modify]\n-> (video_1: artifact visual) + (transcript_1: artifact language) + (steps_2: artifact record)* + (thumbnail_candidates_1: artifact visual)* + (thumbnails_1: artifact visual)* + (objects_2: artifact language)* + (object_frames_1: selection visual)* + (object_regions_2: selection spatial)* + (step_objects_2: artifact record)* + (object_images_1: artifact visual)* + (dependencies_3: artifact graph)\n-> [tool_3 translate]\n-> (tutorial_1: artifact multimodal)"
+    }
+  ],
+  "representations": {
+    "video": "an instructional video of a physical task",
+    "transcript": "the video's timestamped speech transcript",
+    "steps": "step descriptions with start and end times",
+    "thumbnail_candidates": "candidate video frames to illustrate each step",
+    "objects": "objects, ingredients, tools and equipment needed for the task",
+    "object_frames": "video frames chosen for locating each object",
+    "object_regions": "bounding boxes of objects within frames",
+    "step_objects": "associations between steps and the objects they use",
+    "dependencies": "a directed graph of which steps depend on others",
+    "thumbnails": "the frames the creator picks as step thumbnails",
+    "object_images": "cropped images of each object",
+    "tutorial": "the mixed-media tutorial combining steps, objects, images and dependencies"
+  },
+  "references": [],
+  "images": []
+}

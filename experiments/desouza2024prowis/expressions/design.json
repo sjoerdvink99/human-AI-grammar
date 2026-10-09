@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(domain_map_1: artifact visual)\n-> [human specify]\n-> (domain_map_1: artifact visual) + (run_settings_1: instruction record)\n-> [human select]\n-> (run_settings_1: instruction record) + (domain_regions_1: selection spatial)*\n-> [tool_1 compose]\n-> (simulation_config_1: instruction record)\n-> [tool_1 translate]\n-> (simulation_config_1: instruction record) + (workflow_1: artifact graph)\n-> [tool_2 delegate]\n-> (simulation_config_1: instruction record) + (wrf_tasks_1: instruction record)*\n-> [tool_1 compose]\n-> (simulation_config_1: instruction record) + (wrf_tasks_1: instruction record)* + (runs_graph_1: artifact graph)\n-> [tool_3 execute]\n-> (simulation_config_1: instruction record) + (runs_graph_1: artifact graph) + (simulation_outputs_1: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(simulation_outputs_1: artifact numeric)*\n-> [tool_1 extract]\n-> (field_data_1: artifact tabular)\n-> [tool_1 execute]\n-> (field_statistics_1: artifact tabular)\n-> [human specify]\n-> (field_statistics_1: artifact tabular) + (display_settings_1: instruction record)\n-> [tool_1 translate]\n-> (run_charts_1: artifact visual)*\n-> [human select]\n-> (run_charts_1: artifact visual)* + (time_window_1: selection numeric)\n-> [tool_1 translate]\n-> (run_charts_2: artifact visual)*\n-> [human select]\n-> (run_charts_2: artifact visual)* + (grid_point_1: selection spatial)\n-> [tool_1 translate]\n-> (run_charts_3: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(runs_graph_1: artifact graph) + (run_charts_1: artifact visual)*\n-> [human select]\n-> (runs_graph_1: artifact graph) + (selected_run_1: selection graph)\n-> [human specify]\n-> (selected_run_1: selection graph) + (run_action_1: instruction categorical)\n-> [tool_2 execute]\n-> (run_status_1: artifact categorical)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(runs_graph_1: artifact graph) + (simulation_config_1: instruction record)\n-> [human select]\n-> (runs_graph_1: artifact graph) + (simulation_config_1: instruction record) + (parent_run_1: selection graph)\n-> [human modify]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record)\n-> [tool_1 translate]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (workflow_2: artifact graph)\n-> [tool_2 delegate]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (wrf_tasks_2: instruction record)*\n-> [tool_3 execute]\n-> (runs_graph_1: artifact graph) + (simulation_config_2: instruction record) + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 modify]\n-> (runs_graph_2: artifact graph) + (simulation_config_2: instruction record) + (simulation_outputs_2: artifact numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(runs_graph_2: artifact graph) + (simulation_outputs_1: artifact numeric)* + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 extract]\n-> (runs_graph_2: artifact graph) + (precip_features_1: artifact numeric)*\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_coordinates_1: artifact numeric)*\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_scatter_1: artifact visual)\n-> [human specify]\n-> (runs_graph_2: artifact graph) + (run_scatter_1: artifact visual) + (color_setting_1: instruction categorical)\n-> [tool_1 translate]\n-> (runs_graph_2: artifact graph) + (run_scatter_2: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(runs_graph_2: artifact graph)\n-> [human select]\n-> (runs_graph_2: artifact graph) + (ensemble_members_1: selection graph)*\n-> [tool_1 compose]\n-> (ensemble_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(ensemble_1: artifact record) + (simulation_outputs_1: artifact numeric)* + (simulation_outputs_2: artifact numeric)*\n-> [tool_1 extract]\n-> (ensemble_fields_1: artifact tabular)\n-> [human specify]\n-> (ensemble_fields_1: artifact tabular) + (statistic_settings_1: instruction record)\n-> [tool_1 execute]\n-> (ensemble_statistics_1: artifact tabular)\n-> [tool_1 translate]\n-> (ensemble_views_1: artifact visual)*\n-> [human select]\n-> (ensemble_views_1: artifact visual)* + (ensemble_time_1: selection numeric)\n-> [tool_1 translate]\n-> (ensemble_views_2: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(ensemble_fields_1: artifact tabular)\n-> [human specify]\n-> (ensemble_fields_1: artifact tabular) + (scenario_1: instruction record)\n-> [tool_1 execute]\n-> (scenario_probabilities_1: artifact tabular)\n-> [tool_1 translate]\n-> (scenario_views_1: artifact visual)*\n-> [human select]\n-> (scenario_views_1: artifact visual)* + (scenario_time_1: selection numeric)\n-> [tool_1 translate]\n-> (scenario_views_2: artifact visual)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

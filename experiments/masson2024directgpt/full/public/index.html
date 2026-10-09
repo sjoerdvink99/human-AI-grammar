@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>System&nbsp;X</h1>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-mode="text" aria-selected="true">Text &amp; code</button>
+      <button role="tab" data-mode="image" aria-selected="false">Vector image</button>
+    </nav>
+    <span class="spacer"></span>
+    <span id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-label">Working…</span></span>
+  </header>
+
+  <!-- ============ TEXT MODE: processes 1–5 ============ -->
+  <section id="text-mode" class="mode">
+    <div class="toolbar">
+      <button id="text-undo" title="Undo (process 5)">↶ Undo</button>
+      <button id="text-redo" title="Redo (process 5)">↷ Redo</button>
+      <button id="text-regen" title="Run the last model step again from the same input">⟳ Regenerate</button>
+      <span class="sep"></span>
+      <button id="text-new" title="Start a new document">＋ New</button>
+      <div class="segmented" id="text-kind" title="Document type">
+        <button data-kind="prose" aria-pressed="true">Prose</button>
+        <button data-kind="code" aria-pressed="false">Code</button>
+      </div>
+      <span class="spacer"></span>
+      <span id="text-version" class="version"></span>
+    </div>
+    <div class="doc-wrap">
+      <div id="doc-backdrop" class="doc-layer" aria-hidden="true"></div>
+      <textarea id="doc" class="doc-layer" spellcheck="false" placeholder="Your document appears here. Describe what to write in the prompt below."></textarea>
+    </div>
+    <div class="prompt-area">
+      <div class="context-line" id="text-context"></div>
+      <div class="prompt-row">
+        <span class="route" id="text-route"></span>
+        <div class="prompt" id="text-prompt" contenteditable="true" data-placeholder="Describe what to write or change…  (drag text from the document here to reference it)"></div>
+        <button class="send" id="text-send">Send ⏎</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IMAGE MODE: processes 6–9 ============ -->
+  <section id="image-mode" class="mode" hidden>
+    <div class="toolbar">
+      <button id="img-undo" title="Undo">↶ Undo</button>
+      <button id="img-redo" title="Redo">↷ Redo</button>
+      <button id="img-regen" title="Run the last model step again from the same input">⟳ Regenerate</button>
+      <span class="sep"></span>
+      <span class="label">Commands:</span>
+      <div id="commands" class="commands"><span class="muted">Prompts with dragged references become reusable commands here.</span></div>
+      <span class="spacer"></span>
+      <label class="toggle"><input type="checkbox" id="show-code" checked /> SVG code</label>
+      <span id="img-version" class="version"></span>
+    </div>
+    <div class="image-body">
+      <div id="canvas-wrap" class="canvas-wrap">
+        <div id="canvas" class="canvas"><div class="empty">Describe an image in the prompt below to draw it.</div></div>
+        <svg id="overlay" class="overlay"></svg>
+      </div>
+      <pre id="svg-code" class="svg-code"></pre>
+    </div>
+    <div class="prompt-area">
+      <div class="context-line" id="img-context"></div>
+      <div class="prompt-row">
+        <span class="route" id="img-route"></span>
+        <div class="prompt" id="img-prompt" contenteditable="true" data-placeholder="Describe an image, or an edit…  (drag shapes or spots from the image here)"></div>
+        <button class="send" id="img-send">Send ⏎</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="ghost" class="chip ghost" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

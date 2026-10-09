@@ -1,0 +1,30 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(sl_graph_1: artifact graph) + (protein_kg_1: artifact graph) + (gene_sequences_1: artifact formal)* + (gene_descriptions_1: artifact language)*\n-> [tool_1 compose]\n-> (knowledge_graph_1: artifact graph) + (gene_sequences_1: artifact formal)* + (gene_descriptions_1: artifact language)*\n-> [tool_1 extract]\n-> (knowledge_graph_1: artifact graph) + (sequence_features_1: artifact numeric)* + (gene_descriptions_1: artifact language)*\n-> [model_1 translate]\n-> (knowledge_graph_1: artifact graph) + (sequence_features_1: artifact numeric)* + (description_features_1: artifact numeric)*\n-> [tool_1 compose]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)*\n-> [model_2 train]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric)\n-> [model_2 predict]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_1 evaluate]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_1: artifact numeric) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (gene_features_1: artifact numeric)*\n-> [tool_2 translate]\n-> (overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (disease_1: selection categorical) + (overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 select]\n-> (disease_overview_1: artifact visual) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (primary_gene_1: selection categorical) + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 select]\n-> (partner_table_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [human select]\n-> (partner_gene_1: selection categorical) + (partner_table_1: artifact tabular) + (interpretive_paths_1: artifact graph)*\n-> [tool_2 translate]\n-> (selected_paths_1: artifact graph)* + (interpretation_view_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_2 translate]\n-> (modifier_view_1: artifact visual) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [human select]\n-> (suspect_path_1: selection graph) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_2 translate]\n-> (metapath_summary_1: artifact visual) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [human specify]\n-> (metapath_strategy_1: instruction record) + (operation_note_1: evaluation language) + (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [tool_1 modify]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (performance_1: evaluation tabular)\n-> [model_2 train]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (performance_1: evaluation tabular)\n-> [model_2 predict]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (performance_1: evaluation tabular)\n-> [tool_1 evaluate]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (performance_1: evaluation tabular) + (performance_2: evaluation tabular)\n-> [tool_2 translate]\n-> (knowledge_graph_2: artifact graph) + (gene_features_1: artifact numeric)* + (trained_model_2: artifact numeric) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (model_comparison_1: artifact visual)\n-> [human select]\n-> (knowledge_graph_1: artifact graph) + (gene_features_1: artifact numeric)* + (predictions_1: artifact tabular) + (interpretive_paths_1: artifact graph)* + (performance_1: evaluation tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)* + (gene_features_1: artifact numeric)*\n-> [tool_2 translate]\n-> (embedding_view_1: artifact visual) + (predictions_2: artifact tabular) + (interpretive_paths_2: artifact graph)*\n-> [human select]\n-> (group_genes_1: selection categorical)* + (embedding_view_1: artifact visual) + (interpretive_paths_2: artifact graph)*\n-> [tool_2 select]\n-> (group_paths_1: artifact graph)* + (group_interpretation_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

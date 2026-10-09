@@ -1,0 +1,53 @@
+{
+  "name": "System X",
+  "goal": "Heightfield model fine-tuning and interactive whole-model or segment-wise stylization, including preview and export.",
+  "description": "A tool_1 plugin that stylizes 3D models using texture images, modifying both their visual appearance and surface geometry to reproduce expected tactile properties. It combines tool_3 color optimization with a fine-tuned image-to-heightfield model and supports applying different textures to individual mesh segments. Actors: model = diffusion-based image generation model with a modified, fine-tuned variational autoencoder; tool_1 = 3D modeling and rendering software with the the system plugin; tool_2 = mesh processing library; tool_3 = 3D model color stylization and segmentation framework.",
+  "processes": [
+    {
+      "name": "Train heightfield generator",
+      "description": "A modified model VAE is fine-tuned on paired texture images and reference heightfields, updating its decoder to generate grayscale heightfields. The trained parameters are used during interactive stylization.",
+      "rawExpression": "(modified_vae_1: artifact formal) + (training_images_1: artifact visual)* + (reference_heightfields_1: artifact visual)*\n-> [model train]\n-> (vae_weights_1: artifact numeric)"
+    },
+    {
+      "name": "Stylize a 3D model",
+      "description": "The user loads a 3D mesh, provides an image of the desired texture, optionally adjusts the texture magnification factor, and starts stylization. tool_1 normalizes the mesh, tool_2 subdivides it, tool_3 optimizes its colors, and the fine-tuned VAE generates a heightfield that is applied to the mesh before the result is previewed and exported.",
+      "rawExpression": "(mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_1 modify]\n-> (mesh_1: artifact spatial) + (normalized_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_2 expand]\n-> (mesh_1: artifact spatial) + (prepared_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [human specify]\n-> (mesh_1: artifact spatial) + (prepared_mesh_1: artifact spatial) + (texture_prompt_1: instruction visual) + (magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [tool_3 modify]\n-> (mesh_1: artifact spatial) + (colored_mesh_1: artifact spatial) + (texture_prompt_1: instruction visual) + (magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [model generate]~\n-> (mesh_1: artifact spatial) + (colored_mesh_1: artifact spatial) + (heightfield_1: artifact visual) + (magnification_1: instruction numeric)\n-> [tool_1 modify]\n-> (mesh_1: artifact spatial) + (stylized_mesh_1: artifact spatial)\n-> [tool_1 translate]\n-> (stylized_mesh_1: artifact spatial) + (comparison_preview_1: artifact visual)\n-> [tool_1 execute]\n-> (exported_mesh_1: artifact spatial)"
+    },
+    {
+      "name": "Stylize individual segments",
+      "description": "The user segments a prepared 3D mesh using tool_3, selects a segment, and supplies a texture image and optional magnification setting. tool_3 modifies that segment's colors, the VAE generates its heightfield, and tool_1 applies the surface relief. This repeats for additional segments until the user has applied all desired textures.",
+      "rawExpression": "(prepared_mesh_1: artifact spatial) + (vae_weights_1: artifact numeric)\n-> [tool_3 decompose]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (vae_weights_1: artifact numeric)\n-> [human select]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (vae_weights_1: artifact numeric)\n-> [human specify]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_prompt_1: instruction visual) + (segment_magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [tool_3 modify]\n-> (segment_colored_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_prompt_1: instruction visual) + (segment_magnification_1: instruction numeric) + (vae_weights_1: artifact numeric)\n-> [model generate]~\n-> (segment_colored_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (selected_segment_1: selection spatial) + (segment_heightfield_1: artifact visual) + (segment_magnification_1: instruction numeric)\n-> [tool_1 modify]\n-> (prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)* + (vae_weights_1: artifact numeric)"
+    },
+    {
+      "name": "Preview and export segmented model",
+      "description": "After applying the desired textures to individual segments, the user reviews the textured model in tool_1 and exports it for fabrication.",
+      "rawExpression": "(prepared_mesh_1: artifact spatial) + (segments_1: selection spatial)*\n-> [tool_1 translate]\n-> (prepared_mesh_1: artifact spatial) + (segment_preview_1: artifact visual)\n-> [tool_1 execute]\n-> (exported_segment_mesh_1: artifact spatial)"
+    }
+  ],
+  "representations": {
+    "modified_vae": "an image autoencoder whose decoder is adapted to output heightfields",
+    "training_images": "texture photos used for fine-tuning",
+    "reference_heightfields": "grayscale surface-height maps paired with the texture photos",
+    "vae_weights": "the fine-tuned autoencoder parameters",
+    "mesh": "the 3D model the user loads",
+    "normalized_mesh": "the 3D model rescaled and centered",
+    "prepared_mesh": "the normalized model subdivided into a denser mesh",
+    "texture_prompt": "an image of the texture the user wants to apply",
+    "magnification": "a scale factor for how large the texture appears",
+    "colored_mesh": "the mesh with vertex colors optimized to match the texture",
+    "heightfield": "a grayscale surface-height map generated from the texture image",
+    "stylized_mesh": "the mesh with colors and displaced surface relief",
+    "comparison_preview": "a side-by-side preview of original and stylized model",
+    "exported_mesh": "the stylized model exported for 3D printing",
+    "segments": "parts of the mesh produced by segmentation",
+    "selected_segment": "the mesh part the user picks to texture",
+    "segment_prompt": "the texture image chosen for the selected part",
+    "segment_magnification": "the texture scale factor for the selected part",
+    "segment_colored_mesh": "the mesh with the selected part's colors optimized",
+    "segment_heightfield": "the heightfield generated for the selected part",
+    "segment_preview": "a preview of the model with per-part textures",
+    "exported_segment_mesh": "the per-part textured model exported for 3D printing"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,15 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: instruction language)\n-> [human specify]\n-> (r1_1: artifact visual) + (r2_1: instruction language) + (r3_1: instruction audio)\n-> [tool_1 translate]\n-> (r1_1: artifact visual) + (r2_1: instruction language) + (r4_1: instruction language)\n-> [tool_2 modify]\n-> (r1_2: artifact visual) + (r2_1: instruction language) + (r4_1: instruction language)\n-> [model generate]~\n-> (r5_1: artifact language)\n-> [tool_3 translate]\n-> (r6_1: artifact audio)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

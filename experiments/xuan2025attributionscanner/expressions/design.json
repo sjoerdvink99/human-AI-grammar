@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric)\n-> [model extract]\n-> (images_1: artifact visual)* + (labels_1: label categorical)* + (features_1: artifact numeric)*\n-> [model assign]\n-> (features_1: artifact numeric)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_1 extract]\n-> (features_1: artifact numeric)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_1 compose]\n-> (weighted_features_1: artifact numeric)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_2 translate]\n-> (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*\n-> [tool_3 assign]\n-> (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (attribution_masks_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)* + (predictions_1: label categorical)* + (confidences_1: evaluation numeric)* + (labels_1: label categorical)*\n-> [tool_5 evaluate]\n-> (slice_metrics_1: evaluation tabular) + (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)* + (positions_1: artifact spatial)*\n-> [tool_4 extract]\n-> (slice_regions_1: artifact spatial)* + (slice_metrics_1: evaluation tabular) + (slice_memberships_1: label categorical)* + (weighted_features_1: artifact numeric)*\n-> [tool_4 translate]\n-> (slice_summaries_1: artifact visual)* + (slice_regions_1: artifact spatial)* + (slice_metrics_1: evaluation tabular)\n-> [tool_5 compose]\n-> (mosaic_1: artifact visual) + (slice_table_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(mosaic_1: artifact visual) + (slice_table_1: artifact tabular) + (slice_memberships_1: label categorical)* + (images_1: artifact visual)* + (attribution_masks_1: artifact spatial)*\n-> [human select]\n-> (selected_slice_1: selection categorical) + (slice_memberships_1: label categorical)* + (images_1: artifact visual)* + (attribution_masks_1: artifact spatial)*\n-> [tool_5 select]\n-> (selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_masks_1: artifact spatial)*\n-> [tool_5 translate]\n-> (selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_heatmaps_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_slice_1: selection categorical) + (slice_images_1: artifact visual)* + (slice_heatmaps_1: artifact visual)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)\n-> [human assign]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)\n-> [tool_6 evaluate]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual) + (spuriousness_scores_1: evaluation numeric)*\n-> [human modify]\n-> (slice_annotations_1: label record)* + (positions_1: artifact spatial)* + (mosaic_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric) + (attribution_masks_1: artifact spatial)* + (slice_memberships_1: label categorical)* + (slice_annotations_1: label record)* + (spuriousness_scores_1: evaluation numeric)*\n-> [tool_7 select]\n-> (target_slices_1: selection categorical)* + (images_1: artifact visual)* + (labels_1: label categorical)* + (attribution_masks_1: artifact spatial)* + (classifier_1: artifact numeric)\n-> [tool_7 modify]\n-> (corrupted_images_1: artifact visual)* + (labels_1: label categorical)* + (classifier_1: artifact numeric)\n-> [tool_7 train]\n-> (classifier_2: artifact numeric)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

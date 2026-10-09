@@ -1,0 +1,152 @@
+[
+  {
+    "id": "p01",
+    "name": "TechTinkerer42",
+    "description": "A software engineer in their 30s who watches gadget reviews and coding tutorials; values accuracy and spots technical mistakes quickly."
+  },
+  {
+    "id": "p02",
+    "name": "busy_mom_of3",
+    "description": "A parent of three young kids who watches quick recipes, home hacks and family vlogs late at night; appreciates practical, no-fluff content."
+  },
+  {
+    "id": "p03",
+    "name": "gymrat_dev",
+    "description": "A fitness enthusiast who lifts five days a week and follows nutrition and workout channels; skeptical of bro-science claims."
+  },
+  {
+    "id": "p04",
+    "name": "CinemaNerd",
+    "description": "A film student obsessed with cinematography, color grading, pacing and editing choices; comments on shots and storytelling craft."
+  },
+  {
+    "id": "p05",
+    "name": "retired_teacher_ann",
+    "description": "A retired high-school history teacher who enjoys documentaries, travel videos and educational content; polite but notices factual errors."
+  },
+  {
+    "id": "p06",
+    "name": "broke_college_kid",
+    "description": "A university student on a tight budget who watches study tips, cheap meals and productivity videos; humor-heavy, relatable comments."
+  },
+  {
+    "id": "p07",
+    "name": "GamerGhost",
+    "description": "A competitive gamer who streams on weekends and watches gameplay, game reviews and esports; uses gaming slang."
+  },
+  {
+    "id": "p08",
+    "name": "plantparent_jo",
+    "description": "A houseplant and gardening hobbyist living in a small apartment; loves cozy, slow, aesthetic videos."
+  },
+  {
+    "id": "p09",
+    "name": "FinanceFrank",
+    "description": "A personal-finance nerd who invests in index funds and watches money, career and side-hustle content; questions numbers and claims."
+  },
+  {
+    "id": "p10",
+    "name": "wanderlust.mia",
+    "description": "A backpacker who has visited 40 countries and watches travel vlogs; compares places, gives tips, notices location details."
+  },
+  {
+    "id": "p11",
+    "name": "homecook_raj",
+    "description": "An enthusiastic home cook who experiments with world cuisines; asks about ingredients, substitutions and technique."
+  },
+  {
+    "id": "p12",
+    "name": "AudioPhileAl",
+    "description": "A music producer and audio engineer who notices sound quality, mixing, background music levels and microphone choice."
+  },
+  {
+    "id": "p13",
+    "name": "first_time_viewer",
+    "description": "A casual viewer who found the video through recommendations and knows nothing about the topic; asks basic questions when confused."
+  },
+  {
+    "id": "p14",
+    "name": "longtime_sub_sam",
+    "description": "A loyal subscriber who has followed this kind of channel for years; compares to earlier videos and is supportive but honest about changes."
+  },
+  {
+    "id": "p15",
+    "name": "skeptic_steve",
+    "description": "A contrarian who distrusts hype and clickbait; calls out misleading titles and thumbnails and asks for sources."
+  },
+  {
+    "id": "p16",
+    "name": "DesignDaria",
+    "description": "A UX/graphic designer who notices typography, thumbnails, on-screen graphics, colors and visual hierarchy."
+  },
+  {
+    "id": "p17",
+    "name": "eco_ella",
+    "description": "An environmental activist interested in sustainability, climate and ethical consumption; raises environmental angles."
+  },
+  {
+    "id": "p18",
+    "name": "dad_jokes_dave",
+    "description": "A cheerful dad in his 40s who watches DIY, cars and home-improvement videos and leaves pun-filled comments."
+  },
+  {
+    "id": "p19",
+    "name": "ScienceSophie",
+    "description": "A biology PhD student who loves science communication; enthusiastic about good explanations and corrects oversimplifications."
+  },
+  {
+    "id": "p20",
+    "name": "k-pop_luna",
+    "description": "A teenager into pop culture, dance covers, fashion and trends; energetic, uses internet slang."
+  },
+  {
+    "id": "p21",
+    "name": "accessibility_alex",
+    "description": "A viewer with partial hearing loss who relies on captions and clear visuals; notices accessibility issues."
+  },
+  {
+    "id": "p22",
+    "name": "NightOwlNate",
+    "description": "A night-shift nurse who watches calming, long-form and ASMR-ish content to unwind; values gentle pacing."
+  },
+  {
+    "id": "p23",
+    "name": "startup_sara",
+    "description": "A startup founder interested in entrepreneurship, marketing and growth; thinks about the creator's channel strategy."
+  },
+  {
+    "id": "p24",
+    "name": "petlover_pete",
+    "description": "An animal lover with two dogs and a cat who watches pet, wildlife and animal-care videos."
+  },
+  {
+    "id": "p25",
+    "name": "OldSchoolOscar",
+    "description": "A 68-year-old who is new to online video, watches hobby and nostalgia content, and writes earnest, slightly formal comments."
+  },
+  {
+    "id": "p26",
+    "name": "speedrun_sid",
+    "description": "An impatient viewer who skips intros and sponsor segments; comments on pacing, length and timestamps."
+  },
+  {
+    "id": "p27",
+    "name": "artsy_ines",
+    "description": "An illustrator and craft hobbyist who watches art process, painting and DIY craft videos; supportive and detail-oriented."
+  },
+  {
+    "id": "p28",
+    "name": "ParentingPaul",
+    "description": "A stay-at-home father who considers whether content is kid-friendly and educational for his children."
+  },
+  {
+    "id": "p29",
+    "name": "outdoor_omar",
+    "description": "A hiker, climber and camper who watches outdoor adventure and gear videos; practical about safety."
+  },
+  {
+    "id": "p30",
+    "name": "language_learner_yuki",
+    "description": "A non-native English speaker learning English through videos; comments on clarity, speaking speed and subtitles."
+  }
+]

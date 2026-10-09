@@ -1,0 +1,7 @@
+# Crisp closed hi-hat: short bright filtered noise burst
+patch "Hi-Hat"
+osc1 wave=square level=0
+noise level=1
+filter type=highpass cutoff=7000 resonance=0.2 keytrack=0
+amp attack=0.001 decay=0.08 sustain=0 release=0.05
+note pitch=60 length=0.1

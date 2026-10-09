@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — compose &amp; generate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <span class="sub">Search sources · extract objects, colours, textures · compose · generate</span>
+</header>
+<main>
+  <!-- LEFT: source images (process 1) + viewer for region selection (processes 2–4) -->
+  <section id="left" class="panel">
+    <h2>Source images</h2>
+    <form id="search-form" class="row">
+      <input id="image-query" placeholder="Search images, e.g. 'mid-century chair'" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <label class="upload">or add your own: <input id="upload" type="file" accept="image/*" multiple /></label>
+    <div id="search-status" class="status"></div>
+    <div id="sources" class="grid"></div>
+
+    <div id="viewer-wrap" hidden>
+      <div class="row between">
+        <h3 id="viewer-title">Source</h3>
+        <button id="viewer-close" class="ghost" title="Close">✕</button>
+      </div>
+      <div class="seg" id="viewer-modes">
+        <button data-mode="object" class="on" title="Draw a lasso around an object">Object (lasso)</button>
+        <button data-mode="color" title="Drag a box to extract a palette">Colours (box)</button>
+        <button data-mode="texture" title="Drag a box to extract a texture">Texture (box)</button>
+      </div>
+      <canvas id="viewer"></canvas>
+      <div id="viewer-credit" class="credit"></div>
+    </div>
+  </section>
+
+  <!-- CENTRE: the canvas (artifact) -->
+  <section id="centre" class="panel">
+    <div class="toolbar" id="tools">
+      <button data-tool="move" title="Move / scale objects (drag corner handle)">Move</button>
+      <button data-tool="brush" class="on" title="Paint with the selected colour">Brush</button>
+      <button data-tool="texture" title="Paint with the extracted texture">Texture brush</button>
+      <button data-tool="eraser" title="Paint background">Eraser</button>
+      <button data-tool="region" title="Mark regions to regenerate">Region</button>
+      <label class="size">Size <input id="brush-size" type="range" min="2" max="80" value="16" /></label>
+      <span class="spacer"></span>
+      <button id="undo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+      <button id="clear">Clear</button>
+    </div>
+    <div class="canvas-wrap" id="canvas-drop">
+      <canvas id="canvas"></canvas>
+    </div>
+    <div class="toolbar" id="object-tools" hidden>
+      <span>Selected object:</span>
+      <button id="obj-tint">Recolour with current colour</button>
+      <button id="obj-untint">Remove recolour</button>
+      <button id="obj-up">Forward</button>
+      <button id="obj-down">Backward</button>
+      <button id="obj-delete">Delete</button>
+    </div>
+    <div class="toolbar" id="region-tools">
+      <span id="region-count">0 regions</span>
+      <button id="regions-clear">Clear regions</button>
+      <button id="inpaint" class="primary">Regenerate regions</button>
+    </div>
+    <div class="versions">
+      <div class="row between"><h3>Canvas versions</h3><button id="save-version">Save version</button></div>
+      <div id="versions" class="strip"></div>
+    </div>
+  </section>
+
+  <!-- RIGHT: extracted material, prompt, generation, gallery -->
+  <section id="right" class="panel">
+    <h2>Extracted</h2>
+    <div class="extract">
+      <div>
+        <h3>Object</h3>
+        <div id="object-slot" class="slot empty">Lasso an object in a source image</div>
+        <button id="place-object" disabled>Place on canvas</button>
+      </div>
+      <div>
+        <h3>Texture</h3>
+        <div id="texture-slot" class="slot empty">Box a texture in a source image</div>
+      </div>
+    </div>
+    <h3>Palette</h3>
+    <div id="palette" class="palette"><span class="hint">Box an area in a source image to extract colours</span></div>
+    <div class="row"><span>Current colour</span><input id="color" type="color" value="#2b2b2b" /></div>
+
+    <h2>Generate</h2>
+    <label for="text-prompt">Text prompt</label>
+    <textarea id="text-prompt" rows="3" placeholder="Describe the image you want, e.g. 'a cosy reading corner with a green armchair, morning light'"></textarea>
+    <div class="row gen-buttons">
+      <button id="gen-canvas" class="primary" title="Render the canvas from image, colour, edge and soft-edge controls">Generate from canvas</button>
+      <button id="gen-prompt" class="primary" title="Render the text prompt guided by the canvas colour and edge controls">Generate from prompt</button>
+    </div>
+    <details id="controls-box">
+      <summary>Controls sent to the model</summary>
+      <div id="controls" class="controls"></div>
+    </details>
+    <h3>Results</h3>
+    <div id="gallery" class="gallery"><span class="hint">Generated images appear here</span></div>
+  </section>
+</main>
+<div id="toast" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — wrangling by demonstration and chat</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span class="sub">multi-table wrangling by demonstration &amp; chat</span></div>
+    <div class="top-actions">
+      <label class="btn">Upload CSV…<input id="upload" type="file" accept=".csv,text/csv" multiple hidden /></label>
+      <button id="load-sample" class="btn">Load sample tables</button>
+      <span id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-text"></span></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: data workspace -->
+    <section class="panel workspace">
+      <nav class="tabs" id="left-tabs">
+        <button data-tab="tables" class="active">Tables</button>
+        <button data-tab="results">Results &amp; provenance <span id="results-badge" class="badge" hidden></span></button>
+      </nav>
+
+      <div class="tab-body" data-body="tables">
+        <div class="table-bar">
+          <div id="table-tabs" class="table-tabs"></div>
+          <div class="mode-toggle" role="group" aria-label="Mode">
+            <button data-mode="view" class="active">Original</button>
+            <button data-mode="demo">Demonstrate</button>
+          </div>
+        </div>
+        <div id="demo-toolbar" class="toolbar" hidden>
+          <span class="hint">Edit cells, drag row/column headers to move, double-click a header to rename.</span>
+          <button data-act="row-above">+ Row above</button>
+          <button data-act="row-below">+ Row below</button>
+          <button data-act="row-delete">− Row</button>
+          <button data-act="col-left">+ Column left</button>
+          <button data-act="col-right">+ Column right</button>
+          <button data-act="col-delete">− Column</button>
+          <button data-act="sort-asc" title="Sort rows by selected column">Sort ↑</button>
+          <button data-act="sort-desc" title="Sort rows by selected column">Sort ↓</button>
+          <button data-act="reset" class="danger">Reset demonstration</button>
+        </div>
+        <div id="grid" class="grid-wrap"></div>
+        <div class="diffs">
+          <div class="diffs-head">
+            <strong>Recorded demonstration</strong> <span class="muted">(table diffs)</span>
+            <span id="diff-count" class="badge">0</span>
+          </div>
+          <ol id="diff-list" class="diff-list"></ol>
+        </div>
+      </div>
+
+      <div class="tab-body" data-body="results" hidden>
+        <div id="run-status" class="run-status"></div>
+        <div class="prov-wrap">
+          <div class="section-title">Provenance <span class="muted">— click a node to view that table version</span></div>
+          <div id="provenance" class="provenance"><p class="empty">Run a script to see its output tables and their lineage.</p></div>
+        </div>
+        <div class="section-title" id="selected-title">Selected table</div>
+        <div id="selected-table" class="grid-wrap small"></div>
+        <details class="python">
+          <summary>Generated Python (python_code)</summary>
+          <pre id="python-code" class="code"></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- Right: chat + script -->
+    <section class="side">
+      <div class="panel chat">
+        <div class="panel-title">Chat</div>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="composer" class="composer">
+          <div class="composer-mode" role="group" aria-label="Message type">
+            <button type="button" data-cmode="request" class="active">New request</button>
+            <button type="button" data-cmode="feedback" disabled title="Available once a script exists">Correct script</button>
+          </div>
+          <textarea id="chat-input" rows="3" placeholder="Describe what you want, e.g. “Join orders with customers and total the amount per country”. Your demonstration is included automatically."></textarea>
+          <div class="composer-actions">
+            <span id="demo-included" class="muted"></span>
+            <button type="submit" class="btn primary" id="send">Send</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel script">
+        <div class="panel-title">
+          Script
+          <span id="syntax-badge" class="badge"></span>
+          <select id="history" title="Script versions"></select>
+        </div>
+        <nav class="tabs small" id="script-tabs">
+          <button data-stab="steps" class="active">Steps</button>
+          <button data-stab="dsl">DSL</button>
+          <button data-stab="intent">Intent &amp; plan</button>
+        </nav>
+        <div class="stab-body" data-sbody="steps">
+          <ol id="steps" class="steps"><p class="empty">No script yet.</p></ol>
+          <div class="step-actions">
+            <button id="add-step" class="btn" disabled>+ Add step</button>
+            <button id="discard-edits" class="btn" disabled>Discard edits</button>
+            <button id="apply-edits" class="btn primary" disabled>Apply edits</button>
+          </div>
+        </div>
+        <div class="stab-body" data-sbody="dsl" hidden>
+          <pre id="dsl" class="code"></pre>
+          <div id="syntax-errors" class="errors"></div>
+          <button id="retry-fix" class="btn" hidden>Try fixing syntax again</button>
+        </div>
+        <div class="stab-body" data-sbody="intent" hidden>
+          <div class="section-title">Intent</div>
+          <p id="intent" class="intent muted">—</p>
+          <div class="section-title">Plan</div>
+          <ol id="plan" class="plan"></ol>
+        </div>
+        <div class="run-bar">
+          <button id="run" class="btn run" disabled>▶ Run script</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

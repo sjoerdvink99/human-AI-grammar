@@ -1,0 +1,106 @@
+{
+  "name": "System X",
+  "goal": "Dataset exploration, automatic categorization, concept preparation, three alternative augmentation workflows, and inspection and curation of generated sentences.",
+  "description": "the system is an interactive visualization tool that helps practitioners explore unstructured text datasets and generate diverse new sentences. It supports three augmentation methods based on semantic concepts, embedding interpolation, and language model prompting. Actors: model_1 = sentence transformer embedding model; model_2 = language model; model_3 = sparse autoencoder; model_4 = language model; model_5 = embedding inversion model; model_6 = language model; tool_1 = dimensionality reduction; tool_2 = interactive visualization interface using Svelte, TypeScript, and Deck.gl; tool_3 = clustering algorithm; tool_4 = embedding similarity and concept matching; tool_5 = embedding vector arithmetic.",
+  "processes": [
+    {
+      "name": "Explore and select a sentence",
+      "description": "When a text dataset is loaded, a sentence transformer embeds its sentences and tool_1 projects them into an interactive scatterplot. The user explores the plot or searchable table and selects a sentence to augment.",
+      "rawExpression": "(dataset_1: artifact language)*\n-> [model_1 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (positions_1: artifact spatial)*\n-> [tool_2 translate]\n-> (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (plot_1: artifact visual)\n-> [human select]\n-> (plot_1: artifact visual) + (dataset_1: artifact language)* + (embeddings_1: artifact numeric)* + (sentence_1: artifact language) + (embedding_1: artifact numeric)"
+    },
+    {
+      "name": "Assign categories when missing",
+      "description": "If the uploaded dataset lacks categories, the system clusters its sentence embeddings with tool_3 and model_2 names the resulting clusters for the exploratory views.",
+      "rawExpression": "(dataset_1: artifact language)* + (embeddings_1: artifact numeric)*\n-> [tool_3 assign]\n-> (dataset_1: artifact language)* + (cluster_ids_1: label categorical)*\n-> [model_2 generate]~\n-> (cluster_ids_1: label categorical)* + (category_labels_1: label language)*"
+    },
+    {
+      "name": "Filter and inspect the dataset",
+      "description": "After the overview appears, the user chooses category, length, or sentence-type filters in the linked sidebar. the system updates which sentences are displayed for inspection.",
+      "rawExpression": "(plot_1: artifact visual) + (dataset_1: artifact language)*\n-> [human specify]\n-> (plot_1: artifact visual) + (filter_1: instruction record)\n-> [tool_2 select]\n-> (filtered_sentences_1: selection language)*"
+    },
+    {
+      "name": "Prepare semantic concepts",
+      "description": "Before concept-based augmentation, the system trains a gated sparse autoencoder on reference sentence embeddings and identifies example sentences for learned concepts. model_4 describes each concept for display.",
+      "rawExpression": "(reference_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (reference_embeddings_1: artifact numeric)*\n-> [model_3 train]\n-> (concept_vectors_1: artifact numeric)*\n-> [tool_4 match]\n-> (concept_vectors_1: artifact numeric)* + (concept_examples_1: artifact language)*\n-> [model_4 generate]~\n-> (concept_vectors_1: artifact numeric)* + (concept_labels_1: label language)*"
+    },
+    {
+      "name": "Augment with Concepts",
+      "description": "After choosing a sentence, the user selects suggested concepts and sets positive or negative weights and the number of outputs. the system edits its embedding, model_5 inverts it to text, and model_6 fixes grammar and generates any requested variations.",
+      "rawExpression": "(sentence_1: artifact language) + (embedding_1: artifact numeric) + (concept_vectors_1: artifact numeric)* + (concept_labels_1: label language)*\n-> [tool_4 match]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (suggested_concepts_1: artifact record)*\n-> [human specify]\n-> (embedding_1: artifact numeric) + (concept_settings_1: instruction record)* + (concept_count_1: instruction numeric)\n-> [tool_5 modify]\n-> (edited_embedding_1: artifact numeric)\n-> [model_5 translate]\n-> (inverted_concept_sentence_1: artifact language)\n-> [model_6 modify]~\n-> (concept_sentences_1: artifact language)*"
+    },
+    {
+      "name": "Augment by Interpolation",
+      "description": "After choosing a sentence, the user draws toward another sentence and can use the system's nearby suggestions or enter their own endpoint. The system interpolates the two embeddings, model_5 converts the intermediate vectors to text, and model_6 corrects the sentences.",
+      "rawExpression": "(sentence_1: artifact language) + (embedding_1: artifact numeric) + (dataset_1: artifact language)*\n-> [human select]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (interpolation_target_1: selection spatial)\n-> [tool_4 match]\n-> (sentence_1: artifact language) + (embedding_1: artifact numeric) + (endpoint_suggestions_1: artifact language)*\n-> [human specify]\n-> (embedding_1: artifact numeric) + (endpoint_sentence_1: artifact language) + (interpolation_count_1: instruction numeric)\n-> [model_1 translate]\n-> (embedding_1: artifact numeric) + (endpoint_embedding_1: artifact numeric) + (interpolation_count_1: instruction numeric)\n-> [tool_5 interpolate]\n-> (interpolated_embeddings_1: artifact numeric)*\n-> [model_5 translate]\n-> (inverted_interpolation_sentences_1: artifact language)*\n-> [model_6 modify]~\n-> (interpolation_sentences_1: artifact language)*"
+    },
+    {
+      "name": "Augment with LLM",
+      "description": "After choosing a sentence, model_6 suggests contextualized prompt ideas and the user selects an idea or writes an instruction and chooses an output count. model_6 generates the requested sentence variations.",
+      "rawExpression": "(sentence_1: artifact language)\n-> [model_6 generate]~\n-> (sentence_1: artifact language) + (prompt_ideas_1: artifact language)*\n-> [human specify]\n-> (sentence_1: artifact language) + (llm_prompt_1: instruction language) + (llm_count_1: instruction numeric)\n-> [model_6 generate]~\n-> (llm_sentences_1: artifact language)*"
+    },
+    {
+      "name": "Inspect and curate Concepts results",
+      "description": "After concept-based generation, the system embeds and projects the new sentences onto the scatterplot and displays them in searchable results and history tables. The user can edit or delete generated sentences.",
+      "rawExpression": "(plot_1: artifact visual) + (concept_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (concept_sentences_1: artifact language)* + (concept_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (concept_sentences_1: artifact language)* + (concept_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (concept_result_plot_1: artifact visual) + (concept_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_concept_sentences_1: artifact language)*"
+    },
+    {
+      "name": "Inspect and curate Interpolation results",
+      "description": "After interpolation-based generation, the system embeds and projects the new sentences onto the scatterplot and displays them in searchable results and history tables. The user can edit or delete generated sentences.",
+      "rawExpression": "(plot_1: artifact visual) + (interpolation_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (interpolation_sentences_1: artifact language)* + (interpolation_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (interpolation_sentences_1: artifact language)* + (interpolation_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (interpolation_result_plot_1: artifact visual) + (interpolation_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_interpolation_sentences_1: artifact language)*"
+    },
+    {
+      "name": "Inspect and curate LLM results",
+      "description": "After LLM-based generation, the system embeds and projects the new sentences onto the scatterplot and displays them in searchable results and history tables. The user can edit or delete generated sentences.",
+      "rawExpression": "(plot_1: artifact visual) + (llm_sentences_1: artifact language)*\n-> [model_1 translate]\n-> (plot_1: artifact visual) + (llm_sentences_1: artifact language)* + (llm_output_embeddings_1: artifact numeric)*\n-> [tool_1 translate]\n-> (plot_1: artifact visual) + (llm_sentences_1: artifact language)* + (llm_output_positions_1: artifact spatial)*\n-> [tool_2 compose]\n-> (llm_result_plot_1: artifact visual) + (llm_sentences_1: artifact language)*\n-> [human modify]\n-> (curated_llm_sentences_1: artifact language)*"
+    }
+  ],
+  "representations": {
+    "dataset": "the sentences of an unstructured text dataset",
+    "embeddings": "a vector embedding of each sentence",
+    "positions": "2D projected positions of the sentences",
+    "plot": "an interactive scatterplot of the dataset",
+    "sentence": "the sentence the user selects to augment",
+    "embedding": "the vector embedding of the selected sentence",
+    "cluster_ids": "the cluster each sentence is assigned to",
+    "category_labels": "generated names for the clusters",
+    "filter": "category, length, or sentence-type filter settings",
+    "filtered_sentences": "the sentences that pass the filters",
+    "reference_sentences": "a reference corpus of sentences for learning concepts",
+    "reference_embeddings": "embeddings of the reference sentences",
+    "concept_vectors": "learned semantic concept directions in embedding space",
+    "concept_examples": "example sentences that strongly express each concept",
+    "concept_labels": "short descriptions of each concept",
+    "suggested_concepts": "concepts suggested as relevant for the selected sentence",
+    "concept_settings": "chosen concepts with positive or negative weights",
+    "concept_count": "how many concept-based sentences to generate",
+    "edited_embedding": "the sentence embedding shifted along chosen concepts",
+    "inverted_concept_sentence": "text decoded from the edited embedding",
+    "concept_sentences": "grammar-corrected concept-based new sentences and variations",
+    "interpolation_target": "the point or sentence the user draws toward",
+    "endpoint_suggestions": "nearby sentences suggested as interpolation endpoints",
+    "endpoint_sentence": "the chosen or typed endpoint sentence",
+    "interpolation_count": "how many interpolated sentences to generate",
+    "endpoint_embedding": "the embedding of the endpoint sentence",
+    "interpolated_embeddings": "intermediate vectors between the two embeddings",
+    "inverted_interpolation_sentences": "text decoded from the intermediate vectors",
+    "interpolation_sentences": "grammar-corrected interpolated sentences",
+    "prompt_ideas": "suggested instructions for varying the selected sentence",
+    "llm_prompt": "the instruction the user picks or writes",
+    "llm_count": "how many prompted sentences to generate",
+    "llm_sentences": "sentence variations generated from the instruction",
+    "concept_output_embeddings": "embeddings of the concept-based new sentences",
+    "concept_output_positions": "projected positions of the concept-based new sentences",
+    "concept_result_plot": "the scatterplot with concept-based new sentences added",
+    "curated_concept_sentences": "concept-based sentences after user edits and deletions",
+    "interpolation_output_embeddings": "embeddings of the interpolated sentences",
+    "interpolation_output_positions": "projected positions of the interpolated sentences",
+    "interpolation_result_plot": "the scatterplot with interpolated sentences added",
+    "curated_interpolation_sentences": "interpolated sentences after user edits and deletions",
+    "llm_output_embeddings": "embeddings of the prompted sentences",
+    "llm_output_positions": "projected positions of the prompted sentences",
+    "llm_result_plot": "the scatterplot with prompted sentences added",
+    "curated_llm_sentences": "prompted sentences after user edits and deletions"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)*\n-> [human modify]\n-> (tables_1: artifact tabular)* + (demo_tables_1: artifact tabular)*\n-> [tool_1 extract]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)\n-> [model_1 generate]~\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language) + (questions_1: instruction record)*\n-> [human specify]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language) + (answers_1: instruction record)*\n-> [tool_1 compose]\n-> (tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (table_diffs_1: instruction record)* + (chat_instruction_1: instruction language) + (chat_history_1: artifact language)\n-> [model_1 generate]~\n-> (tables_1: artifact tabular)* + (intent_1: instruction language)\n-> [model_2 decompose]~\n-> (tables_1: artifact tabular)* + (intent_1: instruction language) + (plan_1: artifact record)\n-> [model_2 translate]~\n-> (tables_1: artifact tabular)* + (script_1: artifact formal)\n-> [tool_2 evaluate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)\n-> [model_2 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_2 evaluate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (syntax_check_1: evaluation record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human modify]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_2: artifact language)\n-> [model_3 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)\n-> [human specify]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language) + (feedback_1: instruction language)\n-> [model_3 modify]~\n-> (tables_1: artifact tabular)* + (script_2: artifact formal)\n-> [tool_3 translate]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (explanation_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tables_1: artifact tabular)* + (script_1: artifact formal)\n-> [model_2 translate]~\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (python_code_1: artifact formal)\n-> [tool_4 execute]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)*\n-> [tool_5 extract]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph)\n-> [human select]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph) + (table_node_1: selection categorical)\n-> [tool_5 select]\n-> (tables_1: artifact tabular)* + (script_1: artifact formal) + (result_tables_1: artifact tabular)* + (provenance_1: artifact graph) + (selected_table_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

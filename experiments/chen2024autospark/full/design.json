@@ -1,0 +1,80 @@
+{
+  "name": "System X",
+  "goal": "Offline preparation of the automotive semantic network and the interactive exploration, generation, comparison, and refinement workflows.",
+  "description": "An interactive automobile appearance ideation system that expands emotional design directions, extracts reference-car features, and uses those features to guide image generation. It also supports visual comparisons, prompt refinement, and tracking ideas in a tool_2. Actors: model_1 = language model; model_2 = text embedding model; model_3 = large language model; model_4 = vision-language model; model_5 = text-to-image model; model_6 = vision-language embedding model; tool_1 = semantic network construction and retrieval pipeline; tool_2 = interactive tree visualization; tool_3 = dimensionality reduction algorithm; tool_4 = text-image relevance and heatmap computation.",
+  "processes": [
+    {
+      "name": "Prepare Kansei semantic network",
+      "description": "Before design sessions, the system extracts emotion words from consumer comments and critic reviews, filters and consolidates them with model_1 and manual review, and builds a car-linked semantic network that supports later recommendations.",
+      "rawExpression": "(automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [model_1 extract]\n-> (kansei_words_1: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [tool_1 select]\n-> (kansei_words_2: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [model_1 modify]~\n-> (kansei_words_3: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [human select]\n-> (kansei_words_4: artifact language)* + (automotive_feedback_1: artifact record)* + (car_images_1: artifact visual)*\n-> [tool_1 compose]\n-> (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*"
+    },
+    {
+      "name": "Diverge Kansei words",
+      "description": "The designer starts with a Kansei word. An embedding model and semantic network find related terms, model_3 proposes five directions, and the map displays them; the designer can select another word and repeat until a suitable direction is found.",
+      "rawExpression": "(kansei_word_1: instruction language) + (semantic_network_1: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_1: artifact graph) + (focus_word_1: selection language) + (semantic_network_1: artifact graph)\n-> [model_2 translate]\n-> (focus_embedding_1: artifact numeric) + (focus_word_1: selection language) + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [tool_1 match]\n-> (related_words_1: artifact language)* + (focus_word_1: selection language) + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [model_3 expand]~\n-> (suggested_words_1: artifact language)* + (thinking_map_1: artifact graph) + (semantic_network_1: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_2: artifact graph) + (suggested_words_1: artifact language)* + (semantic_network_1: artifact graph)\n-> [human select]\n-> (thinking_map_1: artifact graph) + (focus_word_1: selection language) + (semantic_network_1: artifact graph)"
+    },
+    {
+      "name": "Translate a design direction into features",
+      "description": "The designer chooses a Kansei-word path, and the tool_1 retrieves matching car images. After the designer picks useful references, model_4 describes their component shapes, colors, and textures; the designer selects and edits features for image generation.",
+      "rawExpression": "(thinking_map_2: artifact graph) + (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*\n-> [human select]\n-> (kansei_path_1: selection graph) + (thinking_map_2: artifact graph) + (semantic_network_1: artifact graph) + (car_images_1: artifact visual)*\n-> [tool_1 match]\n-> (recommended_images_1: artifact visual)* + (thinking_map_2: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_3: artifact graph) + (recommended_images_1: artifact visual)*\n-> [human select]\n-> (chosen_references_1: selection visual)* + (thinking_map_3: artifact graph)\n-> [model_4 extract]~\n-> (reference_features_1: artifact record)* + (thinking_map_3: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_4: artifact graph) + (reference_features_1: artifact record)*\n-> [human select]\n-> (selected_features_1: selection record)* + (thinking_map_4: artifact graph)\n-> [human modify]\n-> (candidate_features_1: artifact record)* + (thinking_map_4: artifact graph)"
+    },
+    {
+      "name": "Suggest prompts and generate designs",
+      "description": "From the chosen design features and associated Kansei words, model_3 drafts an image prompt, which the designer can edit. model_5 generates candidate car images, and the designer selects one to add to the tool_2.",
+      "rawExpression": "(candidate_features_1: artifact record)* + (thinking_map_4: artifact graph)\n-> [model_3 compose]~\n-> (suggested_prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [human modify]\n-> (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [model_5 generate]~\n-> (generated_images_1: artifact visual)* + (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [human select]\n-> (chosen_image_1: selection visual) + (generated_images_1: artifact visual)* + (prompt_1: instruction language) + (thinking_map_4: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_5: artifact graph) + (generated_images_1: artifact visual)* + (prompt_1: instruction language)"
+    },
+    {
+      "name": "Import an external reference",
+      "description": "The designer can also upload car images to the tool_2, choose one, have model_4 describe its component features, and select descriptions to reuse in later prompt creation.",
+      "rawExpression": "(thinking_map_5: artifact graph) + (uploaded_images_1: artifact visual)*\n-> [tool_2 compose]\n-> (thinking_map_6: artifact graph) + (uploaded_images_1: artifact visual)*\n-> [human select]\n-> (imported_reference_1: selection visual) + (thinking_map_6: artifact graph)\n-> [model_4 extract]~\n-> (imported_features_1: artifact record)* + (thinking_map_6: artifact graph)\n-> [tool_2 compose]\n-> (thinking_map_7: artifact graph) + (imported_features_1: artifact record)*\n-> [human select]\n-> (imported_feature_selection_1: selection record)* + (thinking_map_7: artifact graph)"
+    },
+    {
+      "name": "Compare automobile images",
+      "description": "The designer opens the comparison view and selects general, shape, color, or texture similarity. model_6 embeds the recommended and generated car images, tool_3 arranges them on a two-dimensional canvas, and the designer can inspect individual designs.",
+      "rawExpression": "(recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [human specify]\n-> (comparison_mode_1: instruction categorical) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [model_6 translate]\n-> (image_embeddings_1: artifact numeric)* + (comparison_mode_1: instruction categorical) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [tool_3 translate]\n-> (comparison_layout_1: artifact spatial) + (recommended_images_1: artifact visual)* + (generated_images_1: artifact visual)*\n-> [human select]\n-> (inspected_image_1: selection visual) + (comparison_layout_1: artifact spatial)"
+    },
+    {
+      "name": "Inspect prompt-image relevance and refine",
+      "description": "The designer selects an image and a prompt keyword. model_6 and the tool_4 produce a regional relevance heatmap; the designer edits the prompt and model_5 regenerates designs, repeating until a satisfactory direction is reached.",
+      "rawExpression": "(prompt_1: instruction language) + (generated_images_1: artifact visual)*\n-> [human select]\n-> (inspected_design_1: selection visual) + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [tool_4 decompose]\n-> (masked_images_1: artifact visual)* + (inspected_design_1: selection visual) + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [model_6 translate]\n-> (text_image_embeddings_1: artifact numeric)* + (keyword_1: selection language) + (prompt_1: instruction language)\n-> [tool_4 evaluate]\n-> (patch_relevance_1: evaluation numeric)* + (prompt_1: instruction language)\n-> [tool_4 translate]\n-> (relevance_heatmap_1: artifact visual) + (prompt_1: instruction language)\n-> [human modify]\n-> (prompt_2: instruction language)\n-> [model_5 generate]~\n-> (prompt_1: instruction language) + (generated_images_1: artifact visual)*"
+    }
+  ],
+  "representations": {
+    "automotive_feedback": "consumer comments and critic reviews about car models",
+    "car_images": "images of existing car models",
+    "kansei_words": "emotion words describing how car appearances feel",
+    "semantic_network": "a network linking emotion words to each other and to cars",
+    "kansei_word": "the emotion word the designer starts from",
+    "thinking_map": "a tree map tracking explored words, references and generated designs",
+    "focus_word": "the emotion word currently selected for expansion",
+    "focus_embedding": "a text embedding of the selected word",
+    "related_words": "words related to the selected word in the network",
+    "suggested_words": "a few proposed design directions expanding the word",
+    "kansei_path": "the chosen chain of emotion words in the map",
+    "recommended_images": "existing car images matching the chosen word path",
+    "chosen_references": "the reference car images the designer picks",
+    "reference_features": "descriptions of component shapes, colors and textures of references",
+    "selected_features": "the feature descriptions the designer chooses for generation",
+    "candidate_features": "edited feature descriptions ready for prompting",
+    "suggested_prompt": "a drafted image-generation prompt from features and words",
+    "prompt": "the designer's final image-generation prompt",
+    "generated_images": "generated candidate car appearance images",
+    "chosen_image": "the generated image the designer adds to the map",
+    "uploaded_images": "car images the designer uploads as external references",
+    "imported_reference": "the uploaded image the designer chooses to analyze",
+    "imported_features": "component descriptions extracted from the uploaded image",
+    "imported_feature_selection": "the uploaded image's descriptions kept for later prompts",
+    "comparison_mode": "the similarity type: general, shape, color or texture",
+    "image_embeddings": "image embeddings of recommended and generated cars",
+    "comparison_layout": "a 2D projection placing similar cars near each other",
+    "inspected_image": "an image the designer clicks in the comparison view",
+    "inspected_design": "the design shown in detail after clicking",
+    "keyword": "a prompt keyword the designer selects for relevance checking",
+    "masked_images": "copies of the image with patches masked out",
+    "text_image_embeddings": "embeddings of the keyword and masked images",
+    "patch_relevance": "relevance score of each image region to the keyword",
+    "relevance_heatmap": "a heatmap overlay showing which regions match the keyword"
+  },
+  "references": [],
+  "images": []
+}

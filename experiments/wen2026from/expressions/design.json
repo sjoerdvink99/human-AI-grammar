@@ -1,0 +1,20 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(support_need_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language)\n-> [model_1 generate]~\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language) + (companion_question_1: instruction language)\n-> [human specify]\n-> (support_need_1: instruction language) + (environment_preference_1: instruction language) + (sound_preference_1: instruction language) + (companion_preference_1: instruction language)\n-> [model_1 compose]~\n-> (scene_spec_1: artifact record)\n-> [model_2 expand]~\n-> (scene_spec_1: artifact record) + (skybox_prompt_1: instruction language)\n-> [model_3 expand]~\n-> (scene_spec_1: artifact record) + (skybox_prompt_1: instruction language) + (sound_prompt_1: instruction record)\n-> [model_4 select]\n-> (skybox_prompt_1: instruction language) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [model_5 generate]~\n-> (skybox_hdr_1: artifact visual) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [tool_1 translate]\n-> (skybox_cubemap_1: artifact visual) + (sound_prompt_1: instruction record) + (companion_choice_1: selection categorical)\n-> [model_6 generate]~\n-> (skybox_cubemap_1: artifact visual) + (soundscape_1: artifact audio) + (companion_choice_1: selection categorical)\n-> [tool_1 translate]\n-> (skybox_cubemap_1: artifact visual) + (soundwave_1: artifact audio) + (companion_choice_1: selection categorical)\n-> [tool_1 compose]\n-> (vr_sanctuary_1: artifact multimodal)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(vr_sanctuary_1: artifact multimodal) + (utterance_1: instruction audio)\n-> [tool_2 generate]\n-> (vr_sanctuary_1: artifact multimodal) + (reply_1: artifact audio)\n-> [human specify]\n-> (vr_sanctuary_1: artifact multimodal) + (utterance_1: instruction audio)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

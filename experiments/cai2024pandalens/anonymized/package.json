@@ -1,0 +1,15 @@
+{
+  "name": "moments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Context-aware life-logging journal implemented from a Human-AI grammar design (design.json)",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check public/app.js && node --check public/sensing.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

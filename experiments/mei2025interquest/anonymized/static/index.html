@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System X — data questions with a learning knowledge base</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>System X</h1>
+  <span class="sub">Ask questions about a database; the knowledge base learns from review and feedback.</span>
+  <button id="reset" class="ghost">Reset</button>
+</header>
+<main>
+  <!-- LEFT: process 1 + knowledge base r4 -->
+  <section class="col" id="left">
+    <div class="card">
+      <h2>1 · Data source <small>r1 → r2* → r3* → r4*</small></h2>
+      <div class="row">
+        <button id="use-sample">Use sample database</button>
+        <label class="file">Upload SQLite… <input type="file" id="upload" accept=".db,.sqlite,.sqlite3"></label>
+      </div>
+      <div id="source"></div>
+      <div id="tables"></div>
+      <div id="p1-trace"></div>
+      <details id="profiles-box"><summary>Table profiles (r3*) <span id="profiles-version"></span></summary><div id="profiles"></div></details>
+    </div>
+    <div class="card grow">
+      <h2>Knowledge base <small>r4*</small></h2>
+      <div class="row small">
+        <select id="kb-version"></select>
+        <button id="kb-revert" class="ghost">Revert to this version</button>
+      </div>
+      <input id="kb-filter" placeholder="Filter entries…">
+      <div id="kb"></div>
+    </div>
+  </section>
+
+  <!-- CENTER: process 2 + process 5 -->
+  <section class="col wide" id="center">
+    <div class="card">
+      <h2>2 · Ask <small>r5 → r12</small></h2>
+      <textarea id="question" rows="2" placeholder="e.g. What was the net revenue per region in 2024?"></textarea>
+      <div class="row">
+        <button id="ask" class="primary">Ask</button>
+        <select id="history"><option value="">Previous questions…</option></select>
+      </div>
+    </div>
+    <div id="run"></div>
+  </section>
+
+  <!-- RIGHT: processes 3 and 4 -->
+  <section class="col" id="right">
+    <div class="card">
+      <h2>Knowledge maintenance</h2>
+      <p class="hint">Works from the structured request (r6) of the current question.</p>
+      <div class="row">
+        <button id="p3-start" disabled title="Process 3">3 · Refine weakest entry</button>
+        <button id="p4-start" disabled title="Process 4">4 · Add missing entry</button>
+      </div>
+    </div>
+    <div id="maint"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

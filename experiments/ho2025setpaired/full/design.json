@@ -1,0 +1,73 @@
+{
+  "name": "System X",
+  "goal": "Learning-content generation and revision, parent-robot role configuration, and delivery of storybook activities.",
+  "description": "the system is an LLM-assisted educational system that lets parents generate, review, and revise learning activities for children's storybooks. During reading, parents can distribute responsibilities between themselves and a social robot, which delivers assigned content through speech and expressions. Actors: model = large language model; tool_1 = web application; tool_2 = text-to-speech engine; tool_3 = social robot.",
+  "processes": [
+    {
+      "name": "Generate learning content",
+      "description": "The parent chooses a storybook, grade level, and subject. The application combines the book images, predefined visual descriptions, educational frameworks, and generation instructions for model, which selects educational concepts and creates questions, answer choices, explanations, and motivational content for each page.",
+      "rawExpression": "(books_1: artifact multimodal)* + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language)\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language)\n-> [human_1 specify]\n-> (book_1: artifact multimodal) + (visual_contexts_1: artifact record)* + (frameworks_1: artifact record)* + (prompt_instructions_1: instruction language) + (settings_1: instruction record)\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (generation_request_1: instruction record)\n-> [model select]\n-> (book_1: artifact multimodal) + (generation_request_1: instruction record) + (concepts_1: selection categorical)*\n-> [model generate]~\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*"
+    },
+    {
+      "name": "Manually edit learning content",
+      "description": "After generating the activities, the parent reviews individual book pages in the editor, selects a question, answer choice, explanation, or motivational component, and directly edits its content.",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (content_part_1: selection record)\n-> [human_1 modify]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "Regenerate learning content",
+      "description": "After reviewing generated content, the parent requests regeneration of an individual component or all components on a book page. The application sends the regeneration request to model, which produces replacement learning content.",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (content_parts_1: selection record)\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)* + (regeneration_request_1: instruction record)\n-> [model modify]~\n-> (book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "Change educational concept",
+      "description": "In the editor, the parent selects a different educational concept for a book page from the available framework. The application automatically requests new content from model based on that concept.",
+      "rawExpression": "(book_1: artifact multimodal) + (concepts_1: selection categorical)* + (learning_contents_1: artifact record)*\n-> [human_1 select]\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_1: artifact record)*\n-> [tool_1 compose]\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_1: artifact record)* + (concept_request_1: instruction record)\n-> [model modify]~\n-> (book_1: artifact multimodal) + (concepts_2: selection categorical)* + (learning_contents_2: artifact record)*"
+    },
+    {
+      "name": "Configure parent-robot collaboration",
+      "description": "When preparing a reading activity, the parent selects one of four collaboration modes: parent takeover, parent-led, robot-led, or robot takeover. The application assigns the activity components to the parent or robot according to the selected mode.",
+      "rawExpression": "(book_1: artifact multimodal) + (learning_contents_1: artifact record)*\n-> [human_1 specify]\n-> (book_1: artifact multimodal) + (learning_contents_1: artifact record)* + (mode_1: instruction categorical)\n-> [tool_1 assign]\n-> (book_1: artifact multimodal) + (learning_contents_1: artifact record)* + (mode_1: instruction categorical) + (delegation_1: instruction record)"
+    },
+    {
+      "name": "Adjust individual task responsibilities",
+      "description": "After choosing a collaboration mode, the parent can reassign individual reading, quiz, explanation, or motivation components between themselves and the robot. These assignments can also be changed during the reading activity.",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [human_1 modify]\n-> (learning_contents_1: artifact record)* + (delegation_2: instruction record)"
+    },
+    {
+      "name": "Robot-facilitated reading",
+      "description": "When an activity component is assigned to the robot, the application presents the corresponding content, model selects a predefined robot expression, tool_2 produces speech, and tool_3 delivers the content. The child can press a button on the robot to repeat the current component or proceed to the next; this continues until the activity ends or control passes to the parent.",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record)\n-> [model select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_expression_1: selection categorical)\n-> [tool_2 translate]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_expression_1: selection categorical) + (robot_speech_1: artifact audio)\n-> [tool_3 execute]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (robot_presentation_1: artifact multimodal)\n-> [human_2 specify]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record) + (navigation_1: instruction categorical)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_robot_component_1: artifact record)"
+    },
+    {
+      "name": "Parent-facilitated reading",
+      "description": "When a reading component is assigned to the parent, the application presents the prepared learning content and the robot remains silent. The parent reads or facilitates the assigned component with the child, using the generated material as support.",
+      "rawExpression": "(learning_contents_1: artifact record)* + (delegation_1: instruction record)\n-> [tool_1 select]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_parent_component_1: artifact record)\n-> [human_1 translate]\n-> (learning_contents_1: artifact record)* + (delegation_1: instruction record) + (current_parent_component_1: artifact record) + (parent_speech_1: artifact audio)"
+    }
+  ],
+  "representations": {
+    "books": "the library of available children's storybooks with page images and text",
+    "visual_contexts": "predefined descriptions of each page's illustrations",
+    "frameworks": "educational frameworks listing concepts per grade and subject",
+    "prompt_instructions": "the instructions for generating learning activities",
+    "book": "the storybook the parent chooses",
+    "settings": "the chosen grade level and subject",
+    "generation_request": "the assembled request for generating the book's learning content",
+    "concepts": "the educational concept chosen for each page",
+    "learning_contents": "per-page questions, answer choices, explanations and motivational lines",
+    "content_part": "the single activity component the parent selects to edit",
+    "content_parts": "the component or page the parent asks to regenerate",
+    "regeneration_request": "a request to regenerate the selected components",
+    "concept_request": "a request to regenerate content for a newly chosen concept",
+    "mode": "the chosen parent-robot collaboration mode",
+    "delegation": "which activity components the parent or the robot delivers",
+    "current_robot_component": "the activity component the robot is currently delivering",
+    "robot_expression": "a predefined facial expression or gesture for the robot",
+    "robot_speech": "synthesized speech of the component's text",
+    "robot_presentation": "the robot speaking the content with its expression",
+    "navigation": "the child's input to repeat the component or move on",
+    "current_parent_component": "the activity component the parent is currently delivering",
+    "parent_speech": "the parent reading or explaining the component aloud"
+  },
+  "references": [],
+  "images": []
+}

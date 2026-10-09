@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>System X — Sci-fi Ideation Canvas</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System&nbsp;X <span>sci-fi ideation canvas</span></div>
+    <div class="toolbar">
+      <button id="add-world" class="btn world">+ Worldbuilding</button>
+      <button id="add-story" class="btn story">+ Storyline</button>
+      <span class="sep"></span>
+      <button id="open-tropes" class="btn ghost">Trope database</button>
+      <button id="load-example" class="btn ghost">Example</button>
+      <button id="new-canvas" class="btn ghost">New</button>
+      <button id="export" class="btn ghost">Export</button>
+      <label class="btn ghost">Import<input id="import" type="file" accept="application/json" hidden /></label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="canvas" class="canvas" tabindex="0" aria-label="Ideation canvas">
+      <div id="viewport" class="viewport">
+        <svg id="links" class="links"></svg>
+        <div id="blocks"></div>
+      </div>
+      <div class="legend">
+        <span><i class="lg internal"></i>internal consistency (vertical, drag ● bottom handle)</span>
+        <span><i class="lg temporal"></i>temporal consistency (horizontal, drag ▶ right handle)</span>
+        <span class="muted">canvas v<b id="canvas-version">1</b></span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section id="inspector" class="inspector"></section>
+      <nav class="tabs" role="tablist">
+        <button data-tab="combination" class="tab active">Combination</button>
+        <button data-tab="transformation" class="tab">Transformation</button>
+        <button data-tab="storyline" class="tab">Storyline</button>
+      </nav>
+      <section id="panel-combination" class="panel"></section>
+      <section id="panel-transformation" class="panel" hidden></section>
+      <section id="panel-storyline" class="panel" hidden></section>
+    </aside>
+  </main>
+
+  <dialog id="tropes-dialog" class="dialog">
+    <div class="dialog-head">
+      <h2>Trope database</h2>
+      <input id="trope-filter" placeholder="Filter…" />
+      <button class="btn ghost" id="close-tropes">Close</button>
+    </div>
+    <div class="table-wrap"><table id="trope-table"><thead><tr><th>Name</th><th>Category</th><th>Description</th></tr></thead><tbody></tbody></table></div>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

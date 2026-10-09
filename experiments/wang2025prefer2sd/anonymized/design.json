@@ -1,0 +1,25 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact tabular) + (r2_1: artifact visual)*\n-> [tool_1 extract]\n-> (r3_1: artifact graph)* + (r4_1: artifact tabular) + (r2_1: artifact visual)*\n-> [model_1 translate]\n-> (r5_1: artifact numeric)* + (r4_1: artifact tabular) + (r2_1: artifact visual)*\n-> [model_2 translate]\n-> (r5_1: artifact numeric)* + (r6_1: artifact numeric)* + (r4_1: artifact tabular)\n-> [tool_1 compose]\n-> (r7_1: artifact tabular)\n-> [tool_2 translate]\n-> (r7_1: artifact tabular) + (r8_1: artifact spatial)*\n-> [human select]\n-> (r7_1: artifact tabular) + (r9_1: selection tabular)\n-> [human select]\n-> (r7_1: artifact tabular) + (r9_1: selection tabular) + (r10_1: selection tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r7_1: artifact tabular) + (r10_1: selection tabular)\n-> [human select]\n-> (r7_1: artifact tabular) + (r11_1: selection record)\n-> [tool_3 match]\n-> (r11_1: selection record) + (r12_1: artifact tabular)*\n-> [human specify]\n-> (r11_1: selection record) + (r12_1: artifact tabular)* + (r13_1: instruction record)\n-> [tool_3 select]\n-> (r11_1: selection record) + (r14_1: artifact tabular)* + (r13_1: instruction record)\n-> [tool_3 compose]\n-> (r11_1: selection record) + (r15_1: artifact tabular) + (r13_1: instruction record)\n-> [model_3 evaluate]\n-> (r11_1: selection record) + (r16_1: evaluation tabular) + (r13_1: instruction record)\n-> [tool_3 select]\n-> (r11_1: selection record) + (r17_1: artifact tabular) + (r13_1: instruction record)\n-> [tool_4 evaluate]\n-> (r11_1: selection record) + (r17_1: artifact tabular) + (r13_1: instruction record) + (r18_1: evaluation record)\n-> [human modify]\n-> (r11_1: selection record) + (r12_1: artifact tabular)* + (r13_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r9_1: selection tabular) + (r11_1: selection record) + (r13_1: instruction record) + (r18_1: evaluation record)\n-> [human assign]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular)\n-> [model_4 assign]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular) + (r20_1: artifact tabular) + (r21_1: evaluation tabular)\n-> [tool_3 execute]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular) + (r20_1: artifact tabular) + (r21_1: evaluation tabular) + (r22_1: artifact tabular)\n-> [model_5 select]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular) + (r22_1: artifact tabular) + (r23_1: selection tabular)\n-> [tool_4 evaluate]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular) + (r23_1: selection tabular) + (r24_1: evaluation record)\n-> [human select]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular) + (r25_1: selection record)\n-> [tool_3 match]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r12_2: artifact tabular)*\n-> [human specify]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r12_2: artifact tabular)* + (r13_2: instruction record)\n-> [tool_3 select]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r14_2: artifact tabular)* + (r13_2: instruction record)\n-> [tool_3 compose]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r15_2: artifact tabular) + (r13_2: instruction record)\n-> [model_3 evaluate]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r16_2: evaluation tabular) + (r13_2: instruction record)\n-> [tool_3 select]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r17_2: artifact tabular) + (r13_2: instruction record)\n-> [tool_4 evaluate]\n-> (r19_1: artifact tabular) + (r25_1: selection record) + (r13_2: instruction record) + (r18_2: evaluation record)\n-> [human assign]\n-> (r9_1: selection tabular) + (r19_1: artifact tabular)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

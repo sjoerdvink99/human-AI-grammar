@@ -1,0 +1,49 @@
+{
+  "name": "System X",
+  "goal": "Dataset and model setup, attention inspection and correction, model fine-tuning, and collaborative performance review.",
+  "description": "An interactive system in which physicians inspect Grad-CAM explanations of multi-label medical image predictions, annotate the regions the classifier should attend to, and fine-tune the classifier. Physicians and machine learning engineers review how predictions and attention change across rounds. Actors: model = convolutional neural network classifier; tool = interactive model-training and visualization system.",
+  "processes": [
+    {
+      "name": "Configure and initially train model",
+      "description": "A physician uploads labeled medical images, inspects label frequencies and co-occurrence, chooses a CNN and training settings, and starts initial training. The system prepares the data and trains the selected classifier.",
+      "rawExpression": "(images_1: artifact visual)* + (labels_1: artifact tabular)\n-> [tool extract]\n-> (images_1: artifact visual)* + (labels_1: artifact tabular) + (label_statistics_1: artifact tabular)\n-> [tool translate]\n-> (images_1: artifact visual)* + (labels_1: artifact tabular) + (label_statistics_1: artifact tabular) + (cooccurrence_view_1: artifact visual)\n-> [human_1 select]\n-> (images_1: artifact visual)* + (labels_1: artifact tabular) + (model_choice_1: selection categorical)\n-> [human_1 specify]\n-> (images_1: artifact visual)* + (labels_1: artifact tabular) + (model_choice_1: selection categorical) + (training_config_1: instruction record)\n-> [tool decompose]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (model_choice_1: selection categorical) + (training_config_1: instruction record)\n-> [tool train]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record)"
+    },
+    {
+      "name": "Correct attention and iteratively fine-tune",
+      "description": "After initial training, the CNN predicts labels and tool overlays Grad-CAM heatmaps on validation images. A physician chooses a label and ranking criterion, reviews prioritized images, and draws polygon guidance; the system fine-tunes the CNN using prediction and attention losses, then shows test-set metrics and before-and-after attention for review with an engineer. This repeats until the physician is satisfied with model performance.",
+      "rawExpression": "(training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record)\n-> [model assign]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (predictions_1: label tabular)\n-> [tool translate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (predictions_1: label tabular) + (heatmaps_1: artifact visual)*\n-> [human_1 select]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (predictions_1: label tabular) + (heatmaps_1: artifact visual)* + (focus_label_1: selection categorical) + (ranking_criterion_1: selection categorical)\n-> [tool rank]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (heatmaps_1: artifact visual)* + (ranked_cases_1: artifact tabular)\n-> [human_1 select]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (heatmaps_1: artifact visual)* + (selected_images_1: selection visual)*\n-> [human_1 specify]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (heatmaps_1: artifact visual)* + (annotation_masks_1: instruction spatial)*\n-> [tool train]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric) + (heatmaps_1: artifact visual)*\n-> [model assign]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric) + (heatmaps_1: artifact visual)* + (updated_predictions_1: label tabular)\n-> [tool evaluate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric) + (heatmaps_1: artifact visual)* + (performance_metrics_1: evaluation tabular)\n-> [tool translate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric) + (performance_metrics_1: evaluation tabular) + (attention_comparisons_1: artifact visual)*\n-> [human_2 evaluate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric) + (performance_metrics_1: evaluation tabular) + (attention_comparisons_1: artifact visual)* + (technical_review_1: evaluation language)\n-> [human_1 evaluate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record)"
+    },
+    {
+      "name": "Accept existing attention for fine-tuning",
+      "description": "When the model already focuses on a clinically reasonable region, the physician can approve its Grad-CAM heatmap instead of drawing a new polygon. tool saves the approved attention as polygon guidance for the next fine-tuning run.",
+      "rawExpression": "(training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (heatmaps_1: artifact visual)*\n-> [human_1 select]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (approved_heatmaps_1: selection visual)*\n-> [tool translate]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_1: artifact numeric) + (training_config_1: instruction record) + (accepted_masks_1: instruction spatial)*\n-> [tool train]\n-> (training_images_1: artifact visual)* + (validation_images_1: artifact visual)* + (test_images_1: artifact visual)* + (labels_1: artifact tabular) + (classifier_2: artifact numeric)"
+    }
+  ],
+  "representations": {
+    "images": "the uploaded medical images",
+    "labels": "the multi-label findings for each image",
+    "label_statistics": "label frequencies and co-occurrence counts",
+    "cooccurrence_view": "a visualization of how often labels occur together",
+    "model_choice": "the classifier architecture the physician chooses",
+    "training_config": "training settings such as epochs and learning rate",
+    "training_images": "images used for training",
+    "validation_images": "images used to inspect predictions and attention",
+    "test_images": "held-out images for measuring performance",
+    "classifier": "the trained image classifier's weights",
+    "predictions": "predicted labels per image",
+    "heatmaps": "class-activation maps showing where the classifier looks",
+    "focus_label": "the label the physician chooses to inspect",
+    "ranking_criterion": "how to prioritize images for review",
+    "ranked_cases": "images ordered by the chosen criterion",
+    "selected_images": "the images the physician chooses to annotate",
+    "annotation_masks": "polygons marking where the classifier should attend",
+    "updated_predictions": "predictions from the fine-tuned classifier",
+    "performance_metrics": "test-set metrics per label after fine-tuning",
+    "attention_comparisons": "before-and-after attention maps for the same images",
+    "technical_review": "the engineer's comments on the new results",
+    "approved_heatmaps": "attention maps the physician accepts as correct",
+    "accepted_masks": "guidance masks created from approved attention maps"
+  },
+  "references": [],
+  "images": []
+}

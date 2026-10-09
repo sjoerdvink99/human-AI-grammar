@@ -1,0 +1,12 @@
+# Modified VAE: texture image -> tactile heightfield
+# Encoder: texture image -> luminance L (24x24) + mean colour
+# Latent: tactile structure of the texture (what a fingertip would feel)
+# Decoder head (parametric, trained):
+#   B     = box_blur(L, blur_radius)
+#   E     = sobel_magnitude(L)            # edges, normalised 0..1
+#   raw   = w_lum*(L-0.5) + w_edge*E + w_local*(L-B)
+#   H     = clamp(0.5 + bias + contrast*raw, 0, 1) ^ gamma
+# Output: 32x32 tileable heightfield, 0 = low (recessed), 1 = high (raised)
+# Weight ranges:
+#   w_lum [-2,2]  w_edge [-2,2]  w_local [-3,3]
+#   blur_radius [0,4]  contrast [0.2,4]  bias [-0.5,0.5]  gamma [0.3,3]

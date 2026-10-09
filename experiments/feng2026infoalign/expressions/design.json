@@ -1,0 +1,40 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(source_text_1: artifact language) + (story_goal_1: instruction language)\n-> [model_1 extract]\n-> (story_pieces_1: artifact language)* + (story_links_1: artifact graph)\n-> [model_1 extract]\n-> (story_pieces_1: artifact language)* + (story_links_1: artifact graph) + (story_units_1: artifact language)* + (insight_labels_1: label categorical)*\n-> [human modify]\n-> (story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (insight_labels_1: label categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_units_2: artifact language)* + (insight_labels_1: label categorical)*\n-> [model_1 extract]\n-> (story_units_2: artifact language)* + (insight_labels_1: label categorical)* + (highlights_1: selection language)*\n-> [model_1 generate]~\n-> (story_units_2: artifact language)* + (insight_labels_1: label categorical)* + (highlights_1: selection language)* + (icon_keywords_1: instruction language)*\n-> [model_1 translate]\n-> (highlights_1: selection language)* + (icon_keywords_1: instruction language)* + (charts_1: artifact visual)*\n-> [human modify]\n-> (highlights_2: selection language)* + (icon_keywords_2: instruction language)* + (charts_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_pieces_2: artifact language)* + (story_units_2: artifact language)* + (icon_keywords_2: instruction language)*\n-> [model_1 generate]~\n-> (style_1: artifact record) + (icon_keywords_2: instruction language)*\n-> [human modify]\n-> (style_2: artifact record) + (icon_keywords_2: instruction language)*\n-> [model_2 generate]~\n-> (style_2: artifact record) + (icons_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_1: artifact record) + (story_pieces_2: artifact language)*\n-> [human specify]\n-> (style_1: artifact record) + (story_pieces_2: artifact language)* + (refresh_request_1: instruction categorical)\n-> [model_1 generate]~\n-> (style_1: artifact record) + (story_pieces_2: artifact language)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record)\n-> [tool_1 evaluate]\n-> (story_pieces_2: artifact language)* + (story_links_1: artifact graph) + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record) + (layout_rankings_1: evaluation record)\n-> [tool_2 generate]\n-> (layout_rankings_1: evaluation record) + (layout_blueprints_1: artifact spatial)*\n-> [human select]\n-> (layout_blueprint_1: artifact spatial)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(layout_blueprint_1: artifact spatial) + (story_pieces_2: artifact language)* + (story_units_2: artifact language)* + (highlights_2: selection language)* + (charts_1: artifact visual)* + (icons_1: artifact visual)* + (style_2: artifact record)\n-> [tool_3 compose]\n-> (infographic_1: artifact visual)\n-> [human modify]\n-> (infographic_2: artifact visual)\n-> [tool_3 translate]\n-> (svg_file_1: artifact formal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,39 @@
+{
+  "name": "System X",
+  "goal": "End-to-end music creation through intent interpretation, symbolic music sketching, iterative attribute refinement, complete music generation, and reflective review in the prototype.",
+  "description": "the system helps adolescents create music by converting natural-language intentions into editable musical attributes, explanatory guidance, and playable symbolic sketches before generating complete songs. Learners can iteratively refine their choices using reflective questions and feedback while retaining control over the final composition. Actors: model_1 = language model; model_2 = lightweight retrieval model; model_3 = large music model; tool_1 = symbolic music refinement module; tool_2 = MIDI preview and visualization; tool_3 = music alignment analysis; tool_4 = music library.",
+  "processes": [
+    {
+      "name": "Interpret Intent and Generate Music Sketch",
+      "description": "The learner enters a natural-language music description or uses a starter template. model_1 interprets the intention into editable musical attributes with explanations, a retrieval model finds a matching music pattern, and music-theory refinement produces a playable MIDI sketch with a visual preview.",
+      "rawExpression": "(intent_1: instruction language) + (music_patterns_1: artifact formal)*\n-> [model_1 expand]~\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)*\n-> [model_2 match]\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (matched_pattern_1: artifact formal)\n-> [model_1 generate]~\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (matched_pattern_1: artifact formal) + (refinement_rules_1: instruction record)\n-> [tool_1 modify]\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (symbolic_sketch_1: artifact formal)\n-> [tool_2 translate]\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual)"
+    },
+    {
+      "name": "Reflect and Refine Music Sketch",
+      "description": "After reviewing the explanations and listening to the MIDI sketch, the learner adjusts musical attributes such as tempo, key, or rhythm. model_1 updates the guidance with reflective questions, and the system rebuilds the sketch for another preview. This repeats until the learner is satisfied with the musical plan.",
+      "rawExpression": "(attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual)\n-> [human modify]\n-> (attributes_2: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)*\n-> [model_1 generate]~\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)*\n-> [model_2 match]\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (matched_pattern_2: artifact formal)\n-> [model_1 generate]~\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (matched_pattern_2: artifact formal) + (refinement_rules_2: instruction record)\n-> [tool_1 modify]\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (symbolic_sketch_2: artifact formal)\n-> [tool_2 translate]\n-> (attributes_1: instruction record) + (guidance_1: artifact language)* + (music_patterns_1: artifact formal)* + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual)"
+    },
+    {
+      "name": "Generate and Review Complete Music",
+      "description": "Once the learner confirms the musical plan, model_3 generates a complete audio piece. The system checks its alignment with the selected attributes, provides an explanatory report, and archives the result with its plan in the music library. If dissatisfied, the learner can revise the attributes and regenerate the music until they accept it.",
+      "rawExpression": "(attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)*\n-> [human specify]\n-> (attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)* + (confirmation_1: instruction categorical)\n-> [model_3 generate]~\n-> (attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)* + (music_1: artifact audio)\n-> [tool_3 evaluate]\n-> (attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)* + (music_1: artifact audio) + (alignment_report_1: evaluation language)\n-> [tool_4 compose]\n-> (attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)* + (music_1: artifact audio) + (alignment_report_1: evaluation language) + (music_library_1: artifact record)*\n-> [human modify]\n-> (attributes_2: instruction record) + (music_patterns_1: artifact formal)* + (music_library_1: artifact record)*\n-> [model_1 generate]~\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (music_library_1: artifact record)*\n-> [model_2 match]\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (music_library_1: artifact record)* + (matched_pattern_2: artifact formal)\n-> [model_1 generate]~\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (music_library_1: artifact record)* + (matched_pattern_2: artifact formal) + (refinement_rules_2: instruction record)\n-> [tool_1 modify]\n-> (attributes_2: instruction record) + (guidance_2: artifact language)* + (music_patterns_1: artifact formal)* + (music_library_1: artifact record)* + (symbolic_sketch_2: artifact formal)\n-> [tool_2 translate]\n-> (attributes_1: instruction record) + (symbolic_sketch_1: artifact formal) + (sketch_audio_1: artifact audio) + (sketch_visual_1: artifact visual) + (music_patterns_1: artifact formal)*"
+    }
+  ],
+  "representations": {
+    "intent": "the learner's description of the music they want",
+    "music_patterns": "a collection of symbolic music patterns",
+    "attributes": "editable musical attributes such as tempo, key, genre and rhythm",
+    "guidance": "explanations of each attribute and reflective questions",
+    "matched_pattern": "the pattern that best fits the attributes",
+    "refinement_rules": "music-theory adjustments to apply to the pattern",
+    "symbolic_sketch": "a short MIDI sketch",
+    "sketch_audio": "the sketch played back",
+    "sketch_visual": "a piano-roll view of the sketch",
+    "confirmation": "the learner's go-ahead for the full piece",
+    "music": "the generated full song",
+    "alignment_report": "how well the song matches the attributes",
+    "music_library": "saved songs with their plans"
+  },
+  "references": [],
+  "images": []
+}

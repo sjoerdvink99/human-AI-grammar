@@ -1,0 +1,35 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(nightmare_text_1: artifact language)\n-> [model_1 modify]~\n-> (nightmare_text_1: artifact language) + (dream_scene_1: artifact language)\n-> [model_1 extract]\n-> (dream_scene_1: artifact language) + (dream_elements_1: artifact language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)*\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language)\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language) + (waking_triggers_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dream_scene_1: artifact language) + (selected_elements_1: selection language)* + (initial_emotions_1: selection categorical)* + (associations_1: artifact language) + (waking_triggers_1: artifact language)\n-> [model_1 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (positive_suggestions_1: artifact language)*\n-> [human_2 select]\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (selected_changes_1: selection language)*\n-> [human_1 specify]\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (selected_changes_1: selection language)* + (reprocess_instruction_1: instruction language)\n-> [model_1 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [model_1 expand]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language) + (image_prompt_1: instruction language)\n-> [model_2 generate]~\n-> (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language) + (image_prompt_1: instruction language) + (dream_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(image_prompt_1: instruction language) + (dream_images_1: artifact visual)*\n-> [human_1 specify]\n-> (image_prompt_1: instruction language) + (dream_images_1: artifact visual)* + (image_feedback_1: evaluation language)\n-> [model_1 modify]~\n-> (image_prompt_2: instruction language)\n-> [model_2 generate]~\n-> (image_prompt_1: instruction language) + (dream_images_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(dream_images_1: artifact visual)* + (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [human_2 select]\n-> (chosen_dream_image_1: artifact visual) + (dream_scene_1: artifact language) + (initial_emotions_1: selection categorical)* + (reprocess_instruction_1: instruction language) + (reprocessed_ending_1: artifact language)\n-> [model_1 generate]~\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language)\n-> [human_1 evaluate]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (text_review_1: evaluation language)\n-> [human_1 generate]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (spoken_meditation_1: artifact audio)\n-> [human_2 select]\n-> (chosen_dream_image_1: artifact visual) + (meditation_text_1: artifact language) + (review_emotions_1: selection categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(meditation_text_1: artifact language)\n-> [model_1 decompose]~\n-> (scene_segments_1: artifact language)*\n-> [model_1 expand]~\n-> (scene_segments_1: artifact language)* + (book_image_prompts_1: instruction language)*\n-> [model_2 generate]~\n-> (scene_segments_1: artifact language)* + (book_images_1: artifact visual)*\n-> [tool compose]\n-> (picture_book_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

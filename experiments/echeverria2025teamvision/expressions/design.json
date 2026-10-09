@@ -1,0 +1,65 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(tag_options_1: artifact categorical)*\n-> [human assign]\n-> (event_tags_1: label record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(event_tags_1: label record)*\n-> [human specify]\n-> (event_tags_1: label record)* + (observation_notes_1: artifact record)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(audio_streams_1: artifact audio)*\n-> [tool_1 extract]\n-> (speech_activity_1: artifact tabular)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(position_data_1: artifact tabular)\n-> [tool_2 extract]\n-> (priority_behaviours_1: artifact tabular)\n-> [tool_2 translate]\n-> (priority_chart_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(position_data_1: artifact tabular) + (speech_activity_1: artifact tabular) + (ward_layout_1: artifact visual)\n-> [tool_2 compose]\n-> (ward_map_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(position_data_1: artifact tabular) + (speech_activity_1: artifact tabular)\n-> [tool_2 extract]\n-> (speaking_interactions_1: artifact tabular)\n-> [tool_2 translate]\n-> (sociogram_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(audio_streams_1: artifact audio)*\n-> [model_1 translate]\n-> (transcripts_1: artifact language)*\n-> [model_2 assign]\n-> (transcripts_1: artifact language)* + (speech_codes_1: label categorical)*\n-> [tool_2 extract]\n-> (code_cooccurrences_1: artifact tabular)\n-> [tool_2 translate]\n-> (communication_network_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual) + (event_tags_1: label record)* + (simulation_video_1: artifact visual)\n-> [human select]\n-> (priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual) + (simulation_video_1: artifact visual) + (interval_1: selection record)\n-> [tool_2 select]\n-> (priority_chart_2: artifact visual) + (ward_map_2: artifact visual) + (sociogram_2: artifact visual) + (communication_network_2: artifact visual) + (video_excerpt_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(priority_chart_1: artifact visual) + (ward_map_1: artifact visual) + (sociogram_1: artifact visual) + (communication_network_1: artifact visual)\n-> [human select]\n-> (overview_visualisations_1: selection record)*\n-> [tool_2 execute]\n-> (projected_overview_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(priority_chart_2: artifact visual) + (ward_map_2: artifact visual) + (sociogram_2: artifact visual) + (communication_network_2: artifact visual)\n-> [human select]\n-> (filtered_visualisations_1: selection record)*\n-> [tool_2 execute]\n-> (projected_filtered_views_1: artifact visual)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(video_excerpt_1: artifact visual)\n-> [human select]\n-> (chosen_video_1: selection record) + (video_excerpt_1: artifact visual)\n-> [tool_2 execute]\n-> (projected_video_1: artifact visual)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

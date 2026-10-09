@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — WRF run manager</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<header>
+  <h1>System X <small>simulation runs · ensembles · scenarios</small></h1>
+  <div id="counts"></div>
+</header>
+
+<main>
+  <!-- Process 1: domain_map + run_settings + domain_regions -->
+  <section id="setup" class="panel">
+    <h2>1 · New experiment</h2>
+    <p class="hint">Drag on the map to draw domains. The first rectangle is <b>d01</b>; later rectangles inside it become nested domains (d02, d03).</p>
+    <div class="mapwrap"><canvas id="domain-map" width="600" height="375"></canvas><div id="map-coord" class="coord"></div></div>
+    <ul id="regions"></ul>
+    <form id="run-settings" class="grid-form">
+      <label>Label <input name="label" placeholder="Experiment n" /></label>
+      <label>Start (UTC) <input name="start" type="datetime-local" value="2026-12-03T00:00" required /></label>
+      <label>Duration (h) <input name="duration_h" type="number" min="3" max="72" value="24" /></label>
+      <label>d01 resolution (km) <input name="dx_km" type="number" min="3" max="50" value="27" /></label>
+      <label>Microphysics <select name="microphysics"></select></label>
+      <label>Cumulus <select name="cumulus"></select></label>
+      <label>PBL <select name="pbl"></select></label>
+      <label>Members <input name="members" type="number" min="1" max="10" value="4" /></label>
+      <label>IC perturbation <input name="perturbation" type="number" min="0" max="1" step="0.05" value="0.5" /></label>
+      <label>Seed <input name="seed" type="number" min="0" value="42" /></label>
+      <div class="actions"><button type="submit" class="primary">Compose &amp; launch</button></div>
+      <div id="setup-msg" class="msg"></div>
+    </form>
+  </section>
+
+  <!-- runs_graph, selected_run, run_action, parent_run, ensemble_members -->
+  <section id="runs" class="panel">
+    <div class="row">
+      <h2>2 · Runs graph</h2>
+      <div class="seg" id="graph-mode">
+        <button data-mode="inspect" class="on">Inspect run</button>
+        <button data-mode="ensemble">Pick ensemble members</button>
+      </div>
+    </div>
+    <div id="graph-wrap"><svg id="runs-graph"></svg><p class="empty" id="graph-empty">No runs yet — launch an experiment.</p></div>
+    <div id="ensemble-picker" hidden>
+      <span id="ens-members">No members selected</span>
+      <input id="ens-name" placeholder="Ensemble name" />
+      <button id="ens-create" class="primary">Compose ensemble</button>
+      <span id="ens-msg" class="msg"></span>
+    </div>
+    <div id="run-detail"></div>
+  </section>
+
+  <section id="analysis" class="panel wide">
+    <nav class="tabs" id="tabs">
+      <button data-tab="charts" class="on">Run charts</button>
+      <button data-tab="similarity">Run similarity</button>
+      <button data-tab="ensemble">Ensemble statistics</button>
+      <button data-tab="scenario">Scenario probabilities</button>
+    </nav>
+
+    <!-- Process 2 -->
+    <div class="tab" id="tab-charts">
+      <div class="controls" id="display-settings">
+        <label>Variable <select name="variable"></select></label>
+        <label>Domain <select name="domain"><option>d01</option><option>d02</option><option>d03</option></select></label>
+        <label>Series <select name="line"><option value="mean">domain mean</option><option value="max">domain max</option><option value="min">domain min</option></select></label>
+        <span class="sel" id="window-label"></span>
+        <span class="sel" id="point-label"></span>
+        <span id="charts-legend"></span>
+      </div>
+      <p class="hint">Drag across any time series to select a time window; click a map to select a grid point; click a card title to select the run.</p>
+      <div id="run-charts" class="cards"></div>
+    </div>
+
+    <!-- Process 5 -->
+    <div class="tab" id="tab-similarity" hidden>
+      <div class="controls">
+        <label>Colour by <select id="color-setting">
+          <option value="experiment">experiment</option>
+          <option value="microphysics">microphysics</option>
+          <option value="cumulus">cumulus</option>
+          <option value="pbl">PBL scheme</option>
+          <option value="mean_accumulated">mean accumulated rain</option>
+          <option value="status">status</option>
+        </select></label>
+        <button id="sim-refresh">Recompute</button>
+        <span id="sim-info" class="hint"></span>
+      </div>
+      <div class="row top"><svg id="run-scatter"></svg><div id="scatter-legend" class="keylist"></div></div>
+    </div>
+
+    <!-- Process 7 -->
+    <div class="tab" id="tab-ensemble" hidden>
+      <form class="controls" id="statistic-settings">
+        <label>Ensemble <select name="ensemble" class="ens-select"></select></label>
+        <label>Variable <select name="variable"></select></label>
+        <label>Statistic <select name="statistic"></select></label>
+        <label class="check"><input type="checkbox" name="accumulate" /> accumulate (rain)</label>
+        <button type="submit" class="primary">Compute</button>
+        <span class="msg" id="ensemble-msg"></span>
+      </form>
+      <div id="ensemble-views"></div>
+    </div>
+
+    <!-- Process 8 -->
+    <div class="tab" id="tab-scenario" hidden>
+      <form class="controls" id="scenario-form">
+        <label>Ensemble <select name="ensemble" class="ens-select"></select></label>
+        <label>Variable <select name="variable"></select></label>
+        <label>Condition <select name="op"><option value=">">&gt;</option><option value="<">&lt;</option></select></label>
+        <label>Threshold <input name="threshold" type="number" step="0.1" value="2" /></label>
+        <label class="check"><input type="checkbox" name="accumulate" /> accumulated since start</label>
+        <button type="submit" class="primary">Compute probabilities</button>
+        <span class="msg" id="scenario-msg"></span>
+      </form>
+      <div id="scenario-views"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

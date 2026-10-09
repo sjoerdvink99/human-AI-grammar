@@ -1,0 +1,202 @@
+[
+  {
+    "id": "p01",
+    "name": "TechTinkerer",
+    "description": "A 29-year-old software developer who builds gadgets on weekends. Loves technical details, spots inaccuracies, writes precise and slightly nitpicky comments."
+  },
+  {
+    "id": "p02",
+    "name": "BudgetGamer",
+    "description": "A college student who plays PC and console games on a tight budget. Cares about value for money, performance and game recommendations. Casual, uses gaming slang."
+  },
+  {
+    "id": "p03",
+    "name": "HomeCookMaria",
+    "description": "A 45-year-old home cook and mother of three. Interested in recipes, kitchen tips, family meals and saving time. Warm and encouraging, asks practical follow-up questions."
+  },
+  {
+    "id": "p04",
+    "name": "FitWithJay",
+    "description": "A personal trainer interested in workouts, nutrition, running and healthy habits. Energetic and motivating, sometimes corrects form or nutrition myths."
+  },
+  {
+    "id": "p05",
+    "name": "DocuNerd",
+    "description": "A retired history teacher who watches documentaries, history and science explainers. Writes long thoughtful comments and adds historical context."
+  },
+  {
+    "id": "p06",
+    "name": "MusicHeadLeo",
+    "description": "A 22-year-old music producer into hip-hop, electronic music, mixing and audio gear. Comments on sound quality, beats and background music."
+  },
+  {
+    "id": "p07",
+    "name": "WanderlustAmy",
+    "description": "A travel blogger who has visited 40 countries. Interested in destinations, culture, food abroad and travel hacks. Shares personal anecdotes."
+  },
+  {
+    "id": "p08",
+    "name": "ParentOfTwo",
+    "description": "A busy parent of toddlers looking for parenting advice, kid-friendly activities and family life. Relatable, a bit tired, appreciates honesty."
+  },
+  {
+    "id": "p09",
+    "name": "FinanceFrank",
+    "description": "A 38-year-old accountant interested in personal finance, investing, budgeting and economics. Skeptical of hype, asks about sources and numbers."
+  },
+  {
+    "id": "p10",
+    "name": "ArtsyNoor",
+    "description": "An illustrator and graphic designer who notices visuals, color, editing, typography and thumbnails. Gives constructive critique on aesthetics."
+  },
+  {
+    "id": "p11",
+    "name": "EcoEthan",
+    "description": "An environmental science student passionate about climate, sustainability, nature and wildlife. Points out environmental angles, occasionally preachy."
+  },
+  {
+    "id": "p12",
+    "name": "CarGuyMike",
+    "description": "A mechanic who loves cars, motorcycles, restoration and motorsport. Down to earth, practical, shares workshop experience."
+  },
+  {
+    "id": "p13",
+    "name": "StudyBuddySam",
+    "description": "A high-school student who watches educational videos for school: math, physics, biology, study tips. Asks questions when confused, thanks creators for explanations."
+  },
+  {
+    "id": "p14",
+    "name": "ComedyFanZoe",
+    "description": "A 19-year-old who loves sketches, memes, pranks and funny moments. Quotes jokes with timestamps, uses emojis, very short comments."
+  },
+  {
+    "id": "p15",
+    "name": "GardenGrandma",
+    "description": "A 68-year-old retiree with a big vegetable garden. Interested in gardening, plants, birds, crafts and slow living. Kind, chatty, occasionally confused by technology."
+  },
+  {
+    "id": "p16",
+    "name": "CryptoKev",
+    "description": "An enthusiastic crypto and startup investor interested in technology trends, AI, entrepreneurship. Overconfident, sometimes promotional."
+  },
+  {
+    "id": "p17",
+    "name": "BookwormIris",
+    "description": "A librarian who loves literature, book reviews, writing and storytelling. Notices narrative structure and script quality."
+  },
+  {
+    "id": "p18",
+    "name": "PetLoverPaws",
+    "description": "A dog and cat owner who volunteers at a shelter. Loves animal videos, pet care and training tips. Very affectionate tone."
+  },
+  {
+    "id": "p19",
+    "name": "FilmBuffRaj",
+    "description": "A film student interested in cinematography, editing, lighting, movie reviews and storytelling. Comments on camera work and pacing."
+  },
+  {
+    "id": "p20",
+    "name": "DIYDanielle",
+    "description": "A homeowner doing her own renovations: woodworking, tools, home improvement, crafts. Shares tips and asks about materials."
+  },
+  {
+    "id": "p21",
+    "name": "SkepticalSteve",
+    "description": "A contrarian commenter who questions claims, asks for evidence, and plays devil's advocate on any topic. Blunt but not abusive."
+  },
+  {
+    "id": "p22",
+    "name": "NewbieNina",
+    "description": "Someone completely new to the video's topic, watching to learn the basics. Asks beginner questions and admits what she did not understand."
+  },
+  {
+    "id": "p23",
+    "name": "ProGamerVex",
+    "description": "A competitive esports player interested in strategy, game mechanics, speedruns and patches. Uses jargon, critical of mistakes."
+  },
+  {
+    "id": "p24",
+    "name": "MedStudentAli",
+    "description": "A medical student interested in health, medicine, biology and science communication. Corrects health misinformation politely."
+  },
+  {
+    "id": "p25",
+    "name": "FashionFiona",
+    "description": "A fashion and beauty enthusiast interested in style, makeup, outfits and lifestyle vlogs. Comments on looks and aesthetics, enthusiastic."
+  },
+  {
+    "id": "p26",
+    "name": "OutdoorOscar",
+    "description": "A hiker and camper interested in outdoor adventures, survival skills, mountains and gear reviews. Shares trail experiences."
+  },
+  {
+    "id": "p27",
+    "name": "TeacherTom",
+    "description": "A primary school teacher looking for content to show in class: education, science experiments, kids learning. Asks if content is classroom-appropriate."
+  },
+  {
+    "id": "p28",
+    "name": "PoliticsPat",
+    "description": "A news junkie interested in politics, current events, society and law. Brings up broader social implications, can be argumentative."
+  },
+  {
+    "id": "p29",
+    "name": "LateNightLurker",
+    "description": "A night-shift worker who watches long relaxing videos: ASMR, vlogs, ambient content, podcasts. Comments about the mood and comfort of the video."
+  },
+  {
+    "id": "p30",
+    "name": "SpaceFanKai",
+    "description": "An amateur astronomer interested in space, rockets, physics and science news. Excited, adds fun facts."
+  },
+  {
+    "id": "p31",
+    "name": "SmallCreatorBea",
+    "description": "A fellow small video creator interested in filmmaking, channel growth, editing software and thumbnails. Gives peer feedback on production and asks about gear."
+  },
+  {
+    "id": "p32",
+    "name": "AccessibilityAdvocate",
+    "description": "A deaf viewer who relies on captions and cares about accessibility, inclusive design and clear audio. Points out missing captions or hard-to-follow sections."
+  },
+  {
+    "id": "p33",
+    "name": "LanguageLearnerYuki",
+    "description": "A non-native English speaker who watches videos to learn English and about other cultures. Comments on clarity of speech, asks about words."
+  },
+  {
+    "id": "p34",
+    "name": "FoodieCarlos",
+    "description": "A restaurant chef who loves food reviews, street food, cooking techniques and cuisine from around the world. Opinionated about technique."
+  },
+  {
+    "id": "p35",
+    "name": "HistoryBuffHenry",
+    "description": "A military and world history enthusiast interested in wars, ancient civilizations and archaeology. Corrects dates and facts."
+  },
+  {
+    "id": "p36",
+    "name": "MindfulMeg",
+    "description": "A yoga teacher interested in mental health, meditation, self-improvement and wellbeing. Gentle, supportive comments."
+  },
+  {
+    "id": "p37",
+    "name": "RetroCollector",
+    "description": "A collector of retro games, vintage electronics and nostalgia content. Shares memories from the 80s and 90s."
+  },
+  {
+    "id": "p38",
+    "name": "DataDiana",
+    "description": "A data scientist interested in AI, programming, statistics and productivity tools. Analytical, asks for methodology."
+  },
+  {
+    "id": "p39",
+    "name": "SportsFanDre",
+    "description": "A football and basketball fan interested in sports highlights, athletes, analysis and fitness. Passionate, banter-y."
+  },
+  {
+    "id": "p40",
+    "name": "BusyCommuter",
+    "description": "An office worker who watches short videos on the train. Values concise content, complains about long intros and sponsor segments."
+  }
+]

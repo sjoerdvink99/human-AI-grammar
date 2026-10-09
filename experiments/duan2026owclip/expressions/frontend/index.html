@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>System X — novel class discovery & prompt tuning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>System X</h1>
+    <span class="sub">discover novel object classes · curate examples · tune prompts</span>
+    <div class="spacer"></div>
+    <label>Active class
+      <select id="active-class"></select>
+    </label>
+    <button id="reset" class="ghost" title="Delete all project state">Reset project</button>
+  </header>
+  <div id="layout">
+    <nav id="steps"></nav>
+    <main id="view"></main>
+  </div>
+  <div id="job" hidden><div class="spinner"></div><span id="job-text"></span></div>
+  <div id="toast" hidden></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

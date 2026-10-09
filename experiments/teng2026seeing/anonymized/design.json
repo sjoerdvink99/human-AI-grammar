@@ -1,0 +1,15 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(r1_1: artifact visual) + (r2_1: artifact audio) + (r3_1: artifact spatial)* + (r4_1: artifact record)*\n-> [model_1 extract]\n-> (r1_1: artifact visual) + (r2_1: artifact audio) + (r3_1: artifact spatial)* + (r5_1: artifact record)* + (r4_1: artifact record)*\n-> [tool_1 translate]\n-> (r1_1: artifact visual) + (r3_1: artifact spatial)* + (r5_1: artifact record)* + (r6_1: instruction language) + (r4_1: artifact record)*\n-> [tool_2 select]\n-> (r1_1: artifact visual) + (r5_1: artifact record)* + (r6_1: instruction language) + (r7_1: selection record) + (r4_1: artifact record)*\n-> [model_2 extract]~\n-> (r8_1: artifact record) + (r4_1: artifact record)*\n-> [model_3 translate]\n-> (r8_1: artifact record) + (r9_1: artifact numeric) + (r4_1: artifact record)*\n-> [tool_3 match]\n-> (r8_1: artifact record) + (r10_1: artifact record) + (r4_1: artifact record)*\n-> [model_2 compose]~\n-> (r11_1: artifact record) + (r4_1: artifact record)*\n-> [model_2 select]\n-> (r11_1: artifact record) + (r12_1: selection record) + (r4_1: artifact record)*\n-> [model_2 generate]~\n-> (r11_1: artifact record) + (r12_1: selection record) + (r13_1: artifact language) + (r4_1: artifact record)*\n-> [model_4 translate]\n-> (r11_1: artifact record) + (r12_1: selection record) + (r13_1: artifact language) + (r14_1: artifact audio) + (r4_1: artifact record)*\n-> [tool_4 translate]\n-> (r11_1: artifact record) + (r14_1: artifact audio) + (r15_1: artifact visual) + (r4_1: artifact record)*\n-> [human act]\n-> (r11_1: artifact record) + (r14_1: artifact audio) + (r15_1: artifact visual) + (r16_1: artifact multimodal) + (r4_1: artifact record)*\n-> [model_2 evaluate]~\n-> (r11_1: artifact record) + (r16_1: artifact multimodal) + (r17_1: evaluation record) + (r4_1: artifact record)*\n-> [model_2 modify]~\n-> (r1_1: artifact visual) + (r2_1: artifact audio) + (r3_1: artifact spatial)* + (r4_1: artifact record)*"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

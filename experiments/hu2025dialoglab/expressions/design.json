@@ -1,0 +1,50 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(available_avatars_1: artifact visual)* + (available_content_1: artifact visual)*\n-> [human select]\n-> (selected_avatars_1: selection visual)* + (selected_content_1: selection visual)*\n-> [human compose]\n-> (scene_1: artifact spatial)\n-> [human specify]\n-> (scene_1: artifact spatial) + (agent_settings_1: instruction record)* + (party_settings_1: instruction record)*\n-> [human modify]\n-> (scene_2: artifact spatial) + (agent_settings_1: instruction record)* + (party_settings_1: instruction record)*\n-> [human compose]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph)\n-> [human specify]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph) + (snippet_settings_1: instruction record)*\n-> [tool_1 compose]\n-> (scenes_1: artifact spatial)* + (snippet_flow_1: artifact graph) + (snippet_settings_1: instruction record)* + (conversation_prompts_1: instruction language)*\n-> [tool_1 compose]\n-> (conversation_design_1: artifact record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_design_1: artifact record)\n-> [tool_2 execute]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (turn_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (agent_message_1: artifact language)\n-> [tool_3 translate]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (agent_message_1: artifact language) + (speech_1: artifact audio)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (human_message_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (intervention_intent_1: instruction categorical)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (intervention_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (candidate_messages_1: artifact language)*\n-> [human select]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (chosen_message_1: selection language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record) + (impromptu_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record) + (impromptu_reply_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (impromptu_context_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_design_1: artifact record) + (transcript_1: artifact language)\n-> [human specify]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record)\n-> [tool_2 select]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (intervention_type_1: selection categorical)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (autonomous_prompt_1: instruction language)\n-> [model generate]~\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record) + (autonomous_message_1: artifact language)\n-> [tool_2 compose]\n-> (conversation_design_1: artifact record) + (transcript_1: artifact language) + (autonomy_rules_1: instruction record)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(transcript_1: artifact language) + (saved_runs_1: artifact language)*\n-> [human select]\n-> (selected_runs_1: selection language)*\n-> [tool_4 extract]\n-> (selected_runs_1: selection language)* + (events_1: label record)*\n-> [tool_4 evaluate]\n-> (selected_runs_1: selection language)* + (events_1: label record)* + (metrics_1: evaluation record)\n-> [tool_4 translate]\n-> (selected_runs_1: selection language)* + (metrics_1: evaluation record) + (dashboard_1: artifact visual)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(selected_runs_1: selection language)* + (metrics_1: evaluation record)\n-> [human specify]\n-> (selected_runs_1: selection language)* + (metrics_1: evaluation record) + (analysis_question_1: instruction language)\n-> [model generate]~\n-> (analysis_answer_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(conversation_design_1: artifact record)\n-> [tool_2 execute]\n-> (conversation_design_1: artifact record) + (test_transcript_1: artifact language)\n-> [tool_4 evaluate]\n-> (conversation_design_1: artifact record) + (test_transcript_1: artifact language) + (review_metrics_1: evaluation record)\n-> [tool_4 translate]\n-> (conversation_design_1: artifact record) + (review_dashboard_1: artifact visual)\n-> [human modify]\n-> (conversation_design_1: artifact record)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

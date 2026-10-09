@@ -1,0 +1,218 @@
+[
+  {
+    "id": "lib-01",
+    "title": "Summer Jazz Nights",
+    "description": "Festival poster with large overlapping warm circles evoking brass instruments and stage lights, bold sans-serif headline, playful rhythm.",
+    "creator": "Studio Lumen",
+    "year": 2019,
+    "medium": "screen print",
+    "image": "/images/lib-01.svg"
+  },
+  {
+    "id": "lib-02",
+    "title": "Northern Silence",
+    "description": "Minimal landscape of layered cold blue mountains under a pale sky, calm and meditative, lots of negative space.",
+    "creator": "Aino K.",
+    "year": 2021,
+    "medium": "digital illustration",
+    "image": "/images/lib-02.svg"
+  },
+  {
+    "id": "lib-03",
+    "title": "Bauhaus Revisited",
+    "description": "Strict modular grid of primary-colored squares and circles, geometric abstraction, homage to modernist design education.",
+    "creator": "M. Weber",
+    "year": 2018,
+    "medium": "offset print",
+    "image": "/images/lib-03.svg"
+  },
+  {
+    "id": "lib-04",
+    "title": "Ocean Plastic",
+    "description": "Environmental campaign poster with flowing teal waves and scattered fragments, urgent message about pollution, layered depth.",
+    "creator": "Blue Commons",
+    "year": 2022,
+    "medium": "digital",
+    "image": "/images/lib-04.svg"
+  },
+  {
+    "id": "lib-05",
+    "title": "Type Is Image",
+    "description": "Typographic poster where oversized black letters fill the frame and become abstract shapes, high contrast, editorial.",
+    "creator": "Ferro Type",
+    "year": 2017,
+    "medium": "letterpress",
+    "image": "/images/lib-05.svg"
+  },
+  {
+    "id": "lib-06",
+    "title": "Night Market",
+    "description": "Vibrant neon dots and glowing lights on a dark background, bustling street food market, energetic nightlife atmosphere.",
+    "creator": "Lin Q.",
+    "year": 2023,
+    "medium": "digital illustration",
+    "image": "/images/lib-06.svg"
+  },
+  {
+    "id": "lib-07",
+    "title": "Desert Sunrise",
+    "description": "Retro travel poster with a large setting sun, horizontal bands of orange and pink, nostalgic seventies warmth.",
+    "creator": "Atlas Prints",
+    "year": 2016,
+    "medium": "screen print",
+    "image": "/images/lib-07.svg"
+  },
+  {
+    "id": "lib-08",
+    "title": "Forest Lab",
+    "description": "Organic green blob shapes like leaves and cells, biology meets design, soft natural texture, calm curiosity.",
+    "creator": "Moss & Co",
+    "year": 2020,
+    "medium": "risograph",
+    "image": "/images/lib-08.svg"
+  },
+  {
+    "id": "lib-09",
+    "title": "Speed Week",
+    "description": "Dynamic diagonal stripes in red and black suggesting motion and racing, aggressive energy, sport event poster.",
+    "creator": "Velo Graphics",
+    "year": 2015,
+    "medium": "offset print",
+    "image": "/images/lib-09.svg"
+  },
+  {
+    "id": "lib-10",
+    "title": "Quiet Library",
+    "description": "Muted beige and brown vertical stripes like book spines, serif typography, warm scholarly and nostalgic mood.",
+    "creator": "Paper House",
+    "year": 2014,
+    "medium": "letterpress",
+    "image": "/images/lib-10.svg"
+  },
+  {
+    "id": "lib-11",
+    "title": "Synth Wave",
+    "description": "Retro-futuristic sun with purple and magenta gradient bands, eighties nostalgia, electronic music event.",
+    "creator": "Neon Arcade",
+    "year": 2021,
+    "medium": "digital",
+    "image": "/images/lib-11.svg"
+  },
+  {
+    "id": "lib-12",
+    "title": "Children Science Fair",
+    "description": "Playful bright circles and bubbles in candy colors, friendly rounded forms, cheerful educational event for kids.",
+    "creator": "Kite Studio",
+    "year": 2022,
+    "medium": "digital illustration",
+    "image": "/images/lib-12.svg"
+  },
+  {
+    "id": "lib-13",
+    "title": "Alpine Ski Club",
+    "description": "Vintage winter sports poster, white snowy peaks and red accents, crisp cold air, heritage travel style.",
+    "creator": "Atlas Prints",
+    "year": 2013,
+    "medium": "lithograph",
+    "image": "/images/lib-13.svg"
+  },
+  {
+    "id": "lib-14",
+    "title": "Data Rhythm",
+    "description": "Systematic grid of small colored squares visualizing data, rational and precise, technology conference identity.",
+    "creator": "Index Lab",
+    "year": 2024,
+    "medium": "generative",
+    "image": "/images/lib-14.svg"
+  },
+  {
+    "id": "lib-15",
+    "title": "Tidal Dance",
+    "description": "Contemporary dance festival poster with sweeping layered waves in coral and navy, fluid movement and grace.",
+    "creator": "Studio Lumen",
+    "year": 2020,
+    "medium": "screen print",
+    "image": "/images/lib-15.svg"
+  },
+  {
+    "id": "lib-16",
+    "title": "Protest Voices",
+    "description": "Bold black and red typographic poster with stacked heavy letters, political activism, loud urgent message.",
+    "creator": "Ferro Type",
+    "year": 2019,
+    "medium": "screen print",
+    "image": "/images/lib-16.svg"
+  },
+  {
+    "id": "lib-17",
+    "title": "Coffee Ritual",
+    "description": "Warm brown organic blob forms like steam and beans, cozy morning cafe branding, handmade feeling.",
+    "creator": "Moss & Co",
+    "year": 2018,
+    "medium": "risograph",
+    "image": "/images/lib-17.svg"
+  },
+  {
+    "id": "lib-18",
+    "title": "Polka Pop",
+    "description": "Pop-art halftone dots in pink and yellow, comic book energy, humorous retro advertising feel.",
+    "creator": "Kite Studio",
+    "year": 2017,
+    "medium": "offset print",
+    "image": "/images/lib-18.svg"
+  },
+  {
+    "id": "lib-19",
+    "title": "Architecture Biennale",
+    "description": "Strong diagonal planes and shadows in grey and orange, structural geometry, modern architecture exhibition.",
+    "creator": "M. Weber",
+    "year": 2023,
+    "medium": "digital",
+    "image": "/images/lib-19.svg"
+  },
+  {
+    "id": "lib-20",
+    "title": "Textile Archive",
+    "description": "Rhythmic vertical stripes in indigo and ochre like woven fabric, craft heritage, museum exhibition poster.",
+    "creator": "Paper House",
+    "year": 2022,
+    "medium": "screen print",
+    "image": "/images/lib-20.svg"
+  },
+  {
+    "id": "lib-21",
+    "title": "Moon Phases",
+    "description": "Minimal sequence of circles on deep navy representing the lunar cycle, quiet cosmic wonder, astronomy talk.",
+    "creator": "Aino K.",
+    "year": 2024,
+    "medium": "digital illustration",
+    "image": "/images/lib-21.svg"
+  },
+  {
+    "id": "lib-22",
+    "title": "Spring Garden",
+    "description": "Soft pastel blobs like petals and leaves, gentle blooming nature, floral market announcement.",
+    "creator": "Lin Q.",
+    "year": 2021,
+    "medium": "watercolor scan",
+    "image": "/images/lib-22.svg"
+  },
+  {
+    "id": "lib-23",
+    "title": "Signal Noise",
+    "description": "Glitchy dense dots and scanlines in acid green on black, cyber aesthetic, experimental electronic sound art.",
+    "creator": "Index Lab",
+    "year": 2022,
+    "medium": "generative",
+    "image": "/images/lib-23.svg"
+  },
+  {
+    "id": "lib-24",
+    "title": "Harvest Fest",
+    "description": "Rural autumn festival poster with a big golden sun over rolling fields, warm earthy tones, community celebration.",
+    "creator": "Velo Graphics",
+    "year": 2018,
+    "medium": "lithograph",
+    "image": "/images/lib-24.svg"
+  }
+]

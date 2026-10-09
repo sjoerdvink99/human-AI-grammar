@@ -1,0 +1,55 @@
+{
+  "name": "System X",
+  "goal": "",
+  "description": "",
+  "processes": [
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(travel_preferences_1: instruction language)\n-> [model_7 generate]~\n-> (interest_questions_1: instruction language)*\n-> [human specify]\n-> (interest_answers_1: instruction language)\n-> [model_7 generate]~\n-> (interest_options_1: artifact categorical)*\n-> [human select]\n-> (interest_categories_1: instruction categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(style_preferences_1: instruction language)\n-> [model_7 generate]~\n-> (writing_examples_1: artifact language)*\n-> [human select]\n-> (writing_choice_1: instruction categorical)\n-> [model_7 translate]~\n-> (writing_style_1: instruction language)\n-> [model_7 generate]~\n-> (writing_style_1: instruction language) + (question_examples_1: artifact language)*\n-> [human select]\n-> (writing_style_1: instruction language) + (question_choice_1: instruction categorical)\n-> [model_7 translate]~\n-> (writing_style_1: instruction language) + (question_style_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (speech_1: artifact audio) + (interest_categories_1: instruction categorical)*\n-> [model_1 extract]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (speech_1: artifact audio) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)*\n-> [model_2 assign]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (ambient_audio_1: artifact audio) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical)\n-> [model_3 assign]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical) + (audio_types_1: label categorical)*\n-> [tool_3 extract]\n-> (fpv_1: artifact visual) + (gaze_1: artifact spatial) + (interest_categories_1: instruction categorical)* + (detected_objects_1: label categorical)* + (speech_emotion_1: label categorical) + (audio_types_1: label categorical)* + (scene_transition_1: label categorical)\n-> [tool_1 evaluate]\n-> (fpv_1: artifact visual) + (interest_1: label categorical)\n-> [tool_1 execute]\n-> (photo_1: artifact visual) + (comment_invitation_1: instruction visual)\n-> [human specify]\n-> (photo_1: artifact visual) + (voice_comment_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(fpv_1: artifact visual)\n-> [human specify]\n-> (fpv_1: artifact visual) + (capture_command_1: instruction categorical)\n-> [tool_1 execute]\n-> (photo_1: artifact visual) + (comment_invitation_1: instruction visual)\n-> [human specify]\n-> (photo_1: artifact visual) + (voice_comment_1: artifact audio)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(photo_1: artifact visual) + (voice_comment_1: artifact audio) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)*\n-> [model_4 translate]\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language)\n-> [tool_2 extract]\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language)\n-> [model_5 generate]~\n-> (photo_1: artifact visual) + (ambient_audio_1: artifact audio) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language) + (photo_caption_1: artifact language)\n-> [model_3 assign]\n-> (photo_1: artifact visual) + (location_1: artifact spatial) + (timestamp_1: artifact numeric) + (question_style_1: instruction language) + (moment_records_1: artifact record)* + (voice_transcript_1: artifact language) + (photo_labels_1: label record)* + (ocr_text_1: artifact language) + (photo_caption_1: artifact language) + (ambient_category_1: label categorical)\n-> [tool_1 compose]\n-> (moment_context_1: artifact record) + (photo_1: artifact visual) + (question_style_1: instruction language) + (moment_records_1: artifact record)*\n-> [model_6 generate]~\n-> (moment_summary_1: artifact language) + (question_1: instruction language) + (moment_context_1: artifact record) + (photo_1: artifact visual) + (moment_records_1: artifact record)*\n-> [tool_1 expand]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)\n-> [human specify]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (answer_audio_1: artifact audio)\n-> [model_4 translate]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (answer_1: artifact language)\n-> [model_6 modify]~\n-> (moment_records_2: artifact record)* + (moment_summary_2: artifact language) + (question_2: instruction language)\n-> [tool_1 modify]\n-> (moment_records_2: artifact record)* + (moment_summary_1: artifact language) + (question_1: instruction language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(moment_records_2: artifact record)* + (writing_style_1: instruction language)\n-> [model_6 extract]~\n-> (moment_records_2: artifact record)* + (writing_style_1: instruction language) + (moment_options_1: artifact language)*\n-> [human select]\n-> (moment_records_2: artifact record)* + (writing_style_1: instruction language) + (selected_moments_1: selection categorical)*\n-> [model_6 generate]~\n-> (blog_1: artifact language) + (moment_records_2: artifact record)* + (selected_moments_1: selection categorical)*"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(blog_1: artifact language)\n-> [human specify]\n-> (blog_1: artifact language) + (revision_audio_1: instruction audio)\n-> [model_4 translate]\n-> (blog_1: artifact language) + (revision_1: instruction language)\n-> [model_6 modify]~\n-> (blog_1: artifact language)"
+    },
+    {
+      "name": "",
+      "description": "",
+      "rawExpression": "(blog_1: artifact language) + (moment_records_2: artifact record)* + (selected_moments_1: selection categorical)*\n-> [tool_1 compose]\n-> (travel_document_1: artifact multimodal)"
+    }
+  ],
+  "representations": {},
+  "references": [],
+  "images": []
+}

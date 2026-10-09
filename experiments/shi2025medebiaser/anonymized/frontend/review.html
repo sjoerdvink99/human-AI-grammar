@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>System X — reviewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>System X · Reviewer</h1>
+    <span class="sub">judge the refined model and leave written feedback for the model builder</span>
+  </header>
+  <div id="error" hidden></div>
+  <main id="review"></main>
+  <script type="module">
+    import { api, post, h, metricComparison, overlayUrl } from './common.js';
+    const root = document.getElementById('review');
+    async function load() {
+      const S = await api('/api/state');
+      const r = S.rounds[S.rounds.length - 1];
+      if (!r || !r.metrics) {
+        root.replaceChildren(h('p', {}, 'Nothing to review yet — the model builder has not retrained a model in the current round. ',
+          h('button', { onclick: load }, 'Check again')));
+        return;
+      }
+      const name = h('input', { value: localStorage.getItem('reviewer') || 'reviewer', maxlength: 80 });
+      const text = h('textarea', { rows: 5, placeholder: 'Is the refined model better? Does it look at the right regions? Anything to fix next round?' });
+      const submit = async () => {
+        if (!text.value.trim()) return;
+        localStorage.setItem('reviewer', name.value);
+        try { await post('/api/round/review', { reviewer: name.value || 'reviewer', text: text.value.trim() }); load(); }
+        catch (e) { const el = document.getElementById('error'); el.hidden = false; el.textContent = e.message; }
+      };
+      root.replaceChildren(
+        h('h2', {}, `Round ${r.round}: model v${r.model_before} → v${r.model_after}`),
+        h('div', { class: 'card' }, h('div', { class: 'card-title' }, 'Metrics (r19)'), metricComparison(r.baseline, r.metrics)),
+        h('div', { class: 'card' }, h('div', { class: 'card-title' }, 'Saliency after refinement (r20)'),
+          h('div', { class: 'gallery' }, r.new_predictions.map(p => h('figure', { class: `tile ${p.label === S.truth[p.filename] ? 'ok' : 'bad'}` },
+            h('img', { src: overlayUrl(`r${r.round}b`, p.filename), class: 'thumb md' }),
+            h('figcaption', {}, `${p.label} (${p.confidence.toFixed(2)})`, h('br'), h('span', { class: 'muted' }, `true: ${S.truth[p.filename]}`)))))),
+        h('div', { class: 'card' }, h('div', { class: 'card-title' }, 'Your feedback (r21)'),
+          r.reviews.length ? h('ul', { class: 'reviews' }, r.reviews.map(v => h('li', {}, h('b', {}, v.reviewer + ': '), v.text))) : '',
+          h('div', { class: 'form' }, h('label', {}, 'Name', name), h('label', { class: 'wide' }, 'Feedback', text)),
+          h('button', { class: 'primary', onclick: submit }, 'Send feedback')));
+    }
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "system-x-nightmare-therapy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Therapist-led generative AI app for nightmare reprocessing (built from design.json)",
+  "scripts": {
+    "start": "node server/server.js",
+    "demo": "MOCK_MODELS=1 node server/server.js",
+    "test": "node --test test/*.test.js",
+    "check": "node --check server/server.js && node --check public/app.js"
+  },
+  "engines": { "node": ">=20" }
+}

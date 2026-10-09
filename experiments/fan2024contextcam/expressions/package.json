@@ -1,0 +1,14 @@
+{
+  "name": "system-x",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Context-aware AI painting companion implemented from a Human-AI grammar design",
+  "scripts": {
+    "start": "node server/server.js",
+    "mock": "MODEL_PROVIDER=mock node server/server.js",
+    "check": "node --check server/*.js public/app.js",
+    "test": "MODEL_PROVIDER=mock DATA_DIR=.test-data node --test test/"
+  },
+  "engines": { "node": ">=20" }
+}

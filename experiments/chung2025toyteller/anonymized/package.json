@@ -1,0 +1,15 @@
+{
+  "name": "system-x-plan-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Floor-plan co-design studio implementing the System X Human-AI grammar design",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "check": "node --check server/index.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

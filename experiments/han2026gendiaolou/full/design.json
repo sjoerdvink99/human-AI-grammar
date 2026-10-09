@@ -1,0 +1,56 @@
+{
+  "name": "System X",
+  "goal": "Visitor-facing interactions across the Knowledge Module and GenAI Module, including heritage exploration, conversational guidance, prompt scaffolding, image creation, refinement, and saving.",
+  "description": "the system combines guided exploration of Diaolou heritage with AI-assisted image creation. Visitors learn through curated materials and a historical conversational persona, then create historically grounded reconstructions, risk scenarios, and speculative preservation futures using scaffolded prompts and image generation. Actors: model_1 = large language model; model_2 = image-to-image generation model; tool_1 = interactive heritage-content and taxonomy navigator; tool_2 = node-based image synthesis workflow.",
+  "processes": [
+    {
+      "name": "Explore Heritage Knowledge",
+      "description": "The visitor explores the Background, Historical Reconstruction, or Speculative Futures sections through curated historical materials, architectural classifications, and AI-generated background scenes. a historical persona, powered by model_1, narrates the selected content and explains its cultural context.",
+      "rawExpression": "(heritage_knowledge_1: artifact language) + (heritage_taxonomy_1: artifact graph) + (historical_scenes_1: artifact visual)*\n-> [human select]\n-> (heritage_knowledge_1: artifact language) + (heritage_taxonomy_1: artifact graph) + (historical_scenes_1: artifact visual)* + (section_1: selection categorical)\n-> [tool_1 select]\n-> (section_content_1: artifact language) + (historical_scene_1: artifact visual)\n-> [model_1 generate]~\n-> (section_content_1: artifact language) + (historical_scene_1: artifact visual) + (narration_1: artifact language)"
+    },
+    {
+      "name": "Ask Historical Persona",
+      "description": "When the visitor asks a question about the Diaolou towers, the model_1 conversational agent responds as a historical persona, providing explanations grounded in curated heritage knowledge. The visitor can ask further questions through the same interface.",
+      "rawExpression": "(heritage_knowledge_1: artifact language)\n-> [human specify]\n-> (heritage_knowledge_1: artifact language) + (question_1: instruction language)\n-> [model_1 generate]~\n-> (answer_1: artifact language)"
+    },
+    {
+      "name": "Create and Refine Heritage Scenes",
+      "description": "The visitor chooses a creation theme and visual presets, then describes a scene. The model_1 prompt-scaffolding agent retrieves relevant heritage descriptions, expands the idea, and adjusts the prompt using authenticity guardrails. After the visitor confirms the prompt, tool_2 prepares the synthesis workflow and model_2 generates four images from a Diaolou base rendering. The visitor can revise the idea and repeat until a satisfactory result is obtained.",
+      "rawExpression": "(heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual)\n-> [human select]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record)\n-> [human specify]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language)\n-> [model_1 match]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language) + (category_descriptions_1: artifact language)*\n-> [model_1 expand]~\n-> (draft_prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language)\n-> [model_1 modify]~\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language)\n-> [human select]\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language) + (confirmation_1: selection categorical)\n-> [tool_2 compose]\n-> (synthesis_request_1: instruction record) + (diaolou_rendering_1: artifact visual)\n-> [model_2 modify]~\n-> (images_1: artifact visual)* + (diaolou_rendering_1: artifact visual) + (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (scene_settings_1: instruction record)\n-> [human modify]\n-> (heritage_knowledge_1: artifact language) + (authenticity_rules_1: instruction record) + (diaolou_rendering_1: artifact visual) + (scene_settings_1: instruction record) + (idea_1: instruction language)"
+    },
+    {
+      "name": "Edit and Revalidate Prompt",
+      "description": "After the scaffolded prompt appears, the visitor can edit it before image generation. The model_1 prompt-scaffolding agent reapplies the authenticity constraints and returns a revised prompt for review. This repeats until the visitor accepts the prompt.",
+      "rawExpression": "(prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)\n-> [human modify]\n-> (prompt_2: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)\n-> [model_1 modify]~\n-> (prompt_1: instruction language) + (scene_settings_1: instruction record) + (authenticity_rules_1: instruction record)"
+    },
+    {
+      "name": "Select and Save Image",
+      "description": "Once the visitor is satisfied with a generated image set, they select an image from the canvas and save it.",
+      "rawExpression": "(images_1: artifact visual)*\n-> [human select]\n-> (saved_image_1: artifact visual)"
+    }
+  ],
+  "representations": {
+    "heritage_knowledge": "curated texts about the heritage site",
+    "heritage_taxonomy": "the architectural categories of the buildings",
+    "historical_scenes": "background images for each section",
+    "section": "the section the visitor opens",
+    "section_content": "its materials",
+    "historical_scene": "its background image",
+    "narration": "the historical persona's narration of the section",
+    "question": "the visitor's question",
+    "answer": "the persona's answer",
+    "authenticity_rules": "constraints keeping generated scenes historically plausible",
+    "diaolou_rendering": "a base rendering of the building used for image generation",
+    "scene_settings": "the creation theme and visual presets",
+    "idea": "the visitor's description of the scene",
+    "category_descriptions": "heritage descriptions relevant to the idea",
+    "draft_prompt": "the expanded image prompt",
+    "prompt": "the prompt after applying the constraints",
+    "confirmation": "the visitor's acceptance of the prompt",
+    "synthesis_request": "the prepared image generation job",
+    "images": "four generated images",
+    "saved_image": "the image the visitor keeps"
+  },
+  "references": [],
+  "images": []
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Describe-With-Me</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><h1>Describe-With-Me</h1><a href="/" class="new">New image</a></header>
+
+  <!-- Start state of P1: r1 image + r2 instruction -->
+  <main id="start" hidden>
+    <form id="start-form" class="card">
+      <h2>1. Image and purpose</h2>
+      <label class="drop">
+        <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif" required>
+        <img id="image-preview" alt="" hidden>
+        <span id="drop-hint">Choose an image (PNG, JPEG, WebP, GIF, up to 10 MB)</span>
+      </label>
+      <label for="instruction-input">What is the description for, and who will read it?</label>
+      <textarea id="instruction-input" rows="3" maxlength="1000" required
+        placeholder="e.g. Alt text for our museum's website; readers are blind visitors interested in the artwork's composition."></textarea>
+      <button type="submit">Describe image</button>
+      <p class="error" id="start-error"></p>
+    </form>
+  </main>
+
+  <main id="workspace" class="grid" hidden>
+    <section class="col">
+      <div class="card">
+        <img id="image" alt="Uploaded image">
+        <label for="instruction">Purpose and audience</label>
+        <textarea id="instruction" rows="3" maxlength="1000"></textarea>
+        <button id="regenerate" class="secondary">Regenerate from image</button>
+      </div>
+
+      <!-- P3: ask a second person -->
+      <div class="card">
+        <h2>Ask a describer</h2>
+        <p class="muted">Pick what you want a person who can see the image to talk about.</p>
+        <div id="topics" class="choices" role="group" aria-label="Question topic"></div>
+        <div id="describer-link" hidden>
+          <p class="muted">Send this link to the describer (or open it on their device):</p>
+          <div class="row"><input id="link" readonly><button id="copy-link" class="secondary">Copy</button>
+            <a id="open-link" target="_blank" class="button secondary">Open</a></div>
+        </div>
+        <div id="voice-notes"></div>
+      </div>
+    </section>
+
+    <section class="col">
+      <div class="card" id="outputs">
+        <div id="busy" class="busy" hidden><span class="spinner"></span><span id="busy-text"></span></div>
+        <p class="error" id="error"></p>
+        <h2 id="title"></h2>
+        <div id="versions" class="row" hidden></div>
+        <div class="descriptions">
+          <article class="descr" data-choice="short">
+            <header><h3>Short description</h3><button class="use" data-choice="short">Use this one</button></header>
+            <p id="short"></p><span class="count" id="short-count"></span>
+          </article>
+          <article class="descr" data-choice="long">
+            <header><h3>Detailed description</h3><button class="use" data-choice="long">Use this one</button></header>
+            <div id="long"></div>
+          </article>
+        </div>
+        <h3>Key details</h3>
+        <ul id="details"></ul>
+      </div>
+
+      <!-- P4: revise with the voice note -->
+      <div class="card" id="revise-card" hidden>
+        <h2>Revise with the latest voice note</h2>
+        <blockquote id="revise-transcript"></blockquote>
+        <div id="modes" class="choices" role="group" aria-label="How to use the voice note"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+@name edm_drive
+@tags edm electronic dance energetic club synth driving
+@tempo 128
+@key A
+@mode minor
+@meter 4/4
+track lead wave=sawtooth vel=0.5: A4:0.5 C5:0.5 E5:0.5 A5:0.5 E5:0.5 C5:0.5 A4:0.5 E4:0.5 | F4:0.5 A4:0.5 C5:0.5 F5:0.5 C5:0.5 A4:0.5 F4:0.5 C4:0.5 | C5:0.5 E5:0.5 G5:0.5 C6:0.5 G5:0.5 E5:0.5 C5:0.5 G4:0.5 | G4:0.5 B4:0.5 D5:0.5 G5:0.5 D5:0.5 B4:0.5 G4:0.5 D4:0.5 |
+track bass wave=sawtooth vel=0.55: A1:0.5 A1:0.5 A1:0.5 A1:0.5 A1:0.5 A1:0.5 A1:0.5 A1:0.5 | F1:0.5 F1:0.5 F1:0.5 F1:0.5 F1:0.5 F1:0.5 F1:0.5 F1:0.5 | C2:0.5 C2:0.5 C2:0.5 C2:0.5 C2:0.5 C2:0.5 C2:0.5 C2:0.5 | G1:0.5 G1:0.5 G1:0.5 G1:0.5 G1:0.5 G1:0.5 G1:0.5 G1:0.5 |
+track drums wave=drums vel=0.8: k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 | k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 | k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 | k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 k:0.5 h:0.5 |
+track clap wave=drums vel=0.6: r:1 s:1 r:1 s:1 | r:1 s:1 r:1 s:1 | r:1 s:1 r:1 s:1 | r:1 s:1 r:1 s:1 |

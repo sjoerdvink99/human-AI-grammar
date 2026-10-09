@@ -1,0 +1,45 @@
+{
+  "name": "System X",
+  "goal": "End-to-end workflow from reference image and textual description to a reconstructed 3D object, including multi-view evaluation and iterative image refinement.",
+  "description": "A human-in-the-loop system that generates 3D objects from a reference image and textual description. It combines multi-view diffusion, language-model-based evaluation, user-guided image inpainting, and neural 3D reconstruction. Actors: model_1 = multi-view diffusion model; model_2 = language model; model_3 = vision-language model; model_4 = diffusion inpainting model; model_5 = neural surface reconstruction model; tool_1 = DSG-based scoring and meta-prompt construction; tool_2 = multi-view image grid assembly and extraction.",
+  "processes": [
+    {
+      "name": "Multi-view generation and evaluation",
+      "description": "The user provides a reference image and a textual description. model_1 generates six views, model_2 produces viewpoint-specific descriptions and questions, and model_3 answers these questions to assess alignment with the description. The system calculates consistency scores and uses the language model to improve prompts for views with missing or incorrect details.",
+      "rawExpression": "(reference_image_1: artifact visual) + (description_1: instruction language)\n-> [model_1 generate]~\n-> (views_1: artifact visual)* + (description_1: instruction language)\n-> [model_2 extract]~\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)*\n-> [model_2 decompose]~\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)*\n-> [model_3 evaluate]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)* + (answers_1: evaluation categorical)*\n-> [tool_1 evaluate]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (question_graphs_1: artifact graph)* + (answers_1: evaluation categorical)* + (scores_1: evaluation numeric)*\n-> [tool_1 compose]\n-> (views_1: artifact visual)* + (view_prompts_1: instruction language)* + (scores_1: evaluation numeric)* + (meta_prompts_1: instruction language)*\n-> [model_2 modify]~\n-> (views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*"
+    },
+    {
+      "name": "Score-guided image refinement",
+      "description": "After reviewing the generated views and their evaluation results, the user selects images to improve, draws masks, and specifies changes through a text prompt and optional inpainting settings. The system assembles selected views into a grid, and model_4 modifies the masked regions while maintaining consistency across views. The user reviews the updated images and can adjust the masks, prompts, or settings and repeat until satisfied.",
+      "rawExpression": "(views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*\n-> [human select]\n-> (views_1: artifact visual)* + (selected_views_1: selection categorical)* + (optimized_prompts_1: instruction language)*\n-> [human specify]\n-> (views_1: artifact visual)* + (selected_views_1: selection categorical)* + (inpaint_prompt_1: instruction language) + (masks_1: selection spatial)* + (settings_1: instruction record)\n-> [tool_2 compose]\n-> (views_1: artifact visual)* + (image_grid_1: artifact visual) + (grid_mask_1: selection spatial) + (inpaint_prompt_1: instruction language) + (settings_1: instruction record)\n-> [model_4 modify]~\n-> (views_1: artifact visual)* + (edited_grid_1: artifact visual)\n-> [tool_2 decompose]\n-> (views_1: artifact visual)* + (edited_views_1: artifact visual)*\n-> [tool_2 compose]\n-> (views_2: artifact visual)*\n-> [human evaluate]\n-> (views_2: artifact visual)* + (decision_1: evaluation categorical)\n-> [human modify]\n-> (views_1: artifact visual)* + (scores_1: evaluation numeric)* + (optimized_prompts_1: instruction language)*"
+    },
+    {
+      "name": "3D reconstruction",
+      "description": "Once the user accepts the refined views, model_5 reconstructs a 3D object from the six images. The user can then inspect, interact with, and download the reconstructed object through the 3D viewer.",
+      "rawExpression": "(views_2: artifact visual)*\n-> [model_5 translate]\n-> (object_3d_1: artifact spatial)"
+    }
+  ],
+  "representations": {
+    "reference_image": "the image of the object the user wants in 3D",
+    "description": "the user's text describing the object",
+    "views": "six generated images of the object from fixed viewpoints",
+    "view_prompts": "a description of what should be visible from each viewpoint",
+    "question_graphs": "yes/no questions per view, with dependencies between them, that check the view against its description",
+    "answers": "the answers to each question for each view",
+    "scores": "a consistency score per view computed from the answers",
+    "meta_prompts": "instructions asking the language model to improve the prompt of a weak view",
+    "optimized_prompts": "improved prompts for views with missing or wrong details",
+    "selected_views": "the views the user chooses to fix",
+    "inpaint_prompt": "the user's text saying what to change in the masked regions",
+    "masks": "regions the user paints on each selected view",
+    "settings": "inpainting parameters such as strength and number of steps",
+    "image_grid": "the selected views tiled into one image",
+    "grid_mask": "the masks tiled into one image matching the grid",
+    "edited_grid": "the inpainted grid",
+    "edited_views": "the inpainted views cut back out of the grid",
+    "decision": "whether the user accepts the refined views",
+    "object_3d": "the reconstructed 3D mesh the user can view and download"
+  },
+  "references": [],
+  "images": []
+}

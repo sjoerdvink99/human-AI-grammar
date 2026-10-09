@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>System X — AR authoring</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">System X <span id="location" class="muted"></span></div>
+    <nav class="tabs">
+      <button data-tab="author" class="active">Author in AR</button>
+      <button data-tab="prepare">Prepare location</button>
+    </nav>
+    <div class="modes" role="radiogroup" aria-label="Interaction mode">
+      <button data-mode="manual" class="active" title="No AI: you do everything by hand">Manual</button>
+      <button data-mode="assisted" title="AI proposes options, you choose">AI-assisted</button>
+      <button data-mode="decided" title="AI decides and applies">AI-decided</button>
+    </div>
+  </header>
+
+  <main id="author" class="view active">
+    <div id="viewport"></div>
+    <div id="status" class="chip">Not localized</div>
+    <div id="hint" class="hint"></div>
+    <div id="dpad" class="dpad" aria-label="Walk">
+      <button data-move="fwd">▲</button><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+    </div>
+    <aside id="panel" class="panel hidden"></aside>
+    <footer class="dock">
+      <button id="btn-localize">📍 Localize</button>
+      <button id="btn-library">📦 Library</button>
+      <button id="btn-brainstorm">🗒️ Brainstorm</button>
+      <button id="btn-speak" class="speak">🎤 Speak to AI</button>
+      <button id="btn-graph">🕸️ Scene graph</button>
+    </footer>
+  </main>
+
+  <main id="prepare" class="view">
+    <div class="prepare-head">
+      <h2>Offline scene understanding</h2>
+      <p class="muted">Process 1 runs once per location before authoring: scan → blur → depth → reconstruction → masks → crops → labels → clustering → scene graph.</p>
+      <button id="btn-run-pipeline">Run pipeline again</button>
+      <pre id="pipeline-log" class="log"></pre>
+    </div>
+    <div id="pipeline-steps"></div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "housing",
+    "name": "Housing & Affordability",
+    "definition": "Talk about the cost, availability, quality, or security of places to live, including rent, ownership, eviction, and displacement.",
+    "example": "My rent went up again this year and half the people on my block are worried they'll have to move out of the neighborhood."
+  },
+  {
+    "id": "safety",
+    "name": "Public Safety",
+    "definition": "Concerns or experiences about crime, policing, violence, traffic danger, or feeling safe in public spaces.",
+    "example": "I don't let my kids walk to the corner store after dark anymore since the break-ins started."
+  },
+  {
+    "id": "education",
+    "name": "Education & Youth",
+    "definition": "Schools, learning opportunities, after-school programs, and the needs or futures of young people.",
+    "example": "The after-school program closed, so the teenagers have nowhere to go between three and six."
+  },
+  {
+    "id": "health",
+    "name": "Health & Wellbeing",
+    "definition": "Physical or mental health, access to care, food access, stress, and overall wellbeing of residents.",
+    "example": "The nearest clinic is two buses away, so a lot of older folks just skip their checkups."
+  },
+  {
+    "id": "economy",
+    "name": "Jobs & Local Economy",
+    "definition": "Employment, wages, local businesses, cost of living, and economic opportunity in the community.",
+    "example": "When the factory shut down, a lot of families lost their main income and the diner on Main closed soon after."
+  },
+  {
+    "id": "transportation",
+    "name": "Transportation & Mobility",
+    "definition": "Getting around: public transit, roads, parking, sidewalks, biking, and access to places people need to reach.",
+    "example": "The bus only comes once an hour, so getting to work on time is basically a gamble."
+  },
+  {
+    "id": "environment",
+    "name": "Environment & Public Space",
+    "definition": "Parks, green space, pollution, climate, cleanliness, and the physical condition of shared spaces.",
+    "example": "The park by the river used to be full of families, but now it's covered in trash and the lights are broken."
+  },
+  {
+    "id": "belonging",
+    "name": "Community & Belonging",
+    "definition": "Social ties, neighborliness, identity, inclusion, isolation, and the feeling of being part of a community.",
+    "example": "We used to have block parties every summer; now I barely know the names of the people next door."
+  },
+  {
+    "id": "civic",
+    "name": "Civic Voice & Government",
+    "definition": "Trust in local government, being heard by officials, voting, participation in decisions, and public services.",
+    "example": "We went to three city council meetings about the new development and it felt like the decision was already made."
+  }
+]

@@ -1,0 +1,10 @@
+# Mellow electric-piano-like keys with gentle tremolo, warm and round
+patch "Electric Keys"
+osc1 wave=sine octave=0 level=0.8
+osc2 wave=triangle octave=1 detune=3 level=0.25
+filter type=lowpass cutoff=2500 resonance=0.05 envamount=0.2 keytrack=0.5
+fenv attack=0.001 decay=0.6 sustain=0.3 release=0.4
+amp attack=0.003 decay=1.4 sustain=0.35 release=0.6
+lfo target=amp wave=sine rate=4 depth=0.2
+fx drive=0.1 reverb=0.2
+note pitch=60 length=1.5
